@@ -1,0 +1,20 @@
+验收对象：SCI-20261015-v1 S0和有界S1。状态不等于科研项目完成。
+
+版本：PASS。原SCI字节保留；19项原manifest登记校验通过；完整读所要求的01/02/03/04/06及管理指令。
+接续：PASS。两轮合并任务已完成后串行接续；未重跑22表清洗。
+隔离：PASS。新本地/服务器唯一目录；源20路径stat前后相同；大原件没有全文哈希，因此不称逐字节审计。
+S0材料：PASS。政策manifest、证据请求、v2合同、空白名单、v2划分、持久台账及24fit计划均有。
+S0代码：PARTIAL。八项修复有对应新代码与证据。实际对象/fold/特征未具备；完整S6比较驱动尚未开放，真实fit路径和模型序列化/Windows硬内存验收NOT_RUN。
+S0测试：9 PASS / 4 PARTIAL / 9 NOT_RUN / 0 FAIL。均按清单编号提供范围、输入/代码hash、结果和日志；不声称22项全通过。
+环境：BLOCKED。现项目环境缺numpy/sklearn/scipy/astropy；未安装。静态通过不代表端到端训练。
+权威契约：PARTIAL。当前小manifest与DRY_RUN引用一致；688961B原件超过128KiB，不读、不哈希、不拆分绕过。
+S1证据：PARTIAL。生成链SUPPORTED_NOT_LINKED；坐标/epoch、真实成员、相对标定UNKNOWN；目录来源只有版本文档，没贴真实标签。
+S1范围：PASS。固定20路径；17份306333B完整读取；3份超限未读，FITS/科学表行/图像/VIGNET读取0；无递归遍历。
+S1产物：PASS。6类证据JSON、足迹状态v2、清单和冻结记录已在服务器生成；20项manifest全通过；本地摘要视图有清楚标识。
+异常保留：PASS。服务器整理字段差异造成exit1，单独修复exit0；原脚本/失败日志/废弃表保留。没有重读源文件或重清洗。
+资源硬门：PASS WITH METERING LIMITATION。单过程AS/CPU/wall及timeout/CPU探针核验；17次受控调用保守CPU220s和wall上界220s，均未达总上限；输出407503B。
+精确逐过程用量：PARTIAL。主过程有CPU/wall/RSS，辅助命令和shell精确资源未单独计量；已按硬上限保守计费，不填假0。
+下载账：BLOCKED。H继续UNKNOWN；本轮科学文件下载尝试/成功/失败均0；浏览器显示流量未计量。
+fit账：PASS。真实SCI阶段台账只有INIT；真实/合成fit均0；另24事件仅模拟台账逻辑，未调用fit。
+最终测试：UNESTABLISHED。政策冻结与真实封存分开；实际名单和封存UNKNOWN，没有读取最终测试数据。
+交付/停止：PASS。报告、摘要、下一步、科学问题、证据索引、校验与小ZIP齐备后停止，不自动继续S2—S6。

@@ -1,0 +1,97 @@
+ZTF 两份 FITS 元数据检查报告
+日期：2026-10-14（Asia/Shanghai）
+
+环境检查
+门户终端：VEGA / vegalogin01，Linux。
+初始目录：REDACTED_LOCAL_PATH/
+探查工作目录：REDACTED_LOCAL_PATH/ztf_probe_20261014_bMfkNnNf
+两个指定 FITS 均存在、为普通文件且可读；探查父目录允许写入和进入。
+Python 3.6.8；Astropy 4.1；NumPy 1.19.5。另检测到系统 Python 2.7.5，未用于 FITS 检查。
+当前 PATH 未发现 fitsheader、fitsverify、ftlist、fkeyprint；Python 3.6 库路径中未发现 fitsio。
+timeout 与 prlimit 可用。每文件单进程串行运行；墙钟上限60秒，RLIMIT_CPU=60秒，RLIMIT_AS=1,073,741,824字节。
+仅使用已安装读取库，没有安装包、sudo、修改配置或执行既有项目脚本。
+脚本、报告和日志均写入本探查目录；临时目录、Astropy 配置/缓存上下文均指向本目录，Python 字节码写入关闭。
+
+两份文件结构摘要
+文件：REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits
+精确大小：288936000 字节
+耗时：10.54 秒；峰值RSS：42480 KiB
+读取前后文件大小和修改时间未变：True
+HDU 0 | PrimaryHDU | EXTNAME=None | 表行数=None | 列数=0 | 行宽字节=None
+HDU 1 | BinTableHDU | EXTNAME=OBJECTS | 表行数=56166 | 列数=39 | 行宽字节=5144
+
+文件：REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits
+精确大小：277568640 字节
+耗时：0.469 秒；峰值RSS：42648 KiB
+读取前后文件大小和修改时间未变：True
+HDU 0 | PrimaryHDU | EXTNAME=None | 表行数=None | 列数=0 | 行宽字节=None
+HDU 1 | BinTableHDU | EXTNAME=OBJECTS | 表行数=53956 | 列数=39 | 行宽字节=5144
+
+主HDU的 NAXIS=0；HDU 1 为 OBJECTS 二进制表。表行数仅为 NAXIS2 头部值，不代表训练样本数量。
+两表列定义完全一致：True
+两表列定义如下；空白表示头部未提供，不从列名推断未知语义。
+FITS TFORM：E=float32，D=float64，I=int16；前置数字是每行元素数。
+序号 | 列名 | TFORM | 单位 | TSCAL | TZERO | TNULL | TDIM
+1 | X_IMAGE | E | pix |  |  |  | 
+2 | Y_IMAGE | E | pix |  |  |  | 
+3 | XWIN_IMAGE | D | pix |  |  |  | 
+4 | YWIN_IMAGE | D | pix |  |  |  | 
+5 | X_WORLD | D | deg |  |  |  | 
+6 | Y_WORLD | D | deg |  |  |  | 
+7 | XWIN_WORLD | D | deg |  |  |  | 
+8 | YWIN_WORLD | D | deg |  |  |  | 
+9 | FLUX_AUTO | E | count |  |  |  | 
+10 | FLUXERR_AUTO | E | count |  |  |  | 
+11 | FLUX_PSF | E | count |  |  |  | 
+12 | FLUXERR_PSF | E | count |  |  |  | 
+13 | MAG_APER | 6E | mag |  |  |  | (6)
+14 | MAGERR_APER | 6E | mag |  |  |  | (6)
+15 | MAG_AUTO | E | mag |  |  |  | 
+16 | MAGERR_AUTO | E | mag |  |  |  | 
+17 | MAG_PSF | E | mag |  |  |  | 
+18 | MAGERR_PSF | E | mag |  |  |  | 
+19 | MAG_BEST | E | mag |  |  |  | 
+20 | BACKGROUND | E | count |  |  |  | 
+21 | FWHM_IMAGE | E | pix |  |  |  | 
+22 | FLAGS | I |  |  |  |  | 
+23 | ELONGATION | E |  |  |  |  | 
+24 | FLUX_RADIUS | E | pix |  |  |  | 
+25 | ERRAWIN_IMAGE | E | pix |  |  |  | 
+26 | ERRBWIN_IMAGE | E | pix |  |  |  | 
+27 | ERRTHETAWIN_IMAGE | E | deg |  |  |  | 
+28 | FLAGS_WEIGHT | I |  |  |  |  | 
+29 | SNR_WIN | E |  |  |  |  | 
+30 | VIGNET | 1225E | count |  |  |  | (35,35)
+31 | CLASS_STAR | E |  |  |  |  | 
+32 | zero_mag_0 | D |  |  |  |  | 
+33 | zero_mag_1 | D |  |  |  |  | 
+34 | zero_mag_2 | D |  |  |  |  | 
+35 | zero_mag_3 | D |  |  |  |  | 
+36 | zero_mag_4 | D |  |  |  |  | 
+37 | zero_mag_5 | D |  |  |  |  | 
+38 | zero_mag_auto | D |  |  |  |  | 
+39 | zero_mag_psf | D |  |  |  |  | 
+
+MAG_APER 与 MAGERR_APER 的每行数组长度为6；VIGNET 为1225个 float32，TDIM=(35,35)，单位 count。仅取得这些列的头定义，没有读取数组内容。
+全部39列未显式提供 TSCALn、TZEROn、TNULLn；实际缺失值、NaN、哨兵值分布未检查。
+zero_mag_0 至 zero_mag_5、zero_mag_auto、zero_mag_psf 为 D 类型，未提供单位或描述；不据名称确定标定含义。
+
+关键未知项（值栏有意留空）
+项目 | 值
+观测时间与时间窗口 | 
+时标与时间单位 | 
+实际波段/滤光片定义 | 
+标定方法与零点定义 | 
+曝光次数、单曝光/合并关系 | 
+合并方法及窗口长度 | 
+对象唯一标识及跨表对应关系 | 
+标签来源与真值依据 | 
+数据行的实际空值/无效值规则 | 
+
+两份文件的主HDU和表HDU均未发现结构与列显示定义之外的头卡；没有时间、波段、标定或合并观测说明。文件名中的 g、coadd、WEIGHTED 不作为这些语义的确认依据。文件修改时间不作为观测时间。
+CLASS_STAR 只有列定义，未取得标签来源，不能据此作为分类真值。
+
+只读范围核验
+FITS 使用 mode=readonly，仅访问 hdu.header；未访问 hdu.data、整列或样例行，未计算整文件哈希，未扫描其他数据文件。
+没有下载整文件、读取 VIGNET 图像内容、清洗或训练。
+原始头卡和列定义分别保存在 ccd2_metadata.json、ccd6_metadata.json。

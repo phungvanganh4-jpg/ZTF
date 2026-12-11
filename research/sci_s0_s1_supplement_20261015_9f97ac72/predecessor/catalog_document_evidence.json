@@ -1,0 +1,65 @@
+{
+  "version": "SCI-20261015-v1",
+  "scope": "PUBLIC_VERSION_DOCUMENTATION_ONLY_NO_CATALOG_ROWS_NO_PRIVATE_OBJECT_QUERIES",
+  "read_date_local": "2026-10-15",
+  "raw_web_pages_archived": false,
+  "notes": "Document summaries/selected schema facts are recorded below; hashes of this file do not authenticate entire remote webpages. No catalog FITS payload downloaded.",
+  "sources": [
+    {
+      "id": "SDSS_DR16Q_v4",
+      "url": "https://www.sdss4.org/dr17/algorithms/qso_catalog/",
+      "document_scope": "Official DR17-hosted page explicitly describes fixed DR16Q_v4; not a policy migration to DR17",
+      "locations": "Catalog Contents; Final Quasar Selection; Primary Redshift",
+      "verified_document_facts": {"quasar_catalog": "DR16Q_v4.fits", "superset_not_all_quasars": "DR16Q_Superset_v3.fits", "selection_field": "IS_QSO_FINAL", "published_selection": ">0", "primary_redshift_field": "Z", "redshift_origin_field": "SOURCE_Z"},
+      "datamodel_index": "https://data.sdss.org/datamodel/files/BOSS_QSO/DR16Q/",
+      "failed_datamodel_url": "https://data.sdss.org/datamodel/files/BOSS_QSO/DR16Q/DR16Q_v4.html",
+      "failure": "Direct open inaccessible; official index link verified, click failed (400) Timeout fetching",
+      "complete_enum_and_quality_mapping": "UNKNOWN",
+      "adapter_status": "BLOCKED_PENDING_DATAMODEL_AND_ACTUAL_CATALOG_SCHEMA"
+    },
+    {
+      "id": "SDSS_MPA_JHU_DR8",
+      "url": "https://www.sdss3.org/dr8/spectro/galspec.php",
+      "locations": "Galspec availability and Derived galaxy parameters",
+      "verified_document_facts": {"products": ["galSpecInfo", "galSpecLine", "galSpecExtra"], "invalid_identity_sentinel": {"PLATE": -1, "FIBERID": -1, "MJD": -1}, "unreliable_condition": "RELIABLE=0", "row_alignment_scope": "same release specObj, not a general cross-release row join"},
+      "enum_status": "BPT semantic classes documented; numeric mapping UNKNOWN because official data-model links failed",
+      "data_model_failures": ["Official galSpecInfo link returned Internal Error", "Official galSpecLine link returned Internal Error", "Official galSpecExtra link returned Internal Error"],
+      "project_policy_not_catalog_fact": "Four positive diagnostic lines each SNR>=3 is the frozen SCI engineering criterion. SFR>0 alone never creates SF_SPEC.",
+      "adapter_status": "BLOCKED_PENDING_NUMERIC_ENUM_AND_EXACT_LINE_FIELD_SCHEMA"
+    },
+    {
+      "id": "GAIA_DR3_SOS_RRLYRAE",
+      "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_variability_tables/ssec_dm_vari_rrlyrae.html",
+      "release": "Gaia DR3 documentation1.3",
+      "locations": "solution_id; source_id; num_clean_epochs_g; best_classification",
+      "fields": ["solution_id", "source_id", "num_clean_epochs_g", "best_classification"],
+      "enum": {"best_classification": ["RRc", "RRab", "RRd"]},
+      "quality_policy": "No minimum clean-epoch threshold invented; stellar identity and validated SOS quality adapter still required",
+      "adapter_status": "DOCUMENT_FIELDS_PARTIAL_ACTUAL_OBJECT_VALIDATION_NOT_RUN"
+    },
+    {
+      "id": "GAIA_DR3_SOS_CEPHEID",
+      "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_variability_tables/ssec_dm_vari_cepheid.html",
+      "release": "Gaia DR3 documentation1.3",
+      "locations": "type_best_classification; type2_best_sub_classification; mode_best_classification",
+      "enum": {"type_best_classification": ["DCEP", "T2CEP", "ACEP"], "type2_best_sub_classification": ["BL_HER", "W_VIR", "RV_TAU"]},
+      "additional_enum_scope": "Mode/multimode text was inspected but not converted into an executable label mapping",
+      "adapter_status": "DOCUMENT_FIELDS_PARTIAL_QUALITY_SELECTION_UNAPPROVED"
+    },
+    {
+      "id": "GAIA_DR3_SOS_ECLIPSING_BINARY",
+      "url": "https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_variability_tables/ssec_dm_vari_eclipsing_binary.html",
+      "release": "Gaia DR3 documentation1.3",
+      "locations": "solution_id; source_id; global_ranking; model_type",
+      "fields": ["solution_id", "source_id", "global_ranking", "model_type"],
+      "quality_meaning": "global_ranking ranges from0 to1 and evaluates the geometric-model fit using unexplained variance; it is not a calibrated stellar-identity posterior",
+      "quality_cutoff": null,
+      "model_type_full_enum": "NOT_FULLY_TRANSCRIBED_NOT_USED_FOR_LABELS",
+      "adapter_status": "DOCUMENT_FIELDS_PARTIAL_QUALITY_SELECTION_UNAPPROVED"
+    }
+  ],
+  "catalog_labels_attached": 0,
+  "trusted_label_total": null,
+  "all_real_adapters_enabled": false,
+  "scientific_decisions_not_made": ["Gaia SOS table-specific quality acceptance thresholds", "Data-model enums unavailable from SDSS were not guessed"]
+}

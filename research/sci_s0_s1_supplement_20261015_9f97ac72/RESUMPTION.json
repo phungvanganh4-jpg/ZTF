@@ -1,0 +1,9 @@
+{
+  "previous_repair_root": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\sci_s0_s1_repair_20261015_62c42492",
+  "previous_archive_sha256": "d0f0251fe288017fdf02efacf44398c4c8f86fe511213392ac13693ed0a6ccbe",
+  "current_root": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\sci_s0_s1_supplement_20261015_9f97ac72",
+  "reason": "User restored server login; finish already-authorized single-contract supplement",
+  "old_local_artifacts_changed": false,
+  "new_server_root": "REDACTED_LOCAL_PATH/ztf_s0s1_repair_20261015_9f97ac72",
+  "policy_unchanged": true
+}

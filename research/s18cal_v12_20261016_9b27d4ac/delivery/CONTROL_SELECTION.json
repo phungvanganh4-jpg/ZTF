@@ -1,0 +1,1237 @@
+{
+  "reference": 2,
+  "scale": 2049,
+  "fixed_before_target_curve": true,
+  "coverage_supplement_once": [
+    3939,
+    3951,
+    4078,
+    6849,
+    5962,
+    2729,
+    7470,
+    6965,
+    8829,
+    6763,
+    8797,
+    7607,
+    1915,
+    2015,
+    4571,
+    7434,
+    8839,
+    6615,
+    5911,
+    7563
+  ],
+  "initial_common_counts": {
+    "0": 13,
+    "1": 10,
+    "2": 80,
+    "3": 0,
+    "4": 44
+  },
+  "max_total": 120,
+  "controls": [
+    {
+      "control_id": 0,
+      "reference_index": 3027,
+      "reference_number": 3028,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.90074337668284,
+      "dec": 51.26266058032473,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 1,
+      "reference_index": 510,
+      "reference_number": 511,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.97574761008994,
+      "dec": 51.101880127302245,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 2,
+      "reference_index": 2309,
+      "reference_number": 2310,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.13540029293458,
+      "dec": 51.21847100861904,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 3,
+      "reference_index": 883,
+      "reference_number": 884,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.16505444594287,
+      "dec": 51.12343376299604,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 4,
+      "reference_index": 2014,
+      "reference_number": 2015,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.69687751383185,
+      "dec": 51.20443344162516,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 5,
+      "reference_index": 806,
+      "reference_number": 807,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.60253155522406,
+      "dec": 51.11959411377908,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 6,
+      "reference_index": 5050,
+      "reference_number": 5051,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.91835098684516,
+      "dec": 51.38161885707992,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 7,
+      "reference_index": 5043,
+      "reference_number": 5044,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.1002252074985,
+      "dec": 51.37766361392633,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 8,
+      "reference_index": 5585,
+      "reference_number": 5586,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.7095192963252,
+      "dec": 51.40278035285662,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 9,
+      "reference_index": 2204,
+      "reference_number": 2205,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.58734408305205,
+      "dec": 51.21379479370827,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 10,
+      "reference_index": 6158,
+      "reference_number": 6159,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.9962748363003,
+      "dec": 51.44068122921124,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 11,
+      "reference_index": 8547,
+      "reference_number": 8548,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.17117297993042,
+      "dec": 51.56468001894956,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 12,
+      "reference_index": 3681,
+      "reference_number": 3682,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.58849029852462,
+      "dec": 51.30452738801311,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 13,
+      "reference_index": 6135,
+      "reference_number": 6136,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.61137917372042,
+      "dec": 51.44060925673603,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 14,
+      "reference_index": 1853,
+      "reference_number": 1854,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.84573262323332,
+      "dec": 51.18964707181023,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 15,
+      "reference_index": 609,
+      "reference_number": 610,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.02498482040764,
+      "dec": 51.10581877564235,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 16,
+      "reference_index": 1553,
+      "reference_number": 1554,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.1479276729137,
+      "dec": 51.16771036537965,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 17,
+      "reference_index": 876,
+      "reference_number": 877,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.07313876601486,
+      "dec": 51.125814714284544,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 18,
+      "reference_index": 1554,
+      "reference_number": 1555,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.7264188545445,
+      "dec": 51.171115775820375,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 19,
+      "reference_index": 369,
+      "reference_number": 370,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.67354179168782,
+      "dec": 51.09478204122725,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 20,
+      "reference_index": 5671,
+      "reference_number": 5672,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.0038090823155,
+      "dec": 51.41355642811419,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 21,
+      "reference_index": 4887,
+      "reference_number": 4888,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.18464672341386,
+      "dec": 51.37009668374566,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 22,
+      "reference_index": 4909,
+      "reference_number": 4910,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.62926182237305,
+      "dec": 51.37480223558729,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 23,
+      "reference_index": 7392,
+      "reference_number": 7393,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.03819552144748,
+      "dec": 51.516619383900945,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 24,
+      "reference_index": 7615,
+      "reference_number": 7616,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.1081868432875,
+      "dec": 51.52987238931316,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 25,
+      "reference_index": 6778,
+      "reference_number": 6779,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.60717712768883,
+      "dec": 51.482101401631304,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 26,
+      "reference_index": 2450,
+      "reference_number": 2451,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.8557297854442,
+      "dec": 51.22937863206367,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 27,
+      "reference_index": 632,
+      "reference_number": 633,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.95456558871544,
+      "dec": 51.107221924305406,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 28,
+      "reference_index": 2042,
+      "reference_number": 2043,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.21373252105752,
+      "dec": 51.20242099139025,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 29,
+      "reference_index": 807,
+      "reference_number": 808,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.06945548465606,
+      "dec": 51.12030881122792,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 30,
+      "reference_index": 2183,
+      "reference_number": 2184,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.8040617161026,
+      "dec": 51.2127209624765,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 31,
+      "reference_index": 406,
+      "reference_number": 407,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.7917798681279,
+      "dec": 51.094441795351095,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 32,
+      "reference_index": 3311,
+      "reference_number": 3312,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.03561127998438,
+      "dec": 51.28226609149838,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 33,
+      "reference_index": 4902,
+      "reference_number": 4903,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.11653733091117,
+      "dec": 51.37046061654416,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 34,
+      "reference_index": 3420,
+      "reference_number": 3421,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.76824526311117,
+      "dec": 51.291165830345925,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 35,
+      "reference_index": 7232,
+      "reference_number": 7233,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.9893829178821,
+      "dec": 51.5058092135104,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 36,
+      "reference_index": 6489,
+      "reference_number": 6490,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.09752000821166,
+      "dec": 51.45842624830366,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 37,
+      "reference_index": 6267,
+      "reference_number": 6268,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.74608943198606,
+      "dec": 51.44756190091001,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 38,
+      "reference_index": 2791,
+      "reference_number": 2792,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.97288151448433,
+      "dec": 51.249718463932695,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 39,
+      "reference_index": 570,
+      "reference_number": 571,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.86530813856888,
+      "dec": 51.10603338853463,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 40,
+      "reference_index": 2185,
+      "reference_number": 2186,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.22021786722385,
+      "dec": 51.20966899191078,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 41,
+      "reference_index": 813,
+      "reference_number": 814,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.1573410851281,
+      "dec": 51.118883078012324,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 42,
+      "reference_index": 2802,
+      "reference_number": 2803,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.63823056523714,
+      "dec": 51.25275610875956,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 43,
+      "reference_index": 899,
+      "reference_number": 900,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.60808810770462,
+      "dec": 51.12964160390605,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 44,
+      "reference_index": 3505,
+      "reference_number": 3506,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.03774063767557,
+      "dec": 51.2955021656116,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 45,
+      "reference_index": 4478,
+      "reference_number": 4479,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.14684421250084,
+      "dec": 51.34470860246639,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 46,
+      "reference_index": 4757,
+      "reference_number": 4758,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.62044753085576,
+      "dec": 51.36575596352362,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 47,
+      "reference_index": 6367,
+      "reference_number": 6368,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.83713347104586,
+      "dec": 51.4540179035947,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 48,
+      "reference_index": 7685,
+      "reference_number": 7686,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.0653017961893,
+      "dec": 51.536350135091276,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 49,
+      "reference_index": 7424,
+      "reference_number": 7425,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.71467900210774,
+      "dec": 51.51981925348108,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 50,
+      "reference_index": 1388,
+      "reference_number": 1389,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.89718004937825,
+      "dec": 51.155384857256784,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 51,
+      "reference_index": 889,
+      "reference_number": 890,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.04384259592473,
+      "dec": 51.124876555679975,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 52,
+      "reference_index": 1810,
+      "reference_number": 1811,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.18670044714233,
+      "dec": 51.18395860881474,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 53,
+      "reference_index": 2508,
+      "reference_number": 2509,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.79324235037836,
+      "dec": 51.23412813857965,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 54,
+      "reference_index": 906,
+      "reference_number": 907,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.75294220084925,
+      "dec": 51.1293622339356,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 55,
+      "reference_index": 3650,
+      "reference_number": 3651,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.87289515722625,
+      "dec": 51.30504751568954,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 56,
+      "reference_index": 5033,
+      "reference_number": 5034,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.05383111422654,
+      "dec": 51.37956019032351,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 57,
+      "reference_index": 4368,
+      "reference_number": 4369,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.59295268936998,
+      "dec": 51.34146874592835,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 58,
+      "reference_index": 6454,
+      "reference_number": 6455,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.98710152572528,
+      "dec": 51.458172632259945,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 59,
+      "reference_index": 5983,
+      "reference_number": 5984,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.05519939041966,
+      "dec": 51.42866950963579,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 60,
+      "reference_index": 6448,
+      "reference_number": 6449,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.81359959078807,
+      "dec": 51.4605657099081,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 61,
+      "reference_index": 1971,
+      "reference_number": 1972,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.95847885966757,
+      "dec": 51.199932247561904,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 62,
+      "reference_index": 853,
+      "reference_number": 854,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.02308626601257,
+      "dec": 51.12007038991439,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 63,
+      "reference_index": 2379,
+      "reference_number": 2380,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.1422332752011,
+      "dec": 51.22355511434922,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 64,
+      "reference_index": 2277,
+      "reference_number": 2278,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.6446843867389,
+      "dec": 51.221047799300905,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 65,
+      "reference_index": 1059,
+      "reference_number": 1060,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.64427698465414,
+      "dec": 51.13371972519232,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 66,
+      "reference_index": 4179,
+      "reference_number": 4180,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.83530603964752,
+      "dec": 51.33318869398851,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 67,
+      "reference_index": 5486,
+      "reference_number": 5487,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.1193870037555,
+      "dec": 51.403511080832985,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 68,
+      "reference_index": 4514,
+      "reference_number": 4515,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.59913140387943,
+      "dec": 51.3507083579972,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 69,
+      "reference_index": 6816,
+      "reference_number": 6817,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.89532018963027,
+      "dec": 51.484512556533396,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 70,
+      "reference_index": 6100,
+      "reference_number": 6101,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.21417927629807,
+      "dec": 51.43563447279413,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 71,
+      "reference_index": 7663,
+      "reference_number": 7664,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.80962659311254,
+      "dec": 51.53817822469855,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 72,
+      "reference_index": 1589,
+      "reference_number": 1590,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.0389852113219,
+      "dec": 51.16997539327758,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 73,
+      "reference_index": 914,
+      "reference_number": 915,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.93398368018813,
+      "dec": 51.127589230577456,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 74,
+      "reference_index": 2434,
+      "reference_number": 2435,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.10466524472022,
+      "dec": 51.22557255721069,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 75,
+      "reference_index": 1327,
+      "reference_number": 1328,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.81502185648264,
+      "dec": 51.15519189176643,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 76,
+      "reference_index": 400,
+      "reference_number": 401,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.63041196912357,
+      "dec": 51.09651576589703,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 77,
+      "reference_index": 4216,
+      "reference_number": 4217,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.8488324359429,
+      "dec": 51.33599024412773,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 78,
+      "reference_index": 3931,
+      "reference_number": 3932,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.15223667053772,
+      "dec": 51.318934902185056,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 79,
+      "reference_index": 5335,
+      "reference_number": 5336,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.6536986216498,
+      "dec": 51.397231422798946,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 80,
+      "reference_index": 3939,
+      "reference_number": 3940,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.0938443379174,
+      "dec": 51.31947351106732,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 81,
+      "reference_index": 3951,
+      "reference_number": 3952,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.6742243700729,
+      "dec": 51.32113823760107,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 82,
+      "reference_index": 4078,
+      "reference_number": 4079,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.79098415670398,
+      "dec": 51.32858738222108,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 83,
+      "reference_index": 6849,
+      "reference_number": 6850,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.0237891281551,
+      "dec": 51.48424064418713,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 84,
+      "reference_index": 5962,
+      "reference_number": 5963,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.81606048169178,
+      "dec": 51.432022620013534,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 85,
+      "reference_index": 2729,
+      "reference_number": 2730,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.1667646160952,
+      "dec": 51.24157970754964,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 86,
+      "reference_index": 7470,
+      "reference_number": 7471,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.65357925228304,
+      "dec": 51.523504331596705,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 87,
+      "reference_index": 6965,
+      "reference_number": 6966,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.08381350822438,
+      "dec": 51.48977692851878,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 88,
+      "reference_index": 8829,
+      "reference_number": 8830,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.95666517984907,
+      "dec": 51.55247641231866,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 89,
+      "reference_index": 6763,
+      "reference_number": 6764,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.90067062334128,
+      "dec": 51.475892828431,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 90,
+      "reference_index": 8797,
+      "reference_number": 8798,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.00357368353264,
+      "dec": 51.55063727338644,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 91,
+      "reference_index": 7607,
+      "reference_number": 7608,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.0752415756551,
+      "dec": 51.53062084567759,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 92,
+      "reference_index": 1915,
+      "reference_number": 1916,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.07521916974198,
+      "dec": 51.19430250777364,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 93,
+      "reference_index": 2015,
+      "reference_number": 2016,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.67970876276704,
+      "dec": 51.20394543557653,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 94,
+      "reference_index": 4571,
+      "reference_number": 4572,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 219.0827248115173,
+      "dec": 51.352536738415104,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 95,
+      "reference_index": 7434,
+      "reference_number": 7435,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 219.04467818048514,
+      "dec": 51.51886244004431,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 96,
+      "reference_index": 8839,
+      "reference_number": 8840,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 218.76543057076407,
+      "dec": 51.55019454487724,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 97,
+      "reference_index": 6615,
+      "reference_number": 6616,
+      "role": "ZEROPOINT",
+      "fold": 1,
+      "ra": 218.9616273253821,
+      "dec": 51.46756022749668,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 98,
+      "reference_index": 5911,
+      "reference_number": 5912,
+      "role": "ZEROPOINT",
+      "fold": 2,
+      "ra": 218.6298261474575,
+      "dec": 51.430191223957095,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 99,
+      "reference_index": 7563,
+      "reference_number": 7564,
+      "role": "ZEROPOINT",
+      "fold": 0,
+      "ra": 219.08074007778788,
+      "dec": 51.52703890024685,
+      "known_variable_evidence": "NO_KNOWN_FLAG_IN_AVAILABLE_SCOPED_RECORDS_NOT_PROOF_OF_CONSTANCY"
+    },
+    {
+      "control_id": 100,
+      "reference_index": 2671,
+      "reference_number": 2672,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.2216135495642,
+      "dec": 51.235995350522074,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 101,
+      "reference_index": 5091,
+      "reference_number": 5092,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.20615613779913,
+      "dec": 51.38138398065977,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 102,
+      "reference_index": 245,
+      "reference_number": 246,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.01042716612517,
+      "dec": 51.08448253619443,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 103,
+      "reference_index": 2825,
+      "reference_number": 2826,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.21056718445212,
+      "dec": 51.25019626853807,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 104,
+      "reference_index": 4068,
+      "reference_number": 4069,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.1861043509795,
+      "dec": 51.32559025401132,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 105,
+      "reference_index": 1382,
+      "reference_number": 1383,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.20642148915385,
+      "dec": 51.15507948748264,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 106,
+      "reference_index": 4702,
+      "reference_number": 4703,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.1914530561123,
+      "dec": 51.3595384547474,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 107,
+      "reference_index": 3298,
+      "reference_number": 3299,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.1470754850104,
+      "dec": 51.28134115000359,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 108,
+      "reference_index": 7537,
+      "reference_number": 7538,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.20299639716666,
+      "dec": 51.5273708650875,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 109,
+      "reference_index": 7332,
+      "reference_number": 7333,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.16245590648973,
+      "dec": 51.51321447966384,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 110,
+      "reference_index": 626,
+      "reference_number": 627,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.1334757584288,
+      "dec": 51.10829447206579,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 111,
+      "reference_index": 592,
+      "reference_number": 593,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 218.91919440556634,
+      "dec": 51.107938429180635,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 112,
+      "reference_index": 3705,
+      "reference_number": 3706,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.11985254698777,
+      "dec": 51.3070309692207,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 113,
+      "reference_index": 8750,
+      "reference_number": 8751,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.1875919878844,
+      "dec": 51.55303226199208,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 114,
+      "reference_index": 290,
+      "reference_number": 291,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.01939425210148,
+      "dec": 51.088777555703125,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 115,
+      "reference_index": 1007,
+      "reference_number": 1008,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 218.99056364457408,
+      "dec": 51.13484879215039,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 116,
+      "reference_index": 5420,
+      "reference_number": 5421,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.18645078344025,
+      "dec": 51.400246794314064,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 117,
+      "reference_index": 3955,
+      "reference_number": 3956,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.13948067376103,
+      "dec": 51.32114703380103,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 118,
+      "reference_index": 7323,
+      "reference_number": 7324,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 219.17132068288524,
+      "dec": 51.512314631047225,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    },
+    {
+      "control_id": 119,
+      "reference_index": 518,
+      "reference_number": 519,
+      "role": "DIM_CHECK_ONLY",
+      "fold": null,
+      "ra": 218.84122349492992,
+      "dec": 51.104726094456375,
+      "known_variable_evidence": "NOT_PROVEN_CONSTANT"
+    }
+  ]
+}

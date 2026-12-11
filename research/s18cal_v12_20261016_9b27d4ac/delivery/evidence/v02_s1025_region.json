@@ -1,0 +1,20 @@
+{
+  "var": 2,
+  "scale": 1025,
+  "bounds": [
+    0,
+    1280,
+    0,
+    1792
+  ],
+  "search_reference_bounds": [
+    0,
+    796,
+    347,
+    1372
+  ],
+  "parent_grid_step": 256,
+  "background_buffer_pixels": 256,
+  "same_sky_reference": 2,
+  "bytes": 18350080
+}

@@ -1,0 +1,71 @@
+column_name,description,datatype
+cntr,Unique row identifier,long
+oid,Unique object identifier,long
+ra,Object Right Ascension,double
+dec,Object Declination,double
+htm20,HTM20 index for object,long
+field,Field identifier,int
+ccdid,CCD identifier (1-16),short
+qid,Quadrant (1-4),short
+fid,Filter identifier (1 = zg; 2 = zr; 3 = zi),short
+filtercode,"Filter code (zg, zr, zi)",char
+x,Unit sphere position x-coordinate,double
+y,Unit sphere position y-coordinate,double
+z,Unit sphere position z-coordinate,double
+ngoodobs,Number of epochal detections that were not flagged or masked due to bad pixels,int
+ngoodobsrel,Number of epochal detections in this release not associated with bad pixels,int
+nobs,Total number of epochal detections (observation epochs) in the lightcurve,int
+nobsrel,Total number of epochal detections that are in this release,int
+refchi,Ratio of observed to expected pixel-to-pixel scatter of the image profile,float
+refmag,Object magnitude from reference image if detected (not transient),float
+refmagerr,Error in refMag,float
+refsharp,Measure of the difference between observed and expected angular sizes,float
+refsnr,"From the reference image catalog, signal-to-noise ratio",float
+astrometricrms,"Root Mean Squared deviation in epochal positions relative to object RA,Dec",double
+chisq,Chi-square metric using nobs detections,float
+con,Fraction of nobs where three consecutive epochs are > 2x RMS from median mag + 1,float
+lineartrend,Slope from linear fit to nobs detections,float
+magrms,Root Mean Squared deviation over nobs magnitudes,float
+maxmag,Maximum magnitude over nobs detections,float
+maxslope,Maximum pairwise slope over all consecutive nobs detections,float
+meanmag,Mean magnitude over nobs detections,float
+medianabsdev,Median absolute deviation in magnitudes over nobs detections,float
+medianmag,Median magnitude over nobs detections,float
+medmagerr,Median of magerr values over nobs detections,float
+minmag,Minimum magnitude over nobs detections,float
+nabovemeanbystd_1,Number of lightcurve points that are 1 standard deviation above the mean mag,int
+nabovemeanbystd_3,Number of lightcurve points that are 3 standard deviations above the mean mag,int
+nabovemeanbystd_5,Number of lightcurve points that are 5 standard deviations above the mean mag,int
+nbelowmeanbystd_1,Number of lightcurve points that are 1 standard deviation below the mean mag,int
+nbelowmeanbystd_3,Number of lightcurve points that are 3 standard deviations below the mean mag,int
+nbelowmeanbystd_5,Number of lightcurve points that are 5 standard deviations below the mean mag,int
+nconsecabovemeanbystd_1,Number of consecutive points that are 1 standard deviation above the mean mag,int
+nconsecabovemeanbystd_3,Number of consecutive points that are 3 standard deviations above the mean mag,int
+nconsecabovemeanbystd_5,Number of consecutive points that are 5 standard deviations above the mean mag,int
+nconsecbelowmeanbystd_1,Number of consecutive points that are 1 standard deviation below the mean mag,int
+nconsecbelowmeanbystd_3,Number of consecutive points that are 3 standard deviations below the mean mag,int
+nconsecbelowmeanbystd_5,Number of consecutive points that are 5 standard deviations below the mean mag,int
+nconsecfrommeanbystd_1,Number of consec. points that are 1 standard deviation above or below mean mag,int
+nconsecfrommeanbystd_3,Number of consec. points that are 3 standard deviations above or below mean mag,int
+nconsecfrommeanbystd_5,Number of consec. points that are 5 standard deviations above or below mean mag,int
+nmedianbufferrange,Number of points more than 20% of the LC amplitude from the weighted mean mag,int
+npairposslope,Number of positive slopes between consecutive pairwise lightcurve points,int
+percentiles_05,5th percentile in magnitude over nobs,float
+percentiles_10,10th percentile in magnitude over nobs,float
+percentiles_175,17.5 percentile in magnitude over nobs,float
+percentiles_25,25th percentile in magnitude over nobs,float
+percentiles_325,32.5 percentile in magnitude over nobs,float
+percentiles_40,40th percentile in magnitude over nobs,float
+percentiles_60,60th percentile in magnitude over nobs,float
+percentiles_675,67.5 percentile in magnitude over nobs,float
+percentiles_75,75th percentile in magnitude over nobs,float
+percentiles_825,82.5 percentile in magnitude over nobs,float
+percentiles_90,90th percentile in magnitude over nobs,float
+percentiles_95,95th percentile in magnitude over nobs,float
+skewness,Skew (third moment) in lightcurve magnitudes over nobs,float
+smallkurtosis,Small sample Kurtosis (fourth moment) in lightcurve magnitudes over nobs,float
+stetsonj,Stetson-J statistic for this filter only; measures degree of autocorrelation,float
+stetsonk,Stetson-K statistic; proportional to the kurtosis of the magnitude distribution,float
+vonneumannratio,Von Neumann Ratio statistic over nobs; measure of epoch-to-epoch variability,float
+weightedmagrms,Root Mean Square magnitude over nobs using inverse-variance weighting,float
+weightedmeanmag,Inverse-variance weighted mean magnitude over nobs,float

@@ -1,20 +1,30 @@
 # ZTF 时域分类与测光研究
 
-## 三分类基线
+本仓库归档 Zwicky Transient Facility（ZTF）光变数据、三分类模型与 18 号源测光研究。分类任务覆盖活动星系核、恒星形成星系和变星。
 
-使用 Zwicky Transient Facility（ZTF）DR24 的 r 波段光变汇总统计，区分活动星系核、恒星形成星系和变星。v1 基线采用 11 项发布统计。逻辑回归和 HistGradientBoosting 使用固定参数，以验证集 macro-F1 选型，各组均选出 HistGradientBoosting。
+| 成果 | 入口 |
+| --- | --- |
+| 研究结论和分类指标 | [研究摘要](RESEARCH_SUMMARY.md) · [指标 CSV](classification_metrics.csv) |
+| v1 逐对象数据、特征和时序 | [数据说明](dataset_v1/FEATURES_AND_LIMITS.md) |
+| v1 训练代码、模型和逐对象预测 | [训练报告](training_baselines_20261017/RESULT.md) |
+| v2 逐对象数据和 Parquet 时序 | [数据发布页](https://github.com/phungvanganh4-jpg/ZTF/releases/tag/dataset-v2-20261017) · [数据交接](dataset_v2/TRAINING_HANDOFF.md) |
+| v2 训练代码、模型和逐对象预测 | [训练报告](training_v2/RESULT.md) |
+| v2 训练集和验证集诊断 | [诊断报告](diagnosis_v2_trainval_20261017/DIAGNOSIS.md) |
+| 18 号源测光及早期实验 | [v1.2 测光交付](research/s18cal_v12_resume_20261016_c63f8b2e/delivery/) · [v1.3 方法](research/s18method_v13_20261017_a4829d61/00_README.md) · [研究目录](research/) |
 
-| 实验 | 验证集 macro-F1 | 旧测试集 macro-F1 | 新天区测试集 macro-F1 |
-| --- | ---: | ---: | ---: |
-| v1，11 项发布统计 | 92.13% | 92.40% | — |
-| v2，11 项发布统计 | 85.39% | 87.61% | 62.23% |
-| v2，配对样本的 P1/P2 | 60.41% | 58.47% | 22.17% |
-| v2，同一配对样本的 11 项发布统计 | 91.70% | 90.73% | 47.76% |
+## 读取数据
 
-v1 使用 4,980 个独立天体，训练、验证和测试分别是 3,984、498 和 498 个。v1 与 v2 的全统计实验使用相同的 498 个旧测试对象。v2 全统计实验有 782 个新天区测试对象，配对实验有 489 个，二者的新天区分数应按各自样本解读。P1/P2 是基于测量的观测描述量。各组的样本数和成绩也见 [分类指标 CSV](classification_metrics.csv)。
+v1 主表、固定划分、已下载的部分实际时序和补充测光在 `dataset_v1/`。v2 的数据发布页提供最终快照、前两批冻结数据和 SHA-256 校验文件。将最终快照解压到仓库根目录，保持 `dataset_v2/releases/batch_0003_final/` 目录结构。历史包可选解压到同一位置，供核查早期批次。
 
-在固定的 5,200 个新增验证对象上，v2 的 macro-F1 从 v1 的 75.94% 提高到 84.80%。旧测试和新天区测试的表现说明不同评估范围需要分别报告。配对比较限制在同时拥有两类特征的对象，新增亚型在该交集中的覆盖较少。
+v2 的本地加载入口是 `dataset_v2/loader.py`。例如在仓库根目录运行 `python -c "from dataset_v2.loader import load_objects; print(load_objects(split='train').shape)"`。读取 Parquet 时序还需安装 `pyarrow`。
 
-## 18 号源测光
+## 运行模型
 
-v1.3 批次比较多种测光与校准方案，按诊断标准选出 A2。A2 在 21 个窗口均保留了有符号流量，20 个非参考窗口中通过完整校准的窗口为 0 个。满足数值恢复规范的窗口为 0/21，低于 17/21 的扩样门槛。局部位置支持、校准质量和科学可用性分别评估。时间仍标为未知，结果仅用于方法诊断。
+两个训练目录都提供已冻结的模型、预处理器、输入字段清单、样例和预测脚本。模型使用 scikit-learn 1.7.2。版本记录在 [训练依赖](training_baselines_20261017/requirements.txt)。例如在仓库根目录运行：
+
+```text
+python training_baselines_20261017/predict.py --input training_baselines_20261017/prediction_example_input.csv --output prediction-v1.csv
+python training_v2/predict.py --group all_published --input training_v2/all_published/prediction_example_input.csv --output prediction-v2.csv
+```
+
+发布包保留项目生成的表、模型和复现代码。下载缓存、第三方原始目录副本、虚拟环境和工作数据库留在本地。依赖私有服务器的历史脚本可能需要配置本地路径。

@@ -1,0 +1,24 @@
+[
+  {
+    "model": "logistic_regression",
+    "fit_rows": 3984,
+    "fit_seconds": 0.022850300010759383,
+    "fit_split": "train",
+    "serialization_exact_probability_match_on_validation": true,
+    "iterations": [
+      61
+    ],
+    "warnings": []
+  },
+  {
+    "model": "hist_gradient_boosting",
+    "fit_rows": 3984,
+    "fit_seconds": 0.18980459999875166,
+    "fit_split": "train",
+    "serialization_exact_probability_match_on_validation": true,
+    "iterations": [
+      100
+    ],
+    "warnings": []
+  }
+]

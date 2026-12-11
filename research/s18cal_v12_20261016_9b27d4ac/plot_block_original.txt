@@ -1,0 +1,18 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+fig,axes=plt.subplots(2,1,figsize=(11,7),sharex=True,layout='constrained')
+for t in targets:
+    v=t['window_var']
+    if t['F_raw'] is not None:axes[0].errorbar(v,t['F_raw'],yerr=t['sigma_formal'],fmt='o',color='#627d92',ms=4,capsize=2)
+    if t['f_cal'] is not None:
+        color='#236f9b' if t['CAL_STATUS'] in ['PASS_NUMERICAL_CALIBRATION','REFERENCE_SCALE_ONLY'] else '#bb7137'
+        axes[1].errorbar(v,t['f_cal'],yerr=t['sigma_formal_scaled'],fmt='o',color=color,ms=5,capsize=3)
+        axes[1].errorbar(v,t['f_cal'],yerr=t['sigma_cal_component'],fmt='none',ecolor='#232a36',capsize=5,lw=1.8)
+    else:axes[1].plot(v,.035,'x',color='#aa4444',transform=axes[1].get_xaxis_transform())
+axes[0].set_title('Source 18 | S18-CAL-v1.2 | new AUTO measurements',loc='left');axes[0].set_ylabel('Raw instrumental flux')
+axes[1].set_ylabel('Relative flux on var2 scale');axes[1].set_xlabel('Image/window ID — TIME_UNKNOWN (not independent verified epochs)')
+axes[1].set_title('Blue: numerical calibration passed; orange: diagnostic estimate; cross: no estimate\nThin bars: formal error only; black caps: calibration component; total error unknown',fontsize=9,loc='left')
+for ax in axes:ax.grid(axis='y',alpha=.2);ax.set_xlim(-.5,20.5);ax.axhline(0,color='.8',lw=.7)
+axes[1].set_xticks(range(21));fig.savefig(str(P/'products/SOURCE18_RESULT.png'),dpi=180);fig.savefig(str(P/'products/SOURCE18_RESULT.pdf'));plt.close(fig)

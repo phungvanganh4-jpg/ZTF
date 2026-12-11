@@ -1,0 +1,20 @@
+{
+  "AGN": {
+    "available_priority_unique_groups": 132586,
+    "query_candidates": 6000,
+    "sky_cells": 86,
+    "rule": "DR16Q QSO=1; 0<z<1 priority; Dec>-25; RA/Dec cell-stratified fixed-seed sample"
+  },
+  "STAR_FORMING_GALAXY": {
+    "available_priority_unique_groups": 193828,
+    "query_candidates": 6000,
+    "sky_cells": 84,
+    "rule": "MPAJHU reliable=1,bptclass=1,sciencePrimary=1; Dec>-25; RA/Dec cell-stratified fixed-seed sample"
+  },
+  "VARIABLE": {
+    "available_priority_unique_groups": 104998,
+    "query_candidates": 6000,
+    "sky_cells": 144,
+    "rule": "Gaia DR3 RR Lyrae priority; Dec>-25; RA/Dec cell-stratified fixed-seed sample"
+  }
+}

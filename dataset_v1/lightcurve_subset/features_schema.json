@@ -1,0 +1,189 @@
+{
+  "features": [
+    {
+      "feature": "r_mag_n",
+      "family": "observing_context",
+      "default_training_feature": false,
+      "definition": "Number of valid values in primary sequence",
+      "unit": "count",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_median",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Median of valid values within primary OID/band",
+      "unit": "mag",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_mad",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Median absolute deviation from median; unscaled",
+      "unit": "mag",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_iqr",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "75th minus 25th percentile",
+      "unit": "mag",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_std",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Sample standard deviation with ddof=1",
+      "unit": "mag",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_p95_p05",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "95th minus 5th percentile; requires at least 5 values",
+      "unit": "mag",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_n_with_error",
+      "family": "observing_context",
+      "default_training_feature": false,
+      "definition": "Number with positive finite reported uncertainty",
+      "unit": "count",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_median_error",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Median positive finite reported measurement uncertainty",
+      "unit": "mag",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_weighted_mean",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Inverse-variance weighted mean",
+      "unit": "mag",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_chi2_constant_reduced",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Sum of squared normalized residuals from weighted mean divided by n_error-1",
+      "unit": "dimensionless",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_excess_variance",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Sample variance minus mean reported error squared; signed, not clipped",
+      "unit": "mag squared",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_n_unique_times",
+      "family": "observing_context",
+      "default_training_feature": false,
+      "definition": "Distinct finite MJD values",
+      "unit": "count",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_time_span_days",
+      "family": "observing_context",
+      "default_training_feature": false,
+      "definition": "Maximum minus minimum finite MJD",
+      "unit": "day",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_cadence_median_days",
+      "family": "observing_context",
+      "default_training_feature": false,
+      "definition": "Median spacing of distinct sorted MJD",
+      "unit": "day",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_eta",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Sum consecutive squared differences / ((n_time-1) sample variance), after median collapsing repeated epochs",
+      "unit": "dimensionless",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_mag_linear_slope_per_day",
+      "family": "measurement_statistics",
+      "default_training_feature": true,
+      "definition": "Descriptive unweighted least-squares slope on distinct finite MJD; no predictive model fit",
+      "unit": "mag/day",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    },
+    {
+      "feature": "r_flux_n",
+      "family": "observing_context",
+      "default_training_feature": false,
+      "definition": "Number of valid values in primary sequence",
+      "unit": "count",
+      "missing_value": "blank/NaN; train-only imputation required",
+      "label_derived": false
+    }
+  ],
+  "lightcurve_default_whitelist": [
+    "r_mag_median",
+    "r_mag_mad",
+    "r_mag_iqr",
+    "r_mag_std",
+    "r_mag_p95_p05",
+    "r_mag_median_error",
+    "r_mag_weighted_mean",
+    "r_mag_chi2_constant_reduced",
+    "r_mag_excess_variance",
+    "r_mag_eta",
+    "r_mag_linear_slope_per_day"
+  ],
+  "static_default_whitelist": [],
+  "never_predictors": [
+    "object_id",
+    "label",
+    "label_source",
+    "split",
+    "identity_group_id",
+    "ra_deg",
+    "dec_deg",
+    "ztf_oid",
+    "field",
+    "ccdid",
+    "qid",
+    "catalog_id",
+    "source_catalog",
+    "catalog_period",
+    "catalog_type"
+  ],
+  "preprocessing": "Imputation/scaling fitted on training split only; test sealed; no predictive model fitted in this build."
+}

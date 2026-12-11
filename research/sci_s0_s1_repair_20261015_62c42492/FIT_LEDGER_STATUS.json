@@ -1,0 +1,18 @@
+{
+  "real_fit_ledger": "persistent_fit_ledger/fits.jsonl",
+  "canonical_future_fit_ledger_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\sci_s0_s1_repair_20261015_62c42492\\persistent_fit_ledger\\fits.jsonl",
+  "predecessor_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\sci_s0_s1_20261015_8cdb39a8\\persistent_fit_ledger\\fits.jsonl",
+  "predecessor_sha256": "d188342cfd0e8c4a305a6894019a448091b3f1a1cfe861fffad6a6975e78df8e",
+  "current_sha256": "d188342cfd0e8c4a305a6894019a448091b3f1a1cfe861fffad6a6975e78df8e",
+  "bytes_identical": true,
+  "real_fit_START_events": 0,
+  "new_actual_estimator_fit_calls": 0,
+  "cumulative_SCI_stage_known_started_fits": 0,
+  "legacy_project_fit_history": "NOT_RECONSTRUCTED_NOT_CLAIMED_ZERO",
+  "fit_limit": 24,
+  "mock_START_events_this_repair": 24,
+  "mock_ledger": "no_fit_tests/SIMULATION_NOT_FIT_LEDGER.jsonl",
+  "whole_stage_ledger": "persistent_stage_ledger/stage.jsonl",
+  "real_stage_BEGIN_events": 0,
+  "authority": "Future execution requires later authorization and pinned canonical paths; copied historical ledgers cannot confer a new budget."
+}

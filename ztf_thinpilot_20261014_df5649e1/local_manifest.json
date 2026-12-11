@@ -1,0 +1,45 @@
+{
+  "scope": "locally authored records and browser proof; server data products not downloaded",
+  "files": [
+    {
+      "name": "completion-proof.jpg",
+      "bytes": 149227,
+      "sha256": "ce8ea3a0231b73633d4cae61e11a350b5a878167a4b2727478a9d56279544ff5"
+    },
+    {
+      "name": "finalize.py",
+      "bytes": 6648,
+      "sha256": "2de05bd569d08c3198e3ec7af47996ae37d02e5c01786f3f9fc14aa7a9c231e3"
+    },
+    {
+      "name": "pilot.py",
+      "bytes": 14168,
+      "sha256": "647ae6b2a8d7f03d0eaf3a1214b08104d8c214fc5cb5966748c3235c1360eb2a"
+    },
+    {
+      "name": "run_one.sh",
+      "bytes": 695,
+      "sha256": "d901129a29394298b36f90bda9aa554c0390d96bdcf25830e3dfd5a542033e5d"
+    },
+    {
+      "name": "SEMANTICS.json",
+      "bytes": 7303,
+      "sha256": "af577b125ad993667cffbd3ed9b13d024919004cc2c5a3eabf0f3a79cc79675b"
+    },
+    {
+      "name": "session_state.json",
+      "bytes": 1353,
+      "sha256": "561dfe2f69e8b6f2f1a4693e9ec90db1e67b07099584e1c38f15d0112d0cf907"
+    },
+    {
+      "name": "verify_artifacts.py",
+      "bytes": 964,
+      "sha256": "dbe94e79bb2d6517555af1e402323f01d353d58d00d190fc34a41be47d89ed0f"
+    },
+    {
+      "name": "试点完成报告.txt",
+      "bytes": 7747,
+      "sha256": "a0c15846a3ff0c2c00f41cd74b5333ef2068bc1b403cf920fbd87d7565aca1aa"
+    }
+  ]
+}

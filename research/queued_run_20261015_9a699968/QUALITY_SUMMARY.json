@@ -1,0 +1,19 @@
+{
+  "scope": "selected terminal aggregate subset; complete 48-column/by-file counts remain server-side",
+  "rows": 1639079,
+  "MAG_PSF_eq99": 472024,
+  "FLUX_PSF_zero": 472024,
+  "MAG_PSF_negative": 1167055,
+  "MAG_AUTO_eq99": 2677,
+  "MAG_AUTO_negative": 1635185,
+  "FLUX_AUTO_negative": 2668,
+  "FLUX_AUTO_zero": 9,
+  "nonfinite_in_these_four_columns": 0,
+  "physical_validity": "UNKNOWN",
+  "duplicate_measurement_keys": 0,
+  "duplicate_science_content": "NOT_ASSESSED",
+  "identity_conflicts": "UNKNOWN",
+  "label_conflicts": "UNKNOWN",
+  "spatial_overlap": "UNKNOWN",
+  "verified_object_count": "UNKNOWN"
+}

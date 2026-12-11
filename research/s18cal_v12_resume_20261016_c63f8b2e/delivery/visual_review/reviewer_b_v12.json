@@ -1,0 +1,244 @@
+{
+  "reviewer": "B",
+  "source": "Source18",
+  "protocol": "S18-CAL-v1.2",
+  "review_date_local": "2026-10-16",
+  "method": "Independent direct visual inspection of all three supplied PNG montages using view_image with detail=original. No other reviewer results read; no measurements, registration, blinking, bootstrap, training, or original-image edits.",
+  "images_viewed": [
+    "TARGET_STAMP_REVIEW_0.png",
+    "TARGET_STAMP_REVIEW_1.png",
+    "TARGET_STAMP_REVIEW_2.png"
+  ],
+  "interpretation": {
+    "dashed_circle": "ICRS seed附近",
+    "cyan_cross": "唯一≤0.8 arcsec的候选检出标记；本审查不重新判定数值关联门槛",
+    "reference_window": "var2",
+    "worst_seeing_window": "var1",
+    "local_feature_consistent_true": "本窗灰度信号在目标标记附近形成可辨认的局部紧致峰，视觉上可支持局部特征一致性；不等于数值关联通过或已完成跨窗配准验证",
+    "local_feature_consistent_null": "视觉证据不足，保留不确定；不等于错配或无源",
+    "limitations": "图像未注册，不进行闪烁比较，不以窗间亮度或形态差别推断错配、变源性质或天体类别。显示中未见边界不代表已检查权重图；未见双峰不排除未分辨混叠。"
+  },
+  "summary": {
+    "windows_reviewed": 21,
+    "compact_signal_windows": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16],
+    "weak_or_uncertain_windows": [0, 13, 14, 17, 18, 19, 20],
+    "no_correspondence_visually_established_windows": [],
+    "local_feature_consistent_true_windows": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 15, 16],
+    "local_feature_consistent_null_windows": [0, 13, 14, 17, 18, 19, 20],
+    "visible_invalid_region_windows": [0, 14, 15, 18],
+    "most_material_boundary_concern": "var0：目标圈下缘紧邻明显无效区，圈内亮纹理也不够稳定，不能凭本图支持局部对应。",
+    "blend_conclusion": "没有任何窗口呈现足以明确认定的圈内双核；弱信号窗口无法可靠排除噪声、近邻污染或未分辨混叠。"
+  },
+  "windows": [
+    {
+      "window": "var0",
+      "signal_class": "weak_or_uncertain",
+      "signal_observation": "虚线圈内偏下可见横向亮纹理，但没有清楚、独立、近圆的紧致核心；本窗没有青色十字。不能把亮纹理可靠认作目标对应。",
+      "neighbor_or_blend_risk": "uncertain",
+      "neighbor_or_blend_note": "圈内及周围高对比斑块较多，噪声与真实小尺度结构难分；未见可明确判定的分离双核。",
+      "invalid_weight_boundary_risk": "high_visible_boundary_proximity",
+      "invalid_weight_boundary_note": "底部大面积蓝色无效区的阶梯边界紧邻目标圈下缘，局部背景受边界影响的风险明显；不从显示估计有效像素比例。",
+      "local_feature_consistent": null
+    },
+    {
+      "window": "var1",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字附近有明确、较宽的局部亮斑，仍呈集中的单峰外观；以已知最差seeing窗理解其较宽外形，不据此判错配。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "未见圈内独立双峰；较宽轮廓降低对未分辨混叠的视觉排除能力。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "本窗未显示明显蓝色无效区或截断目标的边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var2",
+      "signal_class": "compact_signal",
+      "signal_observation": "参考窗中十字处可见明确紧致亮峰，外围亮度向背景过渡。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "圈内未见可分离的第二个核心，目标在局部可辨认。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var3",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字附近有清楚、近圆的紧致亮斑，中心与周围背景可区分。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "局部存在背景起伏，但圈内没有明显分离双峰或相接的另一亮核。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var4",
+      "signal_class": "compact_signal",
+      "signal_observation": "目标处为对比较低、轮廓稍宽的局部亮斑，仍能看到集中于十字附近的峰。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "周围有低对比斑块，圈内未见明确第二核心；较弱轮廓不能排除未分辨污染。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var5",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字处有明显紧致亮核，局部轮廓清楚。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "目标圆内没有明显邻接双核，周围背景与中心核心可区分。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var6",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字处可见集中且较圆的亮峰，外围稍显不规则但核心清楚。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "圈内未见可分离第二峰，不规则外围本身不足以认定混叠。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var7",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字附近有明确集中亮斑，轮廓略显上下延展，仍能辨认单个局部核心。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "未见分离双核；轻微轮廓延展不足以单独证明近邻混叠。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var8",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字处有清楚的小而集中的亮核，邻近背景较暗。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "目标圈内未见第二个清楚核心。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var9",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字附近存在明显近圆的集中亮斑，核心稍宽但独立可辨。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "未见目标圈内双核或另一亮峰直接接入核心。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var10",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字处可见清楚紧致亮峰，外围有一定背景纹理。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "周围散布其他低对比局部亮纹理，但目标圈内没有可明确分离的双核；不凭图中文字距离认定邻源污染。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var11",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字处有明确亮核，略呈上下延展，中心与背景可区分。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "未见可分离的邻接核心；轮廓延展保留为形态观察。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var12",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字处有明显紧致亮峰，局部核心清楚。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "圈内未见第二个明确核心，目标与邻近背景可区分。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var13",
+      "signal_class": "weak_or_uncertain",
+      "signal_observation": "十字附近似有低对比灰色亮斑，但中心峰和边缘不够清楚，难以独立于周围起伏可靠确认紧致源。",
+      "neighbor_or_blend_risk": "uncertain",
+      "neighbor_or_blend_note": "未见明确双核，但弱信号使噪声、邻近纹理与未分辨混叠难以区分。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显无效区边界，不能因此消除信号本身的不确定性。",
+      "local_feature_consistent": null
+    },
+    {
+      "window": "var14",
+      "signal_class": "weak_or_uncertain",
+      "signal_observation": "十字附近可疑弱亮纹理存在，但峰形不稳定、受斑驳背景干扰，紧致性不能稳妥确认。",
+      "neighbor_or_blend_risk": "uncertain",
+      "neighbor_or_blend_note": "圈内没有足够清楚的分离双核；较强背景纹理限制对污染的排除。",
+      "invalid_weight_boundary_risk": "visible_outside_target_circle",
+      "invalid_weight_boundary_note": "下方可见蓝色无效区及阶梯边缘，边界未直接截断目标圈；其上方背景对比明显，实际测光影响不能由本图确定。",
+      "local_feature_consistent": null
+    },
+    {
+      "window": "var15",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字附近可见较弱但仍可辨认的集中亮峰，核心与邻近暗背景可区分。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "圈内未见明确第二核心；下部强背景纹理不作为目标双核证据。",
+      "invalid_weight_boundary_risk": "visible_outside_target_circle",
+      "invalid_weight_boundary_note": "蓝色无效区仅在图窗底部形成窄带，未截断目标圈；下部背景明显斑驳，不能凭显示确认权重是否充分。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var16",
+      "signal_class": "compact_signal",
+      "signal_observation": "十字处有清楚局部亮峰，稍显上下延展，紧致核心仍可辨认。",
+      "neighbor_or_blend_risk": "not_obvious",
+      "neighbor_or_blend_note": "圈内未见明确分离第二核心；外围纹理不构成确定混叠证据。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "本窗未显示蓝色无效边界；下部背景纹理较强，不等于已证实权重无效。",
+      "local_feature_consistent": true
+    },
+    {
+      "window": "var17",
+      "signal_class": "weak_or_uncertain",
+      "signal_observation": "十字附近仅见很弱的小尺度亮纹理，缺乏足够清楚的完整紧致轮廓，不能可靠分开标记覆盖区域的信号与背景。",
+      "neighbor_or_blend_risk": "uncertain",
+      "neighbor_or_blend_note": "未见明确双核；附近斑块与微弱目标信号的区分能力不足。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "本窗未显示蓝色无效区；下方背景纹理较强，但实际权重状态未被本图直接确定。",
+      "local_feature_consistent": null
+    },
+    {
+      "window": "var18",
+      "signal_class": "weak_or_uncertain",
+      "signal_observation": "十字附近有低对比、略不规则的亮纹理，未见足够清楚的孤立紧致核心。",
+      "neighbor_or_blend_risk": "uncertain",
+      "neighbor_or_blend_note": "难区分弱源外围与背景斑块，未见足以认定混叠的分离双核。",
+      "invalid_weight_boundary_risk": "visible_outside_target_circle",
+      "invalid_weight_boundary_note": "底部明显蓝色无效区具有阶梯边缘，位于目标圈以外，未直接截断目标；无法仅凭缩略显示确定其对测光背景的影响。",
+      "local_feature_consistent": null
+    },
+    {
+      "window": "var19",
+      "signal_class": "weak_or_uncertain",
+      "signal_observation": "十字附近似有弱而较集中的灰色亮斑，但局部对比有限，核心边界不足以稳定确认。",
+      "neighbor_or_blend_risk": "uncertain",
+      "neighbor_or_blend_note": "周围可见其他局部亮纹理，但圈内未见明确双核；弱信号下不能可靠排除邻近污染，不据图中文字距离判混叠。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见明显蓝色无效区或截断目标的边界。",
+      "local_feature_consistent": null
+    },
+    {
+      "window": "var20",
+      "signal_class": "weak_or_uncertain",
+      "signal_observation": "十字附近可见弱灰色亮纹理，但核心与周围背景起伏的对比不足，紧致信号确认不稳妥。",
+      "neighbor_or_blend_risk": "uncertain",
+      "neighbor_or_blend_note": "未见明确分离双核，背景斑驳与弱源轮廓仍难区分。",
+      "invalid_weight_boundary_risk": "not_visible",
+      "invalid_weight_boundary_note": "显示中未见蓝色无效区；下部背景对比较强，不能由此单独判定无效权重。",
+      "local_feature_consistent": null
+    }
+  ]
+}

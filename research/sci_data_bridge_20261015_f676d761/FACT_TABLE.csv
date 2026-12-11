@@ -1,0 +1,6 @@
+﻿问题,已证实/结论,证据,最小缺口
+目录/版本,6个与44份证据交集内的根CCD文件，与egs47同名同大小，inode/mtime不同，samefile=False；根22表至egs47的逐文件版本桥尚未成立。,METHOD_EVIDENCE.ui.json stat_pair；EVIDENCE_44.ui.json slim manifest/output_sha256与checksum_audit历史记录。,复制清单或既有版本/来源记录；不重哈希大FITS。
+坐标/波段,CCD1 r目录var0/2的.psf1.cat内LDAC_IMHEAD实含ICRS、RA---TPV、DEC--TPV、EQUINOX=2000；同一生成函数以相同影像制作初始LDAC及最终FITS_1.0。4321条r_data元数据均fid=2/filtercode=zr/field=792。,"PSF_HEADER_EVIDENCE.ui.json；RUNTIME_EVIDENCE.ui.json sex_warp.py:69-74,129-141；PILOT_SUMMARY exposure_metadata。",来源头未给出FILTER、DATE-OBS/MJD-OBS/TIMESYS；还缺到全部21窗口及最终复制版本的执行绑定。EQUINOX不能当观测epoch。
+时间/曝光/机会,epoch_map是半开窗口、qid中心和unique-visit中位JD；不是曝光成员表。r_data有文件名/JD/qid；重建4170个候选曝光条目、跨窗口同名曝光重复0。,EVIDENCE_44 epoch_map；FOLLOW_EVIDENCE r_data schema；PILOT_SUMMARY windows。,实际成功叠加成员、逐曝光权重/掩膜与对象位置机会分母；候选分组无重复不等于实际叠加输入独立。
+测光/校准,历史ingest先按MAG<90等规则屏蔽，再加zero_mag，之后减逐qid/epoch/method残差offset；通用corrected数组不强制校准ok。四CCD r严格表通过项全部是参考自比较，非参考通过数0。后续0.7/30校准审计仅探索门。,"METHOD_EVIDENCE ingest.py:276-362,918-974；EVIDENCE_44 zeropoint_audit/summary；RUNTIME weighting.py。",共同光度尺度、误差传播、共享参考与标定协方差的适用版本证明；不能用探索门自动批准核心P。
+对象/标签,source_id为各band参考筛选行的arange局部编号；ref_catalog_index和matched_index可追溯星表行。旧匹配为固定0.8角秒互为最近邻，与SCI可信身份验收不同。,"FOLLOW_EVIDENCE sources_g/r最多20行；METHOD_EVIDENCE ingest.py:652-669,982-985；EVIDENCE_44 run_summary/match_audit。",规范对象ID、坐标epoch/自行、定位误差与混淆/无对应体模型，以及E2/E3标签源和交叉索引。

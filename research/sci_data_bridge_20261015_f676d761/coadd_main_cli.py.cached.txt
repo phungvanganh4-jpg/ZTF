@@ -1,0 +1,341 @@
+import argparse
+import numpy as np
+from astropy.io import fits
+
+
+from AGN_curve.preprocessing.selecting import (
+    check_csv_file,
+    selecting_infobits,
+    selecting_exp_time
+)
+
+from AGN_curve.preprocessing.timeslice import (
+    get_timebin_dataframe,
+    regroup_timebin,
+    regroup_timebin_with_bins,
+    regroup_timebin_with_group_df,
+    regroup_df_to_fits
+)
+
+from AGN_curve.preprocessing.backgroud import (
+    subtrack_with_mask_fits_ztf
+)
+
+from AGN_curve.preprocessing.weighting import (
+    generate_weight_fits_ztf,
+    get_zero_mag_list_ztf
+)
+
+from AGN_curve.coadd.swarp_warp import (
+    call_swarp_ztf
+)
+
+from AGN_curve.cal.scamp_warp import (
+    scamp_coadd_image_ztf
+)
+from AGN_curve.catalog.sex_warp import (
+    sextrector_coadd_image_ztf,
+    sex_psf_ztf
+)
+
+from AGN_curve.catalog.zero_mag import (
+    zero_mag_ztf,
+)
+
+from AGN_curve.preprocessing.auto_group import (
+    auto_group_func,
+)
+
+import pandas as pd
+import os
+
+from concurrent.futures import ProcessPoolExecutor, as_completed
+
+def parse_args():
+    
+    parser = argparse.ArgumentParser(description='AGN_curve')
+    parser.add_argument('--mode', type=str, help='mode')
+
+    parser.add_argument('--csv_file', type=str, help='csv file')
+
+    parser.add_argument("--group_csv_file",type=str,help="group csv file for time binning")
+
+    parser.add_argument('--start_point', type=float, help='start point in JD')
+    parser.add_argument('--end_point', type=float, help='end point in JD')
+
+    parser.add_argument('--min_group_size', type=int, help='min group size')
+
+    parser.add_argument('--input_prefix', type=str, help='input prefix')
+    parser.add_argument('--output_before_coadd_prefix', type=str, help='output before coadd prefix')
+    parser.add_argument('--checkimg_before_coadd_prefix', type=str, help='checkimg before coadd prefix')
+
+    parser.add_argument('--output_weight_suffix', type=str, help='.weight.fits')
+
+    parser.add_argument('--bkg_bw', type=int, help='bkg bw')
+    parser.add_argument('--bkg_bh', type=int, help='bkg bh')
+    parser.add_argument('--bkg_fw', type=int, help='bkg fw')
+    parser.add_argument('--bkg_fh', type=int, help='bkg fh')
+    parser.add_argument('--bkg_addiatonal_threshold', type=int, help='bkg addiatonal threshold')
+
+    parser.add_argument('--output_coadd_prefix', type=str, help='output coadd prefix')
+    parser.add_argument('--resample_prefix', type=str, help='resample prefix')
+    parser.add_argument('--combine_type', type=str, help='combine type')
+
+    parser.add_argument('--sex_checkimage_type', type=str, help='sex checkimage type')
+
+    parser.add_argument('--zero_mag_column', type=str, help='zero mag column')  
+
+    parser.add_argument('--scamp_ref_catalog', type=str, help='scamp ref catalog')
+    parser.add_argument('--zero_mag_ref_catalog', type=str, help='zero mag ref catalog')
+
+    parser.add_argument('--min_group_size_g', type=int, help='min group size g for auto group')
+    parser.add_argument('--min_group_size_r', type=int, help='min group size r for auto group')
+
+    parser.add_argument('--number_of_bins', type=int, help='number of bins')
+    parser.add_argument('--window_size', type=int, help='window size')
+    parser.add_argument('--zero_threshold', type=int, help='zero threshold')
+    parser.add_argument('--neighborhood_size', type=int, help='neighborhood size')
+
+    args = parser.parse_args()
+    return args
+
+def Preprocessing(args,regroup_list):
+    print("=================Preprocessing=================")
+    for idx,regroup_df in enumerate(regroup_list):
+        fits_list = regroup_df_to_fits(regroup_df)
+        zero_mag_list = get_zero_mag_list_ztf(
+            fits_list,
+            input_prefix=args.input_prefix
+        )
+        for fits_index,fits_name in enumerate(fits_list):
+            print("Processing: ","regroupID: ",idx,fits_name,"...")
+
+            subtrack_with_mask_fits_ztf(
+                fits_name,
+                input_prefix=args.input_prefix,
+                output_prefix=args.output_before_coadd_prefix,
+                bw=args.bkg_bw,bh=args.bkg_bh,
+                fw=args.bkg_fw,fh=args.bkg_fh,
+                bkg_prefix=args.checkimg_before_coadd_prefix,
+                threshold=args.bkg_addiatonal_threshold
+            )
+
+            generate_weight_fits_ztf(
+                fits_name,
+                input_prefix=args.input_prefix,
+                output_prefix=args.output_before_coadd_prefix,
+                output_suffix=args.output_weight_suffix,
+                seeing=regroup_df.iloc[fits_index]["seeing"],
+                zero_mag_max=np.max(zero_mag_list),
+                zero_mag = zero_mag_list[fits_index]
+            )   
+
+def Coadd(args,regroup_list):
+    print("=================Coadd=================")
+    for idx,regroup_df in enumerate(regroup_list):
+
+        print("---->Coadd: ",idx,"...")
+        fits_list = regroup_df_to_fits(regroup_df)
+
+        output_coadd_prefix = args.output_coadd_prefix + f"var_{idx}/"
+        resample_dir = args.resample_prefix + f"resample_{idx}/"
+        call_swarp_ztf(
+            fits_list,
+            input_prefix=args.output_before_coadd_prefix,
+            output_prefix=output_coadd_prefix,
+            resample_dir=resample_dir,
+            combine_type=args.combine_type,
+        )
+
+def Scamp(args,regroup_list):
+    print("=================Scamp=================")
+
+    for idx,regroup_df in enumerate(regroup_list):
+        output_coadd_prefix = args.output_coadd_prefix + f"var_{idx}/"
+        output_name = f"ztf_coadd_{args.combine_type}.fits"
+
+        if os.path.exists(os.path.join(output_coadd_prefix,output_name+".back")):
+            print(f"Coadd file {os.path.join(output_coadd_prefix,output_name+'.back')} exist. Skipping Scamp.")
+            continue
+
+        print("---->Scamp: ",idx,"...")
+        # TODO: 这里暂时没什么问题，所以先用简单的参数
+        scamp_coadd_image_ztf(
+            output_name,
+            output_coadd_prefix,
+            sex_default_config_file = "default_config/default.sex",
+            sex_params_file="default_config/sextractor.param",
+            sex_starnnw_file="default_config/default.nnw",
+            scamp_ref_catalog=args.scamp_ref_catalog,
+            # sex_dry_run = True,
+            # scamp_dry_run = True,
+            # missfits_dry_run = True,
+            # reset=True,
+        )
+        # if idx==2:
+        #     exit(0)
+
+def Catalog(args,regroup_list):
+    print("=================Catalog=================")
+    for idx,regroup_df in enumerate(regroup_list):
+        output_coadd_prefix = args.output_coadd_prefix + f"var_{idx}/"
+        output_name = f"ztf_coadd_{args.combine_type}.fits"
+
+        cat_name = output_name.replace(".fits",".cat")
+        if os.path.exists(os.path.join(output_coadd_prefix,cat_name)):
+            print(f"Coadd file {os.path.join(output_coadd_prefix,cat_name)} exist. Skipping Catalog.")
+            continue
+
+        print("---->Catalog: ",idx,"...")
+        sextrector_coadd_image_ztf(
+            output_name,
+            output_coadd_prefix,
+            sex_default_config_file = "default_config/default.sex",
+            sex_params_file="default_config/sextractor.param",
+            sex_starnnw_file="default_config/default.nnw",
+            sex_checkimage_type = args.sex_checkimage_type,
+        )
+
+def Catalog_psf(args,regroup_list):
+    print("=================Catalog=================")
+    for idx,regroup_df in enumerate(regroup_list):
+        output_coadd_prefix = args.output_coadd_prefix + f"var_{idx}/"
+        output_name = f"ztf_coadd_{args.combine_type}.fits"
+        print("---->Catalog_psf: ",idx,"...")
+        sex_psf_ztf(
+            output_name,
+            output_coadd_prefix
+        )
+
+def ZeroMag(args,regroup_list):
+    print("=================ZeroMag=================")
+
+
+    first_fits = args.input_prefix + regroup_df_to_fits(regroup_list[0])[0]
+    header = fits.getheader(first_fits)
+
+    refence_catalog_fits = args.zero_mag_ref_catalog
+    # refence_catalog_fits = refence_catalog_fits.replace("_sciimg.fits","_sexcat.fits")
+    refence_mag = float(header["MAGZP"])
+
+    Pool = ProcessPoolExecutor(max_workers=144)
+    future_list = []
+    for idx,regroup_df in enumerate(regroup_list):
+        output_coadd_prefix = args.output_coadd_prefix + f"var_{idx}/"
+        output_name = f"ztf_coadd_{args.combine_type}.fits"
+
+        orgin_catalog_fits = output_coadd_prefix + output_name.replace(".fits",".cat")
+
+        if os.path.exists(orgin_catalog_fits):
+            print(f"Coadd file {orgin_catalog_fits} exist. Skipping ZeroMag.")
+            continue
+    
+        print("---->ZeroMag: ",idx,"...")
+        future = Pool.submit(
+            zero_mag_ztf,
+            orgin_catalog_fits,
+            refence_catalog_fits,
+            refence_mag,
+
+        )
+        future_list.append(future)
+    
+    for future in as_completed(future_list):
+        future.result()
+
+def ZeroMag_ref_cat(args,regroup_list):
+    print("=================ZeroMag=================")
+
+    #"PANSTARTS-EGS-REF.fits"
+    refence_catalog_fits = args.zero_mag_ref_catalog
+    refence_mag = 0.0
+
+    Pool = ProcessPoolExecutor(max_workers=144)
+    future_list = []
+
+    for idx,regroup_df in enumerate(regroup_list):
+        output_coadd_prefix = args.output_coadd_prefix + f"var_{idx}/"
+        output_name = f"ztf_coadd_{args.combine_type}.fits"
+
+        orgin_catalog_fits = output_coadd_prefix + output_name.replace(".fits",".cat")
+        zero_png = os.path.join(output_coadd_prefix,"zero_mag_psf.png")
+        if os.path.exists(zero_png):
+            print(f"Coadd file {zero_png} exist. Skipping ZeroMag.")
+            continue
+
+        print("---->ZeroMag: ",idx,"...")
+        future = Pool.submit(
+            zero_mag_ztf,
+            orgin_catalog_fits,
+            refence_catalog_fits,
+            refence_mag,
+            ref_mag_key=args.zero_mag_column,
+            ref_ra_key="RAJ2000",
+            ref_dec_key="DEJ2000"
+        )
+        future_list.append(future)
+    
+    for future in as_completed(future_list):
+        future.result()
+
+def Auto_group(args):
+    df_all = pd.read_csv(args.csv_file)
+
+    df_g = df_all[df_all["filtercode"]=="zg"].copy().reset_index(drop=True)
+    df_r = df_all[df_all["filtercode"]=="zr"].copy().reset_index(drop=True)
+
+    df_g = check_csv_file(df_g,f"{args.input_prefix}/g_data/")
+    df_r = check_csv_file(df_r,f"{args.input_prefix}/r_data/")
+
+    df_g, df_r = auto_group_func(
+        df_g,df_r, args.input_prefix,
+        number_of_bins=args.number_of_bins,
+        window_size=args.window_size,
+        zero_threshold=args.zero_threshold,
+        neighborhood_size=args.neighborhood_size,
+        min_points_g=args.min_group_size_g,
+        min_points_r=args.min_group_size_r,
+    )
+
+    # save df_g and df_r for next step
+    df_g.to_csv(f"{args.input_prefix}/g_data.csv",index=False)
+    df_r.to_csv(f"{args.input_prefix}/r_data.csv",index=False)
+
+
+def main():
+    args = parse_args()
+    print(args.mode)
+
+    if args.mode == "auto_group":
+        Auto_group(args)
+        return
+
+    df = pd.read_csv(args.csv_file)
+    if args.group_csv_file is not None:
+        group_df = pd.read_csv(args.group_csv_file)
+        regroup_list = regroup_timebin_with_group_df(df,group_df)
+    else:
+        regroup_list = regroup_timebin_with_bins(df,args.start_point,args.end_point)
+
+    if args.mode == 'preprocessing':
+        # TODO: need to implement parallel processing
+        Preprocessing(args,regroup_list)
+    elif args.mode == 'coadd':
+        Coadd(args,regroup_list)
+    elif args.mode == "scamp":
+        Scamp(args,regroup_list)
+    elif args.mode == "catalog":
+        Catalog(args,regroup_list)
+    elif args.mode == "zero_mag":
+        # ZeroMag(args,regroup_list)
+        ZeroMag_ref_cat(args,regroup_list)
+    elif args.mode == "all":
+        Preprocessing(args,regroup_list)
+        Coadd(args,regroup_list)
+        Scamp(args,regroup_list)
+        Catalog(args,regroup_list)
+        ZeroMag(args,regroup_list)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,530 @@
+{
+  "origin": "Manual transcription of terminal summary screenshots, not server report download; full source evidence stays on server",
+  "server_run": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY",
+  "headers": [
+    {
+      "header_index": 0,
+      "path": "REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 2,
+      "filter_candidate": "r",
+      "window_candidate": 7,
+      "rows": 98817,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_00.json"
+    },
+    {
+      "header_index": 1,
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 3,
+      "filter_candidate": "g",
+      "window_candidate": 15,
+      "rows": 71196,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_01.json"
+    },
+    {
+      "header_index": 2,
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 5,
+      "filter_candidate": "g",
+      "window_candidate": 7,
+      "rows": 55776,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_02.json"
+    },
+    {
+      "header_index": 3,
+      "path": "REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 6,
+      "filter_candidate": "r",
+      "window_candidate": 15,
+      "rows": 84603,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_03.json"
+    },
+    {
+      "header_index": 4,
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 7,
+      "filter_candidate": "g",
+      "window_candidate": 0,
+      "rows": 56515,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_04.json"
+    },
+    {
+      "header_index": 5,
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 8,
+      "filter_candidate": "r",
+      "window_candidate": 7,
+      "rows": 71476,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_05.json"
+    },
+    {
+      "header_index": 6,
+      "path": "REDACTED_LOCAL_PATH/CCD9/ccd9_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 9,
+      "filter_candidate": "g",
+      "window_candidate": 15,
+      "rows": 63477,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_06.json"
+    },
+    {
+      "header_index": 7,
+      "path": "REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 10,
+      "filter_candidate": "r",
+      "window_candidate": 0,
+      "rows": 105772,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_07.json"
+    },
+    {
+      "header_index": 8,
+      "path": "REDACTED_LOCAL_PATH/CCD11/ccd11_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 11,
+      "filter_candidate": "g",
+      "window_candidate": 7,
+      "rows": 50502,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_08.json"
+    },
+    {
+      "header_index": 9,
+      "path": "REDACTED_LOCAL_PATH/CCD12/ccd12_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 12,
+      "filter_candidate": "r",
+      "window_candidate": 15,
+      "rows": 96144,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_09.json"
+    },
+    {
+      "header_index": 10,
+      "path": "REDACTED_LOCAL_PATH/CCD13/ccd13_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 13,
+      "filter_candidate": "g",
+      "window_candidate": 0,
+      "rows": 54733,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_10.json"
+    },
+    {
+      "header_index": 11,
+      "path": "REDACTED_LOCAL_PATH/CCD14/ccd14_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 14,
+      "filter_candidate": "r",
+      "window_candidate": 7,
+      "rows": 73285,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_11.json"
+    },
+    {
+      "header_index": 12,
+      "path": "REDACTED_LOCAL_PATH/CCD15/ccd15_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 15,
+      "filter_candidate": "g",
+      "window_candidate": 15,
+      "rows": 69230,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_12.json"
+    },
+    {
+      "header_index": 13,
+      "path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 16,
+      "filter_candidate": "r",
+      "window_candidate": 0,
+      "rows": 95696,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_13.json"
+    },
+    {
+      "header_index": 14,
+      "path": "REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 2,
+      "filter_candidate": "g",
+      "window_candidate": 7,
+      "rows": 66201,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_14.json"
+    },
+    {
+      "header_index": 15,
+      "path": "REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 6,
+      "filter_candidate": "g",
+      "window_candidate": 15,
+      "rows": 53880,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_15.json"
+    },
+    {
+      "header_index": 16,
+      "path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 1,
+      "filter_candidate": "r",
+      "window_candidate": 15,
+      "rows": 92541,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_16.json"
+    },
+    {
+      "header_index": 17,
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 3,
+      "filter_candidate": "r",
+      "window_candidate": 7,
+      "rows": 88520,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_17.json"
+    },
+    {
+      "header_index": 18,
+      "path": "REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 4,
+      "filter_candidate": "g",
+      "window_candidate": 0,
+      "rows": 56320,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_18.json"
+    },
+    {
+      "header_index": 19,
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 5,
+      "filter_candidate": "r",
+      "window_candidate": 15,
+      "rows": 77590,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_19.json"
+    },
+    {
+      "header_index": 20,
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 7,
+      "filter_candidate": "r",
+      "window_candidate": 0,
+      "rows": 104250,
+      "row_width": 5136,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_20.json"
+    },
+    {
+      "header_index": 21,
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "ccd_candidate": 8,
+      "filter_candidate": "g",
+      "window_candidate": 7,
+      "rows": 52555,
+      "row_width": 5144,
+      "header_bytes": 17280,
+      "evidence": "evidence_headers.png; server/header_21.json"
+    }
+  ],
+  "samples": [
+    {
+      "header_index": 16,
+      "path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          46170,
+          46370
+        ],
+        [
+          92341,
+          92541
+        ]
+      ],
+      "FLUX_PSF_zero": 201,
+      "MAG_PSF_eq99": 201,
+      "FLUX_AUTO_negative": 1,
+      "conservative_range_bytes": 3100672,
+      "X_WORLD_range": [
+        216.54854526059665,
+        219.4949990227707
+      ],
+      "Y_WORLD_range": [
+        51.05641102504621,
+        52.92116568125326
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_16.json"
+    },
+    {
+      "header_index": 1,
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          35498,
+          35698
+        ],
+        [
+          70996,
+          71196
+        ]
+      ],
+      "FLUX_PSF_zero": 221,
+      "MAG_PSF_eq99": 221,
+      "FLUX_AUTO_negative": 4,
+      "conservative_range_bytes": 3110528,
+      "X_WORLD_range": [
+        210.46007651093805,
+        213.33039453900005
+      ],
+      "Y_WORLD_range": [
+        51.16548257746521,
+        52.95800699963616
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_01.json"
+    },
+    {
+      "header_index": 18,
+      "path": "REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          28060,
+          28260
+        ],
+        [
+          56120,
+          56320
+        ]
+      ],
+      "FLUX_PSF_zero": 247,
+      "MAG_PSF_eq99": 247,
+      "FLUX_AUTO_negative": 3,
+      "conservative_range_bytes": 3110400,
+      "X_WORLD_range": [
+        207.42609322421382,
+        210.2875097734639
+      ],
+      "Y_WORLD_range": [
+        51.07007061239527,
+        52.92806906140124
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_18.json"
+    },
+    {
+      "header_index": 2,
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          27788,
+          27988
+        ],
+        [
+          55576,
+          55776
+        ]
+      ],
+      "FLUX_PSF_zero": 86,
+      "MAG_PSF_eq99": 86,
+      "FLUX_AUTO_negative": 1,
+      "conservative_range_bytes": 3115584,
+      "X_WORLD_range": [
+        216.70909363021286,
+        219.75390761373703
+      ],
+      "Y_WORLD_range": [
+        52.94370461429738,
+        54.81474963410363
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_02.json"
+    },
+    {
+      "header_index": 20,
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          52025,
+          52225
+        ],
+        [
+          104050,
+          104250
+        ]
+      ],
+      "FLUX_PSF_zero": 159,
+      "MAG_PSF_eq99": 159,
+      "FLUX_AUTO_negative": 0,
+      "conservative_range_bytes": 3104768,
+      "X_WORLD_range": [
+        210.3858673605214,
+        213.30613406071265
+      ],
+      "Y_WORLD_range": [
+        53.1013781603834,
+        54.890166295375806
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_20.json"
+    },
+    {
+      "header_index": 21,
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          26177,
+          26377
+        ],
+        [
+          52355,
+          52555
+        ]
+      ],
+      "FLUX_PSF_zero": 244,
+      "MAG_PSF_eq99": 244,
+      "FLUX_AUTO_negative": 6,
+      "conservative_range_bytes": 3117056,
+      "X_WORLD_range": [
+        207.09528103784817,
+        210.1542552441708
+      ],
+      "Y_WORLD_range": [
+        52.9034608558106,
+        54.80890355304445
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_21.json"
+    },
+    {
+      "header_index": 7,
+      "path": "REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          52786,
+          52986
+        ],
+        [
+          105572,
+          105772
+        ]
+      ],
+      "FLUX_PSF_zero": 167,
+      "MAG_PSF_eq99": 167,
+      "FLUX_AUTO_negative": 0,
+      "conservative_range_bytes": 3107136,
+      "X_WORLD_range": [
+        213.51195488509046,
+        216.66784868035478
+      ],
+      "Y_WORLD_range": [
+        55.00592297484434,
+        56.803417200245306
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_07.json"
+    },
+    {
+      "header_index": 13,
+      "path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          47748,
+          47948
+        ],
+        [
+          95496,
+          95696
+        ]
+      ],
+      "FLUX_PSF_zero": 135,
+      "MAG_PSF_eq99": 135,
+      "FLUX_AUTO_negative": 0,
+      "conservative_range_bytes": 3105280,
+      "X_WORLD_range": [
+        206.58324033172477,
+        209.80307424134045
+      ],
+      "Y_WORLD_range": [
+        56.79525391680436,
+        58.653624589728395
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_13.json"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "delivery": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\交付_亮度对比度修正版_20261016_r2",
+  "zip": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ZTF_A1.1_交接包_R2亮度对比度修正版_20261016.zip",
+  "zip_bytes": 498719,
+  "zip_sha256": "64223d956d66235bbc13d4ab0a166565fa5c0dcf9956232120275d1eb204cd5f",
+  "zip_entries": 84,
+  "original_science_pngs": 41,
+  "preview_comparison_pngs": 1,
+  "zip_crc_and_manifest": "PASS",
+  "new_science_download_bytes": 0,
+  "H": "UNKNOWN",
+  "status": "LOCAL_DISPLAY_REPAIR_DELIVERED; TARGET_IDENTITY_NOT_CONFIRMED; ACTUAL_BROWSER_QA_PENDING"
+}

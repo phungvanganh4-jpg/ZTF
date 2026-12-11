@@ -1,0 +1,9 @@
+﻿method,pilot_sources,matched_measurements,excluded_mag_gt50,excluded_nonfinite_missing,remaining_after_magnitude_rule,sources_ge10_magnitude_pass,certified_scientifically_usable_sources,population_remaining
+AUTO,20,233,0,0,233,18,0,UNKNOWN
+PSF,20,233,7,0,226,18,0,UNKNOWN
+APER_0,20,233,0,0,233,18,0,UNKNOWN
+APER_1,20,233,0,0,233,18,0,UNKNOWN
+APER_2,20,233,0,0,233,18,0,UNKNOWN
+APER_3,20,233,0,0,233,18,0,UNKNOWN
+APER_4,20,233,1,0,232,18,0,UNKNOWN
+APER_5,20,233,3,0,230,18,0,UNKNOWN

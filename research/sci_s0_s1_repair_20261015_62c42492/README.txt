@@ -1,0 +1,5 @@
+先读HANDOFF_REPORT.txt及NEXT_ACTIONS.txt。此包是定向修复交接，状态PARTIAL；服务器登录阻塞如实保留。
+运行no_fit_tests属于已经完成的记录，勿通过重新运行来创建重复工作。需要复现实验时应在另一个明确记录的唯一测试目录运行；test_repair.py的固定输出目录已存在时会停止，避免覆盖测试证据。
+package_handoff.py可重新生成当前包及根清单，排除规则按精确根相对路径；内层同名清单全部保留。ZIP_VERIFICATION.json在包外，用于核验最终ZIP本身。
+prepared_contract_probe.py仅语法检查，未上传/执行；不得自行突破登录、剩余预算或文件范围。
+所有真实科学政策文件逐字节未变。合成资格fixture明确不是实际科学批准；不要作为真实训练输入。

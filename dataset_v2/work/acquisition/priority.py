@@ -1,0 +1,2 @@
+import pandas as pd
+p=pd.read_csv('dataset_v2/work/acquisition/old_missing_hats_plan.csv');q=pd.read_csv('dataset_v2/work/acquisition/ztf_dr24_lc-hats__partition_info.csv');x=p.groupby(['norder','npix']).size().rename('targets').reset_index().merge(q,left_on=['norder','npix'],right_on=['Norder','Npix']);x['eff']=x.targets/x.num_rows;x=x.sort_values('eff',ascending=False);print(x.head(15).to_string(index=False));x.to_csv('dataset_v2/work/acquisition/partition_priority.csv',index=False)

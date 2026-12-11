@@ -1,0 +1,153 @@
+import numpy as np
+import os
+from astropy.io import fits
+from AGN_curve.preprocessing.backgroud import (
+    read_mask_fits,get_background
+)
+
+
+
+
+
+def mask_save_bits(
+        mask, 
+        bits_list = [8,1,11,5,4,3,2,12]
+    ):
+    """
+    Mask the data with bits
+    """
+
+    org_mask = mask.copy()
+    
+    save_maks = np.zeros_like(mask)
+    for bit in bits_list:
+        save_maks = np.logical_or(
+            save_maks,
+            (mask & (1 << bit)).astype(bool)
+        )
+    
+    # 0110
+    # 1 << 2
+    # 0100
+
+    mask[save_maks] = False
+
+    mask[(org_mask & (1 << 0)).astype(bool)] = True
+    return mask
+
+def get_zero_mag_list_ztf(
+        fits_list,
+        input_prefix,
+):
+    zero_mag_list = []
+    for fits_name in fits_list:
+        header = fits.getheader(input_prefix + fits_name)
+        zero_mag_list.append(
+            header["MAGZP"]
+        )
+    return zero_mag_list
+
+def weight_with_TFS(
+        data,
+        seeing,
+        zero_mag_max,
+        zero_mag,
+        k,m,n
+):
+    """
+    Weighting with 
+    THE SLOAN DIGITAL SKY SURVEY COADD: 275 deg2 OF DEEP SLOAN DIGITAL 
+    SKY SURVEY IMAGING ON STRIPE 82
+    """
+
+
+    # TODO: 需要确认这个参数
+    T = 1.0 / (1.0 + zero_mag_max - zero_mag)
+
+    # sigma^2
+    sigma2 = data
+
+    weight = T**k / (seeing**m * sigma2)
+
+    return weight
+
+
+
+
+def generate_weight(data, mask , seeing,zero_mag_max,zero_mag):
+    
+    weight = weight_with_TFS(
+        data,
+        seeing,
+        zero_mag_max,
+        zero_mag,
+        2,2,2
+    )
+
+    mask = mask_save_bits(mask).astype(bool)
+
+    weight[mask] = 0.0
+
+    weight[:,-1:] = 0.0
+
+    return weight
+
+
+
+def generate_weight_fits_ztf(
+    sci_name,
+    input_prefix,
+    output_prefix,
+    output_suffix=".weight.fits",
+    seeing=None,
+    zero_mag_max=None,
+    zero_mag=None
+):
+    weight_fits = output_prefix + sci_name.replace(
+        ".fits",
+        output_suffix
+    )
+
+    if os.path.exists(weight_fits):
+        if (
+            os.path.getsize(weight_fits) >= 37872000
+        ):
+            return 
+
+    sci_fits = input_prefix + sci_name
+    try:
+        if os.path.getsize(sci_fits) >= 37872000:
+            data = fits.getdata(sci_fits).astype("float32")
+        else:
+            print(f"{sci_fits} is small than 37872000")
+            return
+        mask_path = sci_fits.replace("_sciimg.fits","_mskimg.fits")
+        if os.path.getsize(mask_path) >= 18941760:
+            pass
+        else:
+            print(f"{mask_path} is small than 18941760")
+            return
+    except Exception as e:
+        if e is FileNotFoundError:
+            raise e
+        print(f"Error reading {sci_fits}: {e}")
+        return
+    mask = read_mask_fits(sci_fits,as_bool=False)
+
+    only_bkg = True
+
+    if only_bkg:
+        data = get_background(data,mask=read_mask_fits(sci_fits))
+ 
+    weight = generate_weight(data, mask, seeing,zero_mag_max,zero_mag)
+
+    weight_fits = output_prefix + sci_name.replace(
+        ".fits",
+        output_suffix
+    )
+
+    fits.writeto(
+        weight_fits, 
+        weight,
+        header=fits.getheader(sci_fits),
+        overwrite=True)

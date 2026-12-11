@@ -1,0 +1,968 @@
+[
+  {
+    "var": 0,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_0",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 1,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_1",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_1",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 2,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_2",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 3,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_3",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_3",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 4,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_4",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_4",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 5,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_5",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_5",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 6,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_6",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_6",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 7,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_7",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_7",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 8,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_8",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_8",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 9,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_9",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_9",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 10,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_10",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_10",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 11,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_11",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_11",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 12,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_12",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_12",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 13,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_13",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_13",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 14,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_14",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_14",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 15,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_15",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_15",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 16,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_16",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_16",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 17,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_17",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_17",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 18,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_18",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_18",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 19,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_19",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  },
+  {
+    "var": 20,
+    "directories": [
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_20",
+        "entries": [
+          "zero_mag_auto.png",
+          "ztf_coadd_WEIGHTED.psf1.cat",
+          "zero_mag_0.png",
+          "ztf_coadd_WEIGHTED.psf1.psf",
+          "zero_mag_1.png",
+          "zero_mag_5.png",
+          "ztf_coadd_WEIGHTED.cat.fits",
+          "zero_mag_4.png",
+          "zero_mag_2.png",
+          "ztf_coadd_WEIGHTED.OBJECTS.fits",
+          "ztf_coadd_WEIGHTED.weight.head",
+          "zero_mag_psf.png",
+          "ztf_coadd_WEIGHTED.cat",
+          "ztf_coadd_WEIGHTED.weight.fits.back",
+          "ztf_coadd_WEIGHTED.fits",
+          "zero_mag_3.png",
+          "ztf_coadd_WEIGHTED.fits.back",
+          "ztf_coadd_WEIGHTED.APERTURES.fits",
+          "ztf_coadd_WEIGHTED.head",
+          "ztf_coadd_WEIGHTED.weight.fits",
+          "ztf_coadd_WEIGHTED.first.cat"
+        ],
+        "records": [],
+        "status": "READABLE"
+      },
+      {
+        "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_resample/resample_20",
+        "entries": [],
+        "records": [],
+        "status": "READABLE"
+      }
+    ],
+    "actual_input_ids": null,
+    "TIME_STATUS": "TIME_UNKNOWN",
+    "t_start": null,
+    "t_end": null,
+    "t_eff": null,
+    "time_system": null,
+    "reason": "NO_SUCCESSFUL_INPUT_MEMBERSHIP_RECORD_IN_SCOPED_DIRECTORIES"
+  }
+]

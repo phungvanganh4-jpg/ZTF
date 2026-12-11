@@ -1,0 +1,106 @@
+{
+  "H": "UNKNOWN",
+  "science_file_downloads_this_continuation": 0,
+  "history_preserved": {
+    "reserved_cpu_s": 650,
+    "reserved_wall_s": 1125,
+    "source_read_upper_bytes": 23621559
+  },
+  "preceding_raw_exposure_attempt": {
+    "reserved_cpu_s": 150,
+    "reserved_wall_s": 230
+  },
+  "current_existing_image_step_caps": [
+    {
+      "step": "image_header_and_existing_config_read",
+      "cpu_cap_s": 90,
+      "wall_cap_s": 120
+    },
+    {
+      "step": "cached_config_display_1",
+      "cpu_cap_s": 5,
+      "wall_cap_s": 10
+    },
+    {
+      "step": "cached_config_display_2",
+      "cpu_cap_s": 5,
+      "wall_cap_s": 10
+    },
+    {
+      "step": "measurement_script_upload",
+      "cpu_cap_s": 10,
+      "wall_cap_s": 15
+    },
+    {
+      "step": "new_local_AUTO_measurements",
+      "cpu_cap_s": 1050,
+      "wall_cap_s": 1100
+    },
+    {
+      "step": "reference_candidate_gate_diagnosis",
+      "cpu_cap_s": 20,
+      "wall_cap_s": 30
+    },
+    {
+      "step": "delivery_script_upload",
+      "cpu_cap_s": 10,
+      "wall_cap_s": 15
+    },
+    {
+      "step": "cached_measurement_delivery",
+      "cpu_cap_s": 30,
+      "wall_cap_s": 45
+    },
+    {
+      "step": "resource_record",
+      "cpu_cap_s": 5,
+      "wall_cap_s": 10
+    }
+  ],
+  "current_caps_sum_cpu_s": 1225,
+  "current_caps_sum_wall_s": 1355,
+  "current_plus_preceding_attempt_wall_cap_s": 1585,
+  "actual_main_measurement": {
+    "status": "DIAGNOSTIC_MEASUREMENTS_DELIVERED",
+    "source_id": 18,
+    "fixed_windows": 21,
+    "images_successfully_measured": 21,
+    "target_candidate_measurements": 20,
+    "missing_or_ambiguous_target_windows": [
+      0
+    ],
+    "reference_control_candidates": 0,
+    "control_scalar_records": 0,
+    "nonreference_offsets_estimated": 0,
+    "target_nonreference_relative_values": 0,
+    "actual_epoch_verified_windows": 0,
+    "L1": false,
+    "P12": false,
+    "reason": "Existing-image AUTO measurements are real; actual time/identity/cell and complete calibration error conditions are unverified.",
+    "cpu_self_seconds": 19.725413443,
+    "cpu_children_seconds": 9.073997,
+    "wall_seconds": 58.29191394522786,
+    "maxrss_self_KiB": 163872,
+    "maxrss_child_KiB": 109672,
+    "source_pixel_bytes_read": 139637800,
+    "new_download_bytes": 0,
+    "H": "UNKNOWN",
+    "training": false,
+    "input_files_written": false,
+    "hashes_run": false,
+    "active_scientific_workers": 1,
+    "native_threads": 1,
+    "controller_note": "Python waits during serial SExtractor calls; no simultaneous scientific workers",
+    "files": [
+      "TARGET18_VALUES.csv",
+      "TARGET18_RAW_VALUES.csv",
+      "TARGET18_DIAGNOSTIC.png",
+      "TARGET18_DIAGNOSTIC.pdf",
+      "CONTROL_VALUES.csv",
+      "RELATIVE_CALIBRATION.json"
+    ]
+  },
+  "memory_address_limit_bytes": 2000000000,
+  "active_scientific_workers": 1,
+  "comment": "Caps are conservative reservations, not claimed actual usage; historical values retained. Browser UI preview is not a scientific-file download."
+}

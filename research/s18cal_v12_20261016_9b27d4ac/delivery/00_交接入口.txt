@@ -1,0 +1,6 @@
+本轮唯一交接包：ZTF_18号源_v1.2_本轮结果_20261016_9b27d4ac.zip
+状态：PARTIAL_RESOURCE_STOP，尚未完成21窗全部新测量。
+先读 RESULT.md（一页说明），再看 SOURCE18_RESULT.png 和 SOURCE18_CALIBRATED.csv。
+已通过非参考校准：0窗；不是科学光变。
+strict F_raw/f_cal 与 candidate_* 列资格不同；候选诊断数值不能充当通过数据。
+本包不含原始FITS曝光，历史下载H仍UNKNOWN。

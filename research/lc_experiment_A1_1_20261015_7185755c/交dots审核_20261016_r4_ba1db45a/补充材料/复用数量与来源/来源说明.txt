@@ -1,0 +1,1 @@
+该20行CSV原文复用本地FOLLOW_EVIDENCE.ui.json，来源 REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/sources_r.csv。只用matched_epochs/参考索引进行本次数量可行性和画廊定位；不以旧good_auto/good_psf当A1.1资格。

@@ -1,0 +1,331 @@
+{
+  "reviewer": "visual_review_b",
+  "review_date": "2026-10-16",
+  "scope_source_ids": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17
+  ],
+  "scope": "仅AI目视描述已下载8位PNG的三种显示映射；每列一张独立图，三行不是历元；未读取服务器、未下载、未训练、未改human_observation或科学状态。",
+  "images_actually_viewed": [
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_07__cols_var_02_19__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_08__cols_var_02__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_09__cols_var_02__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_10__cols_var_02_13__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_11__cols_var_02_12__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_12__cols_var_02_19__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_13__cols_var_02_19__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_15__cols_var_02_19__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_16__cols_var_02_19__rows_original_dark_faint.png",
+    "D:/Arron_DOC/Desktop/Coding/大创模型/research/lc_experiment_A1_1_20261015_7185755c/ai_visual_review_20261016_9c32/montages/source_17__cols_var_02_19__rows_original_dark_faint.png"
+  ],
+  "unique_original_frames_viewed": 18,
+  "location_convention": "中央、左、右、上、下均指各65×65裁切图显示位置；不是经认证的天球方位、目标位置或精确测量。",
+  "confidence_definition": "visual_confidence仅表示上述图像外观描述的把握，不是信噪比、身份可信度或科学合格率。",
+  "global_limitations": [
+    "8位PNG已经截断和拉伸，无法恢复原始动态范围。",
+    "目标位置和父图对应关系未认证；未配准、无可靠时间顺序。",
+    "平坦区域只按目视称为缺数据/填充样区域，需有效像素或权重掩膜核实原因。",
+    "无明显中央亮核不等于天体不存在；背景纹理和亮斑外观不能用于定量测光。",
+    "不作AGN/恒星分类、不推断真实变光、不认证孤立或混叠、不自动通过L1。"
+  ],
+  "records": [
+    {
+      "source_id": 7,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "visible_compact_patch",
+          "description": "裁切中央附近有明显紧致白亮斑，外形略不对称，三种显示均可辨。",
+          "background": "颗粒背景从上到下变得更显眼；底边有一条向右略抬高的平坦灰/暗区域，符合缺数据或裁切填充的外观，但原因未核实。",
+          "nearby_structure": "中央上方约一小段距离另有较弱小亮斑，左下还有一处清晰亮斑。它们可分辨为不同位置的亮结构；不据此认证孤立或排除混叠。",
+          "visual_confidence": "high",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        },
+        {
+          "var": 19,
+          "central_feature": "visible_compact_patch",
+          "description": "中央附近有明显紧致亮斑，在暗背景和弱源映射中边缘更不规则、稍有分支。",
+          "background": "底部平坦区域比var2宽，斜边以上是粗颗粒及成网状的显示纹理。",
+          "nearby_structure": "中央上方仍见较弱亮斑，左下位置靠近底部边界；增强后细碎结构较多，不能把所有连接当真实相连源。",
+          "visual_confidence": "high",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        }
+      ],
+      "cross_frame_description": "两帧中央都有显眼亮斑，中央上方的小亮结构也呈相似布局；底部有效图像范围不同，纹理差异较大。没有配准或位置认证，不能据此判为同一对象、变光或错配。",
+      "overall_readability": "usable_for_limited_visual_description",
+      "engineering_followup": "先核查底部平坦区域对应的有效像素/权重掩膜；保留中央及上方邻近亮斑的布局供后续位置验证。亮斑形态清楚不等于目标已绑定。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 8,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "not_discernible",
+          "description": "裁切中央附近主要是颗粒纹理；没有可稳认的集中亮核。中央稍偏右下可见微小起伏，但不足以认成独立源。",
+          "background": "整幅有明显粒状/细线纹理，弱源映射同时强化背景。未见与其他源相同的大块底部平坦区。",
+          "nearby_structure": "右上约四分之三宽、四分之一高处有清楚亮斑；右边缘下半部另有被画面截断的亮结构。这些显眼结构都不在裁切中央。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": false,
+          "boundary_proximity_to_central_patch": "uncertain"
+        }
+      ],
+      "cross_frame_description": "只有var2一张独立图。三行只是同一图的三种显示，不能作跨历元或跨图确认。",
+      "overall_readability": "uncertain",
+      "engineering_followup": "优先检查裁切中心与待查对象坐标的绑定；不要自动把右上显眼亮斑当目标。现有显示不能证明中央源不存在。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 9,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "not_discernible",
+          "description": "裁切中央附近没有足够独立、紧致的亮核；小尺度明暗起伏与背景纹理难分。",
+          "background": "背景颗粒及细长纹理明显，增强后形成网状。没有可目视确认的大块底部平坦区。",
+          "nearby_structure": "右上偏中有明显紧致亮斑，右下另有亮斑并伴随向下的细长亮纹；这两处均偏离中央。无法据小图确认细长纹是真实结构还是显示/成像效应。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": false,
+          "boundary_proximity_to_central_patch": "uncertain"
+        }
+      ],
+      "cross_frame_description": "只有var2一张独立图；不能将同列三个拉伸版本当三个历元。",
+      "overall_readability": "uncertain",
+      "engineering_followup": "先核实对象坐标与裁切中心，尤其不要用右上或右下显眼亮斑替代未认证目标；单图保持不可跨历元判读。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 10,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "weak_patch",
+          "description": "中央附近略偏下有一处小而不规则的亮斑，在暗背景/弱源映射中更显眼，原显示中的轮廓较弱。",
+          "background": "下方约三分之一为平坦填充样区域，斜向边界离中央不远；有效区背景颗粒较重。",
+          "nearby_structure": "中央附近还有零散小亮颗粒，难以判定是否独立邻源，不能排除纹理影响。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "near"
+        },
+        {
+          "var": 13,
+          "central_feature": "uncertain",
+          "description": "中央附近、紧贴平坦区上缘可见亮起伏，但在黑白粗纹理中没有可稳认的独立亮核。",
+          "background": "底部平坦区域接近下半幅；边界向右抬高。暗背景与弱源映射把有效区大量像素推成粗白纹，背景抑制不足。",
+          "nearby_structure": "靠边亮斑与周围白色纹理相连，不能将这种显示连接认作混叠，也无法可靠区分邻点。",
+          "visual_confidence": "low",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "near"
+        }
+      ],
+      "cross_frame_description": "var2中央有弱候选，var13中央靠近边界且难辨；这只是可读性差异，不能推断源消失、变光或错配。",
+      "overall_readability": "poor",
+      "engineering_followup": "优先恢复有效像素/权重掩膜与原始浮点局部数据，再在有效区估计显示范围。当前8位PNG的再拉伸不能可靠分离边界噪声与弱斑。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 11,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "visible_compact_patch",
+          "description": "中央附近有可辨的小型紧致亮斑，暗背景显示中仍明显，边缘略不规则。",
+          "background": "底部约三分之一为平坦区域，上缘略斜；有效部分有颗粒和细线纹理。",
+          "nearby_structure": "左侧有数个较弱亮结构，中央周围细碎亮颗粒较多；不能仅据此认证是否孤立。",
+          "visual_confidence": "high",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        },
+        {
+          "var": 12,
+          "central_feature": "visible_compact_patch",
+          "description": "中央附近有清楚紧致亮斑，三种显示中都可辨，亮核轮廓较var2更突出。",
+          "background": "整幅仍有细线/网状纹理，但未见var2那样的大块底部平坦区；暗背景显示使中央及左侧亮斑较易分辨。",
+          "nearby_structure": "左边缘内侧从上部到中部有数个清楚亮斑，其中一个与中央大致同高；中央与这些亮斑之间有可见间隔，但不能认证无混叠。",
+          "visual_confidence": "high",
+          "flat_boundary_visible": false,
+          "boundary_proximity_to_central_patch": "uncertain"
+        }
+      ],
+      "cross_frame_description": "两帧中央均可辨紧致亮斑，左侧亦有亮结构；可用范围、背景和显示突出程度不同，不能解释成实际亮度变化。",
+      "overall_readability": "usable_for_limited_visual_description",
+      "engineering_followup": "可优先作为后续坐标和图像绑定核对样本；先解释var2底部缺失与var12完整覆盖差异，再谈配准或身份。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 12,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "weak_patch",
+          "description": "中央附近有一个小而较弱的紧致亮斑，暗背景与弱源显示可见，尺寸和轮廓受像素颗粒影响。",
+          "background": "下部颗粒更明显，整幅细线纹理不少；底边附近有被截断的明亮部分，未见大块平坦填充。",
+          "nearby_structure": "中央右侧约四分之一图宽处有更清楚的亮斑；左下另有亮斑，中央上方靠上边也有小亮点。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": false,
+          "boundary_proximity_to_central_patch": "uncertain"
+        },
+        {
+          "var": 19,
+          "central_feature": "weak_patch",
+          "description": "中央附近有可见弱亮斑，但与粗颗粒/线状纹理的区分不如var2稳定。",
+          "background": "底部约五分之一至四分之一为平坦区域，上缘倾斜；增强显示形成强网状白纹。",
+          "nearby_structure": "中央右侧仍有较清楚亮斑；中央与右侧亮斑之间有细碎亮纹，不能确认真实连接或混叠。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        }
+      ],
+      "cross_frame_description": "两帧都能描述中央弱斑及其右侧更显眼亮斑的布局，var19的边界和背景更影响判读；未经配准不作同源结论。",
+      "overall_readability": "usable_for_limited_visual_description",
+      "engineering_followup": "后续核验中央弱斑与右侧邻近亮斑的坐标关系，同时排查var19底部无效区及背景显示范围。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 13,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "weak_patch",
+          "description": "中央附近有较弱小亮斑，暗背景显示下仍可见，但明显弱于右上亮结构，形态略有拉长感。",
+          "background": "有效图像有粒状/细线纹理，底边中央另见被截断的亮结构；未见大块底部平坦区。",
+          "nearby_structure": "右上有很亮的宽亮斑，其左侧紧邻较小亮隆起，右下紧邻另一亮斑。增强显示中这些部分可相接，适合标为需核查的拥挤区域，不能认证物理混叠。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": false,
+          "boundary_proximity_to_central_patch": "uncertain"
+        },
+        {
+          "var": 19,
+          "central_feature": "weak_patch",
+          "description": "中央附近仍有小弱斑，但强化后与粗纹理混在一起，独立轮廓不稳定。",
+          "background": "底部约五分之一至四分之一为平坦区域；上方背景线状与颗粒纹理明显。",
+          "nearby_structure": "右上同样有非常显眼的宽亮结构及其右下邻近亮斑；弱源映射将相邻部分连成大白块，不能将拉伸后的连接当科学证据。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        }
+      ],
+      "cross_frame_description": "两帧中央弱斑与右上亮结构呈相似大体布局，但亮结构尺寸受拉伸和背景影响；无配准、未认证坐标，不判同源。",
+      "overall_readability": "usable_for_limited_visual_description",
+      "engineering_followup": "优先核查右上拥挤亮结构与中央弱斑是否相互影响；需原始局部像素、有效掩膜和位置绑定后才可评价混叠。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 15,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "weak_patch",
+          "description": "中央附近有小型弱亮斑，暗背景显示中较紧致，原显示仍有轻微亮核。",
+          "background": "底边有窄条平坦区、上缘略斜；下部颗粒纹理较强。",
+          "nearby_structure": "右上有一个明显亮斑，左侧与中央大致同高有较弱亮斑，右边缘上部还有亮结构。中央没有与邻点形成明确连续大亮块，但不能排除混叠。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        },
+        {
+          "var": 19,
+          "central_feature": "weak_patch",
+          "description": "中央附近只有较小弱亮起伏，在暗背景显示中可找出，弱源显示会与白色纹理混杂。",
+          "background": "底部平坦区域明显增宽，约下部三成；有效区网状纹理较粗。",
+          "nearby_structure": "右上显眼亮斑仍清楚，左侧较弱亮结构附近背景纹理较重，无法可靠判断是否连在一起。",
+          "visual_confidence": "low",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        }
+      ],
+      "cross_frame_description": "两帧均能描述右上显眼亮斑和中央较弱候选的布局，中央在var19中更难分辨；不能据此判真实变光。",
+      "overall_readability": "usable_for_limited_visual_description",
+      "engineering_followup": "后续先处理var19有效边界及显示纹理问题；中央候选的身份仍需坐标与父图对应关系验证。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 16,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "visible_compact_patch",
+          "description": "中央附近有较清楚的紧致亮斑，外形略呈斜向/三角状，暗背景和弱源显示都能分辨。",
+          "background": "底部约四分之一为平坦区域，上缘略斜；有效区颗粒明显。",
+          "nearby_structure": "周围有零散亮纹和小颗粒，没有足够清晰的近邻大亮核供稳定判别，不能据此认定孤立。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        },
+        {
+          "var": 19,
+          "central_feature": "uncertain",
+          "description": "中央附近存在亮起伏，但几乎紧贴底部平坦区上缘；在增强后粗白网纹中无法稳认紧致亮核。",
+          "background": "平坦区域接近下半幅，有效边界略斜；暗背景/弱源映射使有效区大范围黑白化，影响弱源判读。",
+          "nearby_structure": "中央周围亮纹互相连接，可能受显示和边界影响，无法判断是否真实邻源相连。",
+          "visual_confidence": "low",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "near"
+        }
+      ],
+      "cross_frame_description": "var2中央亮斑可辨，var19靠边且纹理过强；没有依据把这解释成目标改变或匹配失败。",
+      "overall_readability": "poor",
+      "engineering_followup": "优先核验var19有效像素范围与裁切中心，必要时在获授权后从原始局部浮点数据重新制图。当前PNG不足以做可靠跨图判断。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    },
+    {
+      "source_id": 17,
+      "frames": [
+        {
+          "var": 2,
+          "central_feature": "visible_compact_patch",
+          "description": "中央附近有小而可辨的紧致亮斑，暗背景显示能与大部分背景分开，仍受颗粒影响。",
+          "background": "底部有较窄平坦带，斜边上方颗粒增强；全图细纹理较多。",
+          "nearby_structure": "左侧中上部有清楚亮斑，左上边缘另有被截断的亮结构；中央与左侧显眼亮斑之间可见间隔，但不认证孤立。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        },
+        {
+          "var": 19,
+          "central_feature": "weak_patch",
+          "description": "中央附近有一小块弱亮斑，暗背景显示较容易找出，弱源映射中与周围白纹混杂。",
+          "background": "底部平坦带较var2更宽，约下部三成；增强显示出现粗网状纹理。",
+          "nearby_structure": "左侧中上部显眼亮斑仍清楚，中央附近有零散小亮纹，不能确认拥挤或物理连接。",
+          "visual_confidence": "medium",
+          "flat_boundary_visible": true,
+          "boundary_proximity_to_central_patch": "not_near"
+        }
+      ],
+      "cross_frame_description": "两帧可描述中央小亮斑及左侧较亮斑的大体布局；背景、有效范围和可读性不同，不构成同源或变光证据。",
+      "overall_readability": "usable_for_limited_visual_description",
+      "engineering_followup": "后续按坐标链核对中央与左侧亮斑，先解释两帧底部有效范围差异；无需让用户凭现在的显示强认目标。",
+      "identity_verified": false,
+      "human_observation_written": false,
+      "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW"
+    }
+  ]
+}

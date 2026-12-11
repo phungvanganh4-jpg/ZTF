@@ -1,0 +1,153 @@
+{
+  "library_file_id": "libfile_f343a113506481918745dd4aa5215a7d",
+  "file_id": "file_00000000a47481f78a943dc9d0c4cbbe",
+  "file_name": "训练.py",
+  "size_bytes": 29182,
+  "total_lines": 751,
+  "windows": [
+    {
+      "start_line": 1,
+      "end_line": 220,
+      "has_more": true
+    },
+    {
+      "start_line": 221,
+      "end_line": 440,
+      "has_more": true
+    },
+    {
+      "start_line": 441,
+      "end_line": 660,
+      "has_more": true
+    },
+    {
+      "start_line": 661,
+      "end_line": 751,
+      "has_more": false
+    }
+  ],
+  "source_kind": "Library read text, not byte-verified local materialization",
+  "materialized": false,
+  "planned_local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\inputs\\training_code_20261014\\训练.py",
+  "source_version_number_from_prepare": 0,
+  "materialization_failure": "AttributeError: module 'os' has no attribute 'setxattr'",
+  "helper_source": "skill://plugin_connector_1p_1b8ff8edfc1481918b252c8277e23125/library/scripts/library_file_transfer.py",
+  "raw_source_executed": false,
+  "analysis_route": "All 751 lines read through authorized Library read; in-memory AST parse only",
+  "ast_check": {
+    "syntax_parse": "passed_on_Library_read_text",
+    "source_executed": false,
+    "retrieved_utf8_bytes": 28433,
+    "retrieved_text_sha256": "278e9ee1bf21e3c1da42f6956895b3e57fdd652da478f0af674255b16d7b6f09",
+    "functions": [
+      {
+        "name": "log",
+        "line": 138,
+        "end_line": 139
+      },
+      {
+        "name": "print_help_and_exit",
+        "line": 145,
+        "end_line": 168
+      },
+      {
+        "name": "load_one_dataset",
+        "line": 174,
+        "end_line": 181
+      },
+      {
+        "name": "load_all_datasets",
+        "line": 184,
+        "end_line": 192
+      },
+      {
+        "name": "make_X",
+        "line": 198,
+        "end_line": 203
+      },
+      {
+        "name": "multi_seed_oof_proba",
+        "line": 206,
+        "end_line": 228
+      },
+      {
+        "name": "eval_oof",
+        "line": 231,
+        "end_line": 244
+      },
+      {
+        "name": "main",
+        "line": 250,
+        "end_line": 745
+      }
+    ],
+    "imports": [
+      {
+        "line": 40,
+        "source": "import os"
+      },
+      {
+        "line": 41,
+        "source": "import sys"
+      },
+      {
+        "line": 42,
+        "source": "import time"
+      },
+      {
+        "line": 43,
+        "source": "import json"
+      },
+      {
+        "line": 44,
+        "source": "import pickle"
+      },
+      {
+        "line": 45,
+        "source": "import warnings"
+      },
+      {
+        "line": 49,
+        "source": "import numpy as np"
+      },
+      {
+        "line": 50,
+        "source": "import pandas as pd"
+      },
+      {
+        "line": 51,
+        "source": "import matplotlib"
+      },
+      {
+        "line": 53,
+        "source": "import matplotlib.pyplot as plt"
+      },
+      {
+        "line": 54,
+        "source": "import seaborn as sns"
+      },
+      {
+        "line": 56,
+        "source": "from sklearn.ensemble import HistGradientBoostingClassifier"
+      },
+      {
+        "line": 57,
+        "source": "from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit, cross_val_predict"
+      },
+      {
+        "line": 59,
+        "source": "from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, classification_report"
+      },
+      {
+        "line": 61,
+        "source": "from sklearn.impute import SimpleImputer"
+      },
+      {
+        "line": 657,
+        "source": "from sklearn.inspection import permutation_importance"
+      }
+    ]
+  },
+  "review_path": "research/recon_20261014/TRAINING_CODE_REVIEW.md",
+  "prior_version_directory": "research/recon_20261014/versions/before_training_code_20261014T0606Z"
+}

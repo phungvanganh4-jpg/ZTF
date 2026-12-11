@@ -1,0 +1,197 @@
+import numpy as np
+from scipy.stats import linregress
+import os
+import pandas as pd
+from pandas import DataFrame
+from astropy.table import Table
+from astropy.coordinates import SkyCoord
+from astropy import units as u
+import astropy.stats as stats
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+def _match_two(
+        tagart_coords: SkyCoord,
+        reference_coords: SkyCoord,
+        sep=1.0 * u.arcsec,
+    ):
+
+    reference_id, targart_id, d2d, _ = tagart_coords.search_around_sky(reference_coords, sep)
+
+    return reference_id, targart_id, d2d
+
+
+def select_match_cat(matched_ref_mag,matched_org_mag,num=3,sigma=1.5):
+
+    mask1 = (matched_ref_mag >= 14) & (matched_ref_mag <= 18)
+
+    mask2 = matched_org_mag < 80
+
+    matched_org_mag = matched_org_mag[mask1 & mask2]
+    matched_ref_mag = matched_ref_mag[mask1 & mask2]
+
+    for i in range(num):
+        mask_id = np.where(
+            stats.sigma_clip(
+                matched_ref_mag-matched_org_mag,
+                sigma=sigma).mask
+        )[0] #离群值，需要扔掉
+
+        matched_ref_mag = np.delete(matched_ref_mag,mask_id)
+        matched_org_mag = np.delete(matched_org_mag,mask_id)
+
+    return matched_ref_mag,matched_org_mag
+
+def get_zero_mag(matched_ref_mag,matched_org_mag):
+    zero_mag = np.median(matched_ref_mag-matched_org_mag)
+    return zero_mag
+
+def _plot_zero_mag_fit_line(matched_ref_mag, matched_org_mag,
+                            matched_ref_mag_org,matched_org_mag_org, 
+                            image_path):
+    plt.figure()
+    plt.scatter(matched_ref_mag, matched_org_mag, marker='X')
+
+    mask2 = matched_org_mag_org < 80
+    matched_ref_mag_org = matched_ref_mag_org[mask2]
+    matched_org_mag_org = matched_org_mag_org[mask2]
+
+    plt.scatter(
+        matched_ref_mag_org, 
+        matched_org_mag_org, 
+        marker='o', 
+        color='red',
+        alpha=0.5,
+        s=0.2
+    )
+    
+    # Perform linear regression
+    slope, intercept, r_value, p_value, std_err = linregress(matched_ref_mag, matched_org_mag)
+    
+    # Plot the fit line
+    fit_line = slope * np.array(matched_ref_mag) + intercept
+    plt.plot(matched_ref_mag, fit_line, color='red')
+    
+    # Add text with the fit results
+    fit_text = f'y = {slope:.2f}x + {intercept:.2f}\nR² = {r_value**2:.2f}'
+    plt.text(0.05, 0.95, fit_text, transform=plt.gca().transAxes, fontsize=12, verticalalignment='top')
+    
+    plt.xlabel("ref_mag")
+    plt.ylabel("org_mag")
+    plt.savefig(image_path)
+    plt.close()
+
+def _cala_zero_mag(orgin_catalog : DataFrame,
+                   refence_catalog : DataFrame,
+                   refence_mag=0,ref_mag_key="MAG_AUTO",orgin_mag_key="MAG_AUTO",
+                   ref_ra_key="XWIN_WORLD",ref_dec_key="YWIN_WORLD",
+                   orgin_ra_key="XWIN_WORLD",orgin_dec_key="YWIN_WORLD",plot=None
+    ):
+    """
+    Calculate the zero magnitude of the AGN curve.
+    """
+
+    refence_catalog["corr_mag"] = refence_catalog[ref_mag_key] + refence_mag
+
+    # print(refence_catalog["corr_mag"])
+
+    refence_coords = SkyCoord(
+        ra=refence_catalog[ref_ra_key].values * u.deg,
+        dec=refence_catalog[ref_dec_key].values * u.deg
+    )
+
+    orgin_coords = SkyCoord(
+        ra=orgin_catalog[orgin_ra_key].values * u.deg,
+        dec=orgin_catalog[orgin_dec_key].values * u.deg
+    )
+
+    reference_id, orgin_id, d2d = _match_two(orgin_coords,refence_coords)
+
+    matched_refence_catalog = refence_catalog.loc[reference_id]
+    matched_orgin_catalog = orgin_catalog.loc[orgin_id]
+
+    # print(matched_refence_catalog.shape,matched_orgin_catalog.shape)
+
+    matched_ref_mag_org = matched_refence_catalog["corr_mag"].to_numpy()
+    matched_org_mag_org = matched_orgin_catalog[orgin_mag_key].to_numpy()
+
+    matched_ref_mag,matched_org_mag = select_match_cat(matched_ref_mag_org.copy(),matched_org_mag_org.copy())
+
+    # TODO: 需要输出一张图，看看这个匹配的效果
+    if plot is not None:
+        _plot_zero_mag_fit_line(
+            matched_ref_mag,
+            matched_org_mag,
+            matched_ref_mag_org,
+            matched_org_mag_org,
+            plot
+        )
+    
+
+    # print(matched_ref_mag.shape,matched_org_mag.shape)
+    zero_mag = get_zero_mag(matched_ref_mag,matched_org_mag)
+    
+    return zero_mag
+
+
+def zero_mag_ztf(orgin_catalog_fits,
+                 refence_catalog_fits,
+                 refence_mag,
+                ref_mag_key="MAG_AUTO",orgin_mag_key="MAG_AUTO",
+                ref_ra_key="XWIN_WORLD",ref_dec_key="YWIN_WORLD",
+                orgin_ra_key="XWIN_WORLD",orgin_dec_key="YWIN_WORLD",
+                write=True, use_psf=True
+                ):
+
+    orgin_catalog = Table.read(orgin_catalog_fits)
+    refence_catalog = Table.read(refence_catalog_fits)
+
+    orgin_names = [orgin_ra_key,orgin_dec_key,orgin_mag_key]
+    if use_psf:
+        orgin_names.append("MAG_PSF")
+    refence_names = [ref_ra_key,ref_dec_key,ref_mag_key]
+
+    orgin_catalog_df = orgin_catalog[orgin_names].to_pandas()
+    refence_catalog_df = refence_catalog[refence_names].to_pandas()
+
+    for aper_id in range(orgin_catalog["MAG_APER"].data.shape[1]):
+        orgin_catalog_df[f"MAG_{aper_id}"] = orgin_catalog["MAG_APER"].data[:,aper_id].astype(float)
+
+    
+    # 从orgin_catalog_fits提取路径，而不是文件名
+    prefix_path = os.path.dirname(orgin_catalog_fits)
+    
+
+    for aper_id in range(orgin_catalog["MAG_APER"].data.shape[1]):
+        zero_mag = _cala_zero_mag(
+                orgin_catalog_df,refence_catalog_df,refence_mag,
+                ref_mag_key=ref_mag_key,orgin_mag_key=f"MAG_{aper_id}",
+                ref_ra_key=ref_ra_key,ref_dec_key=ref_dec_key,
+                orgin_ra_key=orgin_ra_key,orgin_dec_key=orgin_dec_key,plot = f"{prefix_path}/zero_mag_{aper_id}.png"
+            )
+        orgin_catalog[f"zero_mag_{aper_id}"] = zero_mag
+
+    zero_mag = _cala_zero_mag(
+            orgin_catalog_df,refence_catalog_df,refence_mag,
+            ref_mag_key=ref_mag_key,orgin_mag_key=orgin_mag_key,
+            ref_ra_key=ref_ra_key,ref_dec_key=ref_dec_key,
+            orgin_ra_key=orgin_ra_key,orgin_dec_key=orgin_dec_key,plot = f"{prefix_path}/zero_mag_auto.png"
+        )
+    orgin_catalog["zero_mag_auto"] = zero_mag
+
+    if use_psf:
+        zero_mag = _cala_zero_mag(
+                orgin_catalog_df,refence_catalog_df,refence_mag,
+                ref_mag_key=ref_mag_key,orgin_mag_key="MAG_PSF",
+                ref_ra_key=ref_ra_key,ref_dec_key=ref_dec_key,
+                orgin_ra_key=orgin_ra_key,orgin_dec_key=orgin_dec_key,plot = f"{prefix_path}/zero_mag_psf.png"
+            )
+        orgin_catalog["zero_mag_psf"] = zero_mag
+    
+    if write:
+        output_fits = orgin_catalog_fits.replace(".cat",".cat.fits")
+        orgin_catalog.write(output_fits,overwrite=True)
+        # Table.write(orgin_catalog,orgin_catalog_fits,overwrite=True)
+
+    return zero_mag,orgin_catalog

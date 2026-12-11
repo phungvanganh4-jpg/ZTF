@@ -1,0 +1,58 @@
+{
+  "state": "completed",
+  "started_utc": "2026-10-17T06:21:33.970854+00:00",
+  "post_test_tuning": false,
+  "calls": [
+    {
+      "group": "all_published",
+      "split": "test",
+      "model": "hist_gradient_boosting",
+      "objects": 498,
+      "predict_proba_calls": 1,
+      "completed_utc": "2026-10-17T06:21:34.402662+00:00"
+    },
+    {
+      "group": "paired_p1p2",
+      "split": "test",
+      "model": "hist_gradient_boosting",
+      "objects": 497,
+      "predict_proba_calls": 1,
+      "completed_utc": "2026-10-17T06:21:34.452333+00:00"
+    },
+    {
+      "group": "paired_published",
+      "split": "test",
+      "model": "hist_gradient_boosting",
+      "objects": 497,
+      "predict_proba_calls": 1,
+      "completed_utc": "2026-10-17T06:21:34.501117+00:00"
+    },
+    {
+      "group": "all_published",
+      "split": "test_new_sky",
+      "model": "hist_gradient_boosting",
+      "objects": 782,
+      "predict_proba_calls": 1,
+      "completed_utc": "2026-10-17T06:21:34.901910+00:00"
+    },
+    {
+      "group": "paired_p1p2",
+      "split": "test_new_sky",
+      "model": "hist_gradient_boosting",
+      "objects": 489,
+      "predict_proba_calls": 1,
+      "completed_utc": "2026-10-17T06:21:34.947200+00:00"
+    },
+    {
+      "group": "paired_published",
+      "split": "test_new_sky",
+      "model": "hist_gradient_boosting",
+      "objects": 489,
+      "predict_proba_calls": 1,
+      "completed_utc": "2026-10-17T06:21:34.986320+00:00"
+    }
+  ],
+  "completed_utc": "2026-10-17T06:21:35.015097+00:00",
+  "selected_model_test_calls": 6,
+  "note": "Each of 3 validation-selected models evaluated once on each of 2 held-out splits; v1 reused cached predictions."
+}

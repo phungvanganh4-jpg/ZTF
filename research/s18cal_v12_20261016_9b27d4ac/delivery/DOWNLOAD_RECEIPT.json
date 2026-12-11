@@ -1,0 +1,16 @@
+{
+  "source_zip": "S18_CAL_v12_numeric_20261016.zip",
+  "verified_local_bytes": 511046,
+  "transfer_method": "Existing logged-in in-app browser file link",
+  "completed_transfer_bytes": 518707,
+  "prior_click_without_local_receipt": "UNKNOWN: no local file was present before the explicit saved download",
+  "this_result_transfer_conservative_upper_bytes": 1029753,
+  "historical_H": "UNKNOWN",
+  "prior_confirmed_increments_bytes": [
+    203696,
+    194900
+  ],
+  "raw_FITS_or_exposure_downloads": 0,
+  "full_50GB_budget_verified": false,
+  "candidate_details_completed_bytes": 7661
+}

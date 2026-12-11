@@ -1,0 +1,91 @@
+{
+  "contract_version": "1.0",
+  "prepared_date": "2026-10-15",
+  "purpose": "bounded_inventory_semantics_and_rules_only",
+  "job_started_by_package_preparation": false,
+  "local_project": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型",
+  "server_read_root": "REDACTED_LOCAL_PATH/",
+  "server_write_policy": "exclusive_new_unique_child_directory_only",
+  "follow_symlinks": false,
+  "originals_readonly": true,
+  "install_packages": false,
+  "execute_existing_scripts": false,
+  "server_training": false,
+  "local_training_this_round": false,
+  "full_cleaning_this_round": false,
+  "external_catalog_queries_this_round": false,
+  "budgets_are": "conservative_engineering_caps_not_verified_admin_quotas",
+  "budget_behavior": "use_lower_admin_limit_or_stop; never_reset_on_retry",
+  "inventory": {
+    "max_directories": 32,
+    "max_entries_per_directory": 256,
+    "max_total_entries": 4096,
+    "max_relative_depth": 3
+  },
+  "headers": {
+    "max_files": 24,
+    "max_read_bytes_per_file": 262144
+  },
+  "semantic_text": {
+    "max_files": 40,
+    "max_read_bytes_per_file": 131072,
+    "max_read_bytes_total": 4194304
+  },
+  "samples": {
+    "max_files": 8,
+    "max_rows_per_file": 600,
+    "max_rows_total": 4800,
+    "windows_per_file": 3,
+    "max_rows_per_window": 200,
+    "max_chunk_rows": 64,
+    "copy_vignet": false,
+    "copy_full_records": false,
+    "conservative_range_bytes_per_file": 33554432,
+    "conservative_range_bytes_total": 268435456,
+    "range_budget_includes_full_row_width_and_page_rounding": true
+  },
+  "compute": {
+    "max_concurrency": 1,
+    "max_threads": 1,
+    "address_space_bytes_per_process": 1073741824,
+    "cpu_seconds_per_process": 60,
+    "wall_seconds_per_process": 60,
+    "cpu_seconds_cumulative": 300,
+    "wall_seconds_compute_cumulative": 600,
+    "audit_session_minutes": 45,
+    "same_failed_access_retry_count": 1
+  },
+  "download": {
+    "cumulative_upper_limit_bytes": 50000000000,
+    "historical_total_bytes": null,
+    "historical_total_status": "UNKNOWN",
+    "science_file_bytes_this_round": 0,
+    "report_file_bytes_proposed_max": 10485760,
+    "report_download_requires_verified_budget_headroom": true,
+    "failed_and_repeated_file_transfers_count": true,
+    "browser_display_traffic_status": "separately_report_if_unmeasured"
+  },
+  "quality": {
+    "raw_values_immutable": true,
+    "candidate_sentinels_not_normal_measurements": true,
+    "global_drop_due_to_psf_missing": false,
+    "default_zero_point": null,
+    "flags_numeric_threshold_allowed": false,
+    "class_star_as_truth_allowed": false,
+    "unknown_labels": "UNLABELED",
+    "unknown_identity": "measurement_only_no_cross_split_source_claim"
+  },
+  "validation": {
+    "same_physical_source_grouped": true,
+    "ccd_is_not_sky_domain": true,
+    "test_selection_before_training": true,
+    "final_test_for_tuning": false,
+    "historical_reused_samples_are_fresh_holdout": false
+  },
+  "end_states": [
+    "GO_FOR_REVIEW",
+    "PARTIAL",
+    "BLOCKED"
+  ],
+  "stop_after_report": true
+}

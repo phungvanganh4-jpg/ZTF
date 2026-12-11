@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "zip_bytes": 3633819,
+  "zip_sha256": "54f894af3017c5f1ee0e01ee7d7315c17fb502aaf659318b616dda5de75e49a9",
+  "archive_entries": 88,
+  "original_entries_unchanged": 80,
+  "crc": "PASS",
+  "all_entry_byte_checks": "PASS",
+  "all_manifest_hash_checks": "PASS"
+}

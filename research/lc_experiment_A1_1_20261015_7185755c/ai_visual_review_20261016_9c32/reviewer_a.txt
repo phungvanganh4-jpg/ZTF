@@ -1,0 +1,187 @@
+AI 多模态目视描述 — reviewer A
+日期：2026-10-16；已通过 view_image 实际查看 10 份拼图，覆盖 23 张独立真实 PNG。
+范围：18、19、14、0、1、2、3、4、5、6。
+这份报告替用户完成有限外观初筛，不是人工确认、身份认证、科学标签或训练准入。
+
+主要发现：
+1. 许多中央附近确有可见亮斑，不是所有图都只有不可辨噪声；但不能证明它们就是目标。
+2. 0–6 的多幅图和 14、19 的部分图有明显下部均匀平坦区，边界斜/阶梯状；部分中央斑贴近边界。真实成因须核验覆盖、权重或掩膜。
+3. 对边界附近纹理，暗背景/弱源预设常把大量像素推成黑白连片；增对比度并未恢复原始动态范围。
+4. source 14 的中央小斑与上方大斑最容易有限描述；source 1 var 13 中央不确定，source 6 var 13 及 source 18 var 20 很弱。
+5. 下一步工程优先级是中心坐标链和有效覆盖核验，不是让用户对着这些图判断同一源或变光。
+
+限制：每列三行是同一张65×65原PNG的三种映射，不是三个历元。
+限制：位置描述为图面相对方向；不是天球方向，也不是经认证目标位置。
+限制：visual_confidence只描述对可见外观的把握，不是物理身份或科学资格置信度。
+限制：底部均匀区只能称填充样/平坦区；其实际成因需原始覆盖、权重或掩膜证据。
+限制：8位拉伸PNG不可用于SNR、FWHM或定量通量；没有跨图配准、有效时间次序或版本身份认证。
+限制：未写入human_observation，未更改任何科学资格，未访问服务器或新增下载。
+
+Source 18；可读性：usable_for_limited_visual_description
+  var 2；中央外观：visible_compact_patch；目视把握：medium
+    裁切中央附近有一处小而紧致的白色亮斑，暗背景映射仍可辨；形状略不规则。
+    背景：颗粒与细碎短条纹遍布画面，未见与另两列一样强的下半部突变。
+    邻近：中央周围有许多微小亮纹，无法由8位图排除邻近结构；未看出明确可分开的近邻双峰。
+  var 1；中央外观：visible_compact_patch；目视把握：medium
+    中央附近有较清楚的小亮斑，近似略竖长或方块状。
+    背景：下方约三分之一的黑白纹理增强，暗背景和弱源映射把不少弯曲纹理推亮。
+    邻近：中央亮斑周围可分出若干背景亮纹，但不能把这些都认作邻近天体。
+  var 20；中央外观：weak_patch；目视把握：low
+    原显示中央亮斑不突出；弱源映射中央附近有很弱的小亮块，暗背景映射不清楚。
+    背景：上半部较平滑，下半部纹理及亮暗波动明显增强；边界附近的环境变化比中央弱候选更醒目。
+    邻近：中央下方及右下有多处亮纹，与背景纹理难分。
+  跨图：var 2、1 中央都有可见小亮斑；var 20 中央仅弱候选，背景分布也明显不同。未配准且坐标关联未认证，不能由此判定同源、消失、错配或变光。
+  工程跟进：优先核验 var 20 的像素有效覆盖/权重与坐标投影；保留 var 2、1 的中央候选描述，但不要据显示亮度差作科学判断。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 19；可读性：uncertain
+  var 2；中央外观：visible_compact_patch；目视把握：medium
+    中央附近有一处小白斑，弱源映射更易看见。
+    背景：全图颗粒与短线纹理明显，底部略粗；暗背景显示中央较弱。
+    邻近：底部中间偏右及右下边缘各有更大亮团，上方偏左也有一亮团；均离中央候选有可见间隔。
+  var 1；中央外观：weak_patch；目视把握：low
+    中央附近有浅色小团，但与附近弯曲条纹的界限不稳定，不能稳妥描出单个紧致轮廓。
+    背景：下半部纹理强；最底部约一小条带呈均匀平坦色，上缘略倾斜/台阶状。
+    邻近：中央附近多个亮块由纹理相连，不能据此认证天体混叠。
+  var 19；中央外观：visible_compact_patch；目视把握：medium
+    中央附近有一处略竖长的小亮斑，弱源映射中较明确。
+    背景：下半部背景颗粒较强；没有 var 1 那样明显的底部整条平坦区。
+    邻近：下部中间和右下边缘的亮团较醒目；中央斑旁有零散亮纹。
+  跨图：var 2、19 可描述中央小斑与较远下方亮团；var 1 中央外观受强纹理和下边界影响。整体外观相似之处不构成配准或身份验证。
+  工程跟进：核验 var 1 底边均匀区是覆盖、填充值还是显示处理造成；随后检查中心坐标链与有效像素掩膜。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 14；可读性：usable_for_limited_visual_description
+  var 2；中央外观：visible_compact_patch；目视把握：high
+    中央附近有清楚的小紧致亮斑；它正上方约一个明显间隔处还有更大、更亮的斑。
+    背景：背景有纹理，但原显示能分辨两处亮斑；下方未见大块平坦截区。
+    邻近：上下两斑在原显示中有暗间隙，不能据此保证无更近或更暗的混叠。
+  var 1；中央外观：visible_compact_patch；目视把握：high
+    中央小斑与上方较大斑均清楚，暗背景映射使它们更白、更方块化。
+    背景：下部约三分之一为均匀平坦色区，上沿倾斜/台阶；有效纹理区在增强显示下大片饱和。
+    邻近：上下两亮斑仍可分出；其它细碎亮点与纹理不易区分。
+  var 20；中央外观：visible_compact_patch；目视把握：medium
+    中央附近小斑可见，上方更大亮斑也可见。
+    背景：顶部较平滑，中部纹理较粗，底部约四分之一为均匀区；增强显示使纹理过亮。
+    邻近：中央小斑与上方大斑有可见间隔，但靠近下部边界，不能据图认证隔离性。
+  跨图：三列都出现中央小斑及其上方较大亮斑的类似排列；这是外观描述，未对齐和版本绑定未确认，不能升级为同一对象或变光结论。
+  工程跟进：可优先用这一组做坐标投影与覆盖掩膜核验的可读性例子；明确两斑何者对应目标前，不要标注目标或接受身份。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 0；可读性：usable_for_limited_visual_description
+  var 2；中央外观：visible_compact_patch；目视把握：high
+    中央附近略右有一小亮斑，轮廓较紧致；左下稍远处有更大亮团。
+    背景：下部约三分之一呈均匀色，边界斜/台阶状；中央候选在边界上方但较近。
+    邻近：左下的大亮团与中央小斑之间原显示可见暗间隔；左上还有弥散亮团，右边缘有截断亮点。
+  var 13；中央外观：visible_compact_patch；目视把握：medium
+    中央附近有白色小亮斑，左侧偏下的大亮团也可见，但两者接近均匀区上沿。
+    背景：近下半部为平坦色；增强显示时边界附近大范围过亮，细节比原显示更难辨。
+    邻近：左邻更大的亮团和右边缘亮点明显；增强映射可令亮区看似相接，不能据此判混叠。
+  跨图：两列可描述近中央小斑和左下较大亮团的类似排列；var 13 裁边更接近亮斑。不能从两图亮度、形状或相对位置作身份或变光认证。
+  工程跟进：检查两图下方平坦区及中央/邻近亮团周围的有效权重；先用原显示检查，避免增强映射造成连成一片的假印象。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 1；可读性：poor
+  var 2；中央外观：weak_patch；目视把握：medium
+    中央附近有弱小亮斑，原显示不突出，暗背景/弱源映射中较容易见到。
+    背景：下部约三分之一均匀平坦，纹理区在下边界附近更粗。
+    邻近：右上角有一大亮斑；中央附近许多细小亮纹，无法稳定分出潜在近邻。
+  var 13；中央外观：uncertain；目视把握：low
+    中央位置靠近平坦区上缘，只能见到零散亮纹/浅斑，不能独立辨出可靠紧致轮廓。
+    背景：近下半部均匀平坦；剩余纹理在增强映射下大量黑白饱和。
+    邻近：右上大亮斑清楚，中央附近结构却与噪声样纹理难分。
+  跨图：两列右上都有明显亮团；中央弱斑在 var 2 可描述，var 13 不足以确定。不能据此解释为源变暗、消失或错配。
+  工程跟进：优先确认中央投影是否落入有效图像区及边缘距离，检查覆盖/权重；暂不要求用户或AI作同源判断。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 2；可读性：usable_for_limited_visual_description
+  var 2；中央外观：visible_compact_patch；目视把握：medium
+    中央附近有清楚紧致亮斑，但紧贴下方均匀区的上缘。
+    背景：近下半部为平坦色，上缘倾斜/台阶；增强显示使上部纹理显著过亮。
+    邻近：中央右上有较大亮斑，左上边缘也有被裁切的亮团，中央和右上亮团有可见间隔。
+  var 12；中央外观：visible_compact_patch；目视把握：high
+    中央附近亮斑清楚、近圆或略方，暗背景中仍能分出；右上亮斑也清楚。
+    背景：纹理贯穿画面，未见第一列那样的整块底部平坦区。
+    邻近：右上亮团旁还有更弱小亮点，左侧边缘和下方另有亮团；不能由此认证中央无混叠。
+  跨图：两列出现中央与右上亮斑的相近布局；var 2 中央更靠近平坦边界，var 12 更易描述轮廓。没有配准/身份结论。
+  工程跟进：优先核对 var 2 中央候选是否受边缘/权重截断；var 12 可作工程核验时更清楚的外观参照。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 3；可读性：usable_for_limited_visual_description
+  var 2；中央外观：visible_compact_patch；目视把握：high
+    中央附近有较大的紧致亮团，右侧略上方另有较小亮团，两者原显示有间隔。
+    背景：下部约三分之一以上为平坦区，上缘倾斜；暗背景/弱源显示使两团扩展、部分细节饱和。
+    邻近：右侧亮团近于中央亮团，上方偏左另有较宽亮斑；不能认证这些是否属于同一/多个天体。
+  var 13；中央外观：visible_compact_patch；目视把握：medium
+    中央附近亮团可见，但其下缘贴近均匀区边界；右侧小亮斑也可见。
+    背景：近下半部为平坦色，增强映射下有效区大片黑白饱和，边缘形状不可靠。
+    邻近：右侧小斑与中央白区原显示仍有间隙，增强显示可能看似相连。
+  跨图：两列中央和右侧小斑布局大致相似，但边界位置不同且未配准；只能记录外观，不能决定混叠、同源或变化。
+  工程跟进：检查中央及右侧亮团是否靠近有效覆盖边缘；避免用已饱和的增强图做分离/混叠判断。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 4；可读性：usable_for_limited_visual_description
+  var 2；中央外观：visible_compact_patch；目视把握：high
+    中央附近有清楚的小亮斑，稍呈横向不规则形。
+    背景：底部约五分之一为均匀色区，上缘倾斜；全图细碎纹理明显。
+    邻近：右侧有较宽、较弱亮团，左下边缘与右下边界附近还有亮团，中央小斑与右侧团有明显间隔。
+  var 19；中央外观：visible_compact_patch；目视把握：medium
+    中央附近亮斑可见，紧靠下方平坦区上缘；右侧较宽亮团也可见。
+    背景：下方约四成呈均匀区；增强显示使上方纹理产生大量白色连线。
+    邻近：右侧团与中央斑在原显示能区分，增强后难以保证周围连接纹理是真实结构。
+  跨图：两列中央小斑与右侧较宽团的外观布局有相似之处；var 19 靠边更近，不能据此做科学匹配或光变判断。
+  工程跟进：核验 var 19 中央和右侧团的有效像素支持及掩膜；保留原显示与增强显示的差异，不把连线当混叠证据。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 5；可读性：usable_for_limited_visual_description
+  var 2；中央外观：visible_compact_patch；目视把握：medium
+    中央附近有小而紧致的亮斑，暗背景映射中仍能看出。
+    背景：底部约五分之一为平坦区，纹理从上到下略有变化。
+    邻近：左下方、靠近平坦区边界有另一较大亮斑；中央右侧有零散弱亮纹。
+  var 19；中央外观：visible_compact_patch；目视把握：medium
+    中央附近白斑可见，但下方接近平坦区上缘；局部轮廓受纹理干扰。
+    背景：下部约四成均匀平坦，剩余部分在增强显示下粗大黑白纹理突出。
+    邻近：中央邻近亮线在增强图中相连，无法判断是源结构或显示后的背景；左下邻斑所在区域更靠边。
+  跨图：中央附近两列均有亮斑，但背景和覆盖外观不同；这并未建立同源或真实变化。
+  工程跟进：核验 var 19 中央附近覆盖与边缘效应；不要以增强图连片白纹作邻近源混叠判定。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+Source 6；可读性：uncertain
+  var 2；中央外观：visible_compact_patch；目视把握：medium
+    中央附近有可辨的小亮斑，略横向不规则；原显示较清楚。
+    背景：下部约三分之一以上为平坦区，边界倾斜；中央斑在上缘附近。
+    邻近：左上角有明显亮斑；中央附近碎亮点与纹理混杂，没有足够依据判断近邻。
+  var 13；中央外观：weak_patch；目视把握：low
+    中央附近只看到贴近均匀区上缘的弱浅斑或亮纹，轮廓不独立，增强后更易与背景连在一起。
+    背景：近下半部为均匀平坦色；增强显示把剩余区域大量推为黑白块。
+    邻近：左上亮斑仍醒目；中央周围连片纹理不能用于认证混叠或单源。
+  跨图：两列左上都有可辨亮斑，中央在 var 2 较清楚、var 13 仅弱候选；不能解释为错配、消失或光变。
+  工程跟进：先验证 var 13 裁切中心及边界处的有效覆盖/填充值，再决定是否存在可用于身份核验的中央像素支持。
+  identity_verified=false；scientific_status=UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW（此次目视不更改或新判科学资格）。
+
+
+逐帧平坦边界目视标记（非科学掩膜）：
+Source 18 / var 2: flat_boundary_visible=False, boundary_proximity_to_central_patch=not_near
+Source 18 / var 1: flat_boundary_visible=False, boundary_proximity_to_central_patch=not_near
+Source 18 / var 20: flat_boundary_visible=False, boundary_proximity_to_central_patch=not_near
+Source 19 / var 2: flat_boundary_visible=False, boundary_proximity_to_central_patch=not_near
+Source 19 / var 1: flat_boundary_visible=True, boundary_proximity_to_central_patch=not_near
+Source 19 / var 19: flat_boundary_visible=False, boundary_proximity_to_central_patch=not_near
+Source 14 / var 2: flat_boundary_visible=False, boundary_proximity_to_central_patch=not_near
+Source 14 / var 1: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 14 / var 20: flat_boundary_visible=True, boundary_proximity_to_central_patch=not_near
+Source 0 / var 2: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 0 / var 13: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 1 / var 2: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 1 / var 13: flat_boundary_visible=True, boundary_proximity_to_central_patch=uncertain
+Source 2 / var 2: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 2 / var 12: flat_boundary_visible=False, boundary_proximity_to_central_patch=not_near
+Source 3 / var 2: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 3 / var 13: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 4 / var 2: flat_boundary_visible=True, boundary_proximity_to_central_patch=not_near
+Source 4 / var 19: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 5 / var 2: flat_boundary_visible=True, boundary_proximity_to_central_patch=not_near
+Source 5 / var 19: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 6 / var 2: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+Source 6 / var 13: flat_boundary_visible=True, boundary_proximity_to_central_patch=near
+

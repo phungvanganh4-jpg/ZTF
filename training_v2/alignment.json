@@ -1,0 +1,24 @@
+{
+  "development_alignment_passes": 1,
+  "labels_aligned_by_object_id": true,
+  "paired_objects_and_order_identical": true,
+  "explicit_split_calls_only": true,
+  "raw_csv_files_read_once": [
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final\\objects.csv",
+      "rows": 62939
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final\\splits.csv",
+      "rows": 62939
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final\\epochs\\primary_features_by_band.csv",
+      "rows": 12238
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final\\published_features.csv",
+      "rows": 60961
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "CONTRACT_VERSION_VERIFIED_REVIEW_POINTER_INDEX_NEXT",
+  "read_result": {
+    "scope": "FULL_CONTRACT_ONLY_NOT_SCIENTIFIC_FILES_REVALIDATION",
+    "source": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json",
+    "stat_before": {
+      "bytes": 688961,
+      "mtime_ns": 1792029634770018392,
+      "inode": 1099912802370,
+      "device": 0
+    },
+    "stat_after": {
+      "bytes": 688961,
+      "mtime_ns": 1792029634770018392,
+      "inode": 1099912802370,
+      "device": 0
+    },
+    "range": [
+      0,
+      688961
+    ],
+    "bytes_read": 688961,
+    "sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+    "expected_sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+    "hash_equal": true,
+    "stat_equal": true,
+    "source_bytes_predecessor": 306333,
+    "source_bytes_cumulative": 995294,
+    "source_paths_cumulative": 20,
+    "other_oversize_exceptions": [],
+    "science_rows": 0,
+    "new_fits_headers": 0,
+    "science_downloads": 0
+  },
+  "pointer_counts": {
+    "version_stat_columns": 14083,
+    "lineage": 2135,
+    "astrometry_filter": 47,
+    "windows": 25,
+    "photometry": 3,
+    "identity_labels": 7
+  },
+  "cached_pointer_lines": 488,
+  "source_text_cumulative": 995294,
+  "free_bytes": 470101006483456,
+  "cpu_seconds": 0.666578317,
+  "wall_seconds": 0.7213437128812075,
+  "maxrss_KiB": 31164,
+  "does_not_prove_all_science_files": true,
+  "new_labels": 0,
+  "fits": 0
+}

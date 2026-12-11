@@ -1,0 +1,9 @@
+evidence_id,local_path,bytes,sha256,scope
+TASK_SCOPE,instructions/1-S0-S1_定向补证与工程修复_排队指令.txt,5576,d2c427db56dbc34ab8b1ed0cdc694329a7973f90f10d6a056a4a541f87239a1b,User-invoked instructions
+PM_REVIEW,instructions/2-S0-S1_项目管理验收意见.txt,5442,c35e1abc496f43058430f6b86c7216c17b885528011105ecf983d7bca7b742fe,Prior independent review supplied by user
+LOGIN_BLOCK,LOGIN_REQUIRED.png,64991,c0f67a917b2b3d1ec8868991ede938a8648781c28360ba9b16d46da4b31e9848,Current native reconnect reached login
+CODE_TESTS,no_fit_tests/RESULTS.json,41315,ea9e0790559cb7f48f93f640c0e9f3b49f39e4a193be7dca3541b3fced4ce428,Fixed synthetic no-fit checks
+SOURCE_POLICY,SCIENTIFIC_POLICY_PRESERVATION.json,1218,4b1e7588c720b38d411e02cbbb87d51270cb6db354245a16e4670982d420f827,Byte-identical frozen policy files
+CONTRACT_STATUS,SERVER_CONTRACT_REFERENCE_VIEW.json,1277,4ea326da8a27331e7df565295ea4d186773e4460235e97b9aeb4db8cea054197,Reference view; current full read NOT_RUN
+PRIOR_SERVER,predecessor/S1_FINAL_VERIFICATION.png,271026,d289b799ac8b28c3a36508671740d1431cac3c7e9e9e42b15c884ce7140c142f,"Historical server proof, not current verification"
+REPAIR_DIFF,ENGINEERING_DIFF.patch,6403,d6394d34e9dc6f2aef7270e9be423f676c0312c7fffd7503c6dc647bf2867cc9,Changed existing code; added modules listed in root manifest

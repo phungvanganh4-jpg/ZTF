@@ -1,0 +1,61 @@
+{
+  "n_objects": 498,
+  "macro_f1": 0.8760690997154374,
+  "balanced_accuracy": 0.8760235085122736,
+  "accuracy": 0.8755020080321285,
+  "class_order": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "classification_report": {
+    "AGN": {
+      "precision": 0.8287292817679558,
+      "recall": 0.9036144578313253,
+      "f1-score": 0.8645533141210374,
+      "support": 166.0
+    },
+    "STAR_FORMING_GALAXY": {
+      "precision": 0.8881987577639752,
+      "recall": 0.8362573099415205,
+      "f1-score": 0.8614457831325302,
+      "support": 171.0
+    },
+    "VARIABLE": {
+      "precision": 0.9166666666666666,
+      "recall": 0.8881987577639752,
+      "f1-score": 0.9022082018927445,
+      "support": 161.0
+    },
+    "accuracy": 0.8755020080321285,
+    "macro avg": {
+      "precision": 0.8778649020661992,
+      "recall": 0.8760235085122736,
+      "f1-score": 0.8760690997154374,
+      "support": 498.0
+    },
+    "weighted avg": {
+      "precision": 0.8775790796876581,
+      "recall": 0.8755020080321285,
+      "f1-score": 0.875659838482905,
+      "support": 498.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      150,
+      10,
+      6
+    ],
+    [
+      21,
+      143,
+      7
+    ],
+    [
+      10,
+      8,
+      143
+    ]
+  ]
+}

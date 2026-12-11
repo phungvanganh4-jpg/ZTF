@@ -1,0 +1,14 @@
+id,topic,evidence,status,limitation
+E01,policy,SOURCE_VERIFICATION.json,VERIFIED,19 manifest entries; original source bytes retained
+E02,S0 tests,tests_synthetic/RESULTS.json,9 PASS;4 PARTIAL;9 NOT_RUN,SYNTHETIC only; actual fits0
+E03,contract,lineage_evidence.json;S1_CONTRACT_AND_LABEL_LIMITS.png,REFERENCE_CONSISTENT,688961B full contract not read
+E04,lineage,lineage_evidence.json;S1_REFERENCE_LINEAGE.png,SUPPORTED_NOT_LINKED,egs47 to root CCD copy link unknown
+E05,astrometry,astrometry_evidence.json,UNKNOWN,two cached headers; no new FITS reads
+E06,windows,window_membership.json;S1_REFERENCE_LINEAGE.png,INTERVALS_ONLY,21/19 intervals; actual members unknown
+E07,photometry,photometry_evidence.json,UNKNOWN,historical partial gate not SCI approval
+E08,labels,label_source_evidence.json;catalog_document_evidence.json,PARTIAL,document fields only; no actual labels
+E09,server manifest,REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/SERVER_ARTIFACT_MANIFEST.json,20/20 VERIFIED,22cc88831bcdaeed5d8fc310c266501a063c185acdd1aa79261edc3a625894c0
+E10,freeze,S1_FINAL_VERIFICATION.png,VERIFIED,exit0/1/0 preserved; final407503B
+E11,resource,RESOURCE_LEDGER.json,BOUNDED_WITH_METERING_GAPS,auxiliary exact timings unavailable
+E12,download,DOWNLOAD_LEDGER.json,BLOCKED,H remains UNKNOWN
+E13,fit,FIT_LEDGER_STATUS.json,NOT_RUN,S2-S6 not started

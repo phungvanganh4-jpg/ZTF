@@ -1,0 +1,38 @@
+{
+  "00_START_HERE.txt": {
+    "bytes": 2106,
+    "sha256": "1f1e245a79836e4347d1c87b852ddc84a7652ca0dd5e76462ad488104e219d87"
+  },
+  "01_TASK.md": {
+    "bytes": 12517,
+    "sha256": "364a274d0046b943334a573db3758f61103d11d4649bd05d20b33949c2eadf37"
+  },
+  "02_VERIFIED_CONTEXT.md": {
+    "bytes": 5569,
+    "sha256": "01dbc851d95c8e06306e94a4118f7b001e15a29f34f1248d00ed7fb4af225737"
+  },
+  "03_REPORT_TEMPLATE.md": {
+    "bytes": 3147,
+    "sha256": "6bef1cc3af31c055d388790f4c90492d062ac1bdcaead78fab0e966081430de5"
+  },
+  "04_CONTRACT.json": {
+    "bytes": 3020,
+    "sha256": "991ca57131dd0d2a0fdffd5720eb40265ba94f853a43960c06c89aaec104062f"
+  },
+  "README.txt": {
+    "bytes": 1466,
+    "sha256": "8a000f6c964caeaccace71e099e9e38da827f50749c9b57141340b33e3c50652"
+  },
+  "evidence/ZTF_CCD2_CCD6_FITS头信息与表结构检查报告_2026-10-14.txt": {
+    "bytes": 4995,
+    "sha256": "49142cddc64e53c13b63723c655e37f34a16ad078248b93f393315c13fc11e1e"
+  },
+  "evidence/ZTF_任务总报告_2026-10-14_724a8f57.txt": {
+    "bytes": 8513,
+    "sha256": "6944dfabbd0815c5b0fd662d0ebbecc666921eef50677712b72a75f1bb733117"
+  },
+  "evidence/试点完成报告.txt": {
+    "bytes": 7747,
+    "sha256": "a0c15846a3ff0c2c00f41cd74b5333ef2068bc1b403cf920fbd87d7565aca1aa"
+  }
+}

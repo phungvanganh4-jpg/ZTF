@@ -1,0 +1,10 @@
+{
+  "state": "BLOCKED",
+  "true_field_by_origin_class_grade_band_crosstab": null,
+  "reason": "No verified physical field/canonical objects/labels; 22 input-table rows are not independent sky fields or object counts",
+  "table_count": 22,
+  "measurement_rows": 1639079,
+  "CCD_identifiers": 16,
+  "independent_field_count": null,
+  "source": "Local prior selection CSV plus current server selection metadata; current server actual CSV column is path, local reference is source_file"
+}

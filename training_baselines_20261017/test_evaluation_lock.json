@@ -1,0 +1,9 @@
+{
+  "state": "completed",
+  "completed_utc": "2026-10-17T04:42:47.098924+00:00",
+  "selected_model": "hist_gradient_boosting",
+  "test_evaluation_rounds": 1,
+  "selected_model_test_inference_calls": 1,
+  "predictions_saved": "test/selected_predictions.csv",
+  "post_test_tuning": false
+}

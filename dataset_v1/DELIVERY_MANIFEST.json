@@ -1,0 +1,327 @@
+{
+  "format": "dataset_v1_delivery",
+  "created_utc": "2026-10-17T03:35:54.925269+00:00",
+  "file_count_excluding_this_manifest": 78,
+  "files": [
+    {
+      "path": "DATASET_CARD.json",
+      "bytes": 884
+    },
+    {
+      "path": "DELIVERY_VALIDATION.json",
+      "bytes": 3878
+    },
+    {
+      "path": "DOWNLOAD_LEDGER.json",
+      "bytes": 4196
+    },
+    {
+      "path": "FEATURES_AND_LIMITS.md",
+      "bytes": 6503
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1055
+    },
+    {
+      "path": "RESOURCE_LEDGER.json",
+      "bytes": 1931
+    },
+    {
+      "path": "SUMMARY_BUILD_REPORT.json",
+      "bytes": 3084
+    },
+    {
+      "path": "TRAINING_HANDOFF.md",
+      "bytes": 4572
+    },
+    {
+      "path": "all_view_splits.csv",
+      "bytes": 1042185
+    },
+    {
+      "path": "class_counts.csv",
+      "bytes": 176
+    },
+    {
+      "path": "exclusions.csv",
+      "bytes": 1056
+    },
+    {
+      "path": "feature_schema.json",
+      "bytes": 11160
+    },
+    {
+      "path": "features.csv",
+      "bytes": 710242
+    },
+    {
+      "path": "features_schema.json",
+      "bytes": 11160
+    },
+    {
+      "path": "labels.csv",
+      "bytes": 2830573
+    },
+    {
+      "path": "lightcurve_subset/BUILD_SUMMARY.json",
+      "bytes": 2532
+    },
+    {
+      "path": "lightcurve_subset/FEATURES_README.txt",
+      "bytes": 1766
+    },
+    {
+      "path": "lightcurve_subset/FINAL_LC_LIMITATIONS.csv",
+      "bytes": 880
+    },
+    {
+      "path": "lightcurve_subset/README.txt",
+      "bytes": 784
+    },
+    {
+      "path": "lightcurve_subset/class_counts.csv",
+      "bytes": 291
+    },
+    {
+      "path": "lightcurve_subset/features.csv",
+      "bytes": 50180
+    },
+    {
+      "path": "lightcurve_subset/features_schema.json",
+      "bytes": 6485
+    },
+    {
+      "path": "lightcurve_subset/labels.csv",
+      "bytes": 111216
+    },
+    {
+      "path": "lightcurve_subset/measurements.csv.gz",
+      "bytes": 7327001
+    },
+    {
+      "path": "lightcurve_subset/object_feature_status.csv",
+      "bytes": 49215
+    },
+    {
+      "path": "lightcurve_subset/objects.csv",
+      "bytes": 120824
+    },
+    {
+      "path": "lightcurve_subset/primary_sequences.csv",
+      "bytes": 19679
+    },
+    {
+      "path": "lightcurve_subset/splits.csv",
+      "bytes": 27268
+    },
+    {
+      "path": "load_dataset.py",
+      "bytes": 1769
+    },
+    {
+      "path": "measurement_coverage.csv",
+      "bytes": 355187
+    },
+    {
+      "path": "measurements.csv.gz",
+      "bytes": 7327001
+    },
+    {
+      "path": "object_feature_status.csv",
+      "bytes": 850112
+    },
+    {
+      "path": "objects.csv",
+      "bytes": 1913389
+    },
+    {
+      "path": "provenance/ACQUISITION_FREEZE.json",
+      "bytes": 810
+    },
+    {
+      "path": "provenance/CATALOG_NORMALIZATION_SUMMARY.json",
+      "bytes": 7357
+    },
+    {
+      "path": "provenance/CROSS_VIEW_SPLIT_SUMMARY.json",
+      "bytes": 1238
+    },
+    {
+      "path": "provenance/EXISTING_CACHE_BBOX.json",
+      "bytes": 27971
+    },
+    {
+      "path": "provenance/INTERRUPTION_RECEIPT.json",
+      "bytes": 542
+    },
+    {
+      "path": "provenance/IRSA_COLUMN_METADATA.csv",
+      "bytes": 5073
+    },
+    {
+      "path": "provenance/IRSA_PUBLISHED_SUMMARY_RAW.csv",
+      "bytes": 1222089
+    },
+    {
+      "path": "provenance/LABEL_IDENTITY_REVIEW.json",
+      "bytes": 4565
+    },
+    {
+      "path": "provenance/LABEL_IDENTITY_REVIEW.md",
+      "bytes": 1965
+    },
+    {
+      "path": "provenance/LABEL_SOURCES.md",
+      "bytes": 3936
+    },
+    {
+      "path": "provenance/LOCAL_EPOCH_FEATURE_BUILD_BEFORE_SPLIT_MAPPING.json",
+      "bytes": 1887
+    },
+    {
+      "path": "provenance/LOCAL_EPOCH_NORMALIZATION.json",
+      "bytes": 24450
+    },
+    {
+      "path": "provenance/PUBLIC_RESPONSE_MANIFEST.json",
+      "bytes": 48097
+    },
+    {
+      "path": "provenance/QUERY_SAMPLING.json",
+      "bytes": 684
+    },
+    {
+      "path": "provenance/RUN_POLICY.json",
+      "bytes": 3073
+    },
+    {
+      "path": "provenance/ZTF_ASSOCIATIONS.csv",
+      "bytes": 918615
+    },
+    {
+      "path": "provenance/association_exclusions.csv",
+      "bytes": 642
+    },
+    {
+      "path": "provenance/delivery_receipts/INTERRUPTION_RECEIPT.json",
+      "bytes": 542
+    },
+    {
+      "path": "provenance/delivery_receipts/bulk_transport.jsonl",
+      "bytes": 70557
+    },
+    {
+      "path": "provenance/delivery_receipts/direct_probe_receipt.json",
+      "bytes": 389
+    },
+    {
+      "path": "provenance/delivery_receipts/independent_diagnostic_summary.json",
+      "bytes": 442
+    },
+    {
+      "path": "provenance/delivery_receipts/moderate_oid_receipt.json",
+      "bytes": 883
+    },
+    {
+      "path": "provenance/delivery_receipts/official_lightcurve_documentation_receipt.json",
+      "bytes": 688
+    },
+    {
+      "path": "provenance/delivery_receipts/requests.jsonl",
+      "bytes": 68392
+    },
+    {
+      "path": "provenance/delivery_receipts/server_bbox.json",
+      "bytes": 27971
+    },
+    {
+      "path": "provenance/delivery_receipts/server_match_summary.json",
+      "bytes": 6514
+    },
+    {
+      "path": "provenance/delivery_receipts/tap_test_failure_receipt.json",
+      "bytes": 423
+    },
+    {
+      "path": "provenance/delivery_receipts/tap_test_receipt.json",
+      "bytes": 424
+    },
+    {
+      "path": "published_summary_observables.csv.gz",
+      "bytes": 1174999
+    },
+    {
+      "path": "scripts/README.txt",
+      "bytes": 1334
+    },
+    {
+      "path": "scripts/build_features.py",
+      "bytes": 27707
+    },
+    {
+      "path": "scripts/build_published_summary.py",
+      "bytes": 21727
+    },
+    {
+      "path": "scripts/normalize_public.py",
+      "bytes": 17033
+    },
+    {
+      "path": "scripts/reconcile_views.py",
+      "bytes": 9742
+    },
+    {
+      "path": "scripts/server_cache_match.py",
+      "bytes": 17753
+    },
+    {
+      "path": "splits.csv",
+      "bytes": 350749
+    },
+    {
+      "path": "supplemental_existing_coadds/MATCHED_MEASUREMENTS.csv.gz",
+      "bytes": 3453251
+    },
+    {
+      "path": "supplemental_existing_coadds/MATCHED_RAW.csv.gz",
+      "bytes": 4041445
+    },
+    {
+      "path": "supplemental_existing_coadds/MATCH_SUMMARY.json",
+      "bytes": 6514
+    },
+    {
+      "path": "supplemental_existing_coadds/OBJECT_LABEL_SUMMARY.json",
+      "bytes": 465
+    },
+    {
+      "path": "supplemental_existing_coadds/README_existing.txt",
+      "bytes": 1966
+    },
+    {
+      "path": "supplemental_existing_coadds/objects_labels.csv.gz",
+      "bytes": 444038
+    },
+    {
+      "path": "supplemental_existing_coadds/objects_with_split_registry.csv.gz",
+      "bytes": 552990
+    },
+    {
+      "path": "supplemental_existing_coadds/splits.csv",
+      "bytes": 955197
+    },
+    {
+      "path": "view_assignments.csv",
+      "bytes": 1462434
+    }
+  ],
+  "exclusions": [
+    "work",
+    "SQLite/cache/numpy/pickle/FITS files",
+    "existing ZIPs",
+    "temporary files"
+  ],
+  "hashes": "NOT_COMPUTED_BY_REQUEST",
+  "summary": "Default root is published-summary training view; real local epochs and uncalibrated existing coadds remain separately labeled."
+}

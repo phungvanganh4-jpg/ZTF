@@ -1,0 +1,25 @@
+{
+  "version": "SCI-20261015-v1",
+  "development_protocol_frozen": true,
+  "holdout_policy_frozen": true,
+  "holdout_assignments_exist": null,
+  "holdout_seal_verified": null,
+  "actual_holdout_state": "UNKNOWN",
+  "actual_development_assignments": "NOT_AVAILABLE_NO_VERIFIED_OBJECTS",
+  "assignment_file": null,
+  "assignment_sha256": null,
+  "seed": 20261015,
+  "folds": 3,
+  "assignment_serialization": "sci_core.canonical_json SHA256; exact id_to_fold consumed, never regenerated at fit",
+  "one_object_one_row": true,
+  "split_group": "leakage_group_id",
+  "per_validation_fold": {
+    "AGN": 10,
+    "SF_SPEC": 5,
+    "VSTAR": 5
+  },
+  "legacy_538_or_current_22_are_fresh_final_test": false,
+  "CCD_is_field": false,
+  "no_final_test_blocks_independent_certification": true,
+  "no_final_test_alone_blocks_development": false
+}

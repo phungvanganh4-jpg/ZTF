@@ -1,0 +1,1402 @@
+针对我过去一段时间的总结报告：
+机器学习在ZTF中辅助分类的尝试
+摘要
+ZTF 等时域巡天项目每天产生海量光变数据，如何自动、可信地识别活动星系核（AGN）、恒星形成星系（STARFORMING）与变星（Variable），已成为天文与数据科学交叉领域的重要问题。本文基于 ZTF ccd2 与 ccd6 共 538 个样本，构建三分类系统，并通过特征精简、模型降容量、拒识机制、误判源诊断、保守部署与跨数据集诊断等八步逐步完善。首先，从 77 个光变、形态、颜色与采样特征中筛选出 Top-15 特征；其次，采用 HistGBDT 与多种子 5 折 OOF 评估，全局 OOF Macro F1 约为 0.817，AGN F1 约为 0.596；同分布 ccd2 内部 Macro F1 为 0.851，AGN F1 为 0.733。针对高风险分类，本文提出类别条件拒识：平衡档接受精度为 91.56%，AGN 接受精度为 70.15%；超高精度保守档自动接受 50% 样本，整体精度达 95.9%，人工复核量减半。跨 ccd 诊断显示，ccd2 与 ccd6 的 AGN 在采样、测光系统与本征变率上存在系统性差异，跨域 AGN 召回率仅 4.3%-5.5%，kNN 邻居 AGN 占比仅 0.20，距离比率达 1.65×；学习曲线进一步表明，跨域失败的主因是训练集覆盖不足，而非模型架构缺陷。负结果亦具有方法学价值：全局拒识、AGN 专项特征与二阶段分类均未提升性能，误判源也不能作为新类。结论表明，该系统在同分布与保守部署场景下可行且有实用价值，但跨异质 ccd 泛化仍需补充 ccd6 AGN 样本并采用分层建模。
+第1章 引言
+1.1 探索背景
+现在前面的探索表明机械学习是有价值的，但是由于存在过拟合的问题，所以我决定从模型选择入手，重新挑选模型，同时扩大样本，进一步完善模型的实用性。
+上一个模型的数据特征提取计算时间太久，100个源要提取2小时，效率还不如人工一个个看，所以我改变了数据特征提取计算方法，使100个源仅需要几秒钟的时间，也因此，新模型和旧模型使用的特征值很多不同。
+由于训练数据来源不同，数量仍然不够，所以这个模型我的目标从全面查找目标改为了辅助查找目标，让机器将容易分类的先行分类，将复杂的留给人工，星星足够多，所以即使仅先分类一部分也是很大的量了。
+1.2 问题与挑战
+本文所面对的核心问题可归纳为以下四个方面。
+第一，类别不平衡与AGN识别困难。在538个最终样本中，AGN为96个，STARFORMING为277个，Variable为165个。AGN数量最少，且与恒星形成星系在光变与颜色特征上存在重叠，导致模型容易将AGN误判为STARFORMING。在全局OOF评估中，96 个 AGN 中有 38 个被误判，其中大部分被误判为 STARFORMING，AGN F1仅为0.5965。
+第二，数据异质性与跨ccd泛化问题。ZTF不同ccd（ccd2与ccd6）在采样频率、测光系统与本征变率上存在系统性差异。ccd2与ccd6的AGN在cadence、time_span、flux_radius、snr_win、tau_drw、color_mean等特征上差异显著，跨数据集AGN召回率仅为4.3%–5.5%。这意味着模型学到的“AGN概念”可能完全基于某一ccd的分布，而无法直接迁移到另一ccd。
+第三，高风险分类需要可信拒识。在天文分类任务中，错误接受一个AGN为SF或Variable，可能误导后续科学分析。因此，模型不仅需要给出分类结果，还需要对低置信样本进行拒识，并交由人工复核。全局拒识在类别不平衡场景下对AGN几乎无效，需要设计类别条件拒识机制。
+第四，模型选择与特征工程需要系统验证。前期版本使用19个核心特征、四类标签、逻辑回归/随机森林/软投票集成，测试集Macro F1为0.777。后续引入传统方法基线与现代模型对比，最终确定HistGBDT为基模型。但特征并非越多越好，AGN专项特征与二阶段分类反而导致性能下降。因此，需要通过特征精简、降容量、拒识、诊断等步骤逐步完善模型。
+1.3 本文工作与贡献
+针对上述问题，本文以ZTF ccd2与ccd6数据为研究对象，构建了一套完整的可信三分类系统，并通过八步系统性实验逐步完善。本文的主要贡献如下。
+（1）构建了可复现的特征精简流程。从77个v3特征出发，经过特征重要性与相关性筛选得到Top-22，再经OOF验证最终确定Top-15特征。Top-15中形态学与颜色特征贡献了9个，AGN专项特征未进入最终模型。结果表明，特征不是越多越好，精简后的Top-15优于Top-22和全特征。
+（2）提出了类别条件拒识框架。全局拒识在平衡档下覆盖率90.52%、接受精度90.14%，但AGN接受精度仅为59.21%，几乎无效。类别条件拒识对每类单独设置阈值，并引入margin与AGN-SF冲突预警，在平衡档下覆盖率达88.10%、接受精度91.56%、AGN接受精度70.15%。该机制是本文的核心方法。
+（3）实现了高精度保守部署与人工队列。以每类自动接受精度≥95%为目标，结合概率阈值、采样质量、kNN OOD距离、AGN-SF冲突与margin规则，保守档自动接受269/538=50.0%样本，整体精度95.9%。其中AGN自动接受4个，精度100%；Variable自动接受126个，精度99.2%；STARFORMING自动接受139个，精度94.2%，但混入8个ccd6真AGN。通过“ccd6 + SF → 人工”硬规则，SF自动纯度可提升至约100%。人工队列按P0_conflict、P0_OOD、P1_AGN、P2_sampling等优先级排序，实现了风险分层与人工量减半。
+（4）量化了跨ccd泛化边界并诊断根因。ccd2与ccd6的AGN在采样、测光系统、本征变率三个层面系统性不同。ccd2内部AGN判对率为65.8%，ccd6仅为13.0%；跨域AGN召回率仅4.3%–5.5%。kNN邻居诊断显示，ccd6 AGN到ccd2训练集的AGN邻居占比仅0.20，距离比率达1.65×；ccd6 AGN到ccd2 SF的距离中位数甚至比到ccd2 AGN更近。学习曲线进一步表明，ccd2内部AGN F1在n=146后饱和在0.70–0.73，ccd6内部F1在0.16–0.33且方差极大。证据支持“训练数据不够”假设：跨域失败的主因是训练集不覆盖测试分布，而非模型架构缺陷。
+（5）报告了具有方法学价值的负结果。全局拒识对AGN无效；AGN专项特征（Stetson J/K、von Neumann η、color_lum_slope、tau_drw等）与二阶段分类使Macro F1从0.8164降至0.7998和0.7909；误判AGN在PCA/KMeans中与正确AGN、SF大量重叠，不能作为新类。这些负结果界定了方法边界，避免了后续重复试错。
+第2章 数据、任务与模型验证基础
+本章介绍研究数据、任务定义与评估协议，并给出为验证模型可行性而进行的模型选择、特征工程对比与早期版本验证。这些工作为最终模型在同分布内可行、在保守部署中有价值这一结论提供依据。
+2.1 数据来源与标签体系
+本研究数据来源于ZTF巡天项目的观测数据库，包含ccd2与ccd6两个探测器的双波段（g波段和r波段）时序观测数据。原始数据经过匹配、清洗与特征提取后，删除无有效观测的样本，最终得到538个目标样本。
+样本按物理标签划分为三类：
+AGN：96个（ccd2=73，ccd6=23），标签编码0；
+STARFORMING：277个，标签编码1；
+Variable：165个，标签编码2。
+三类样本分布不平衡，AGN数量最少，且与STARFORMING在光变与颜色特征上存在重叠，是分类的主要难点。早期版本曾使用四类标签（AGN、STARFORMING、Variable、Other），其中Other类样本极少且与AGN、Variable高度重叠，测试集F1仅为0.462。后续将Other类剔除或重新标注，最终形成三类任务。
+数据以双波段时序观测为基础，特征提取程序（v3）共输出77个特征，涵盖光变统计、形态学、颜色、采样与AGN专项特征。特征文件为ccd2与ccd6各自的features_final.csv。
+2.2 任务定义与评估协议
+最终任务定义为三类分类：AGN（0）、STARFORMING（1）、Variable（2）。输入为538个样本的Top-15特征，模型为HistGBDT，评估采用多种子5折OOF。
+评估指标包括：
+Macro F1：各类F1的算术平均，关注类别不平衡下的整体性能；
+Per-class F1：AGN、STARFORMING、Variable各自F1；
+Recall / Precision：各类召回率与精确率；
+AUC (OVR)：一对多多分类AUC；
+覆盖率：拒识机制中自动接受样本占总样本比例；
+接受精度：自动接受样本中的分类精度。
+多种子设置为[42, 100, 2024, 7, 1234]，每个种子进行5折分层交叉验证，取OOF预测结果。跨数据集评估采用ccd2训练→ccd6测试与ccd6训练→ccd2测试，以量化泛化边界。
+2.3 模型选择：传统方法与现代集成模型对比
+为验证模型选择的合理性，我们在早期数据上对比了传统方法与现代集成模型。本节只保留关键对比结果，完整实验细节见附录。
+2.3.1 传统方法基线
+实验使用150个样本、61个特征、4个类别，采用5折分层交叉验证OOF评估。参与对比的方法包括KNN（k=5）、Nearest Centroid、Gaussian NB、Mahalanobis、LDA（Fisher）与GMM。最佳传统方法为KNN（k=5），宏平均F1为0.7979，Accuracy为0.8000，AUC为0.9131。传统方法计算开销小、可解释性强，但整体性能有限，F1上限约0.80。
+图2-1 传统分类器5折OOF性能对比条形图
+如图KNN在F1与Precision上最高，Nearest Centroid在Recall与AUC上略优。GMM在所有指标上均最低，表明高斯混合假设不适合该特征空间。传统方法整体F1不超过0.80，说明仅靠线性或简单距离模型难以充分刻画三类天体的复杂特征分布。
+2.3.2 现代集成模型对比
+进一步评估现代集成模型在三分类任务上的表现。实验使用129个样本、22个精选物理特征、3个类别，采用5折分层交叉验证OOF评估。参与对比的模型包括HistGBDT、Stacking、ExtraTrees、SoftVoting、SVM-RBF、GradientBoosting、RandomForest、AdaBoost与MLP。
+结果如下表所示。
+模型
+Accuracy
+Precision
+Recall
+F1 (macro)
+AUC
+Time(s)
+HistGBDT
+0.8992
+0.9058
+0.8952
+0.8989
+0.9597
+3.22
+Stacking
+0.8837
+0.8928
+0.8816
+0.8857
+0.9664
+29.22
+ExtraTrees
+0.8837
+0.9030
+0.8764
+0.8845
+0.9579
+3.12
+SoftVoting
+0.8837
+0.8941
+0.8781
+0.8828
+0.9671
+6.43
+SVM-RBF
+0.8760
+0.8895
+0.8681
+0.8744
+0.9569
+0.05
+GradientBoosting
+0.8682
+0.8824
+0.8647
+0.8704
+0.9525
+4.99
+RandomForest
+0.8682
+0.8910
+0.8612
+0.8688
+0.9568
+3.87
+AdaBoost
+0.8372
+0.8460
+0.8331
+0.8378
+0.9327
+2.58
+MLP
+0.7364
+0.7541
+0.7458
+0.7365
+0.8916
+0.34
+HistGBDT取得了最佳宏平均F1（0.8989），Accuracy为0.8992，AUC为0.9597，逐类F1为AGN=0.895、SF=0.865、Var=0.937。传统方法最佳 F1 为 0.7979（KNN），现代模型最佳 F1 为 0.8989，提升约 10.1 个 F1 点。
+图2-2 现代模型3类OOF性能对比条形图
+如图HistGBDT在F1、Accuracy、Precision上均最高，Stacking与ExtraTrees紧随其后，MLP显著偏低。现代模型整体优于传统方法，HistGBDT在性能与效率之间综合最优，故选为最终基模型。
+
+图2-3 Top-3现代模型学习曲线
+HistGBDT训练F1接近1.0，验证F1从0.83逐步升至0.90，末端仍在上升但斜率减小，未出现明显过拟合。Stacking与ExtraTrees验证F1分别为0.90与0.88。HistGBDT验证F1最高且稳定，支持其作为最终模型的选择。
+
+图2-4 22个特征重要性
+detrend_ratio_g、ratio_3sigma_g、detrend_ratio_r、color_std、sigma_err_g、sigma_err_r、ratio_2sigma_g、sigma_drw_g、fvar_g、fvar_err_g等排名靠前，主要反映光变幅度、测光误差与颜色变化。该结果为后续特征精简至Top-15提供了依据。
+图2-5 现代模型性能-时间权衡
+HistGBDT位于左上角，F1约0.90，训练时间约3.2s，综合最优；Stacking F1约0.886但耗时29.2s，性价比低；SVM-RBF训练极快但F1约0.874；MLP耗时短但F1最低。HistGBDT在性能与效率之间取得了最佳平衡。
+2.4 特征工程演进与最终特征集
+在旧版19特征与前期22特征的基础上，进一步扩展特征集至77个，分为三组：
+V1（22个）：光变统计特征；
+V2（34个）：形态学与颜色特征；
+V3（21个）：AGN专项与采样特征。
+在77特征基础上，通过特征重要性与相关性筛选得到Top-22，再经OOF验证最终确定Top-15特征。Top-15列表如下：
+['mag_psf_minus_auto_mean_g', 'sigma_err_r', 'sf_slope_err_r',
+ 'color_mean', 'kurtosis_g', 'detrend_std_g', 'snr_win_mean_r',
+ 'tau_err_g', 'color_mag_corr', 'mag_psf_minus_auto_std_r',
+ 'color_g_std', 'fwhm_mean_g', 'fvar_err_g', 'color_n_epochs',
+ 'flux_radius_mean_g']
+Top-15中，形态学与颜色特征贡献了9个，AGN专项特征未进入最终模型。结果表明，特征不是越多越好，精简后的Top-15优于Top-22和全特征。这一结论为后续模型可行性与价值论证提供了特征层面的依据。
+2.5 早期版本对比与模型可行性初步验证
+在最终538样本、Top-15、HistGBDT模型确定之前，早期版本使用150训练+75测试、19特征、四类标签、逻辑回归/随机森林/软投票集成。该版本在独立测试集上取得Accuracy=0.840、Macro F1=0.777、AUC=0.979。逐类F1为STARFORMING=0.938、Variable=0.893、AGN=0.816、Other=0.462。
+这一早期结果初步验证了物理特征工程与集成学习的可行性，但也暴露出两个问题：一是Other类样本过少且难以识别，二是训练样本总量偏小，限制了更复杂模型的应用。这些问题直接推动了后续数据扩充、特征扩展与模型升级，最终形成538样本、三类、Top-15、HistGBDT的最终方案。
+第3章 模型可行性与价值验证
+本章围绕最终模型（538样本、Top-15特征、HistGBDT）展开，从特征精简与模型配置、同分布分类性能、拒识机制、保守部署、误判源诊断、跨ccd泛化与数据量诊断等方面，系统验证模型的可行性与应用价值。所有实验均采用多种子5折OOF评估，种子设置为[42, 100, 2024, 7, 1234]。
+3.1 特征精简与模型配置
+特征选择的目标是在保持判别能力的同时降低模型复杂度。我们从77个候选特征出发，首先通过Permutation Importance在验证集上评估每个特征的贡献，再结合相关性筛选得到Top-22，最后通过OOF验证确定Top-15。特征数扫描结果显示，当特征数从5增加到20时，OOF Macro F1在N=15处达到最高值0.8183，AGN F1同样在N=15处达到最高0.6090。进一步增加特征数并未带来提升，反而因引入噪声导致性能下降。因此，最终选定Top-15作为模型输入。
+
+图3-1 特征数扫描：OOF F1与Per-Class F1随特征数变化
+分析：左图显示OOF Macro F1在N=15处达到峰值0.8183，误差棒在N=15处最小（std=0.0085），表明该特征数下模型最稳定。右图显示Variable类F1随特征数变化不大（始终在0.96以上），STARFORMING类F1在N=15处约为0.87，而AGN类F1在N=15处达到0.6090。AGN F1对特征数敏感，N=12时低至0.5551，N=15时升至0.6090，说明Top-15中的形态学与颜色特征对AGN判别有实质贡献。
+图3-2 Top-40特征Permutation Importance
+分析：class_star_mean_r、detrend_std_g、class_star_mean_gr、peak_to_peak_ratio_gr、color_mean、mag_psf_minus_auto_std_r、tau_drw_r、stetson_k_g、fvar_r、elongation_mean_g等排名靠前。红色虚线为Top-22边界，边界以上特征重要性显著为正，边界以下特征重要性接近零或为负。Top-15中，mag_psf_minus_auto_mean_g、sigma_err_r、sf_slope_err_r、color_mean、kurtosis_g、detrend_std_g、snr_win_mean_r、tau_err_g、color_mag_corr、mag_psf_minus_auto_std_r、color_g_std、fwhm_mean_g、fvar_err_g、color_n_epochs、flux_radius_mean_g均位于重要性前列。值得注意的是，tau_drw_r在单变量分析中是最强AGN判别特征（Cohen's d=-0.869），但在多变量Permutation Importance中排名第7，说明其判别信息部分被其他特征覆盖，未进入最终Top-15。
+图3-3 超参数热图：OOF F1随N×max_depth与N×min_samples_leaf变化
+分析：左图显示在max_depth=4时，N=14-16区间OOF F1最高（0.8142-0.8170）；max_depth=3时整体偏低，说明模型需要一定深度捕捉非线性关系。右图显示在min_samples_leaf=20时，N=14-15区间OOF F1最高（0.8135-0.8142）；min_samples_leaf=15时性能略低，说明适度正则化有助于泛化。最终配置max_iter=200、learning_rate=0.05、max_depth=4、min_samples_leaf=20、l2_regularization=3.0在该热图中处于最优区域。
+为理解AGN误判的成因，对96个AGN中正确分类的58个与误判的38个进行了特征画像对比。误判AGN在color_mag_corr、fwhm_mean_g、color_mean、mag_psf_minus_auto_mean_g、detrend_std_g、flux_radius_mean_g六个特征上与正确AGN存在显著差异（p<0.05）。误判AGN的color_mag_corr更高（d=+0.70），fwhm_mean_g更大（d=+0.63），color_mean更高（d=+0.60），mag_psf_minus_auto_mean_g更大（d=+0.53），detrend_std_g更大（d=+0.47），flux_radius_mean_g更大（d=+0.46）。这些差异表明误判AGN在形态上更接近恒星形成星系：FWHM更大、flux_radius更大、PSF与AUTO星等差更大，颜色也偏红。这为后续误判源诊断提供了特征层面的证据。图3-4 AGN特征画像：正确分类与误判样本对比
+分析：六个子图分别展示color_mag_corr、fwhm_mean_g、color_mean、mag_psf_minus_auto_mean_g、detrend_std_g、flux_radius_mean_g在正确与误判AGN中的分布。误判AGN在color_mag_corr上整体偏高（中位数约0.88 vs 0.82），在fwhm_mean_g上偏高（约4.5 vs 3.5），在color_mean上偏高（约0.85 vs 0.65），在mag_psf_minus_auto_mean_g上偏高（约1.5 vs 0.2），在detrend_std_g上偏高，在flux_radius_mean_g上偏高（约2.0 vs 1.5）。这些特征均与形态学或颜色相关，说明误判AGN在观测形态上更接近STARFORMING，而非模型随机错误。
+特征选择阶段 N=15 的 OOF F1=0.8183、AGN F1=0.6090；最终模型在拒识实验中的基线为 Macro F1=0.8164、AGN F1=0.5965，二者差异源于评估细节
+3.2 同分布分类性能
+在全局538样本上，多种子5折OOF的Accuracy为0.8625，Macro F1为0.8164，AGN F1为0.5965，STARFORMING F1为0.8769，Variable F1为0.9756。全局 OOF 评估中，96 个 AGN 有 38 个被误判，AGN判对率为60.4%。Variable类表现最好，STARFORMING次之，AGN最差。AGN与STARFORMING之间的混淆是主要误差来源。
+按数据集分层评估后，ccd2内部OOF的Macro F1为0.851，AGN F1为0.733，AGN召回率为0.753；ccd6内部OOF的Macro F1为0.713，AGN F1仅为0.294，AGN召回率为0.217。ccd2内部AGN F1显著高于全局水平，说明模型在同分布内能够有效区分AGN；ccd6因AGN样本仅23个，评估结果标准差较大，不具备统计可靠性。
+
+图3-5 同数据集内部OOF对比：ccd2 vs ccd6
+分析：ccd2内部（n=293）AGN F1=0.733、SF F1=0.852、Var F1=0.969、Macro F1=0.851；ccd6内部（n=245）AGN F1=0.294、SF F1=0.901、Var F1=0.945、Macro F1=0.713。两个数据集的STARFORMING与Variable表现接近，但AGN F1差距巨大（0.733 vs 0.294）。这说明模型在同分布内可区分AGN，ccd6的低AGN F1源于其AGN样本过少且与STARFORMING重叠严重。
+3.3 拒识机制：从全局到类别条件
+分类模型输出概率后，若直接以最大概率类别作为预测，低置信样本会带来较高误判风险。为此，本文引入拒识机制，将低置信样本交由人工复核。
+首先尝试全局阈值拒识：对全局最大概率设阈值τ，低于τ的样本拒识。在全局拒识的平衡档下，τ=0.61，覆盖率为90.52%（487/538），接受精度为90.14%，AGN接受精度仅为59.21%。拒识样本51个，其中AGN 20个（39.2%）、STARFORMING 24个（47.1%）、Variable 7个（13.7%）。全局拒识对AGN几乎无效：AGN拒识率仅20.83%，大量误判AGN仍被自动接受。原因是AGN与STARFORMING的混淆并非整体置信度低，而是两类在局部特征空间重叠，AGN样本的预测概率可能仍然较高但指向错误类别。
+图3-6 全局拒识覆盖率-精度权衡
+分析：阈值扫描曲线显示，当τ=0.88时（Conservative），覆盖率为68.77%，接受精度95.14%，但AGN接受精度仅52.00%；当τ=0.61时（Balanced），覆盖率90.52%，接受精度90.14%，AGN接受精度59.21%；当τ=0.34时（Aggressive），覆盖率100%，接受精度86.25%，AGN接受精度53.12%。无论阈值如何调整，AGN接受精度始终在52%-59%之间，说明全局拒识无法有效筛选AGN误判。
+图3-7 全局拒识推荐模式对比与拒识样本类别分布
+分析：左图显示Conservative、Balanced、Aggressive三种模式下覆盖率与精度、Macro F1的权衡。右图显示Balanced模式（τ=0.61）下51个拒识样本的真实类别分布：AGN 20个、STARFORMING 24个、Variable 7个。AGN仅占拒识样本的39.2%，说明全局拒识对AGN的筛选效率不高。
+进一步提出类别条件拒识：对每一类单独设置阈值（tau_AGN、tau_SF、tau_Var），并引入margin条件（top1与top2概率差）与AGN-SF冲突预警（p_AGN与p_SF同时高于0.15）。在类别条件拒识的平衡档下，最优参数为tau_AGN=0.55，tau_SF=0.70，tau_Var=0.50，margin=0.00，p_agn_sf_alert=0.15。此时覆盖率为88.10%，接受精度为91.56%，AGN接受精度提升至70.15%。AGN_UNCERTAIN样本87个，其中真AGN 33个、STARFORMING 53个、Variable 1个。AGN_UNCERTAIN的构成中，75个来自“预测为SF但p_AGN≥0.15”的冲突样本，12个来自“预测为AGN但置信度不足”的样本。
+类别条件拒识的关键在于承认不同类别的置信度分布不同：AGN本身概率偏低，若用统一阈值会大量拒识真AGN；而STARFORMING概率普遍偏高，需要更严格的阈值才能过滤误判。对比全局拒识，类别条件拒识将AGN接受精度从59.21%提升至70.15%，提升约11个百分点，同时保持88.10%的覆盖率。
+图3-8 类别条件拒识覆盖率-精度权衡
+分析：散点图颜色表示AGN接受精度。Balanced模式（tau_AGN=0.55, AGN_acc=0.70）位于图中橙色菱形位置，覆盖率约88%，整体精度约91.5%，AGN接受精度0.70；Aggressive模式（紫色方形）覆盖率约91%，AGN接受精度0.63；AGN-Priority模式（绿色十字）覆盖率约96%，AGN接受精度0.54。随着覆盖率提高，AGN接受精度下降，说明拒识机制在覆盖率与AGN可信度之间存在明确权衡。
+图3-9 类别条件拒识推荐模式对比与AGN不确定率
+分析：左图显示Balanced、Aggressive、AGN-Priority三种模式的覆盖率、整体精度与AGN接受精度。Balanced模式AGN接受精度0.70，Aggressive模式0.63，AGN-Priority模式0.54。中图显示各类别接受精度：Balanced模式下AGN约0.70、SF约0.93、Var约0.98；Aggressive模式下AGN约0.63、SF约0.93、Var约0.98；AGN-Priority模式下AGN约0.54、SF约0.94、Var约0.98。右图显示AGN不确定率在三种模式下均为90.6%，说明约90%的AGN需要人工复核或进一步判断。
+3.4 保守部署与人工队列
+保守档以精度优先，覆盖率让位于精度，因此自动接受率降至 50%。在类别条件拒识基础上，进一步设计超高精度保守档，目标为每类自动接受精度不低于95%，覆盖率可低。规则包括：概率阈值（每类单独搜索）、采样质量门槛（time_span、cadence、n_epochs低分位）、kNN OOD距离拒识（Top-15标准化后kNN距离超过95分位）、AGN-SF冲突拒识、margin条件（top1-top2≥0.30）。人工队列按优先级排序。
+阈值搜索结果为：AGN tau=0.915，OOF精度100%，OOF覆盖4.2%；STARFORMING tau=0.905，OOF精度95.7%，OOF覆盖67.5%；Variable tau=0.500，OOF精度99.4%，OOF覆盖97.0%。实际部署中，自动接受269/538=50.0%样本，整体精度95.9%。其中AGN自动接受4个，精度100%；STARFORMING自动接受139个，精度94.2%，但混入8个ccd6真AGN；Variable自动接受126个，精度99.2%。人工队列269个，优先级分布为：P0_conflict 128、P2_sampling 66、P3_others 28、P0_OOD 26、P1_AGN 20、P2_low_margin 1。
+图3-10 保守部署Dashboard：每类自动接受指标、拒识原因分布、AGN-SF概率平面、置信度与OOD距离
+分析：左上子图显示AGN自动覆盖率仅约4%，精度100%；SF自动覆盖率约50%，精度94.2%；Var自动覆盖率约76%，精度99.2%。右上子图显示拒识原因分布：prob_low 186、AGN_SF_conflict 130、sampling_bad 86、low_margin 54、OOD_distance 26。AGN_SF_conflict是第二大拒识原因，说明AGN与SF的边界样本是人工复核的重点。左下子图展示AGN-SF概率平面，自动接受样本（黑色圆圈）集中在p_AGN或p_SF接近1的区域，冲突区域（p_AGN与p_SF均中等）全部进入人工队列。右下子图显示置信度与kNN OOD距离的关系，OOD阈值3.92以上的样本被标记为可疑，这些样本多为Variable类中的离群点。
+图3-11 保守档阈值扫描：AGN、STARFORMING、Variable
+分析：三个子图分别展示AGN、SF、Var的precision与coverage随阈值τ的变化。AGN在τ=0.915处精度达到100%，覆盖率约5%；SF在τ=0.905处精度达到95.7%，覆盖率约67.5%；Var在τ=0.500处精度达到99.4%，覆盖率约97%。Var对阈值不敏感，精度始终在95%以上；AGN对阈值极为敏感，精度在τ<0.8时低于80%，需τ>0.9才能达到100%精度；SF在τ=0.9附近精度接近95%，是保守档的关键阈值。
+图3-12 自动接受子集混淆矩阵
+分析：自动接受子集中，AGN有4个，其中33%被正确分类为AGN，67%被误判为SF——但由于AGN自动接受样本仅4个，1个误判即导致33%的误差，样本量过小使得该比例波动大。STARFORMING自动接受139个，99%正确分类，1%误判为Variable。Variable自动接受126个，100%正确分类。整体来看，STARFORMING与Variable自动接受纯度较高，AGN因样本极少，精度虽为100%（4/4）但覆盖极低。
+图3-13 人工队列优先级分布（已提供图片：Human review queue by priority）
+分析：人工队列269个样本按优先级排序：P0_conflict 128个，P0_OOD 26个，P1_AGN 20个，P2_sampling 66个，P2_low_margin 1个，P3_others 28个。P0_conflict占比最高（47.6%），这些是AGN与SF概率冲突的样本，需要优先复核。P0_OOD为OOD距离可疑样本，P1_AGN为AGN低置信样本，P2_sampling为采样质量不足样本。该优先级设计使人工复核能够聚焦最高风险样本。
+ 
+图3-14 OOD距离分布与PCA部署图
+分析：左图显示kNN OOD距离分布，红色虚线为OOD Q95=3.92。绝大多数样本距离小于3，少数样本距离超过5甚至达到25，这些离群样本被标记为OOD可疑。右图显示PCA空间中自动接受样本（黑色圆圈）与OOD可疑样本（橙色叉号）的分布。自动接受样本集中在主云团中，OOD可疑样本散布在边缘区域，部分远离主云团。这说明OOD距离有效识别了特征空间中的离群样本，这些样本被正确转入人工队列。
+针对STARFORMING中混入ccd6 AGN的问题，加入“ccd6 + STARFORMING → 人工”硬规则后，STARFORMING自动接受纯度可提升至约100%。保守档在保证高精度的同时将人工复核量减半，AGN默认进入人工队列，仅极高分样本自动接受。该部署方案在真实巡天筛选中具有实用价值：高置信样本自动处理，高风险样本优先人工复核，风险分层清晰。
+3.5 误判源诊断
+在保守档部署后的误判样本中，共 45 个 AGN 被误判为STARFORMING。为判断这些误判样本是否构成独立的新类，对误判AGN进行了专项诊断。误判AGN共45个，其中43个被判为STARFORMING，2个被判为Variable。
+通过PCA与KMeans聚类分析，误判源与正确AGN、STARFORMING在特征空间中大量重叠，未形成独立聚类。聚类结果与真实标签的交叉表显示，误判源分散在多个聚类中，不具备类别独立性。进一步对比误判AGN与正确AGN的特征画像，最大差异出现在采样特征（cadence、time_span），而非物理类别特征。误判AGN与真实STARFORMING在tau_drw_r等关键判别特征上无显著差异。这表明误判源是AGN的边界样本或难点子集，而非新的物理类别。该结论避免了将误判源误设为新类，也为后续跨ccd诊断埋下伏笔：采样差异可能是导致误判的重要因素。
+3.6 跨ccd泛化诊断
+保守档部署中，STARFORMING自动接受样本混入8个ccd6真AGN，提示ccd2与ccd6的AGN可能存在系统性差异。为此，对两个数据集的AGN进行逐特征差异分析。AGN总数96个：ccd2=73，ccd6=23。判对率方面，ccd2 AGN为65.8%，ccd6 AGN仅为13.0%。ccd2 AGN的平均p_AGN为0.614，平均p_SF为0.368；ccd6 AGN的平均p_AGN仅为0.228，平均p_SF高达0.708。模型对ccd6 AGN的AGN概率显著偏低，导致大量ccd6 AGN被判为SF。
+图3-15 ccd2与ccd6 AGN的p_AGN分布
+分析：ccd2 AGN（蓝色）的p_AGN分布呈双峰，一部分集中在0.6-1.0区间，另一部分在0.2-0.5区间；ccd6 AGN（红色）的p_AGN分布严重左偏，大量样本集中在0.0-0.1区间，仅有少数在0.3-0.5区间。tau=0.5处，ccd2 AGN有相当比例高于阈值，而ccd6 AGN绝大多数低于阈值。这说明模型对ccd6 AGN的判别能力极弱，ccd6 AGN被系统性推向STARFORMING。
+逐特征差异分析显示，最强差异特征包括：cadence_mean_r（Cohen's d=+31.31，ccd2=122.6，ccd6=99.48）、time_span_g（d=+5.52，ccd2=1839，ccd6=1444）、time_span_r（d=+5.13，ccd2=1839，ccd6=1455）、flux_radius_mean_g（d=-1.77，ccd2=1.524，ccd6=3.042）、snr_win_mean_r（d=-1.69，ccd2=58.54，ccd6=702.1）、detrend_std_g（d=-1.60）、sigma_err_r（d=+1.25，ccd2=0.0517，ccd6=0.0162）、fwhm_mean_g（d=-1.07，ccd2=3.617，ccd6=5.314）、tau_drw_r（d=+0.97，ccd2=808.6，ccd6=428.6）、color_mean（d=-0.80，ccd2=0.643，ccd6=0.931）。这些差异主要来自观测采样策略（time_span/cadence/n_epochs）、测光系统（PSF-auto/color/FWHM）与AGN本征变率（fvar/tau_drw/color）。
+图3-16 ccd2与ccd6 AGN差异特征分布（已提供图片：ccd2 AGN vs ccd6 AGN — Top-20 差异特征）
+分析：20个子图展示Top-20差异特征的分布。cadence_mean_r差异最显著（d=+31.31），ccd2集中在约122天，ccd6集中在约99天。time_span_g与time_span_r差异次之（d=+5.52/+5.13），ccd2集中在约1839天，ccd6集中在约1444/1455天。flux_radius_mean_g（d=-1.77）ccd2集中在1.5，ccd6集中在3.0。snr_win_mean_r（d=-1.69）ccd2集中在约58，ccd6集中在约702。tau_drw_r（d=+0.97）ccd2集中在约800，ccd6集中在约430。color_mean（d=-0.80）ccd2集中在约0.64，ccd6集中在约0.93。这些分布差异清晰展示了ccd2与ccd6在采样、测光与变率上的系统性不同。
+图3-17 ccd2与ccd6 AGN差异特征Cohen's d排序
+分析：条形图按|Cohen's d|排序，cadence_mean_r以d=+31.31遥遥领先，time_span_g（+5.52）、time_span_r（+5.13）紧随其后。前三个特征均为采样特征，说明采样差异是ccd2与ccd6 AGN最根本的区别。flux_radius_mean_g（-1.77）、snr_win_mean_r（-1.69）、detrend_std_g（-1.60）、sigma_err_r（+1.25）、fwhm_mean_g（-1.07）等形态与测光特征也呈现显著差异。tau_drw_r（+0.97）、color_mean（-0.80）等本征变率与颜色特征差异中等。红色虚线为|d|=0.2、0.5、0.8参考线，绝大多数特征超过0.8（大效应量）。
+跨数据集泛化实验显示：ccd2训练→ccd6测试，AGN召回率仅4.3%（1/23）；ccd6训练→ccd2测试，AGN召回率仅5.5%（4/73）。kNN邻居诊断表明，ccd6 AGN到ccd2训练集的平均邻居中，AGN仅2.00/10，STARFORMING为6.17/10，Variable为1.83/10，AGN邻居占比仅0.20；而ccd2 AGN到ccd2训练集的AGN邻居占比为0.49（4.86/10）。特征空间覆盖方面，ccd2 AGN内部距离中位数为1.085，ccd6 AGN到ccd2 AGN距离中位数为1.791（比率1.65×），ccd6 AGN到ccd2 STARFORMING距离中位数为1.435，甚至比到ccd2 AGN更近。
+图3-18 跨数据集AGN二分类混淆矩阵
+分析：左图为ccd2训练→ccd6测试（tau=0.5），AGN召回率仅0.04，即96%的ccd6 AGN被误判为非AGN；右图为ccd6训练→ccd2测试（tau=0.5），AGN召回率仅0.05，即95%的ccd2 AGN被误判为非AGN。两个方向的跨域迁移均失败，说明ccd2与ccd6的AGN分布存在根本性不兼容。
+图3-19 特征空间覆盖与kNN邻居诊断
+分析：左上图显示ccd2 AGN到ccd2 AGN内部距离（蓝色）集中在1.0附近，ccd6 AGN到ccd2 AGN距离（红色）集中在1.8附近，ccd6 AGN到ccd2 SF距离（灰色）集中在1.4附近。ccd6 AGN到ccd2 SF的距离比到ccd2 AGN更近，说明ccd6 AGN在特征空间中更接近STARFORMING而非AGN。右上图显示ccd6 AGN的10NN邻居构成，多数邻居为SF（灰色）与Var（紫色），AGN（红色）占比很低。右下图显示ccd6 AGN的邻居AGN占比分布，均值0.20，远低于0.5参考线。这些证据共同表明：ccd6 AGN在ccd2训练集中缺乏近邻，训练集不覆盖其分布区域。
+图3-20 AGN PCA：ccd2 vs ccd6
+分析：PCA空间中，ccd2 AGN（蓝色圆点）主要集中在左侧与中央区域，ccd6 AGN（红色三角）向右上方与右下方分散。ccd6被判为SF的AGN（橙色圆圈）散布在ccd6 AGN的外围，部分与ccd2 AGN重叠，但多数远离ccd2 AGN主云团。PCA第一主成分解释29.6%方差，第二主成分解释13.2%方差。ccd2与ccd6 AGN在PCA空间中有一定重叠，但ccd6 AGN整体更分散，且部分样本远离ccd2 AGN中心。这说明两个数据集的AGN虽非完全分离，但ccd6 AGN的分布范围更广，部分样本落在ccd2训练集覆盖之外。
+3.7 数据量与模型能力诊断
+为判断跨域失败是否源于训练数据不足，进一步开展数据量与模型能力诊断。全局学习曲线显示，AGN F1从n=108的0.378升至n=484的0.593，末端斜率仍为+0.066，尚未饱和，说明增加样本仍有提升空间。STARFORMING F1从0.818升至0.879，Variable F1从0.913升至0.981，两者均已接近饱和。ccd2内部学习曲线从n=88的0.527升至n=146的0.721，之后饱和在0.70–0.73，提示ccd2内部AGN性能存在天花板。ccd6内部学习曲线F1在0.16–0.33之间波动，标准差最高达0.42，无统计意义，反映ccd6 AGN样本仅23个，无法支撑稳定评估。
+图3-21 全局学习曲线：训练数据量 vs 性能
+分析：AGN F1（红色）从0.378升至0.593，全程上升且末端斜率+0.066，未饱和；SF F1（灰色）从0.818升至0.879，接近饱和；Var F1（紫色）从0.913升至0.981，已饱和；Macro F1（黑色虚线）从0.703升至0.817，受AGN F1拖累。AGN F1的标准差较大（约±0.06），说明AGN判别对训练样本量敏感，增加AGN样本可能继续提升AGN F1。
+图3-22 分层学习曲线：ccd2 vs ccd6
+分析：ccd2 AGN F1（蓝色）从0.527升至0.721，在n=146后饱和在0.70–0.73，提示ccd2内部AGN性能已接近上限。ccd6 AGN F1（红色）在0.16–0.33之间波动，标准差极大（最高±0.42），无稳定上升趋势，说明ccd6 AGN样本量不足以支撑可靠学习。ccd2曲线在n=146处达到0.721，之后不再提升，说明增加ccd2样本对AGN F1帮助有限；ccd6曲线无收敛趋势，说明需要更多ccd6 AGN样本才能稳定评估。
+同数据集内部OOF结果进一步支持上述判断：ccd2内部Macro F1=0.851，AGN F1=0.733，AGN召回0.753；ccd6内部Macro F1=0.713，AGN F1=0.294，AGN召回0.217。kNN邻居诊断与特征空间覆盖诊断均显示ccd6 AGN在ccd2训练集中缺乏近邻。综合来看，证据支持“训练数据不够”假设：模型在同数据集内部能够区分AGN，跨数据集失败的原因是训练集不覆盖测试分布。AGN能否达到STARFORMING级别的准确度尚不能可靠预测；ccd2内部AGN F1已饱和在0.73，提示AGN天花板可能低于STARFORMING的0.85。
+3.8 模型可行性与价值综合评估
+综合本章实验，模型在以下条件下可行且有价值。
+第一，同分布内可行。ccd2内部Macro F1=0.851，AGN F1=0.733，AGN召回0.753。模型在ccd2分布内能够有效区分三类天体，AGN性能虽低于STARFORMING，但已具备实用判别能力。学习曲线显示ccd2内部AGN F1在n=146后饱和在0.70–0.73，提示该数据集内的AGN判别已达上限，增加ccd2样本不会显著提升。
+第二，保守部署有价值。超高精度保守档自动接受50%样本，整体精度95.9%，人工复核量减半。AGN自动接受精度100%，Variable自动接受精度99.2%，STARFORMING自动接受精度94.2%，加入“ccd6 + STARFORMING → 人工”硬规则后可提升至约100%。人工队列按P0_conflict、P0_OOD、P1_AGN、P2_sampling等优先级排序，实现了风险分层。P0_conflict队列128个样本为AGN-SF冲突样本，是人工复核的重点。
+第三，跨ccd泛化有明确边界。ccd2与ccd6的AGN在采样（cadence_mean_r d=+31.31，time_span_g d=+5.52）、测光（flux_radius_mean_g d=-1.77，snr_win_mean_r d=-1.69）与本征变率（tau_drw_r d=+0.97，color_mean d=-0.80）三个层面系统性不同。跨域AGN召回仅4.3%–5.5%。kNN诊断显示ccd6 AGN到ccd2训练集的AGN邻居占比仅0.20，距离比率1.65×，ccd6 AGN到ccd2 SF的距离甚至比到ccd2 AGN更近。模型不能直接跨ccd部署，但该边界已被量化诊断，根因是训练覆盖不足，而非模型架构失败。
+第四，负结果具有方法学价值。全局拒识对AGN无效，AGN接受精度始终在52%-59%之间；AGN专项特征与二阶段分类未提升性能，Macro F1从0.8164降至0.7998和0.7909；误判源不能作为新类，PCA/KMeans显示其与正确AGN、SF大量重叠。这些负结果界定了方法边界，避免了后续重复试错，也为未来工作指明了方向：补充ccd6 AGN样本、按数据集分层训练、引入外部AGN目录交叉匹配。
+综上，本文模型不是一个万能分类器，而是一个在同分布内有效、在保守部署中有实用价值、在跨ccd场景下有明确边界的可信分类系统。其价值不在于追求最高准确率，而在于通过拒识与人工队列实现风险可控的自动分类，为ZTF等巡天项目的光变源筛选提供可部署方案。
+第4章 讨论
+本章围绕模型可行性与价值这一主线，讨论同分布内可行的证据与边界、拒识机制的价值与适用条件、跨ccd泛化失败的多重成因、负结果的方法学意义、应用价值与部署建议，以及研究的局限与未来方向。
+4.1 同分布内可行的证据与边界
+第3章的结果表明，模型在ccd2内部能够有效区分三类天体。ccd2内部OOF的Macro F1为0.851，AGN F1为0.733，AGN召回为0.753，这一结果显著优于全局水平（Macro F1=0.8164，AGN F1= 0.5965）。这说明模型本身具备识别AGN的能力，全局性能偏低并非模型架构缺陷，而是受ccd6 AGN样本量与分布差异拖累。
+学习曲线进一步支持这一判断。ccd2内部AGN F1从n=88的0.527升至n=146的0.721，之后饱和在0.70–0.73，说明ccd2数据集内的AGN判别已达到数据容量上限。继续增加ccd2样本不会显著提升AGN F1，但也不会导致性能下降。这一饱和行为提示AGN的可分性存在内在上限，可能源于AGN与STARFORMING在某些物理特征上的真实重叠，而非模型容量不足。
+从特征层面看，Top-15中的形态学与颜色特征对AGN判别贡献显著。mag_psf_minus_auto_mean_g、mag_psf_minus_auto_std_r、fwhm_mean_g、flux_radius_mean_g、snr_win_mean_r等形态特征，以及color_mean、color_g_std、color_mag_corr、color_n_epochs等颜色特征，共同刻画了AGN在观测形态与颜色变化上的特点。误判AGN与正确AGN的特征画像对比显示，误判AGN在color_mag_corr、fwhm_mean_g、color_mean、mag_psf_minus_auto_mean_g、flux_radius_mean_g上显著偏高，形态上更接近STARFORMING。这说明AGN与STARFORMING的边界样本在观测上确实难以区分，而非模型随机错误。
+因此，同分布内可行的结论有明确边界：模型在ccd2分布内对AGN、STARFORMING、Variable三类均有可用判别能力，其中Variable最强（F1=0.969），STARFORMING次之（F1=0.852），AGN最弱但已达0.733。AGN性能天花板可能低于STARFORMING，ccd2内部饱和在0.73，而STARFORMING在全局学习曲线中已接近0.88。这一差异提示AGN与STARFORMING的物理边界本身存在模糊性，需要更高精度的观测或额外信息才能进一步区分。
+4.2 拒识机制的价值与适用条件
+拒识机制是本文模型可信部署的核心。全局拒识在平衡档下覆盖率为90.52%，接受精度为90.14%，但AGN接受精度仅为59.21%，说明全局阈值无法有效筛选AGN误判。原因在于AGN与STARFORMING的混淆并非整体置信度低，而是两类在局部特征空间重叠：AGN样本的预测概率可能仍然较高，但指向错误类别。全局拒识只能过滤低置信样本，无法识别“高置信但错误”的样本。
+类别条件拒识通过为每类单独设置阈值，并引入margin与AGN-SF冲突预警，将AGN接受精度从59.21%提升至70.15%，同时保持88.10%的覆盖率。这一提升的关键在于承认不同类别的置信度分布不同：AGN本身概率偏低，若用统一阈值会大量拒识真AGN；STARFORMING概率普遍偏高，需要更严格的阈值才能过滤误判。类别条件拒识在覆盖率与AGN可信度之间取得了更好的权衡。
+保守档进一步将目标设定为每类自动接受精度不低于95%，覆盖率可低。阈值搜索结果为：AGN tau=0.915，精度100%，覆盖4.2%；STARFORMING tau=0.905，精度95.7%，覆盖67.5%；Variable tau=0.500，精度99.4%，覆盖97.0%。实际部署中，自动接受269/538=50.0%样本，整体精度95.9%。AGN自动接受4个，精度100%；STARFORMING自动接受139个，精度94.2%；Variable自动接受126个，精度99.2%。保守档的价值在于：以覆盖率换取高精度，将高风险样本转入人工队列，实现风险可控的自动分类。
+拒识机制的适用条件值得明确。第一，拒识机制假设低置信或冲突样本确实更可能被误判。第3章的结果支持这一假设：AGN_UNCERTAIN样本中真AGN占33/87=37.9%，远高于AGN在总样本中的占比17.8%。第二，拒识机制需要概率校准良好。本文使用的HistGBDT输出概率未经显式校准，但OOF评估中概率分布与真实标签一致性较好。未来工作可加入概率校准（如Platt scaling或Isotonic regression）以进一步提升拒识可靠性。第三，拒识机制需要与人工队列结合。保守档自动接受50%样本，剩余50%进入人工队列，按P0_conflict、P0_OOD、P1_AGN、P2_sampling等优先级排序。人工队列的设计使复核工作能够聚焦最高风险样本，P0_conflict队列128个样本（占人工队列47.6%）为AGN-SF冲突样本，是复核重点。
+4.3 跨ccd泛化失败的多重成因
+跨ccd泛化失败是本文最重要的边界结论。ccd2训练→ccd6测试，AGN召回率仅4.3%（1/23）；ccd6训练→ccd2测试，AGN召回率仅5.5%（4/73）。kNN诊断显示，ccd6 AGN到ccd2训练集的AGN邻居占比仅0.20，距离比率1.65×，ccd6 AGN到ccd2 STARFORMING的距离中位数（1.435）甚至比到ccd2 AGN（1.791）更近。学习曲线显示ccd6内部AGN F1在0.16–0.33之间波动，标准差最高达0.42，无统计意义。
+跨ccd泛化失败的原因是多重的，至少包括以下四个层面。
+第一，观测采样策略差异。cadence_mean_r的Cohen's d高达+31.31（ccd2=122.6，ccd6=99.48），time_span_g（d=+5.52，ccd2=1839，ccd6=1444）与time_span_r（d=+5.13，ccd2=1839，ccd6=1455）差异次之。这些采样特征虽未进入最终Top-15，但它们决定了光变曲线的时域覆盖，进而影响所有基于时间序列的特征估计。ccd2与ccd6的观测窗口与采样频率不同，导致同一物理天体在两个数据集中呈现不同的特征值。采样差异是跨ccd泛化失败的结构性原因之一。
+第二，测光系统差异。flux_radius_mean_g（d=-1.77，ccd2=1.524，ccd6=3.042）、snr_win_mean_r（d=-1.69，ccd2=58.54，ccd6=702.1）、fwhm_mean_g（d=-1.07，ccd2=3.617，ccd6=5.314）、mag_psf_minus_auto_std_r（d=+0.52，ccd2=4.999，ccd6=0.059）等形态与测光特征在ccd2与ccd6之间差异显著。ccd6的flux_radius更大、snr_win更高、fwhm更大，说明其测光系统或观测条件与ccd2不同。这些测光差异直接影响形态学特征的取值，导致模型学到的“AGN形态”在ccd6中不适用。
+第三，AGN本征变率差异。tau_drw_r（d=+0.97，ccd2=808.6，ccd6=428.6）、fvar_r（d=+0.60，ccd2=0.0568，ccd6=0.0271）、color_mean（d=-0.80，ccd2=0.643，ccd6=0.931）等变率与颜色特征在ccd2与ccd6之间差异显著。ccd2 AGN的tau_drw更长、fvar更大、颜色更蓝，ccd6 AGN的tau_drw更短、fvar更小、颜色更红。这些差异可能反映两个数据集AGN样本在黑洞质量、吸积率、红移或尘埃消光上的系统性不同。
+第四，已知AGN坐标的来源不同。这是一个此前未充分讨论但可能具有根本性影响的因素。ccd2与ccd6的已知AGN坐标来自两个不同的数据库，这意味着两个数据集的AGN样本在选取标准、红移分布、光度范围、AGN子类型（如Seyfert 1/2、LINER、blazar等）上可能存在系统性差异。不同数据库的AGN目录通常基于不同的选择判据（如光学光谱、X射线、射电、红外颜色等），其样本在物理性质上并不一致。因此，ccd2与ccd6的AGN差异不仅来自观测层面的采样与测光系统，更可能来自样本层面的来源目录差异。这一因素与采样差异、测光差异、本征变率差异共同作用，使得ccd2训练的模型无法直接迁移到ccd6。
+这一多重成因的判断对部署策略有重要影响。如果跨ccd差异仅来自采样与测光系统，可以通过特征标准化或域适应方法缓解；但如果差异还来自AGN样本的来源目录不同，则域适应效果有限，必须按数据集分层训练或补充同源AGN样本。第3章的学习曲线与kNN诊断支持后一种判断：ccd6 AGN在ccd2训练集中缺乏近邻，距离比率1.65×，且ccd6内部学习曲线无收敛趋势，说明ccd6 AGN的分布特征与ccd2 AGN存在本质差异，而非简单的协变量偏移。
+4.4 负结果的方法学意义
+本文报告了多个负结果，这些负结果具有方法学价值，界定了方法的适用边界。
+第一，全局拒识对AGN无效。全局拒识在平衡档下AGN接受精度始终在52%-59%之间，无论阈值如何调整均无法有效筛选AGN误判。这一负结果说明，在类别不平衡且类间重叠的场景下，全局拒识机制不适用，必须采用类别条件拒识。该结论对类似的天文分类任务具有参考价值。
+第二，AGN专项特征与二阶段分类未提升性能。新增16个AGN专项特征（Stetson J/K、von Neumann η、color_lum_slope、tau_drw等）后，Ext_32单阶段Macro F1从0.8164降至0.7998，AGN F1 从 0.5965 降至 0.5581；进一步采用二阶段分类（Stage 1: SF vs 非SF，Stage 2: AGN vs Variable），Macro F1进一步降至0.7909，AGN F1降至0.5476。二阶段混淆矩阵显示，AGN召回率仅0.48，49%的AGN被误判为SF。这一负结果说明，在当前样本量与特征质量下，增加AGN专项特征与二阶段分类不仅无助于提升AGN性能，反而因引入噪声与复杂度而降低整体性能。16个新特征中仅5个进入Stage 1 Top-15，其余为冗余或噪声。Stetson J在时间采样稀疏时失效，von Neumann η与已有特征高度相关，color_lum_slope与color_var_corr未提供额外判别信息。
+第三，误判源不能作为新类。误判AGN 45个（43判SF，2判Var），PCA与KMeans显示误判源与正确AGN、STARFORMING在特征空间中大量重叠，未形成独立聚类。误判AGN与真实STARFORMING在tau_drw_r等关键判别特征上无显著差异，最大差异出现在采样特征（cadence、time_span）。这一负结果说明误判源是AGN边界样本或难点子集，而非新的物理类别。将其设为新类不仅无助于提升分类性能，反而会引入人为类别，破坏模型的物理可解释性。
+这些负结果共同界定了方法的边界：在当前数据条件下，AGN性能的提升不能依靠增加专项特征或二阶段分类，而需要补充训练样本或按数据集分层建模。这一判断避免了后续重复试错，具有实际的方法学价值。
+4.5 应用价值与部署建议
+本文模型的应用价值主要体现在三个方面。
+第一，保守档实现风险可控的自动分类。自动接受269/538=50.0%样本，整体精度95.9%，人工复核量减半。AGN自动接受精度100%，Variable自动接受精度99.2%，STARFORMING自动接受精度94.2%。加入“ccd6 + STARFORMING → 人工”硬规则后，STARFORMING自动接受纯度可提升至约100%。该方案在真实巡天筛选中具有实用价值：高置信样本自动处理，高风险样本优先人工复核，风险分层清晰。
+第二，人工队列按优先级排序，聚焦高风险样本。人工队列269个样本中，P0_conflict 128个（47.6%）为AGN-SF冲突样本，P0_OOD 26个为OOD距离可疑样本，P1_AGN 20个为AGN低置信样本，P2_sampling 66个为采样质量不足样本。该优先级设计使复核工作能够聚焦最高风险样本，提高人工效率。
+第三，跨ccd诊断量化了泛化边界，为部署决策提供依据。ccd2训练的模型不能直接用于ccd6，跨域AGN召回仅4.3%–5.5%。部署时应按数据集分层训练，或对ccd6样本增加人工兜底。ccd2与ccd6的AGN差异来自采样策略、测光系统、本征变率与来源目录四个层面，域适应方法效果有限，补充同源AGN样本是更可靠的路径。
+基于以上分析，本文提出以下部署建议。
+ccd2数据：使用保守档自动分类，AGN默认进入人工队列，仅极高分样本自动接受；STARFORMING与Variable可较高比例自动接受。
+ccd6数据：STARFORMING自动接受必须加人工兜底，避免ccd6 AGN被误判为SF；AGN全部进入人工队列；Variable可正常自动接受。
+跨数据集：不要将ccd2训练的模型直接应用于ccd6，应分别训练或引入dataset标识作为特征。
+人工队列：按P0_conflict、P0_OOD、P1_AGN、P2_sampling优先级排序，P0_conflict队列优先复核。
+未来扩展：补充ccd6 AGN样本（至少50–100个），引入SDSS、WISE等外部AGN目录交叉匹配，重画学习曲线验证AGN天花板。
+4.6 局限与未来工作
+本研究存在以下局限。
+第一，ccd6 AGN样本仅23个，无法支撑可靠评估。ccd6内部AGN F1=0.294，标准差0.42，学习曲线无收敛趋势。这一样本量不足以判断ccd6 AGN的真实可分性，也不足以训练稳定的ccd6专用模型。
+第二，已知AGN坐标来自两个不同数据库，样本选择标准不统一。ccd2与ccd6的AGN在红移、光度、AGN子类型上可能存在系统性差异，这一因素与观测差异混杂，难以完全分离。未来工作应尽可能统一AGN样本来源，或明确标注来源目录并分层分析。
+第三，拒识阈值基于OOF搜索，可能存在过拟合。保守档阈值（AGN tau=0.915，SF tau=0.905，Var tau=0.500）在OOF上优化，但未在独立验证集上验证。未来工作应采用嵌套CV或留出验证集，确认阈值的泛化稳定性。
+第四，概率未经过显式校准。HistGBDT输出概率虽在OOF中表现合理，但未经过Platt scaling或Isotonic regression校准。拒识机制依赖概率质量，校准可进一步提升可靠性。
+第五，未做外部验证。模型未在SDSS、WISE等外部AGN目录上验证，也未与其他文献的ZTF分类结果对比。外部验证可增强结论的可信度。
+第六，未尝试深度时序模型。本文使用特征工程+HistGBDT路线，未尝试LSTM、Transformer等直接处理光变曲线的深度模型。在小样本条件下，树模型可能更稳健，但深度模型在样本扩充后可能展现优势。
+未来工作可从以下方向展开。
+补充ccd6 AGN样本至50–100个，重画学习曲线，验证ccd6 AGN是否可达ccd2内部0.73的水平。
+按数据集分层训练，或引入dataset标识作为特征，让模型学会dataset-specific行为。
+引入SDSS、WISE、Gaia等外部AGN目录交叉匹配，扩充AGN样本并验证模型泛化。
+加入概率校准与嵌套CV，提升拒识阈值的可靠性。
+尝试深度时序模型（LSTM、Transformer）作为特征工程路线的补充。
+探索域适应方法（如CORAL、DANN）在ccd2→ccd6迁移中的效果，但需注意来源目录差异可能限制其效果。
+将保守档部署方案应用于实际巡天筛选流程，评估人工队列的实际效率与命中率。
+第5章 结论
+5.1 模型当前状态
+同分布内可行。 在ccd2内部，模型OOF的Macro F1为0.851，AGN F1为0.733，AGN召回为0.753。Top-15特征中形态学与颜色特征贡献显著，AGN判别性能在ccd2内部达到数据容量上限（n=146后饱和在0.70–0.73）。模型在ccd2分布内对三类天体均有可用判别能力，Variable最强（F1=0.969），STARFORMING次之（F1=0.852），AGN最弱但已达0.733。
+保守部署可实现高精度自动分类。 类别条件拒识将AGN接受精度从全局拒识的59.21%提升至70.15%；超高精度保守档自动接受50%样本，整体精度95.9%，人工复核量减半。AGN自动接受精度100%，Variable自动接受精度99.2%，STARFORMING自动接受精度94.2%，加入“ccd6 + STARFORMING → 人工”硬规则后可提升至约100%。人工队列按P0_conflict、P0_OOD、P1_AGN、P2_sampling优先级排序，实现风险分层与人工聚焦。
+跨ccd泛化有明确边界。 ccd2与ccd6的AGN在采样策略（cadence_mean_r d=+31.31，time_span_g d=+5.52）、测光系统（flux_radius_mean_g d=-1.77，snr_win_mean_r d=-1.69）与本征变率（tau_drw_r d=+0.97，color_mean d=-0.80）三个层面系统性不同。跨域AGN召回仅4.3%–5.5%，kNN邻居AGN占比仅0.20，距离比率1.65×。模型不能直接跨ccd部署，但该边界已被量化诊断。
+跨域失败根因是训练覆盖不足。 全局学习曲线AGN F1仍在上升（末端斜率+0.066），ccd2内部AGN F1饱和在0.73，ccd6内部F1无统计意义。kNN与特征空间覆盖诊断显示ccd6 AGN在ccd2训练集中缺乏近邻。证据支持“训练数据不够”假设，而非模型架构缺陷。
+5.2 模型的主要缺点
+第一，AGN性能天花板偏低。 ccd2内部AGN F1饱和在0.733，STARFORMING在全局学习曲线中已接近0.88。AGN能否达到STARFORMING级别的准确度尚不能可靠预测，ccd2内部饱和行为提示AGN与STARFORMING的物理边界本身存在模糊性，可能源于两类天体在光变幅度、颜色变化与形态上的真实重叠。这意味着单纯增加ccd2样本不会显著提升AGN F1，需要更高精度的观测或额外信息（如光谱、X射线、射电）才能进一步区分。
+第二，跨ccd泛化能力缺失。 ccd2训练的模型不能直接用于ccd6，跨域AGN召回仅4.3%–5.5%。ccd6 AGN在ccd2训练集中缺乏近邻，距离比率1.65×，ccd6 AGN到ccd2 STARFORMING的距离甚至比到ccd2 AGN更近。模型学到的“AGN概念”完全基于ccd2分布，对ccd6 AGN失效。
+第三，已知AGN坐标来源不统一。 ccd2与ccd6的已知AGN坐标来自两个不同的数据库，两个数据集的AGN样本在选取标准、红移分布、光度范围、AGN子类型上可能存在系统性差异。这一因素与采样差异、测光差异、本征变率差异共同作用，使得跨ccd泛化失败的原因更加复杂。域适应方法效果有限，因为差异不仅来自协变量偏移，还来自样本来源本身的异质性。
+第四，ccd6 AGN样本严重不足。 ccd6 AGN仅23个，ccd6内部AGN F1=0.294，标准差0.42，学习曲线无收敛趋势。这一样本量不足以判断ccd6 AGN的真实可分性，也不足以训练稳定的ccd6专用模型。
+第五，拒识阈值基于OOF搜索，可能存在过拟合。 保守档阈值（AGN tau=0.915，SF tau=0.905，Var tau=0.500）在OOF上优化，但未在独立验证集上验证。未来工作应采用嵌套CV或留出验证集，确认阈值的泛化稳定性。
+第六，概率未经过显式校准。 HistGBDT输出概率虽在OOF中表现合理，但未经过Platt scaling或Isotonic regression校准。拒识机制依赖概率质量，校准可进一步提升可靠性。
+第七，未做外部验证。 模型未在SDSS、WISE等外部AGN目录上验证，也未与其他文献的ZTF分类结果对比。外部验证可增强结论的可信度。
+第八，未尝试深度时序模型。 本文使用特征工程+HistGBDT路线，未尝试LSTM、Transformer等直接处理光变曲线的深度模型。在小样本条件下，树模型可能更稳健，但深度模型在样本扩充后可能展现优势。
+5.3 模型的实用性
+尽管存在上述缺点，本文模型在当前数据条件下仍具有明确的实用价值，主要体现在以下四个方面。
+第一，保守档实现风险可控的自动分类。 自动接受269/538=50.0%样本，整体精度95.9%，人工复核量减半。这意味着在实际巡天筛选中，约一半样本可以自动处理，另一半进入人工队列，显著降低人工负担。AGN自动接受精度100%，Variable自动接受精度99.2%，STARFORMING自动接受精度94.2%。加入“ccd6 + STARFORMING → 人工”硬规则后，STARFORMING自动接受纯度可提升至约100%。该方案在保证高精度的同时实现了自动化与人工复核的平衡。
+第二，人工队列按优先级排序，聚焦高风险样本。 人工队列269个样本中，P0_conflict 128个（47.6%）为AGN-SF冲突样本，P0_OOD 26个为OOD距离可疑样本，P1_AGN 20个为AGN低置信样本，P2_sampling 66个为采样质量不足样本。该优先级设计使复核工作能够聚焦最高风险样本，提高人工效率。P0_conflict队列是复核重点，这些样本AGN与SF概率接近，需要人工判断。
+第三，AGN默认人工、仅极高分自动的策略适合高风险分类。 AGN自动接受仅4个（覆盖4.2%），精度100%。这意味着模型对AGN采取保守策略：只有极高分样本才自动接受，绝大多数AGN进入人工队列。这一策略符合AGN误判代价高的特点，避免了因自动分类错误导致的科学风险。
+第四，跨ccd诊断量化了泛化边界，为部署决策提供依据。 ccd2训练的模型不能直接用于ccd6，跨域AGN召回仅4.3%–5.5%。部署时应按数据集分层训练，或对ccd6样本增加人工兜底。该诊断避免了盲目跨ccd部署带来的风险，为实际应用提供了明确的边界条件。
+第五，负结果具有方法学价值。 全局拒识对AGN无效；AGN专项特征与二阶段分类未提升性能；误判源不能作为新类。这些负结果界定了方法边界，避免了后续重复试错，也为未来工作指明了方向：补充ccd6 AGN样本、按数据集分层训练、引入外部AGN目录交叉匹配。
+5.4 总体判断
+本文模型不是一个万能分类器，而是一个在同分布内有效、在保守部署中有实用价值、在跨ccd场景下有明确边界的可信分类系统。其价值不在于追求最高准确率，而在于通过类别条件拒识与人工队列实现风险可控的自动分类，为ZTF等巡天项目的光变源筛选提供可部署方案。
+在当前数据条件下，模型的最佳使用方式是：在ccd2分布内使用保守档自动分类，AGN默认进入人工队列，仅极高分样本自动接受；STARFORMING与Variable可较高比例自动接受；ccd6数据需加人工兜底，STARFORMING自动接受必须人工复核。该方案在保证高精度的同时将人工复核量减半，具有实际部署价值。
+5.5 未来工作
+未来工作可从以下方向展开。
+补充ccd6 AGN样本至50–100个，重画学习曲线，验证ccd6 AGN是否可达ccd2内部0.73的水平。
+按数据集分层训练，或引入dataset标识作为特征，让模型学会dataset-specific行为。
+引入SDSS、WISE、Gaia等外部AGN目录交叉匹配，扩充AGN样本并验证模型泛化。同时尽可能统一AGN来源目录，减少样本来源差异带来的分布偏移。
+加入概率校准与嵌套CV，提升拒识阈值的可靠性。
+尝试深度时序模型（LSTM、Transformer）作为特征工程路线的补充。
+探索域适应方法（如CORAL、DANN）在ccd2→ccd6迁移中的效果，但需注意来源目录差异可能限制其效果。
+将保守档部署方案应用于实际巡天筛选流程，评估人工队列的实际效率与命中率。
+
+
+
+特征值计算程序如下：#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+ZTF 光变源特征提取程序
+=======================
+
+从 ZTF 双波段（g、r）时序观测数据中提取光变统计、形态学、颜色、
+采样与变率相干性等特征，输出每个源的 77 维特征表。
+
+数据目录结构（以数据集 ccd2 为例）::
+
+    <BASE_ROOT>/
+        ccd2/
+            g/                  # g 波段 FITS 星表文件
+            r/                  # r 波段 FITS 星表文件
+            time/
+                auto_group.csv  # 时间片段表，含 start_jd、end_jd
+            已知源/
+                AGN.xlsx        # AGN 坐标与标签
+                SF.xlsx         # 恒星形成星系坐标与标签
+                变星.xlsx        # 变星坐标与标签
+
+输出::
+
+    <BASE_ROOT>/<dataset>/特征提取/features_final.csv
+
+依赖: numpy, pandas, astropy, scipy, joblib
+"""
+
+import os
+import time
+import shutil
+import warnings
+
+warnings.filterwarnings('ignore')
+
+import numpy as np
+import pandas as pd
+from astropy.io import fits
+from scipy.spatial import cKDTree
+from scipy.signal import medfilt
+from scipy import stats
+from joblib import Parallel, delayed
+
+
+# ============================================================
+# 配置区（用户可根据实际路径修改）
+# ============================================================
+BASE_ROOT = "./data"          # 数据根目录，请改为实际路径
+DATASETS = ["ccd2", "ccd6"]   # 要处理的数据集名称
+
+MATCH_RADIUS_ARCSEC = 2.0     # 坐标匹配半径（角秒）
+N_JOBS = -1                   # 并行核数，-1 表示使用全部核心
+MIN_OBS = 5                   # 单波段最少观测次数
+CACHE_VERSION = "v3"          # 缓存版本，变更特征时递增以重建缓存
+
+# 特征列表
+CORE_FEATURES_V1 = [
+    'detrend_ratio_g', 'detrend_ratio_r', 'fvar_err_g', 'sf_slope_err_r',
+    'sigma_err_g', 'peak_to_peak_r', 'sigma_err_r', 'jarque_bera_p_g',
+    'detrend_std_r', 'sf_slope_r', 'tau_drw_r', 'sf_slope_err_g',
+    'ratio_2sigma_g', 'acf_lag1_p_r', 'kurtosis_g',
+    'fvar_g', 'peak_to_peak_g', 'detrend_std_g', 'ratio_3sigma_g',
+    'sigma_drw_g', 'tau_err_g', 'color_std',
+]
+
+CORE_FEATURES_V2_NEW = [
+    'class_star_mean_g', 'class_star_std_g',
+    'class_star_mean_r', 'class_star_std_r',
+    'fwhm_mean_g', 'fwhm_std_g', 'fwhm_mean_r', 'fwhm_std_r',
+    'elongation_mean_g', 'elongation_mean_r',
+    'flux_radius_mean_g', 'flux_radius_mean_r',
+    'mag_psf_minus_auto_mean_g', 'mag_psf_minus_auto_mean_r',
+    'mag_psf_minus_auto_std_g', 'mag_psf_minus_auto_std_r',
+    'mag_aper_minus_auto_mean_g', 'mag_aper_minus_auto_mean_r',
+    'snr_win_mean_g', 'snr_win_mean_r',
+    'flags_mean_g', 'flags_mean_r',
+    'fwhm_ratio_gr', 'class_star_mean_gr', 'class_star_diff_gr',
+    'color_mean', 'color_median', 'color_ptp',
+    'color_mag_corr', 'color_slope', 'color_g_std', 'color_r_std',
+    'color_var_ratio', 'color_n_epochs',
+]
+
+CORE_FEATURES_V3_NEW = [
+    # 变率相干性
+    'stetson_j_g', 'stetson_j_r',
+    'stetson_k_g', 'stetson_k_r',
+    'von_neumann_eta_g', 'von_neumann_eta_r',
+    # 时间覆盖
+    'n_epochs_g', 'n_epochs_r',
+    'time_span_g', 'time_span_r',
+    'cadence_mean_g', 'cadence_mean_r',
+    'cadence_std_g', 'cadence_std_r',
+    # 偏离常数模型
+    'chi2_const_g', 'chi2_const_r',
+    # 颜色-亮度关系
+    'color_lum_slope', 'color_var_corr',
+    # 跨波段比值
+    'peak_to_peak_ratio_gr',
+    'sf_slope_ratio_gr',
+    'stetson_j_ratio_gr',
+]
+
+ALL_FEATURES = CORE_FEATURES_V1 + CORE_FEATURES_V2_NEW + CORE_FEATURES_V3_NEW
+
+CATALOG_FILES = {'AGN.xlsx': 0, 'SF.xlsx': 1, '变星.xlsx': 2}
+LABEL_NAMES = {0: 'AGN', 1: 'STARFORMING', 2: 'Variable'}
+
+
+def log(msg):
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+# ============================================================
+# 缓存管理
+# ============================================================
+def get_cache_paths(base_dir):
+    cache_dir = os.path.join(base_dir, "特征提取")
+    os.makedirs(cache_dir, exist_ok=True)
+    return {
+        'dir': cache_dir,
+        'catalog': os.path.join(cache_dir, "merged_catalog.parquet"),
+        'obs': os.path.join(cache_dir, "all_observations.parquet"),
+        'features_dir': os.path.join(cache_dir, "per_source_features"),
+        'final': os.path.join(cache_dir, "features_final.csv"),
+        'version_file': os.path.join(cache_dir, "cache_version.txt"),
+    }
+
+
+def check_cache_version(paths, verbose=True):
+    if not os.path.exists(paths['version_file']):
+        if verbose:
+            log("  无版本文件，视为失效")
+        return False
+    try:
+        with open(paths['version_file'], 'r') as f:
+            v = f.read().strip()
+        if v != CACHE_VERSION:
+            if verbose:
+                log(f"  版本不匹配 (缓存={v}, 当前={CACHE_VERSION})")
+            return False
+        return True
+    except Exception:
+        return False
+
+
+def write_cache_version(paths):
+    with open(paths['version_file'], 'w') as f:
+        f.write(CACHE_VERSION)
+
+
+def clean_cache(paths, what='all', verbose=True):
+    if what in ('obs', 'all') and os.path.exists(paths['obs']):
+        os.remove(paths['obs'])
+        if verbose:
+            log("  已删除旧观测缓存")
+    if what in ('features', 'all') and os.path.exists(paths['features_dir']):
+        shutil.rmtree(paths['features_dir'])
+        os.makedirs(paths['features_dir'], exist_ok=True)
+        if verbose:
+            log("  已清空特征缓存目录")
+    if what in ('final', 'all') and os.path.exists(paths['final']):
+        os.remove(paths['final'])
+        if verbose:
+            log("  已删除旧最终输出")
+
+
+# ============================================================
+# FITS 读取与星表匹配
+# ============================================================
+def safe_get(data, col_name, dtype=np.float64, default=np.nan, n_rows=None):
+    try:
+        arr = np.asarray(data[col_name], dtype=dtype)
+        return arr
+    except Exception:
+        if n_rows is None:
+            try:
+                n_rows = len(data['X_WORLD'])
+            except Exception:
+                n_rows = 0
+        return np.full(n_rows, default, dtype=dtype)
+
+
+def load_time_table(base_dir):
+    df = pd.read_csv(os.path.join(base_dir, "time", "auto_group.csv")).reset_index(drop=True)
+    df['t_mid'] = (df['start_jd'] + df['end_jd']) / 2
+    df['fragment_id'] = df.index
+    return df
+
+
+def _parse_hms(s):
+    try:
+        p = str(s).replace(':', ' ').split()
+        if len(p) == 3:
+            h, m, sec = map(float, p)
+            return (h + m / 60 + sec / 3600) * 15
+    except Exception:
+        pass
+    return np.nan
+
+
+def _parse_dms(s):
+    try:
+        s_str = str(s).strip()
+        sign = -1 if s_str.startswith('-') else 1
+        p = s_str.replace(':', ' ').split()
+        if len(p) == 3:
+            d, m, sec = map(abs, map(float, p))
+            return sign * (d + m / 60 + sec / 3600)
+    except Exception:
+        pass
+    return np.nan
+
+
+def load_catalog(base_dir, force_rebuild=False):
+    paths = get_cache_paths(base_dir)
+    cache = paths['catalog']
+    if os.path.exists(cache) and not force_rebuild:
+        return pd.read_parquet(cache)
+
+    cat_dir = os.path.join(base_dir, "已知源")
+    rows = []
+    for fname, label in CATALOG_FILES.items():
+        path = os.path.join(cat_dir, fname)
+        if not os.path.exists(path):
+            continue
+        df = pd.read_excel(path, sheet_name=0)
+        df.columns = [str(c).strip() for c in df.columns]
+
+        ra_col = next((c for c in ['RA_ICRS', 'ra_icrs', 'RAJ2000', 'raj2000', 'ra', 'RA']
+                       if c in df.columns), None)
+        dec_col = next((c for c in ['DE_ICRS', 'de_icrs', 'DEJ2000', 'dej2000', 'dec', 'DEC']
+                        if c in df.columns), None)
+        if ra_col is None or dec_col is None:
+            continue
+
+        ra_vals = pd.to_numeric(df[ra_col], errors='coerce').values
+        dec_vals = pd.to_numeric(df[dec_col], errors='coerce').values
+
+        if np.isnan(ra_vals).sum() > 0 or df[ra_col].dtype == object:
+            parsed = df[ra_col].apply(_parse_hms).values
+            ra_vals = np.where(np.isnan(ra_vals), parsed, ra_vals)
+        if np.isnan(dec_vals).sum() > 0 or df[dec_col].dtype == object:
+            parsed = df[dec_col].apply(_parse_dms).values
+            dec_vals = np.where(np.isnan(dec_vals), parsed, dec_vals)
+
+        tmp = pd.DataFrame({
+            'ra': ra_vals, 'dec': dec_vals, 'label': label,
+            'catalog': fname.replace('.xlsx', ''),
+        }).dropna(subset=['ra', 'dec'])
+        tmp = tmp[(tmp['ra'] >= 0) & (tmp['ra'] <= 360)
+                  & (tmp['dec'] >= -90) & (tmp['dec'] <= 90)].reset_index(drop=True)
+        tmp['source_id'] = [f"{fname.split('.')[0]}_{i:05d}" for i in range(len(tmp))]
+        rows.append(tmp)
+
+    catalog = pd.concat(rows, ignore_index=True)
+    catalog = catalog[['source_id', 'ra', 'dec', 'label', 'catalog']].reset_index(drop=True)
+    catalog.to_parquet(cache, index=False)
+    return catalog
+
+
+def radec_to_xyz(ra_deg, dec_deg):
+    ra = np.deg2rad(ra_deg)
+    dec = np.deg2rad(dec_deg)
+    return np.column_stack([np.cos(dec)*np.cos(ra),
+                            np.cos(dec)*np.sin(ra),
+                            np.sin(dec)])
+
+
+def process_one_fits(fits_path, band, t_mid, fragment_id, cat_xyz, cat_ids):
+    if not os.path.exists(fits_path):
+        return None
+    try:
+        with fits.open(fits_path, memmap=True) as hdul:
+            data = None
+            for hdu in hdul:
+                if hasattr(hdu, 'columns') and hdu.columns is not None:
+                    data = hdu.data
+                    break
+            if data is None:
+                return None
+    except Exception:
+        return None
+
+    obs_ra = safe_get(data, 'X_WORLD')
+    obs_dec = safe_get(data, 'Y_WORLD')
+    n_rows = len(obs_ra)
+
+    mag_auto = safe_get(data, 'MAG_AUTO')
+    zero_auto_raw = data['zero_mag_auto'] if 'zero_mag_auto' in data.names else 26.0
+    try:
+        zero_auto = np.asarray(zero_auto_raw, dtype=np.float64)
+        if zero_auto.shape != mag_auto.shape:
+            zero_auto = np.full_like(mag_auto, float(np.mean(zero_auto)))
+    except Exception:
+        zero_auto = np.full_like(mag_auto, float(zero_auto_raw))
+
+    true_mag = mag_auto + zero_auto
+    magerr = safe_get(data, 'MAGERR_AUTO')
+    obs_flags = safe_get(data, 'FLAGS', dtype=np.int32, default=0, n_rows=n_rows)
+
+    class_star = safe_get(data, 'CLASS_STAR', n_rows=n_rows)
+    fwhm = safe_get(data, 'FWHM_IMAGE', n_rows=n_rows)
+    elongation = safe_get(data, 'ELONGATION', n_rows=n_rows)
+    flux_radius = safe_get(data, 'FLUX_RADIUS', n_rows=n_rows)
+    mag_psf = safe_get(data, 'MAG_PSF', n_rows=n_rows)
+    mag_aper = safe_get(data, 'MAG_APER', n_rows=n_rows)
+    mag_aper1 = mag_aper[:, 0] if mag_aper.ndim == 2 else mag_aper
+    snr_win = safe_get(data, 'SNR_WIN', n_rows=n_rows)
+
+    valid = (
+        np.isfinite(obs_ra) & np.isfinite(obs_dec)
+        & np.isfinite(true_mag) & np.isfinite(magerr)
+        & (magerr > 0) & (magerr < 1.0)
+        & (true_mag > 8.0) & (true_mag < 30.0)
+        & (mag_auto > -50)
+        & (obs_flags >= 0) & (obs_flags <= 1000)
+    )
+    if valid.sum() < 10:
+        return None
+
+    obs_xyz = radec_to_xyz(obs_ra[valid], obs_dec[valid])
+    tree = cKDTree(obs_xyz)
+    radius_rad = MATCH_RADIUS_ARCSEC / 206264.806
+    chord = 2.0 * np.sin(radius_rad / 2.0)
+    dist, idx = tree.query(cat_xyz, k=1, distance_upper_bound=chord, workers=-1)
+    matched = np.isfinite(dist) & (idx < valid.sum())
+    if matched.sum() == 0:
+        return None
+
+    valid_idx = np.where(valid)[0]
+    cat_idx = np.where(matched)[0]
+    obs_idx = valid_idx[idx[matched]]
+
+    return pd.DataFrame({
+        'source_id': [cat_ids[i] for i in cat_idx],
+        'band': band,
+        'fragment_id': fragment_id,
+        't_mid': t_mid,
+        'mag': true_mag[obs_idx],
+        'magerr': magerr[obs_idx],
+        'class_star': class_star[obs_idx],
+        'fwhm': fwhm[obs_idx],
+        'elongation': elongation[obs_idx],
+        'flux_radius': flux_radius[obs_idx],
+        'mag_psf': mag_psf[obs_idx],
+        'mag_auto': mag_auto[obs_idx],
+        'mag_aper1': mag_aper1[obs_idx],
+        'snr_win': snr_win[obs_idx],
+        'flags': obs_flags[obs_idx],
+    })
+
+
+def find_fits_files(band_dir, band, dataset):
+    files = {}
+    prefix = f"{dataset}_{band}_coadd_var_"
+    if not os.path.isdir(band_dir):
+        return files
+    for f in os.listdir(band_dir):
+        if f.startswith(prefix) and f.endswith('.cat.fits'):
+            try:
+                frag = int(f[len(prefix):].split('_')[0])
+                files[frag] = os.path.join(band_dir, f)
+            except Exception:
+                continue
+    return files
+
+
+def build_observations_cache(base_dir, dataset, catalog, time_df, paths, force=False):
+    cache = paths['obs']
+
+    if not force and os.path.exists(cache):
+        version_ok = check_cache_version(paths, verbose=False)
+        if version_ok:
+            log(f"  复用观测缓存 ({CACHE_VERSION})")
+            return pd.read_parquet(cache)
+        else:
+            log("  缓存版本不匹配，覆盖重建...")
+            if os.path.exists(cache):
+                os.remove(cache)
+
+    log("  构建观测缓存...")
+    g_files = find_fits_files(os.path.join(base_dir, "g"), 'g', dataset)
+    r_files = find_fits_files(os.path.join(base_dir, "r"), 'r', dataset)
+    log(f"  G: {len(g_files)} 文件, R: {len(r_files)} 文件")
+
+    cat_xyz = radec_to_xyz(catalog['ra'].values, catalog['dec'].values)
+    cat_ids = catalog['source_id'].values
+
+    tasks = []
+    for frag_id in sorted(set(g_files) | set(r_files)):
+        if frag_id not in time_df['fragment_id'].values:
+            continue
+        t_mid = float(time_df.loc[time_df['fragment_id'] == frag_id, 't_mid'].iloc[0])
+        if frag_id in g_files:
+            tasks.append((g_files[frag_id], 'g', t_mid, frag_id))
+        if frag_id in r_files:
+            tasks.append((r_files[frag_id], 'r', t_mid, frag_id))
+
+    t0 = time.time()
+    results = Parallel(n_jobs=N_JOBS, verbose=0)(
+        delayed(process_one_fits)(path, band, t_mid, fid, cat_xyz, cat_ids)
+        for path, band, t_mid, fid in tasks
+    )
+    results = [r for r in results if r is not None and len(r) > 0]
+    if not results:
+        return pd.DataFrame()
+
+    obs_df = pd.concat(results, ignore_index=True)
+    log(f"  总观测: {len(obs_df)} 条, 覆盖 {obs_df['source_id'].nunique()} 源, "
+        f"耗时 {time.time()-t0:.1f}s")
+
+    obs_df.to_parquet(cache, index=False)
+    write_cache_version(paths)
+    return obs_df
+
+
+# ============================================================
+# 基础统计工具
+# ============================================================
+def flux_from_mag(mag):
+    return 10 ** (-0.4 * np.asarray(mag, dtype=float))
+
+
+def fvar_from_flux(flux, flux_err):
+    n = len(flux)
+    if n < 3:
+        return np.nan, np.nan
+    mean_f = np.mean(flux)
+    if mean_f <= 0:
+        return np.nan, np.nan
+    var_obs = np.var(flux, ddof=0)
+    var_err = np.mean(flux_err ** 2)
+    var_int = var_obs - var_err
+    if var_int <= 0:
+        return 0.0, 0.0
+    fvar = np.sqrt(var_int) / mean_f
+    return fvar, fvar * np.sqrt(0.5 / max(n, 1))
+
+
+def jarque_bera(x):
+    x = np.asarray(x, dtype=float)
+    x = x[np.isfinite(x)]
+    n = len(x)
+    if n < 4:
+        return np.nan, np.nan
+    try:
+        s = stats.skew(x)
+        k = stats.kurtosis(x)
+        jb = n / 6.0 * (s**2 + (k**2) / 4.0)
+        return jb, 1.0 - stats.chi2.cdf(jb, df=2)
+    except Exception:
+        return np.nan, np.nan
+
+
+def structure_function(t, y, yerr=None, n_bins=6):
+    """鲁棒结构函数（分位数分箱 + 数值防御）"""
+    n = len(t)
+    if n < 5:
+        return None, None, None
+
+    t = np.asarray(t, dtype=np.float64)
+    y = np.asarray(y, dtype=np.float64)
+
+    valid_in = np.isfinite(t) & np.isfinite(y)
+    if valid_in.sum() < 5:
+        return None, None, None
+    t, y = t[valid_in], y[valid_in]
+
+    dt_all, dy_all = [], []
+    for i in range(len(t)):
+        for j in range(i + 1, len(t)):
+            dt = abs(t[i] - t[j])
+            dy = (y[i] - y[j]) ** 2
+            if dt > 1.0 and np.isfinite(dt) and np.isfinite(dy):
+                dt_all.append(dt)
+                dy_all.append(dy)
+
+    if len(dt_all) < 3:
+        return None, None, None
+
+    dt_all = np.array(dt_all)
+    dy_all = np.array(dy_all)
+
+    n_b = min(int(n_bins), max(2, int(len(dt_all)) // 5))
+
+    try:
+        bins = np.percentile(dt_all, np.linspace(0, 100, n_b + 1))
+    except Exception:
+        return None, None, None
+    bins = np.unique(bins)
+    if len(bins) < 3:
+        sf = np.sqrt(np.mean(dy_all) / 2.0)
+        if not np.isfinite(sf) or sf <= 0:
+            return None, None, None
+        return np.array([np.median(dt_all)]), np.array([sf]), np.array([sf])
+
+    bin_idx = np.clip(np.digitize(dt_all, bins) - 1, 0, len(bins) - 2)
+
+    tau_l, sf_l, err_l = [], [], []
+    for k in range(len(bins) - 1):
+        m = bin_idx == k
+        if m.sum() < 1:
+            continue
+        mean_dy = np.mean(dy_all[m])
+        if not np.isfinite(mean_dy) or mean_dy <= 0:
+            continue
+        sf = np.sqrt(mean_dy / 2.0)
+        if not np.isfinite(sf) or sf <= 0:
+            continue
+        tau_l.append(np.median(dt_all[m]))
+        sf_l.append(sf)
+        err_l.append(sf / np.sqrt(max(m.sum(), 1)))
+
+    if len(tau_l) < 2:
+        return None, None, None
+
+    return np.array(tau_l), np.array(sf_l), np.array(err_l)
+
+
+def fit_sf_slope(tau, sf, sf_err):
+    if tau is None or len(tau) < 2:
+        return np.nan, np.nan
+    try:
+        valid = (sf > 0) & (tau > 0) & np.isfinite(sf) & np.isfinite(sf_err)
+        if valid.sum() < 2:
+            return np.nan, np.nan
+        lt = np.log10(tau[valid]); ls = np.log10(sf[valid])
+        rel = np.maximum(0.4343 * sf_err[valid] / sf[valid], 1e-3)
+        w = np.clip(1.0 / rel**2, 1e-6, 1e6)
+        W = np.diag(w)
+        A = np.vstack([lt, np.ones_like(lt)]).T
+        ATA = A.T @ W @ A; ATb = A.T @ W @ ls
+        if not np.all(np.isfinite(ATA)) or np.linalg.cond(ATA) > 1e12:
+            theta, _, _, _ = np.linalg.lstsq(A, ls, rcond=None)
+            return float(theta[0]), np.nan
+        theta = np.linalg.solve(ATA, ATb)
+        slope_err = float(np.sqrt(np.linalg.inv(ATA)[0, 0]))
+        return float(theta[0]), slope_err
+    except Exception:
+        return np.nan, np.nan
+
+
+def estimate_tau_from_sf(tau_arr, sf_arr):
+    if tau_arr is None or len(tau_arr) < 2:
+        return np.nan
+    try:
+        v = np.isfinite(tau_arr) & np.isfinite(sf_arr) & (sf_arr > 0)
+        if v.sum() < 2:
+            return np.nan
+        tau_v = tau_arr[v]; sf_v = sf_arr[v]
+        target = np.max(sf_v) * np.sqrt(2.0) * 0.5
+        return float(tau_v[np.argmin(np.abs(sf_v - target))])
+    except Exception:
+        return np.nan
+
+
+def acf_lag1(residuals):
+    n = len(residuals)
+    if n < 4:
+        return np.nan, np.nan
+    try:
+        r1 = np.corrcoef(residuals[:-1], residuals[1:])[0, 1]
+        if not np.isfinite(r1):
+            return np.nan, np.nan
+        z = r1 * np.sqrt(n)
+        return r1, 2 * (1 - stats.norm.cdf(abs(z)))
+    except Exception:
+        return np.nan, np.nan
+
+
+# ============================================================
+# 变率相干性特征
+# ============================================================
+def stetson_j_k(t, mag, magerr):
+    """
+    Stetson J (相干性) 和 K (高斯性)
+      delta_i = sqrt(n/(n-1)) * (mag_i - <mag>) / magerr_i
+      P_i = delta_i * delta_{i+1}
+      J = sum(sign(P_i) * sqrt(|P_i|)) / sqrt(n-1)
+      K = mean(|delta|) / sqrt(mean(delta^2))
+    返回 (J, K); 数据不足返回 (nan, nan)
+    """
+    t = np.asarray(t, dtype=float)
+    mag = np.asarray(mag, dtype=float)
+    magerr = np.asarray(magerr, dtype=float)
+
+    valid = (np.isfinite(t) & np.isfinite(mag) & np.isfinite(magerr)
+             & (magerr > 0))
+    if valid.sum() < 4:
+        return np.nan, np.nan
+
+    t, mag, magerr = t[valid], mag[valid], magerr[valid]
+    order = np.argsort(t)
+    t, mag, magerr = t[order], mag[order], magerr[order]
+
+    n = len(mag)
+    magerr = np.maximum(magerr, 1e-3)
+
+    mean_mag = np.mean(mag)
+    delta = np.sqrt(n / (n - 1.0)) * (mag - mean_mag) / magerr
+    delta = np.clip(delta, -1e6, 1e6)
+
+    P = delta[:-1] * delta[1:]
+    sign_P = np.sign(P)
+    sqrt_abs_P = np.sqrt(np.abs(P))
+    J = float(np.sum(sign_P * sqrt_abs_P) / np.sqrt(n - 1.0))
+
+    mean_abs = np.mean(np.abs(delta))
+    rms = np.sqrt(np.mean(delta ** 2))
+    K = float(mean_abs / rms) if rms > 1e-12 else np.nan
+
+    return J, K
+
+
+def von_neumann_eta(mag):
+    """
+    von Neumann eta = sum((x_{i+1}-x_i)^2) / ((n-1) * var(x))
+      eta ~ 2  表示白噪声 (随机变率)
+      eta < 2  表示平滑 / 相干
+      eta > 2  表示反相干 / 高频抖动
+    """
+    mag = np.asarray(mag, dtype=float)
+    mag = mag[np.isfinite(mag)]
+    n = len(mag)
+    if n < 4:
+        return np.nan
+    var = np.var(mag, ddof=1)
+    if var <= 1e-12:
+        return np.nan
+    diff2 = np.sum(np.diff(mag) ** 2)
+    eta = diff2 / ((n - 1.0) * var)
+    return float(eta)
+
+
+# ============================================================
+# 单波段特征
+# ============================================================
+def extract_band_features(t, mag, magerr, band):
+    feats = {}
+    n = len(t)
+    base_keys = [
+        'fvar', 'fvar_err', 'sigma_err', 'sigma_drw', 'tau_drw',
+        'tau_err', 'peak_to_peak', 'detrend_std', 'detrend_ratio',
+        'ratio_2sigma', 'ratio_3sigma', 'sf_slope', 'sf_slope_err',
+        'jarque_bera_p', 'kurtosis', 'acf_lag1_p',
+        'stetson_j', 'stetson_k', 'von_neumann_eta',
+        'n_epochs', 'time_span', 'cadence_mean', 'cadence_std',
+        'chi2_const',
+    ]
+    if n < MIN_OBS:
+        for k in base_keys:
+            feats[f'{k}_{band}'] = np.nan
+        return feats
+
+    order = np.argsort(t)
+    t, mag, magerr = t[order], mag[order], magerr[order]
+
+    flux = flux_from_mag(mag)
+    flux_err = 0.4 * np.log(10) * flux * magerr
+
+    fvar, fvar_err = fvar_from_flux(flux, flux_err)
+    feats[f'fvar_{band}'] = fvar
+    feats[f'fvar_err_{band}'] = fvar_err
+    feats[f'peak_to_peak_{band}'] = float(np.ptp(flux))
+
+    if n >= 5:
+        kernel = min(5, n) | 1
+        try:
+            trend = medfilt(flux, kernel_size=kernel)
+            detrend = flux - trend
+            ds = float(np.std(detrend, ddof=0))
+            feats[f'detrend_std_{band}'] = ds
+            mf = np.mean(flux)
+            feats[f'detrend_ratio_{band}'] = ds / mf if mf > 0 else np.nan
+        except Exception:
+            feats[f'detrend_std_{band}'] = np.nan
+            feats[f'detrend_ratio_{band}'] = np.nan
+    else:
+        feats[f'detrend_std_{band}'] = np.nan
+        feats[f'detrend_ratio_{band}'] = np.nan
+
+    if n >= 3:
+        mm = np.mean(mag)
+        sn = np.abs(mag - mm) / np.maximum(magerr, 1e-6)
+        feats[f'ratio_2sigma_{band}'] = float(np.mean(sn > 2))
+        feats[f'ratio_3sigma_{band}'] = float(np.mean(sn > 3))
+    else:
+        feats[f'ratio_2sigma_{band}'] = np.nan
+        feats[f'ratio_3sigma_{band}'] = np.nan
+
+    tau_arr, sf_arr, sf_err_arr = structure_function(t, mag, magerr)
+    sf_slope, sf_slope_err = fit_sf_slope(tau_arr, sf_arr, sf_err_arr)
+    feats[f'sf_slope_{band}'] = sf_slope
+    feats[f'sf_slope_err_{band}'] = sf_slope_err
+
+    tau_est = estimate_tau_from_sf(tau_arr, sf_arr) if tau_arr is not None else np.nan
+    feats[f'tau_drw_{band}'] = tau_est
+    feats[f'tau_err_{band}'] = tau_est / 3.0 if np.isfinite(tau_est) else np.nan
+
+    feats[f'sigma_err_{band}'] = float(np.mean(magerr))
+    feats[f'sigma_drw_{band}'] = float(np.std(flux, ddof=0))
+
+    _, jb_p = jarque_bera(flux)
+    feats[f'jarque_bera_p_{band}'] = jb_p
+
+    if n >= 4:
+        feats[f'kurtosis_{band}'] = float(stats.kurtosis(flux))
+        _, acf_p = acf_lag1(flux - np.mean(flux))
+        feats[f'acf_lag1_p_{band}'] = acf_p
+    else:
+        feats[f'kurtosis_{band}'] = np.nan
+        feats[f'acf_lag1_p_{band}'] = np.nan
+
+    j_val, k_val = stetson_j_k(t, mag, magerr)
+    feats[f'stetson_j_{band}'] = j_val
+    feats[f'stetson_k_{band}'] = k_val
+
+    feats[f'von_neumann_eta_{band}'] = von_neumann_eta(mag)
+
+    feats[f'n_epochs_{band}'] = int(n)
+    if n >= 2:
+        feats[f'time_span_{band}'] = float(t[-1] - t[0])
+        diffs = np.diff(t)
+        diffs = diffs[diffs > 0]
+        if len(diffs) > 0:
+            feats[f'cadence_mean_{band}'] = float(np.mean(diffs))
+            feats[f'cadence_std_{band}'] = float(np.std(diffs))
+        else:
+            feats[f'cadence_mean_{band}'] = np.nan
+            feats[f'cadence_std_{band}'] = np.nan
+    else:
+        feats[f'time_span_{band}'] = np.nan
+        feats[f'cadence_mean_{band}'] = np.nan
+        feats[f'cadence_std_{band}'] = np.nan
+
+    if n >= 3:
+        w = 1.0 / np.maximum(magerr ** 2, 1e-12)
+        w_mean = np.sum(w * mag) / np.sum(w)
+        chi2 = float(np.sum(w * (mag - w_mean) ** 2) / max(n - 1, 1))
+        feats[f'chi2_const_{band}'] = chi2
+    else:
+        feats[f'chi2_const_{band}'] = np.nan
+
+    return feats
+
+
+# ============================================================
+# 形态学特征
+# ============================================================
+def extract_morphology_features(obs_g, obs_r):
+    feats = {}
+
+    for band, obs in [('g', obs_g), ('r', obs_r)]:
+        if len(obs) == 0:
+            for k in ['class_star_mean', 'class_star_std', 'fwhm_mean', 'fwhm_std',
+                      'elongation_mean', 'flux_radius_mean',
+                      'mag_psf_minus_auto_mean', 'mag_psf_minus_auto_std',
+                      'mag_aper_minus_auto_mean', 'snr_win_mean', 'flags_mean']:
+                feats[f'{k}_{band}'] = np.nan
+            continue
+
+        cs = obs['class_star'].values
+        fw = obs['fwhm'].values
+        el = obs['elongation'].values
+        fr = obs['flux_radius'].values
+        mpsf = obs['mag_psf'].values
+        mauto = obs['mag_auto'].values
+        maper = obs['mag_aper1'].values
+        snr = obs['snr_win'].values
+        flg = obs['flags'].values
+
+        feats[f'class_star_mean_{band}'] = float(np.nanmean(cs)) if np.any(np.isfinite(cs)) else np.nan
+        feats[f'class_star_std_{band}'] = float(np.nanstd(cs)) if np.any(np.isfinite(cs)) else np.nan
+        feats[f'fwhm_mean_{band}'] = float(np.nanmean(fw)) if np.any(np.isfinite(fw)) else np.nan
+        feats[f'fwhm_std_{band}'] = float(np.nanstd(fw)) if np.any(np.isfinite(fw)) else np.nan
+        feats[f'elongation_mean_{band}'] = float(np.nanmean(el)) if np.any(np.isfinite(el)) else np.nan
+        feats[f'flux_radius_mean_{band}'] = float(np.nanmean(fr)) if np.any(np.isfinite(fr)) else np.nan
+
+        with np.errstate(all='ignore'):
+            psf_auto = mpsf - mauto
+            psf_auto = psf_auto[np.isfinite(psf_auto)]
+        if len(psf_auto) >= 3:
+            feats[f'mag_psf_minus_auto_mean_{band}'] = float(np.mean(psf_auto))
+            feats[f'mag_psf_minus_auto_std_{band}'] = float(np.std(psf_auto))
+        else:
+            feats[f'mag_psf_minus_auto_mean_{band}'] = np.nan
+            feats[f'mag_psf_minus_auto_std_{band}'] = np.nan
+
+        with np.errstate(all='ignore'):
+            aper_auto = maper - mauto
+            aper_auto = aper_auto[np.isfinite(aper_auto)]
+        if len(aper_auto) >= 3:
+            feats[f'mag_aper_minus_auto_mean_{band}'] = float(np.mean(aper_auto))
+        else:
+            feats[f'mag_aper_minus_auto_mean_{band}'] = np.nan
+
+        feats[f'snr_win_mean_{band}'] = float(np.nanmean(snr)) if np.any(np.isfinite(snr)) else np.nan
+        feats[f'flags_mean_{band}'] = float(np.nanmean(flg)) if len(flg) > 0 else np.nan
+
+    fwhm_g = feats.get('fwhm_mean_g', np.nan)
+    fwhm_r = feats.get('fwhm_mean_r', np.nan)
+    feats['fwhm_ratio_gr'] = (fwhm_g / fwhm_r) if (np.isfinite(fwhm_g) and np.isfinite(fwhm_r) and fwhm_r > 0) else np.nan
+
+    cs_g = feats.get('class_star_mean_g', np.nan)
+    cs_r = feats.get('class_star_mean_r', np.nan)
+    if np.isfinite(cs_g) and np.isfinite(cs_r):
+        feats['class_star_mean_gr'] = (cs_g + cs_r) / 2
+        feats['class_star_diff_gr'] = abs(cs_g - cs_r)
+    else:
+        feats['class_star_mean_gr'] = np.nan
+        feats['class_star_diff_gr'] = np.nan
+
+    return feats
+
+
+# ============================================================
+# 颜色特征
+# ============================================================
+def extract_color_features_advanced(t_g, mag_g, t_r, mag_r):
+    nan_feats = {
+        'color_std': np.nan, 'color_mean': np.nan, 'color_median': np.nan,
+        'color_ptp': np.nan, 'color_mag_corr': np.nan, 'color_slope': np.nan,
+        'color_g_std': np.nan, 'color_r_std': np.nan,
+        'color_var_ratio': np.nan, 'color_n_epochs': 0,
+        'color_lum_slope': np.nan, 'color_var_corr': np.nan,
+    }
+
+    if len(t_g) < 3 or len(t_r) < 3:
+        return nan_feats
+
+    order = np.argsort(t_r)
+    t_r_s = t_r[order]
+    mag_r_s = mag_r[order]
+
+    colors, g_mags_matched, t_matched = [], [], []
+    for tg, mg in zip(t_g, mag_g):
+        idx = np.searchsorted(t_r_s, tg)
+        if idx < len(t_r_s) and abs(t_r_s[idx] - tg) < 0.5:
+            colors.append(mg - mag_r_s[idx])
+            g_mags_matched.append(mg)
+            t_matched.append(tg)
+
+    if len(colors) < 3:
+        return nan_feats
+
+    colors = np.array(colors)
+    g_mags_matched = np.array(g_mags_matched)
+    t_matched = np.array(t_matched)
+
+    feats = {}
+    feats['color_std'] = float(np.std(colors, ddof=0))
+    feats['color_mean'] = float(np.mean(colors))
+    feats['color_median'] = float(np.median(colors))
+    feats['color_ptp'] = float(np.ptp(colors))
+    feats['color_n_epochs'] = len(colors)
+
+    if len(colors) >= 5:
+        try:
+            corr, _ = stats.pearsonr(colors, g_mags_matched)
+            feats['color_mag_corr'] = float(corr) if np.isfinite(corr) else np.nan
+        except Exception:
+            feats['color_mag_corr'] = np.nan
+    else:
+        feats['color_mag_corr'] = np.nan
+
+    if len(colors) >= 5:
+        try:
+            slope = np.polyfit(t_matched, colors, 1)[0]
+            feats['color_slope'] = float(slope)
+        except Exception:
+            feats['color_slope'] = np.nan
+    else:
+        feats['color_slope'] = np.nan
+
+    feats['color_g_std'] = float(np.std(mag_g, ddof=0))
+    feats['color_r_std'] = float(np.std(mag_r, ddof=0))
+
+    var_g = np.var(mag_g, ddof=0)
+    var_r = np.var(mag_r, ddof=0)
+    feats['color_var_ratio'] = float(var_g / var_r) if var_r > 1e-10 else np.nan
+
+    if len(colors) >= 5:
+        try:
+            if np.std(g_mags_matched) > 1e-6:
+                slope_cl, _ = np.polyfit(g_mags_matched, colors, 1)
+                feats['color_lum_slope'] = float(slope_cl) if np.isfinite(slope_cl) else np.nan
+            else:
+                feats['color_lum_slope'] = np.nan
+        except Exception:
+            feats['color_lum_slope'] = np.nan
+
+        try:
+            g_var = g_mags_matched - np.mean(g_mags_matched)
+            c_var = colors - np.mean(colors)
+            if np.std(g_var) > 1e-6 and np.std(c_var) > 1e-6:
+                corr_cv = np.corrcoef(g_var, c_var)[0, 1]
+                feats['color_var_corr'] = float(corr_cv) if np.isfinite(corr_cv) else np.nan
+            else:
+                feats['color_var_corr'] = np.nan
+        except Exception:
+            feats['color_var_corr'] = np.nan
+    else:
+        feats['color_lum_slope'] = np.nan
+        feats['color_var_corr'] = np.nan
+
+    return feats
+
+
+# ============================================================
+# 跨波段比值特征
+# ============================================================
+def extract_cross_band_features(feats):
+    out = {}
+
+    ptp_g = feats.get('peak_to_peak_g', np.nan)
+    ptp_r = feats.get('peak_to_peak_r', np.nan)
+    if np.isfinite(ptp_g) and np.isfinite(ptp_r) and abs(ptp_r) > 1e-12:
+        out['peak_to_peak_ratio_gr'] = float(ptp_g / ptp_r)
+    else:
+        out['peak_to_peak_ratio_gr'] = np.nan
+
+    sf_g = feats.get('sf_slope_g', np.nan)
+    sf_r = feats.get('sf_slope_r', np.nan)
+    if np.isfinite(sf_g) and np.isfinite(sf_r) and abs(sf_r) > 1e-6:
+        out['sf_slope_ratio_gr'] = float(sf_g / sf_r)
+    else:
+        out['sf_slope_ratio_gr'] = np.nan
+
+    j_g = feats.get('stetson_j_g', np.nan)
+    j_r = feats.get('stetson_j_r', np.nan)
+    if np.isfinite(j_g) and np.isfinite(j_r) and abs(j_r) > 1e-6:
+        out['stetson_j_ratio_gr'] = float(j_g / j_r)
+    else:
+        out['stetson_j_ratio_gr'] = np.nan
+
+    return out
+
+
+# ============================================================
+# 源级特征提取
+# ============================================================
+def extract_features_one_source(sid, obs_g, obs_r):
+    t_g = obs_g['t_mid'].values if len(obs_g) > 0 else np.array([])
+    mag_g = obs_g['mag'].values if len(obs_g) > 0 else np.array([])
+    magerr_g = obs_g['magerr'].values if len(obs_g) > 0 else np.array([])
+
+    t_r = obs_r['t_mid'].values if len(obs_r) > 0 else np.array([])
+    mag_r = obs_r['mag'].values if len(obs_r) > 0 else np.array([])
+    magerr_r = obs_r['magerr'].values if len(obs_r) > 0 else np.array([])
+
+    feats = {}
+    feats.update(extract_band_features(t_g, mag_g, magerr_g, 'g'))
+    feats.update(extract_band_features(t_r, mag_r, magerr_r, 'r'))
+    feats.update(extract_morphology_features(obs_g, obs_r))
+    feats.update(extract_color_features_advanced(t_g, mag_g, t_r, mag_r))
+    feats.update(extract_cross_band_features(feats))
+    return feats
+
+
+def compute_all_features(catalog, obs_df, paths):
+    log("  提取特征...")
+
+    features_dir = paths['features_dir']
+    os.makedirs(features_dir, exist_ok=True)
+
+    obs_groups = {}
+    for band in ['g', 'r']:
+        sub = obs_df[obs_df['band'] == band]
+        if len(sub) == 0:
+            continue
+        for sid, grp in sub.groupby('source_id'):
+            obs_groups.setdefault(sid, {})[band] = grp
+
+    src_ids = list(obs_groups.keys())
+
+    def process_source(sid):
+        bands = obs_groups.get(sid, {})
+        g = bands.get('g', pd.DataFrame())
+        r = bands.get('r', pd.DataFrame())
+        feats = extract_features_one_source(sid, g, r)
+        feats['source_id'] = sid
+        feats['n_obs_g'] = len(g)
+        feats['n_obs_r'] = len(r)
+        return feats
+
+    t0 = time.time()
+    all_feats = Parallel(n_jobs=N_JOBS, verbose=0)(
+        delayed(process_source)(sid) for sid in src_ids
+    )
+    log(f"  特征提取完成 ({time.time()-t0:.1f}s)")
+
+    feat_df = pd.DataFrame(all_feats)
+    meta = catalog[['source_id', 'ra', 'dec', 'label', 'catalog']]
+    final = meta.merge(feat_df, on='source_id', how='left')
+
+    for f in ALL_FEATURES:
+        if f not in final.columns:
+            final[f] = np.nan
+
+    return final
+
+
+# ============================================================
+# 单数据集主流程
+# ============================================================
+def process_dataset(dataset, force_rebuild=False):
+    base_dir = os.path.join(BASE_ROOT, dataset)
+    paths = get_cache_paths(base_dir)
+
+    log(f"\n{'='*60}")
+    log(f"处理数据集: {dataset}")
+    log(f"{'='*60}")
+
+    time_df = load_time_table(base_dir)
+    catalog = load_catalog(base_dir, force_rebuild=force_rebuild)
+    log(f"  星表: {len(catalog)} 源")
+    log(f"  时间片段: {len(time_df)} 个")
+
+    if not force_rebuild and not check_cache_version(paths, verbose=True):
+        log("  缓存版本失效，清理旧缓存...")
+        clean_cache(paths, what='all', verbose=True)
+
+    obs_df = build_observations_cache(
+        base_dir, dataset, catalog, time_df, paths, force=force_rebuild
+    )
+    if obs_df.empty:
+        log(f"  警告: {dataset} 无观测数据")
+        return None
+
+    final_df = compute_all_features(catalog, obs_df, paths)
+
+    final_df.to_csv(paths['final'], index=False, encoding='utf-8')
+    write_cache_version(paths)
+
+    log(f"  输出: {paths['final']}")
+    log(f"  特征总数: {len(ALL_FEATURES)}")
+    log(f"  样本数: {len(final_df)}")
+
+    log("\n  新增特征覆盖率:")
+    for f in CORE_FEATURES_V3_NEW:
+        if f in final_df.columns:
+            n = final_df[f].notna().sum()
+            pct = n / len(final_df) * 100
+            log(f"    {f:30s}: {n:3d}/{len(final_df)} ({pct:.1f}%)")
+
+    return final_df
+
+
+# ============================================================
+# 主程序
+# ============================================================
+def main():
+    log("=" * 60)
+    log("ZTF 光变源特征提取")
+    log("=" * 60)
+
+    results = {}
+    for ds in DATASETS:
+        try:
+            results[ds] = process_dataset(ds)
+        except Exception as e:
+            log(f"  失败: {ds}, 错误: {e}")
+            import traceback
+            traceback.print_exc()
+
+    log("\n" + "=" * 60)
+    log("完成汇总")
+    log("=" * 60)
+    for ds, df in results.items():
+        if df is not None:
+            log(f"  {ds}: {df.shape[0]} 源 × {len(ALL_FEATURES)} 特征")
+
+    log("\n输出文件:")
+    for ds in DATASETS:
+        base = os.path.join(BASE_ROOT, ds, "特征提取")
+        log(f"  {os.path.join(base, 'features_final.csv')}")
+        log(f"  {os.path.join(base, 'all_observations.parquet')}")
+        log(f"  {os.path.join(base, 'cache_version.txt')}")
+
+
+if __name__ == "__main__":
+    main()
+

@@ -1,0 +1,1603 @@
+{
+  "records": [
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/sources_g.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json/stages/ingest/products/7/relative_path",
+      "stat": {
+        "size": 1662114,
+        "mtime_ns": 1789561810735146495,
+        "inode": 1099912529594
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\ng,0,2,16,219.05091091346762,51.043166645476816,9,9,9,0,0,0.04860973730683327\r\ng,1,2,18,219.15882671714144,51.04425778040243,10,10,10,0,0,0.11772209405899048\r\ng,2,2,20,219.04727341292454,51.045856160251645,10,8,8,0,0,0.0748613178730011\r\ng,3,2,30,218.95956990547114,51.05143893387835,10,10,10,0,0,0.10923182964324951\r\ng,4,2,31,219.1672893632226,51.04822689416711,13,13,13,0,0,0.056832656264305115\r\ng,5,2,33,219.16112443104257,51.0490154007987,13,13,13,0,0,0.1510191708803177\r\ng,6,2,36,219.09492730720086,51.05138142554218,13,13,13,0,0,0.10863290727138519\r\ng,7,2,40,219.14699545640326,51.05280494782807,14,14,13,0,0,0.30867183208465576\r\ng,8,2,49,218.9879670475158,51.05471829528578,13,10,10,0,0,0.05387374386191368\r\ng,9,2,50,219.13677926190007,51.05347577458092,14,8,8,0,0,0.13728171586990356\r\ng,10,2,70,219.11059856495936,51.0571764242805,15,15,15,0,0,0.026324689388275146\r\ng,11,2,74,218.89159415843744,51.06373200592246,13,12,11,0,0,0.19919370114803314\r\ng,12,2,76,219.0874432537894,51.055386459227684,13,12,12,0,0,0.2269476056098938\r\ng,13,2,77,218.68120670182182,51.065897068416405,10,10,9,0,0,0.09689083695411682\r\ng,14,2,83,218.88553134353225,51.064845552327036,1,1,1,0,0,0.0\r\ng,15,2,84,218.97572689215554,51.064523625557136,15,8,7,0,0,0.14039333164691925\r\ng,16,2,97,218.96182953943918,51.06685987912268,16,14,14,0,0,0.1756361722946167\r\ng,17,2,99,219.17672790261375,51.06327074713549,21,19,19,0,0,0.12411519885063171\r\ng,18,2,100,219.03431546250073,51.066207286737374,20,18,18,0,0,0.2262597680091858\r\ng,19,2,110,218.53902262344124,51.07215038209204,10,9,9,0,0,0.06932330131530762\r\n",
+      "source_bytes_read": 1762,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/sources_r.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json/stages/ingest/products/8/relative_path",
+      "stat": {
+        "size": 2813726,
+        "mtime_ns": 1789561828862429397,
+        "inode": 1099912529596
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\nr,0,2,7,219.16115819428634,51.049043960019496,11,9,9,0,0,0.05302175134420395\r\nr,1,2,9,219.1210288553052,51.0513757616184,11,11,10,0,0,0.3307228088378906\r\nr,2,2,12,219.0950090110145,51.05137546622587,10,10,10,0,0,0.06270801275968552\r\nr,3,2,17,219.1673138598483,51.0482363532282,11,9,9,0,0,0.010843878611922264\r\nr,4,2,18,219.14690996400617,51.05276916261412,12,11,11,0,0,0.1318361461162567\r\nr,5,2,25,219.087484043204,51.055415294508144,12,10,10,0,0,0.12851035594940186\r\nr,6,2,41,218.94908481917437,51.05993078683918,11,10,10,0,0,0.125679612159729\r\nr,7,2,44,219.11060905793192,51.05717560557423,13,13,13,0,0,0.010470936074852943\r\nr,8,2,45,219.18503086266114,51.05814886439444,1,1,1,0,0,0.0\r\nr,9,2,66,219.18091430244087,51.06014925639767,1,1,1,0,0,0.0\r\nr,10,2,72,218.8716148985973,51.063942382915535,11,11,11,0,0,0.05522622540593147\r\nr,11,2,75,218.8916003735465,51.06377319469232,10,10,10,0,0,0.06529472768306732\r\nr,12,2,81,218.99623354025434,51.06393818122318,13,12,12,0,0,0.24329917132854462\r\nr,13,2,82,218.98767103479025,51.064000246282845,13,12,12,0,0,0.07066100090742111\r\nr,14,2,113,219.03420469748377,51.06616719495432,17,17,17,0,0,0.11581315100193024\r\nr,15,2,117,218.8389048565498,51.07023445446964,13,13,13,0,0,0.11747413873672485\r\nr,16,2,134,218.73269161484475,51.072840035255474,12,11,11,0,0,0.09465418010950089\r\nr,17,2,139,218.75308305032016,51.07392770538776,13,12,10,0,0,0.15286009013652802\r\nr,18,2,140,219.11771411648263,51.06927109844103,20,19,16,0,0,0.36774134635925293\r\nr,19,2,144,218.9979764559296,51.071885603738245,18,16,15,0,0,0.18837887048721313\r\n",
+      "source_bytes_read": 1747,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/sources_g.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json/stages/ingest/products/7/relative_path",
+      "stat": {
+        "size": 1519120,
+        "mtime_ns": 1789560244251699318,
+        "inode": 1099912529414
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\ng,0,9,10,216.12602130163788,51.14516602510489,6,6,6,0,0,0.12037688493728638\r\ng,1,9,14,216.00138479172998,51.14939526798867,6,6,5,0,0,0.4700871706008911\r\ng,2,9,16,215.83637300058624,51.15084990141701,6,6,6,0,0,0.09416882693767548\r\ng,3,9,18,215.98771091863145,51.14973153775103,6,4,4,0,0,0.15465141832828522\r\ng,4,9,21,215.97878495341448,51.150459404586826,6,6,6,0,0,0.02907770499587059\r\ng,5,9,23,216.06622025715606,51.151420428351365,8,7,7,0,0,0.15235987305641174\r\ng,6,9,28,216.20009471289504,51.151242363824956,5,3,3,0,0,0.21278497576713562\r\ng,7,9,30,215.89050990503617,51.15400747252336,6,5,5,0,0,0.4956807792186737\r\ng,8,9,33,216.19268443769556,51.15161906623683,5,4,4,0,0,0.25040456652641296\r\ng,9,9,34,216.08128990514496,51.15279581140443,7,7,5,0,0,0.1355130672454834\r\ng,10,9,38,216.21018927865254,51.15184286742538,8,8,8,0,0,0.1554459035396576\r\ng,11,9,39,215.94618847114282,51.15149120214983,6,6,6,0,0,0.407336562871933\r\ng,12,9,40,215.7579035116175,51.153932811927106,6,6,6,0,0,0.03946162015199661\r\ng,13,9,42,216.26306903477396,51.15186161507887,7,5,5,0,0,0.04689674451947212\r\ng,14,9,48,215.70733000079088,51.15664458523821,6,6,6,0,0,0.07917438447475433\r\ng,15,9,55,216.0453486030021,51.15597853910182,8,7,7,0,0,0.10074023902416229\r\ng,16,9,59,215.36983316904266,51.16015576329685,6,5,5,0,0,0.047058310359716415\r\ng,17,9,60,215.77517651147045,51.15897500518704,8,8,8,0,0,0.058553531765937805\r\ng,18,9,61,216.0517598589455,51.15538451019554,5,4,4,0,0,0.2516004145145416\r\ng,19,9,62,215.49593945404345,51.16054378075295,6,3,3,0,0,0.11386977136135101\r\n",
+      "source_bytes_read": 1728,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/sources_r.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json/stages/ingest/products/8/relative_path",
+      "stat": {
+        "size": 2644302,
+        "mtime_ns": 1789560256632892544,
+        "inode": 1099912529416
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\nr,0,5,14,216.12601784746423,51.14519955294511,5,5,5,0,0,0.13311992585659027\r\nr,1,5,17,215.97165173092938,51.14763105032509,1,1,0,0,0,0.0\r\nr,2,5,34,216.1363556542247,51.14863788694894,7,6,3,0,0,0.18633954226970673\r\nr,3,5,37,215.83637271337747,51.15082801835511,5,5,5,0,0,0.036832548677921295\r\nr,4,5,38,216.23979627729244,51.14829717540526,3,3,2,0,0,0.5297242999076843\r\nr,5,5,50,216.21994564909278,51.150359859631976,6,6,3,0,0,0.2552070617675781\r\nr,6,5,52,215.978758255355,51.15045845500323,6,5,5,0,0,0.029748495668172836\r\nr,7,5,56,216.18755216986062,51.1514195614134,5,5,4,0,0,0.24128760397434235\r\nr,8,5,57,216.08802592485233,51.15233580733372,6,5,4,0,0,0.24770452082157135\r\nr,9,5,58,215.98763134308658,51.14975924853475,5,5,5,0,0,0.08243696391582489\r\nr,10,5,60,215.89064845413844,51.15410259516888,5,4,3,0,0,0.31195709109306335\r\nr,11,5,61,216.06628728157673,51.15143085176844,7,7,7,0,0,0.06443573534488678\r\nr,12,5,62,216.00485767751744,51.15202047877617,4,4,4,0,0,0.29922181367874146\r\nr,13,5,64,216.21023154940877,51.1518616323932,7,7,7,0,0,0.03093700483441353\r\nr,14,5,67,216.12865306291695,51.15303844378413,5,5,2,0,0,0.23681215941905975\r\nr,15,5,68,215.987105555554,51.154191138994186,7,7,6,0,0,0.3320257365703583\r\nr,16,5,70,216.19277234135922,51.151668444521306,7,7,6,0,0,0.15015053749084473\r\nr,17,5,71,216.08122158742148,51.15282069689376,7,7,7,0,0,0.06445696949958801\r\nr,18,5,81,215.95871073565922,51.15515020325118,5,5,3,0,0,0.22872956097126007\r\nr,19,5,84,216.177393432874,51.1531206477785,7,7,7,0,0,0.16937518119812012\r\n",
+      "source_bytes_read": 1708,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/sources_g.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json/stages/ingest/products/7/relative_path",
+      "stat": {
+        "size": 1520953,
+        "mtime_ns": 1789562967540200065,
+        "inode": 3298775218635
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\ng,0,2,3,216.37364544272396,53.06152566532777,9,9,9,0,0,0.10344074666500092\r\ng,1,2,5,216.35383743016527,53.06298782544211,9,8,8,0,0,0.3179503083229065\r\ng,2,2,11,215.89362174861895,53.068920277847965,8,8,7,0,0,0.715462327003479\r\ng,3,2,14,216.07585985913258,53.06849400720997,9,9,9,0,0,0.04778048023581505\r\ng,4,2,22,216.26418667263098,53.064361672534204,9,8,8,0,0,0.053099166601896286\r\ng,5,2,26,215.92485919856802,53.07347550015659,9,9,9,0,0,0.11328895390033722\r\ng,6,2,27,216.01331154952473,53.069872056292134,9,9,9,0,0,0.13105139136314392\r\ng,7,2,28,215.9974327169217,53.07347044218311,9,9,9,0,0,0.16815032064914703\r\ng,8,2,34,216.17643528787087,53.0717926724571,10,9,9,0,0,0.1265777349472046\r\ng,9,2,38,215.93148790900258,53.07263864356458,9,9,9,0,0,0.08221178501844406\r\ng,10,2,41,215.79252169912056,53.07318621946453,9,8,8,0,0,0.08226516842842102\r\ng,11,2,43,216.07315603235074,53.07505975246233,10,9,9,0,0,0.10830080509185791\r\ng,12,2,50,216.11509616910683,53.07458994828948,10,6,5,0,0,0.14590191841125488\r\ng,13,2,55,215.85483204794434,53.07829679788076,9,9,9,0,0,0.10400091856718063\r\ng,14,2,63,216.20291665749016,53.07735470614398,11,8,8,0,0,0.253330260515213\r\ng,15,2,67,215.35672437508447,53.081800908246336,9,8,8,0,0,0.13740967214107513\r\ng,16,2,74,216.10447181228838,53.08139336739175,11,11,11,0,0,0.10543296486139297\r\ng,17,2,78,215.38254490112143,53.08627419500209,9,9,9,0,0,0.19841021299362183\r\ng,18,2,79,216.1165473614223,53.07940919630314,11,10,10,0,0,0.14421693980693817\r\ng,19,2,88,216.09665057316005,53.08327677095586,1,1,1,0,0,0.0\r\n",
+      "source_bytes_read": 1720,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/sources_r.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json/stages/ingest/products/8/relative_path",
+      "stat": {
+        "size": 2651909,
+        "mtime_ns": 1789562983577450349,
+        "inode": 3298775218637
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\nr,0,5,10,216.2702868818599,53.05972297347589,3,2,2,0,0,0.1996864676475525\r\nr,1,5,11,216.09603740972307,53.060825609003714,5,5,5,0,0,0.04725612699985504\r\nr,2,5,12,216.2929926951492,53.05973225276631,8,7,7,0,0,0.033557385206222534\r\nr,3,5,14,216.36481219988144,53.05441033922147,5,5,5,0,0,0.026934755966067314\r\nr,4,5,22,216.28588686242497,53.06193957700383,8,8,8,0,0,0.07570202648639679\r\nr,5,5,23,216.31449434138108,53.06189681402297,7,6,6,0,0,0.4798631966114044\r\nr,6,5,26,216.39188681734828,53.06122706469445,8,6,2,0,0,0.35975831747055054\r\nr,7,5,28,216.37364698968136,53.06150260700602,8,7,7,0,0,0.06272689253091812\r\nr,8,5,29,216.30389807759144,53.06277475371449,8,7,7,0,0,0.1538141667842865\r\nr,9,5,34,216.31442031525418,53.063654558608214,7,6,4,0,0,0.23163346946239471\r\nr,10,5,36,216.14627929814068,53.06560747125343,3,3,1,0,0,0.2429586797952652\r\nr,11,5,38,215.8584406957859,53.068015044157285,7,6,5,0,0,0.17869162559509277\r\nr,12,5,47,215.9513051606052,53.06846613459901,8,8,5,0,0,0.12631359696388245\r\nr,13,5,49,215.72516663790955,53.06982913436972,6,5,5,0,0,0.13474762439727783\r\nr,14,5,55,216.35385194096213,53.062939201812654,8,8,8,0,0,0.1647537648677826\r\nr,15,5,65,216.32489070298834,53.06686761364491,8,8,8,0,0,0.13292142748832703\r\nr,16,5,68,215.62250654868117,53.072562024328334,6,6,4,0,0,0.13293439149856567\r\nr,17,5,71,215.9101297022437,53.07131767524301,8,8,8,0,0,0.12719835340976715\r\nr,18,5,75,215.89360273172178,53.06873455111803,8,8,8,0,0,0.06423298269510269\r\nr,19,5,76,215.97610887333727,53.071231947639845,6,6,3,0,0,0.12059876322746277\r\n",
+      "source_bytes_read": 1730,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/sources_g.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json/stages/ingest/products/7/relative_path",
+      "stat": {
+        "size": 1631812,
+        "mtime_ns": 1789565798078374595,
+        "inode": 3298775220216
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\ng,0,2,0,206.7877936293533,56.76165685398163,7,6,6,0,0,0.2353181093931198\r\ng,1,2,8,206.9760394645113,56.7742348199923,9,9,9,0,0,0.06735202670097351\r\ng,2,2,15,206.99010495030439,56.779750958260195,9,9,9,0,0,0.07771716266870499\r\ng,3,2,17,206.98083982016257,56.78069209832418,11,11,11,0,0,0.04071756452322006\r\ng,4,2,21,206.8242574783576,56.78256320172819,12,11,11,0,0,0.11281900107860565\r\ng,5,2,29,207.08028365040957,56.787331495212385,12,11,11,0,0,0.014130495488643646\r\ng,6,2,32,207.10628322216886,56.789678243617,12,11,11,0,0,0.08775730431079865\r\ng,7,2,35,206.82399033640033,56.787890412759744,19,18,18,0,0,0.14394909143447876\r\ng,8,2,36,207.12552503417697,56.7906810081268,12,11,11,0,0,0.042678460478782654\r\ng,9,2,39,207.38407557533844,56.79520385877029,10,8,8,0,0,0.11901352554559708\r\ng,10,2,46,206.85189817206373,56.79273553127648,15,15,13,0,0,0.17574775218963623\r\ng,11,2,47,206.89707778734618,56.79361363827063,19,18,17,0,0,0.07466958463191986\r\ng,12,2,51,206.97297406009244,56.79581030580992,19,18,18,0,0,0.07272361218929291\r\ng,13,2,54,207.06406522620756,56.797886403920806,18,17,17,0,0,0.05109027400612831\r\ng,14,2,57,207.326174677902,56.79940933962901,12,11,11,0,0,0.08986496925354004\r\ng,15,2,59,206.86187551462223,56.796829831439176,20,18,17,0,0,0.1334793120622635\r\ng,16,2,69,207.2324744094928,56.79914094724971,14,12,12,0,0,0.0649467334151268\r\ng,17,2,75,206.82239178254335,56.79952548391488,21,20,20,0,0,0.0603250190615654\r\ng,18,2,78,207.07478483496723,56.803448422294174,19,19,18,0,0,0.12755617499351501\r\ng,19,2,85,207.30913303534012,56.807424471916555,13,13,11,0,0,0.2748633027076721\r\n",
+      "source_bytes_read": 1773,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/sources_r.csv",
+      "mode": "source_schema20",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json/stages/ingest/products/8/relative_path",
+      "stat": {
+        "size": 2719028,
+        "mtime_ns": 1789565811870589842,
+        "inode": 3298775220218
+      },
+      "text": "band,source_id,reference_var,ref_catalog_index,ra,dec,matched_epochs,good_auto_epochs,good_psf_epochs,ambiguous_match_epochs,ambiguous_time_epochs,median_match_separation_arcsec\r\nr,0,11,4,206.8260012440303,56.77153791043689,8,8,8,0,0,0.07854046672582626\r\nr,1,11,9,206.9760106047562,56.77425724119851,8,8,8,0,0,0.04393152892589569\r\nr,2,11,10,207.01764379938814,56.77777347878288,7,7,5,0,0,0.16388680040836334\r\nr,3,11,11,206.91296374300046,56.77639052592377,8,8,8,0,0,0.09063258022069931\r\nr,4,11,27,206.99007004022582,56.77975526777682,8,8,8,0,0,0.018052510917186737\r\nr,5,11,30,207.01496431470645,56.78443619386906,7,6,5,0,0,0.34167754650115967\r\nr,6,11,32,207.21608127549524,56.786589405429154,7,7,6,0,0,0.29986846446990967\r\nr,7,11,33,207.04297400394356,56.78511214399376,7,7,5,0,0,0.14088064432144165\r\nr,8,11,36,206.980869380086,56.78068649084281,8,8,8,0,0,0.02012663707137108\r\nr,9,11,45,206.896135961421,56.78321405107512,12,11,10,0,0,0.11085596680641174\r\nr,10,11,50,207.0966929274282,56.788608369249786,6,6,5,0,0,0.21662166714668274\r\nr,11,11,52,206.8822639136938,56.78571320513704,8,8,5,0,0,0.25089937448501587\r\nr,12,11,53,207.0509936854046,56.78682061591459,10,9,9,0,0,0.07451457530260086\r\nr,13,11,54,206.87000004267202,56.785125886886824,10,10,7,0,0,0.15847130119800568\r\nr,14,11,57,206.82419448757338,56.782570048155875,15,14,14,0,0,0.036967381834983826\r\nr,15,11,58,206.9482760246398,56.78723237506589,13,12,12,0,0,0.08069967478513718\r\nr,16,11,60,207.1769143430387,56.790076374346796,5,4,4,0,0,0.19637344777584076\r\nr,17,11,61,206.9662228262468,56.787077005433126,12,12,11,0,0,0.08731245994567871\r\nr,18,11,62,207.27059450537436,56.79146808117523,8,8,6,0,0,0.20935696363449097\r\nr,19,11,63,207.02696278721467,56.78943666785553,7,7,5,0,0,0.06286775320768356\r\n",
+      "source_bytes_read": 1761,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/AGN-curve/workspace_ccdid-1/auto_group.csv",
+      "mode": "csv_metadata",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/input_integrity.csv",
+      "stat": {
+        "size": 865,
+        "mtime_ns": 1769340749913589778,
+        "inode": 1099912529582
+      },
+      "headers": [
+        "start_jd",
+        "end_jd",
+        "num_g",
+        "num_r"
+      ],
+      "row_count": 21,
+      "example_rows": [
+        {
+          "start_jd": "2458197.8043287",
+          "end_jd": "2458234.6798495",
+          "num_g": "240",
+          "num_r": "616"
+        },
+        {
+          "start_jd": "2458234.6996412",
+          "end_jd": "2458269.7629167",
+          "num_g": "241",
+          "num_r": "213"
+        },
+        {
+          "start_jd": "2458269.7629167",
+          "end_jd": "2458298.7058565",
+          "num_g": "244",
+          "num_r": "264"
+        }
+      ],
+      "server_cache": "metadata_9.txt",
+      "rows": [
+        {
+          "start_jd": "2458197.8043287",
+          "end_jd": "2458234.6798495",
+          "num_g": "240",
+          "num_r": "616"
+        },
+        {
+          "start_jd": "2458234.6996412",
+          "end_jd": "2458269.7629167",
+          "num_g": "241",
+          "num_r": "213"
+        },
+        {
+          "start_jd": "2458269.7629167",
+          "end_jd": "2458298.7058565",
+          "num_g": "244",
+          "num_r": "264"
+        },
+        {
+          "start_jd": "2458298.7058565",
+          "end_jd": "2458523.0031366",
+          "num_g": "124",
+          "num_r": "145"
+        },
+        {
+          "start_jd": "2458523.0031366",
+          "end_jd": "2458580.808125",
+          "num_g": "123",
+          "num_r": "128"
+        },
+        {
+          "start_jd": "2458580.9057523",
+          "end_jd": "2458616.7584954",
+          "num_g": "243",
+          "num_r": "235"
+        },
+        {
+          "start_jd": "2458616.7584954",
+          "end_jd": "2458705.7596991",
+          "num_g": "244",
+          "num_r": "233"
+        },
+        {
+          "start_jd": "2458705.7596991",
+          "end_jd": "2458885.9304051",
+          "num_g": "244",
+          "num_r": "196"
+        },
+        {
+          "start_jd": "2458885.9304051",
+          "end_jd": "2458903.8679398",
+          "num_g": "122",
+          "num_r": "144"
+        },
+        {
+          "start_jd": "2458903.8679398",
+          "end_jd": "2458944.9768287",
+          "num_g": "126",
+          "num_r": "138"
+        },
+        {
+          "start_jd": "2458944.9768287",
+          "end_jd": "2458991.6948958",
+          "num_g": "243",
+          "num_r": "203"
+        },
+        {
+          "start_jd": "2458991.6948958",
+          "end_jd": "2459029.7392014",
+          "num_g": "243",
+          "num_r": "217"
+        },
+        {
+          "start_jd": "2459029.7392014",
+          "end_jd": "2459179.008669",
+          "num_g": "244",
+          "num_r": "200"
+        },
+        {
+          "start_jd": "2459179.008669",
+          "end_jd": "2459290.9060764",
+          "num_g": "124",
+          "num_r": "140"
+        },
+        {
+          "start_jd": "2459290.9060764",
+          "end_jd": "2459328.7076968",
+          "num_g": "124",
+          "num_r": "132"
+        },
+        {
+          "start_jd": "2459328.7076968",
+          "end_jd": "2459390.7221528",
+          "num_g": "244",
+          "num_r": "225"
+        },
+        {
+          "start_jd": "2459390.7221528",
+          "end_jd": "2459551.0340625",
+          "num_g": "161",
+          "num_r": "143"
+        },
+        {
+          "start_jd": "2459623.8254398",
+          "end_jd": "2459690.9446296",
+          "num_g": "122",
+          "num_r": "128"
+        },
+        {
+          "start_jd": "2459690.9446296",
+          "end_jd": "2459726.8087616",
+          "num_g": "124",
+          "num_r": "129"
+        },
+        {
+          "start_jd": "2459726.8087616",
+          "end_jd": "2459957.9871412",
+          "num_g": "123",
+          "num_r": "135"
+        },
+        {
+          "start_jd": "2459957.9871412",
+          "end_jd": "2460188.6982639",
+          "num_g": "337",
+          "num_r": "213"
+        }
+      ],
+      "source_bytes_read": 865,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/AGN-curve/workspace_ccdid-1/r_data.csv",
+      "mode": "csv_metadata",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/input_integrity.csv",
+      "stat": {
+        "size": 889324,
+        "mtime_ns": 1769340750037591483,
+        "inode": 1099912529584
+      },
+      "headers": [
+        "ra",
+        "dec",
+        "infobits",
+        "field",
+        "ccdid",
+        "qid",
+        "rcid",
+        "fid",
+        "filtercode",
+        "obsdate",
+        "obsjd",
+        "exptime",
+        "filefracday",
+        "seeing",
+        "airmass",
+        "maglimit",
+        "crval1",
+        "crval2",
+        "filename"
+      ],
+      "row_count": 4321,
+      "example_rows": [
+        {
+          "ra": "218.6790844",
+          "dec": "52.4788725",
+          "infobits": "0",
+          "field": "792",
+          "ccdid": "1",
+          "qid": "1",
+          "rcid": "0",
+          "fid": "2",
+          "filtercode": "zr",
+          "obsdate": "2018-03-20 07:18:14+00",
+          "obsjd": "2458197.8043287",
+          "exptime": "30.0",
+          "filefracday": "20180320304317",
+          "seeing": "3.58736",
+          "airmass": "1.248",
+          "maglimit": "19.9914",
+          "crval1": "218.6790419989",
+          "crval2": "52.47884937117",
+          "filename": "ztf_20180320304317_000792_zr_c01_o_q1_sciimg.fits"
+        },
+        {
+          "ra": "217.26154089",
+          "dec": "52.53821751",
+          "infobits": "0",
+          "field": "792",
+          "ccdid": "1",
+          "qid": "2",
+          "rcid": "1",
+          "fid": "2",
+          "filtercode": "zr",
+          "obsdate": "2018-03-20 07:18:14+00",
+          "obsjd": "2458197.8043287",
+          "exptime": "30.0",
+          "filefracday": "20180320304317",
+          "seeing": "3.34792",
+          "airmass": "1.248",
+          "maglimit": "20.118",
+          "crval1": "217.2615818234",
+          "crval2": "52.53818120895",
+          "filename": "ztf_20180320304317_000792_zr_c01_o_q2_sciimg.fits"
+        },
+        {
+          "ra": "217.17962843",
+          "dec": "51.67331388",
+          "infobits": "0",
+          "field": "792",
+          "ccdid": "1",
+          "qid": "3",
+          "rcid": "2",
+          "fid": "2",
+          "filtercode": "zr",
+          "obsdate": "2018-03-20 07:18:14+00",
+          "obsjd": "2458197.8043287",
+          "exptime": "30.0",
+          "filefracday": "20180320304317",
+          "seeing": "3.40805",
+          "airmass": "1.248",
+          "maglimit": "19.9768",
+          "crval1": "217.1796719628",
+          "crval2": "51.67332095366",
+          "filename": "ztf_20180320304317_000792_zr_c01_o_q3_sciimg.fits"
+        }
+      ],
+      "server_cache": "metadata_10.txt",
+      "source_bytes_read": 889324,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/ccd1_r_lightcurves.npz",
+      "mode": "npz_schema",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/run_summary.json /bands/r/npz",
+      "stat": {
+        "size": 97674384,
+        "mtime_ns": 1789561827670410794,
+        "inode": 1099912529595
+      },
+      "members": [
+        {
+          "name": "band.npy",
+          "compressed_bytes": 70,
+          "uncompressed_bytes": 132,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<U1",
+            "fortran_order": false,
+            "shape": []
+          }
+        },
+        {
+          "name": "ccd.npy",
+          "compressed_bytes": 68,
+          "uncompressed_bytes": 130,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i2",
+            "fortran_order": false,
+            "shape": []
+          }
+        },
+        {
+          "name": "vars.npy",
+          "compressed_bytes": 111,
+          "uncompressed_bytes": 170,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i2",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "reference_var.npy",
+          "compressed_bytes": 68,
+          "uncompressed_bytes": 130,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i2",
+            "fortran_order": false,
+            "shape": []
+          }
+        },
+        {
+          "name": "source_id.npy",
+          "compressed_bytes": 45332,
+          "uncompressed_bytes": 130900,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i4",
+            "fortran_order": false,
+            "shape": [
+              32693
+            ]
+          }
+        },
+        {
+          "name": "ref_catalog_index.npy",
+          "compressed_bytes": 45813,
+          "uncompressed_bytes": 130900,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i4",
+            "fortran_order": false,
+            "shape": [
+              32693
+            ]
+          }
+        },
+        {
+          "name": "ra.npy",
+          "compressed_bytes": 226609,
+          "uncompressed_bytes": 261672,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f8",
+            "fortran_order": false,
+            "shape": [
+              32693
+            ]
+          }
+        },
+        {
+          "name": "dec.npy",
+          "compressed_bytes": 202395,
+          "uncompressed_bytes": 261672,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f8",
+            "fortran_order": false,
+            "shape": [
+              32693
+            ]
+          }
+        },
+        {
+          "name": "mag_auto_corrected.npy",
+          "compressed_bytes": 2147451,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_psf_corrected.npy",
+          "compressed_bytes": 2053726,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_auto_corrected_qid.npy",
+          "compressed_bytes": 2147451,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_psf_corrected_qid.npy",
+          "compressed_bytes": 2053726,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_auto_corrected_strict.npy",
+          "compressed_bytes": 116854,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_psf_corrected_strict.npy",
+          "compressed_bytes": 115363,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_auto_corrected_global.npy",
+          "compressed_bytes": 2149110,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_psf_corrected_global.npy",
+          "compressed_bytes": 2053812,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "applied_qid_offset_auto.npy",
+          "compressed_bytes": 29095,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "applied_qid_offset_psf.npy",
+          "compressed_bytes": 29132,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "zeropoint_auto_ok.npy",
+          "compressed_bytes": 7459,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "zeropoint_psf_ok.npy",
+          "compressed_bytes": 7459,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_offset_auto.npy",
+          "compressed_bytes": 357,
+          "uncompressed_bytes": 464,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_offset_psf.npy",
+          "compressed_bytes": 369,
+          "uncompressed_bytes": 464,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_scatter_auto.npy",
+          "compressed_bytes": 408,
+          "uncompressed_bytes": 464,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_scatter_psf.npy",
+          "compressed_bytes": 406,
+          "uncompressed_bytes": 464,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_count_auto.npy",
+          "compressed_bytes": 229,
+          "uncompressed_bytes": 464,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i4",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_count_psf.npy",
+          "compressed_bytes": 221,
+          "uncompressed_bytes": 464,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i4",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_ok_auto.npy",
+          "compressed_bytes": 80,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "qid_relative_ok_psf.npy",
+          "compressed_bytes": 80,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              21,
+              4
+            ]
+          }
+        },
+        {
+          "name": "relative_offset_auto.npy",
+          "compressed_bytes": 150,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "relative_offset_psf.npy",
+          "compressed_bytes": 147,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "relative_offset_auto_scatter.npy",
+          "compressed_bytes": 156,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "relative_offset_psf_scatter.npy",
+          "compressed_bytes": 155,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "relative_offset_auto_count.npy",
+          "compressed_bytes": 127,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "relative_offset_psf_count.npy",
+          "compressed_bytes": 128,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "epoch_zero_mag_auto.npy",
+          "compressed_bytes": 149,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "epoch_zero_mag_psf.npy",
+          "compressed_bytes": 152,
+          "uncompressed_bytes": 212,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21
+            ]
+          }
+        },
+        {
+          "name": "epoch_zero_mag_aper.npy",
+          "compressed_bytes": 508,
+          "uncompressed_bytes": 632,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              21,
+              6
+            ]
+          }
+        },
+        {
+          "name": "matched_index.npy",
+          "compressed_bytes": 1523833,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "separation_arcsec.npy",
+          "compressed_bytes": 2317418,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "second_separation_arcsec.npy",
+          "compressed_bytes": 4097,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "target_second_separation_arcsec.npy",
+          "compressed_bytes": 2769,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "match_ambiguous_reference_side.npy",
+          "compressed_bytes": 874,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "match_ambiguous_target_side.npy",
+          "compressed_bytes": 767,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "match_ambiguous.npy",
+          "compressed_bytes": 874,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "matched_ra.npy",
+          "compressed_bytes": 3415117,
+          "uncompressed_bytes": 5492552,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f8",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "matched_dec.npy",
+          "compressed_bytes": 3556376,
+          "uncompressed_bytes": 5492552,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f8",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "matched_x.npy",
+          "compressed_bytes": 2314519,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "matched_y.npy",
+          "compressed_bytes": 2071723,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_auto.npy",
+          "compressed_bytes": 2150245,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "err_auto.npy",
+          "compressed_bytes": 2386865,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "flux_auto.npy",
+          "compressed_bytes": 2379440,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "fluxerr_auto.npy",
+          "compressed_bytes": 2329283,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_psf.npy",
+          "compressed_bytes": 2055877,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "err_psf.npy",
+          "compressed_bytes": 2301663,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "flux_psf.npy",
+          "compressed_bytes": 2285663,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "fluxerr_psf.npy",
+          "compressed_bytes": 2191843,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "mag_aper.npy",
+          "compressed_bytes": 12600923,
+          "uncompressed_bytes": 16477400,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21,
+              6
+            ]
+          }
+        },
+        {
+          "name": "err_aper.npy",
+          "compressed_bytes": 14221236,
+          "uncompressed_bytes": 16477400,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21,
+              6
+            ]
+          }
+        },
+        {
+          "name": "valid_auto.npy",
+          "compressed_bytes": 23837,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "valid_psf.npy",
+          "compressed_bytes": 50437,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "valid_aper.npy",
+          "compressed_bytes": 50433,
+          "uncompressed_bytes": 4119446,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21,
+              6
+            ]
+          }
+        },
+        {
+          "name": "good_auto.npy",
+          "compressed_bytes": 60477,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "good_psf.npy",
+          "compressed_bytes": 75365,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "good_aper.npy",
+          "compressed_bytes": 108257,
+          "uncompressed_bytes": 4119446,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21,
+              6
+            ]
+          }
+        },
+        {
+          "name": "flags.npy",
+          "compressed_bytes": 93745,
+          "uncompressed_bytes": 1373234,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i2",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "flags_weight.npy",
+          "compressed_bytes": 28302,
+          "uncompressed_bytes": 1373234,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<i2",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "snr.npy",
+          "compressed_bytes": 2376195,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "fwhm.npy",
+          "compressed_bytes": 2293529,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "background.npy",
+          "compressed_bytes": 2288411,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "class_star.npy",
+          "compressed_bytes": 2432787,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "elongation.npy",
+          "compressed_bytes": 2259415,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "flux_radius.npy",
+          "compressed_bytes": 2257175,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "errawin_image.npy",
+          "compressed_bytes": 2388915,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "errbwin_image.npy",
+          "compressed_bytes": 2388991,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "errthetawin_image.npy",
+          "compressed_bytes": 2434523,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "qid.npy",
+          "compressed_bytes": 18606,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|i1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "jd.npy",
+          "compressed_bytes": 45302,
+          "uncompressed_bytes": 5492552,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f8",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "qid_boundary_distance_arcsec.npy",
+          "compressed_bytes": 2433025,
+          "uncompressed_bytes": 2746340,
+          "compression": 8,
+          "npy_header": {
+            "descr": "<f4",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        },
+        {
+          "name": "time_axis_ambiguous.npy",
+          "compressed_bytes": 9714,
+          "uncompressed_bytes": 686681,
+          "compression": 8,
+          "npy_header": {
+            "descr": "|b1",
+            "fortran_order": false,
+            "shape": [
+              32693,
+              21
+            ]
+          }
+        }
+      ],
+      "source_bytes_read": 241239,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_ccd",
+      "mode": "directory",
+      "basis": "previous read README_服务器运行说明.md and source pipeline",
+      "stat": {
+        "size": 17,
+        "mtime_ns": 1789561594174766766,
+        "inode": 1099912462050
+      },
+      "entries": [
+        {
+          "name": "requirements.txt",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/requirements.txt",
+          "bytes": 61,
+          "is_file": true
+        },
+        {
+          "name": "run_egs47_all.sh",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/run_egs47_all.sh",
+          "bytes": 564,
+          "is_file": true
+        },
+        {
+          "name": "setup_env.sh",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/setup_env.sh",
+          "bytes": 638,
+          "is_file": true
+        },
+        {
+          "name": "full_run.log",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/full_run.log",
+          "bytes": 4353,
+          "is_file": true
+        },
+        {
+          "name": "README.md",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README.md",
+          "bytes": 726,
+          "is_file": true
+        },
+        {
+          "name": "inventory",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/inventory",
+          "bytes": 2,
+          "is_file": false
+        },
+        {
+          "name": "tests",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/tests",
+          "bytes": 3,
+          "is_file": false
+        },
+        {
+          "name": "pipeline",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline",
+          "bytes": 7,
+          "is_file": false
+        },
+        {
+          "name": "config.json",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/config.json",
+          "bytes": 657,
+          "is_file": true
+        },
+        {
+          "name": "PACKAGE_SHA256.json",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/PACKAGE_SHA256.json",
+          "bytes": 2800,
+          "is_file": true
+        },
+        {
+          "name": "run_batch.py",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/run_batch.py",
+          "bytes": 539,
+          "is_file": true
+        },
+        {
+          "name": "README_服务器运行说明.md",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+          "bytes": 14576,
+          "is_file": true
+        },
+        {
+          "name": "validation",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/validation",
+          "bytes": 7,
+          "is_file": false
+        },
+        {
+          "name": "provenance.json",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/provenance.json",
+          "bytes": 1381,
+          "is_file": true
+        },
+        {
+          "name": "verify_package.py",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/verify_package.py",
+          "bytes": 681,
+          "is_file": true
+        },
+        {
+          "name": "tools",
+          "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/tools",
+          "bytes": 2,
+          "is_file": false
+        }
+      ]
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/run_batch.py",
+      "mode": "text",
+      "basis": "cached README_服务器运行说明.md line97",
+      "stat": {
+        "size": 539,
+        "mtime_ns": 315504000000000000,
+        "inode": 1099912462066
+      },
+      "text": "#!/usr/bin/env python3\n\"\"\"Portable public entry point; all scientific inputs remain read-only.\"\"\"\nimport os\nimport sys\n\nif not (3, 10) <= sys.version_info < (3, 13):\n    raise SystemExit(\"This pinned release requires Python 3.10, 3.11 or 3.12; use setup_env.sh.\")\nos.environ.setdefault(\"MPLBACKEND\", \"Agg\")\nos.environ.setdefault(\"OMP_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"OPENBLAS_NUM_THREADS\", \"1\")\nos.environ.setdefault(\"MKL_NUM_THREADS\", \"1\")\nfrom pipeline.batch import main\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+      "source_bytes_read": 539,
+      "unchanged_during_read": true
+    }
+  ],
+  "source_bytes_cumulative": 1878806,
+  "cpu_seconds": 0.203761478,
+  "wall_seconds": 2.2221781592816114,
+  "maxrss_KiB": 25992
+}

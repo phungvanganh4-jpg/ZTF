@@ -1,0 +1,458 @@
+{
+  "version": "SCI-20261015-v1",
+  "artifact": "POLICY_AND_SCHEMA_NOT_ACCEPTED_SCIENCE_PAYLOAD",
+  "authoritative_previous_contract": {
+    "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json",
+    "expected_sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+    "stat_size": 688961,
+    "new_server_verification": "REFERENCE_CONSISTENT_FULL_CONTENT_BLOCKED_SINGLE_FILE_LIMIT",
+    "full_content_hash_reverified": false
+  },
+  "preserved_local_reference": {
+    "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\queued_run_20261015_9a699968\\DATA_CONTRACT.json",
+    "sha256": "53d1e2bec8596ac00fed42c6ea31363f706bdc9b7e30ed5b48dc6647367aa617",
+    "is_full_server_contract": false
+  },
+  "counts": {
+    "measurement_rows_reported": 1639079,
+    "tables_reported": 22,
+    "canonical_objects": null,
+    "trusted_labels_added_this_task": 0,
+    "trusted_label_total": null
+  },
+  "layers": {
+    "RAW_ARCHIVE": "immutable source values/measurement ID/stat/version; negative flux and sentinel values retained",
+    "NUMERIC_DERIVED": "float conversion + finite flags; not physical validity",
+    "SCIENCE_VALID": "separate per-field purpose masks; candidate99 excluded, PSF invalid does not drop AUTO; no feature approved"
+  },
+  "numeric_components": [
+    {
+      "source_column": "X_IMAGE",
+      "array_index": null,
+      "output_column": "X_IMAGE",
+      "unit": "pix",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "Y_IMAGE",
+      "array_index": null,
+      "output_column": "Y_IMAGE",
+      "unit": "pix",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "XWIN_IMAGE",
+      "array_index": null,
+      "output_column": "XWIN_IMAGE",
+      "unit": "pix",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "YWIN_IMAGE",
+      "array_index": null,
+      "output_column": "YWIN_IMAGE",
+      "unit": "pix",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "X_WORLD",
+      "array_index": null,
+      "output_column": "X_WORLD",
+      "unit": "deg",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "Y_WORLD",
+      "array_index": null,
+      "output_column": "Y_WORLD",
+      "unit": "deg",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "XWIN_WORLD",
+      "array_index": null,
+      "output_column": "XWIN_WORLD",
+      "unit": "deg",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "YWIN_WORLD",
+      "array_index": null,
+      "output_column": "YWIN_WORLD",
+      "unit": "deg",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FLUX_AUTO",
+      "array_index": null,
+      "output_column": "FLUX_AUTO",
+      "unit": "count",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FLUXERR_AUTO",
+      "array_index": null,
+      "output_column": "FLUXERR_AUTO",
+      "unit": "count",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FLUX_PSF",
+      "array_index": null,
+      "output_column": "FLUX_PSF",
+      "unit": "count",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FLUXERR_PSF",
+      "array_index": null,
+      "output_column": "FLUXERR_PSF",
+      "unit": "count",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_APER",
+      "array_index": 0,
+      "output_column": "MAG_APER_0",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_APER",
+      "array_index": 1,
+      "output_column": "MAG_APER_1",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_APER",
+      "array_index": 2,
+      "output_column": "MAG_APER_2",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_APER",
+      "array_index": 3,
+      "output_column": "MAG_APER_3",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_APER",
+      "array_index": 4,
+      "output_column": "MAG_APER_4",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_APER",
+      "array_index": 5,
+      "output_column": "MAG_APER_5",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_APER",
+      "array_index": 0,
+      "output_column": "MAGERR_APER_0",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_APER",
+      "array_index": 1,
+      "output_column": "MAGERR_APER_1",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_APER",
+      "array_index": 2,
+      "output_column": "MAGERR_APER_2",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_APER",
+      "array_index": 3,
+      "output_column": "MAGERR_APER_3",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_APER",
+      "array_index": 4,
+      "output_column": "MAGERR_APER_4",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_APER",
+      "array_index": 5,
+      "output_column": "MAGERR_APER_5",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_AUTO",
+      "array_index": null,
+      "output_column": "MAG_AUTO",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_AUTO",
+      "array_index": null,
+      "output_column": "MAGERR_AUTO",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_PSF",
+      "array_index": null,
+      "output_column": "MAG_PSF",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAGERR_PSF",
+      "array_index": null,
+      "output_column": "MAGERR_PSF",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "MAG_BEST",
+      "array_index": null,
+      "output_column": "MAG_BEST",
+      "unit": "mag",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "BACKGROUND",
+      "array_index": null,
+      "output_column": "BACKGROUND",
+      "unit": "count",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FWHM_IMAGE",
+      "array_index": null,
+      "output_column": "FWHM_IMAGE",
+      "unit": "pix",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FLAGS",
+      "array_index": null,
+      "output_column": "FLAGS",
+      "unit": "UNKNOWN",
+      "type": "int16 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "ELONGATION",
+      "array_index": null,
+      "output_column": "ELONGATION",
+      "unit": "UNKNOWN",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FLUX_RADIUS",
+      "array_index": null,
+      "output_column": "FLUX_RADIUS",
+      "unit": "pix",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "ERRAWIN_IMAGE",
+      "array_index": null,
+      "output_column": "ERRAWIN_IMAGE",
+      "unit": "pix",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "ERRBWIN_IMAGE",
+      "array_index": null,
+      "output_column": "ERRBWIN_IMAGE",
+      "unit": "pix",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "ERRTHETAWIN_IMAGE",
+      "array_index": null,
+      "output_column": "ERRTHETAWIN_IMAGE",
+      "unit": "deg",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "FLAGS_WEIGHT",
+      "array_index": null,
+      "output_column": "FLAGS_WEIGHT",
+      "unit": "UNKNOWN",
+      "type": "int16 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "SNR_WIN",
+      "array_index": null,
+      "output_column": "SNR_WIN",
+      "unit": "UNKNOWN",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "CLASS_STAR",
+      "array_index": null,
+      "output_column": "CLASS_STAR",
+      "unit": "UNKNOWN",
+      "type": "float32 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_0",
+      "array_index": null,
+      "output_column": "zero_mag_0",
+      "unit": "UNKNOWN",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_1",
+      "array_index": null,
+      "output_column": "zero_mag_1",
+      "unit": "UNKNOWN",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_2",
+      "array_index": null,
+      "output_column": "zero_mag_2",
+      "unit": "UNKNOWN",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_3",
+      "array_index": null,
+      "output_column": "zero_mag_3",
+      "unit": "UNKNOWN",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_4",
+      "array_index": null,
+      "output_column": "zero_mag_4",
+      "unit": "UNKNOWN",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_5",
+      "array_index": null,
+      "output_column": "zero_mag_5",
+      "unit": "UNKNOWN",
+      "type": "float64 big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_auto",
+      "array_index": null,
+      "output_column": "zero_mag_auto",
+      "unit": "UNKNOWN",
+      "type": "float64(g)/float32(r), big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    },
+    {
+      "source_column": "zero_mag_psf",
+      "array_index": null,
+      "output_column": "zero_mag_psf",
+      "unit": "UNKNOWN",
+      "type": "float64(g)/float32(r), big-endian",
+      "transformation": "identity raw; derived float64; nonfinite only->NaN; no zero-point addition"
+    }
+  ],
+  "measurement_key": [
+    "source_file_version",
+    "HDU",
+    "original_row_index"
+  ],
+  "canonical_object_id": "verified physical object; not measurement row or connected component",
+  "leakage_group_id": "shared dependence; can contain different physical objects/labels",
+  "model_view": "exactly one unique canonical ID per row and prediction",
+  "label_axes": [
+    "object_kind",
+    "agn_evidence",
+    "starformation_evidence",
+    "stellar_variability_evidence",
+    "raw_label",
+    "raw_subtype",
+    "origin_family",
+    "conflicts",
+    "evidence_date",
+    "freeze_date"
+  ],
+  "label_classes": [
+    "AGN",
+    "SF_SPEC",
+    "VSTAR"
+  ],
+  "unusable_states": [
+    "UNLABELED",
+    "AMBIGUOUS",
+    "OUT_OF_SCOPE"
+  ],
+  "trainable": false,
+  "disabled_assumptions": [
+    "MAG99 normal magnitude",
+    "automatic zero_mag addition",
+    "numeric FLAGS threshold",
+    "CLASS_STAR truth",
+    "CCD equals field",
+    "mtime/window index equals observing time"
+  ],
+  "server_selection_schema_difference": {
+    "server": "path",
+    "local_reference": "source_file",
+    "repair_evidence": "FAILURE_LOG.json"
+  }
+}

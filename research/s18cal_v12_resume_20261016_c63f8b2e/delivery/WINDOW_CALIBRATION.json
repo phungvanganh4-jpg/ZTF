@@ -1,0 +1,980 @@
+[
+  {
+    "window_var": 0,
+    "n_controls": 31,
+    "fold_counts": [
+      10,
+      13,
+      8
+    ],
+    "CAL_STATUS": "FAIL_INSUFFICIENT_CONTROLS_OR_FOLDS",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000,
+    "failure_reasons": [
+      "COMMON_CONTROLS_OR_FOLDS_BELOW_MINIMUM"
+    ],
+    "SE_z_estimate_diagnostic": null
+  },
+  {
+    "window_var": 1,
+    "n_controls": 23,
+    "fold_counts": [
+      8,
+      5,
+      10
+    ],
+    "CAL_STATUS": "FAIL_INSUFFICIENT_CONTROLS_OR_FOLDS",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000,
+    "failure_reasons": [
+      "COMMON_CONTROLS_OR_FOLDS_BELOW_MINIMUM"
+    ],
+    "SE_z_estimate_diagnostic": null
+  },
+  {
+    "window_var": 2,
+    "n_controls": 100,
+    "fold_counts": [
+      34,
+      33,
+      33
+    ],
+    "CAL_STATUS": "REFERENCE_SCALE_ONLY",
+    "z": 0.0,
+    "SE_z": 0.0,
+    "z_estimate_diagnostic": 0.0,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "REFERENCE_NOT_A_TRANSFER_TEST",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000,
+    "failure_reasons": [],
+    "SE_z_estimate_diagnostic": 0.0
+  },
+  {
+    "window_var": 3,
+    "n_controls": 56,
+    "fold_counts": [
+      20,
+      17,
+      19
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.020908393208515882,
+    "SE_z": 0.010268414107488018,
+    "z_estimate_diagnostic": 0.020908393208515882,
+    "scatter_mag": 0.041847488639007224,
+    "oof_bias_95_upper": 0.01640859076139578,
+    "group_medians": [
+      0.034388544191602866,
+      -0.03509165108340525,
+      -0.01776829754142732
+    ],
+    "group_intervals": [
+      [
+        -0.0007989904410396105,
+        0.05957530382102282
+      ],
+      [
+        -0.06217169243887346,
+        0.016612549907818533
+      ],
+      [
+        -0.03972693883920554,
+        0.028674085486614053
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_BRIGHTNESS_EDGE_OR_APERTURE_RANGE",
+    "additive_response_bound_95": 0.051628211985514504,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.6607142857142857,
+    "inverse_flux_slope_ci": [
+      -0.043328276391016246,
+      0.051628211985514504
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "nearby_similar_dim_checks": 2,
+    "transfer_model": "OOF linear local response in x,y,log reference flux,edge distance,AUTO radius/FWHM; no extrapolation outside observed brightness/edge/aperture range or spatial convex hull",
+    "SE_z_estimate_diagnostic": 0.010268414107488018
+  },
+  {
+    "window_var": 4,
+    "n_controls": 54,
+    "fold_counts": [
+      22,
+      17,
+      15
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.012462338923871493,
+    "SE_z": 0.007057224858524453,
+    "z_estimate_diagnostic": 0.012462338923871493,
+    "scatter_mag": 0.03530144693510871,
+    "oof_bias_95_upper": 0.009850574735558568,
+    "group_medians": [
+      0.023652531537494793,
+      -0.0001495127964957297,
+      -0.020032299309528774
+    ],
+    "group_intervals": [
+      [
+        -0.004855563391029513,
+        0.03631957203802492
+      ],
+      [
+        -0.02794350171176061,
+        0.03114810177588332
+      ],
+      [
+        -0.04191024134663752,
+        0.0074546649544842475
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.05258160056870395,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.4074074074074074,
+    "inverse_flux_slope_ci": [
+      -0.03787556733078349,
+      0.05258160056870395
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.007057224858524453
+  },
+  {
+    "window_var": 5,
+    "n_controls": 54,
+    "fold_counts": [
+      21,
+      14,
+      19
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.004334626771160618,
+    "SE_z": 0.004101999121213833,
+    "z_estimate_diagnostic": 0.004334626771160618,
+    "scatter_mag": 0.03390244923079393,
+    "oof_bias_95_upper": 0.017160827692823243,
+    "group_medians": [
+      0.010567369002380825,
+      -0.0005794753808310883,
+      -0.020210189644276726
+    ],
+    "group_intervals": [
+      [
+        -0.0008814859985868595,
+        0.05120552436498153
+      ],
+      [
+        -0.0456291752788399,
+        0.015476276729267265
+      ],
+      [
+        -0.06421511865970272,
+        0.009206846480942651
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.11191590114883972,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.46296296296296297,
+    "inverse_flux_slope_ci": [
+      -0.10392151762730188,
+      0.11191590114883972
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.004101999121213833
+  },
+  {
+    "window_var": 6,
+    "n_controls": 59,
+    "fold_counts": [
+      25,
+      16,
+      18
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.0119248914902676,
+    "SE_z": 0.005584205129463325,
+    "z_estimate_diagnostic": 0.0119248914902676,
+    "scatter_mag": 0.040453049853633224,
+    "oof_bias_95_upper": 0.00785039197803099,
+    "group_medians": [
+      0.00200965081470467,
+      0.012952996604749484,
+      -0.008019963014281581
+    ],
+    "group_intervals": [
+      [
+        -0.01919361806775523,
+        0.031628496107521935
+      ],
+      [
+        -0.02446690227919435,
+        0.042208649723955334
+      ],
+      [
+        -0.037293696346410964,
+        0.011043792985258401
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.12685110298147628,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.4745762711864407,
+    "inverse_flux_slope_ci": [
+      -0.049185843770961725,
+      0.12685110298147628
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.005584205129463325
+  },
+  {
+    "window_var": 7,
+    "n_controls": 57,
+    "fold_counts": [
+      21,
+      17,
+      19
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.005641807589768273,
+    "SE_z": 0.007063127122764038,
+    "z_estimate_diagnostic": 0.005641807589768273,
+    "scatter_mag": 0.0450817373971373,
+    "oof_bias_95_upper": 0.014376321923051598,
+    "group_medians": [
+      0.019609149020598057,
+      -0.008512608276312717,
+      -0.020267912589909155
+    ],
+    "group_intervals": [
+      [
+        -0.004585209604427027,
+        0.047081660249094055
+      ],
+      [
+        -0.03343725339812028,
+        0.023621739325850252
+      ],
+      [
+        -0.04832071406832141,
+        0.01767835970012709
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_BRIGHTNESS_EDGE_OR_APERTURE_RANGE",
+    "additive_response_bound_95": 0.11589065013972295,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.47368421052631576,
+    "inverse_flux_slope_ci": [
+      -0.06371867796502458,
+      0.11589065013972295
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "nearby_similar_dim_checks": 2,
+    "transfer_model": "OOF linear local response in x,y,log reference flux,edge distance,AUTO radius/FWHM; no extrapolation outside observed brightness/edge/aperture range or spatial convex hull",
+    "SE_z_estimate_diagnostic": 0.007063127122764038
+  },
+  {
+    "window_var": 8,
+    "n_controls": 52,
+    "fold_counts": [
+      16,
+      16,
+      20
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.004532830198842633,
+    "SE_z": 0.005650778153960349,
+    "z_estimate_diagnostic": 0.004532830198842633,
+    "scatter_mag": 0.050141573541573586,
+    "oof_bias_95_upper": 0.01413755622978302,
+    "group_medians": [
+      0.0036111337367112344,
+      0.010561681925771393,
+      -0.007173179708327156
+    ],
+    "group_intervals": [
+      [
+        -0.020535208020068186,
+        0.03755759174411337
+      ],
+      [
+        -0.03690733463940319,
+        0.04019825441239332
+      ],
+      [
+        -0.03568732304119991,
+        0.01732518240023636
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_BRIGHTNESS_EDGE_OR_APERTURE_RANGE",
+    "additive_response_bound_95": 0.1275927485610744,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5384615384615384,
+    "inverse_flux_slope_ci": [
+      -0.1275927485610744,
+      0.1208539881305863
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "nearby_similar_dim_checks": 4,
+    "transfer_model": "OOF linear local response in x,y,log reference flux,edge distance,AUTO radius/FWHM; no extrapolation outside observed brightness/edge/aperture range or spatial convex hull",
+    "SE_z_estimate_diagnostic": 0.005650778153960349
+  },
+  {
+    "window_var": 9,
+    "n_controls": 57,
+    "fold_counts": [
+      21,
+      16,
+      20
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": -0.0020849543070627866,
+    "SE_z": 0.008370594226152309,
+    "z_estimate_diagnostic": -0.0020849543070627866,
+    "scatter_mag": 0.044280067115054104,
+    "oof_bias_95_upper": 0.01124752416204144,
+    "group_medians": [
+      -0.01504364584139998,
+      0.012291276356494513,
+      0.012760007377985678
+    ],
+    "group_intervals": [
+      [
+        -0.034462656830864274,
+        0.02249949641762059
+      ],
+      [
+        -0.024461822553503626,
+        0.04417886075862153
+      ],
+      [
+        -0.03162361416001578,
+        0.04019420688553675
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.12954111294488604,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.47368421052631576,
+    "inverse_flux_slope_ci": [
+      -0.06127519543520664,
+      0.12954111294488604
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.008370594226152309
+  },
+  {
+    "window_var": 10,
+    "n_controls": 56,
+    "fold_counts": [
+      21,
+      19,
+      16
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": -0.0037708106982515836,
+    "SE_z": 0.007496479739333155,
+    "z_estimate_diagnostic": -0.0037708106982515836,
+    "scatter_mag": 0.036006538580697516,
+    "oof_bias_95_upper": 0.014986927105009274,
+    "group_medians": [
+      0.03050039029634017,
+      -0.00041191618482909,
+      -0.029534703421235237
+    ],
+    "group_intervals": [
+      [
+        0.00449826022747422,
+        0.046183775466594426
+      ],
+      [
+        -0.035979805972726465,
+        0.023041438581999852
+      ],
+      [
+        -0.04860379140304639,
+        -0.0052132810451208525
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.11316665841842971,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5535714285714286,
+    "inverse_flux_slope_ci": [
+      -0.11316665841842971,
+      0.08230253004296853
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.007496479739333155
+  },
+  {
+    "window_var": 11,
+    "n_controls": 63,
+    "fold_counts": [
+      24,
+      19,
+      20
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": -0.0053428447889651755,
+    "SE_z": 0.005565064915607364,
+    "z_estimate_diagnostic": -0.0053428447889651755,
+    "scatter_mag": 0.033233507212675005,
+    "oof_bias_95_upper": 0.005422536606753042,
+    "group_medians": [
+      -0.00477458214357319,
+      0.010217103528222358,
+      -0.007161435574405717
+    ],
+    "group_intervals": [
+      [
+        -0.02319013101931224,
+        0.01731923845854544
+      ],
+      [
+        -0.01327953086395556,
+        0.035077994746169856
+      ],
+      [
+        -0.03102355896114123,
+        0.01510139620429726
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_BRIGHTNESS_EDGE_OR_APERTURE_RANGE",
+    "additive_response_bound_95": 0.08454058046416017,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.4603174603174603,
+    "inverse_flux_slope_ci": [
+      -0.08454058046416017,
+      0.04644733475717222
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "nearby_similar_dim_checks": 4,
+    "transfer_model": "OOF linear local response in x,y,log reference flux,edge distance,AUTO radius/FWHM; no extrapolation outside observed brightness/edge/aperture range or spatial convex hull",
+    "SE_z_estimate_diagnostic": 0.005565064915607364
+  },
+  {
+    "window_var": 12,
+    "n_controls": 60,
+    "fold_counts": [
+      21,
+      22,
+      17
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": -0.009353612408693346,
+    "SE_z": 0.0060221349282729994,
+    "z_estimate_diagnostic": -0.009353612408693346,
+    "scatter_mag": 0.04408786276039035,
+    "oof_bias_95_upper": 0.010895747440295192,
+    "group_medians": [
+      0.007062041903007024,
+      0.0012407276061078762,
+      -0.0049104764068993376
+    ],
+    "group_intervals": [
+      [
+        -0.02961065778598157,
+        0.026780200634902284
+      ],
+      [
+        -0.023294406767534293,
+        0.043747933938347645
+      ],
+      [
+        -0.03797546744930691,
+        0.036375333405725116
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.10150425289747547,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5,
+    "inverse_flux_slope_ci": [
+      -0.10150425289747547,
+      0.0733902718977955
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.0060221349282729994
+  },
+  {
+    "window_var": 13,
+    "n_controls": 57,
+    "fold_counts": [
+      21,
+      17,
+      19
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.009202617679911946,
+    "SE_z": 0.006974834300065052,
+    "z_estimate_diagnostic": 0.009202617679911946,
+    "scatter_mag": 0.057104261904292,
+    "oof_bias_95_upper": 0.012743315159395025,
+    "group_medians": [
+      -0.00411193221113672,
+      0.014022672059895594,
+      -0.01869239209488327
+    ],
+    "group_intervals": [
+      [
+        -0.029197737269285776,
+        0.024558170254141438
+      ],
+      [
+        -0.012833753710833798,
+        0.037103674033821706
+      ],
+      [
+        -0.05446023452178396,
+        0.03996348898800258
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_BRIGHTNESS_EDGE_OR_APERTURE_RANGE",
+    "additive_response_bound_95": 0.11716030833201498,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5263157894736842,
+    "inverse_flux_slope_ci": [
+      -0.11716030833201498,
+      0.0287521877698722
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "nearby_similar_dim_checks": 0,
+    "transfer_model": "OOF linear local response in x,y,log reference flux,edge distance,AUTO radius/FWHM; no extrapolation outside observed brightness/edge/aperture range or spatial convex hull",
+    "SE_z_estimate_diagnostic": 0.006974834300065052
+  },
+  {
+    "window_var": 14,
+    "n_controls": 56,
+    "fold_counts": [
+      22,
+      17,
+      17
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.0010400702841226542,
+    "SE_z": 0.007167442199522735,
+    "z_estimate_diagnostic": 0.0010400702841226542,
+    "scatter_mag": 0.04515850620997919,
+    "oof_bias_95_upper": 0.019220862873726166,
+    "group_medians": [
+      0.001962727334504222,
+      -0.00634170678215224,
+      0.0021856581314857984
+    ],
+    "group_intervals": [
+      [
+        -0.030520036427800195,
+        0.030649283806762656
+      ],
+      [
+        -0.04031957450453982,
+        0.047239182513732575
+      ],
+      [
+        -0.05907225632023174,
+        0.030586328744698896
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.08816407094003752,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5,
+    "inverse_flux_slope_ci": [
+      -0.08127183284815118,
+      0.08816407094003752
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.007167442199522735
+  },
+  {
+    "window_var": 15,
+    "n_controls": 55,
+    "fold_counts": [
+      20,
+      18,
+      17
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.0051341942640033495,
+    "SE_z": 0.009509873744467432,
+    "z_estimate_diagnostic": 0.0051341942640033495,
+    "scatter_mag": 0.045755444319028074,
+    "oof_bias_95_upper": 0.009972562453922947,
+    "group_medians": [
+      -0.0022958700506179428,
+      0.017562313000643287,
+      -0.017736528399643108
+    ],
+    "group_intervals": [
+      [
+        -0.026498651865499965,
+        0.03425237474967114
+      ],
+      [
+        -0.02743059810774399,
+        0.04045864134942461
+      ],
+      [
+        -0.04358588229469291,
+        0.021778136404469572
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.11448243297259374,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.509090909090909,
+    "inverse_flux_slope_ci": [
+      -0.04969480756427207,
+      0.11448243297259374
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.009509873744467432
+  },
+  {
+    "window_var": 16,
+    "n_controls": 55,
+    "fold_counts": [
+      22,
+      16,
+      17
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.006584944520201549,
+    "SE_z": 0.008119657509612532,
+    "z_estimate_diagnostic": 0.006584944520201549,
+    "scatter_mag": 0.039733576580029815,
+    "oof_bias_95_upper": 0.014275157446824603,
+    "group_medians": [
+      -0.017892227841333805,
+      0.027806916545640083,
+      -0.0236319815351745
+    ],
+    "group_intervals": [
+      [
+        -0.034192200251121886,
+        0.018448227941118896
+      ],
+      [
+        0.00353012205615715,
+        0.06731038980586615
+      ],
+      [
+        -0.05610122314920797,
+        0.01285481065369607
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.09852461454169649,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.4727272727272727,
+    "inverse_flux_slope_ci": [
+      -0.05593523195090749,
+      0.09852461454169649
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.008119657509612532
+  },
+  {
+    "window_var": 17,
+    "n_controls": 50,
+    "fold_counts": [
+      17,
+      17,
+      16
+    ],
+    "CAL_STATUS": "FAIL_SIGNIFICANT_BRIGHTNESS_OR_ADDITIVE_RESPONSE",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": 0.016395715867819745,
+    "scatter_mag": 0.048187304925093245,
+    "oof_bias_95_upper": 0.012727484158736613,
+    "group_medians": [
+      0.0009376702997379444,
+      -0.0037267663724898266,
+      0.001501319462818276
+    ],
+    "group_intervals": [
+      [
+        -0.04137886170068822,
+        0.036240947290909375
+      ],
+      [
+        -0.038428925455814826,
+        0.04950944574527669
+      ],
+      [
+        -0.038343862339601256,
+        0.04182834059692925
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.1618329091472269,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.52,
+    "inverse_flux_slope_ci": [
+      -0.1618329091472269,
+      -0.0283324104890739
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "oof_bias_95_upper>0.01",
+      "FAIL_SIGNIFICANT_BRIGHTNESS_OR_ADDITIVE_RESPONSE",
+      "SE_z>0.005"
+    ],
+    "SE_z_estimate_diagnostic": 0.00960266521520052
+  },
+  {
+    "window_var": 18,
+    "n_controls": 53,
+    "fold_counts": [
+      19,
+      17,
+      17
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.02658858890187782,
+    "SE_z": 0.009720976506052678,
+    "z_estimate_diagnostic": 0.02658858890187782,
+    "scatter_mag": 0.06989784607525562,
+    "oof_bias_95_upper": 0.01330699913112329,
+    "group_medians": [
+      0.002823091452257207,
+      0.026132524994616893,
+      -0.017019518701819544
+    ],
+    "group_intervals": [
+      [
+        -0.03990675954449808,
+        0.033871903325039025
+      ],
+      [
+        -0.026407097334333773,
+        0.06811023406405503
+      ],
+      [
+        -0.11085503470915715,
+        0.024508354475656996
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_BRIGHTNESS_EDGE_OR_APERTURE_RANGE",
+    "additive_response_bound_95": 0.12223309271019916,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5849056603773585,
+    "inverse_flux_slope_ci": [
+      -0.09528696799923818,
+      0.12223309271019916
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "nearby_similar_dim_checks": 1,
+    "transfer_model": "OOF linear local response in x,y,log reference flux,edge distance,AUTO radius/FWHM; no extrapolation outside observed brightness/edge/aperture range or spatial convex hull",
+    "SE_z_estimate_diagnostic": 0.009720976506052678
+  },
+  {
+    "window_var": 19,
+    "n_controls": 61,
+    "fold_counts": [
+      23,
+      18,
+      20
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.00610554702342339,
+    "SE_z": 0.006496575035327835,
+    "z_estimate_diagnostic": 0.00610554702342339,
+    "scatter_mag": 0.04505922955558336,
+    "oof_bias_95_upper": 0.01162308601944284,
+    "group_medians": [
+      0.007354122484098881,
+      -0.010417078120096717,
+      0.014922968698388665
+    ],
+    "group_intervals": [
+      [
+        -0.020802100128798944,
+        0.031218811058679987
+      ],
+      [
+        -0.03167088592500719,
+        0.015747892320404227
+      ],
+      [
+        -0.03547147014068986,
+        0.03852161361330722
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.09592030022553646,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5245901639344263,
+    "inverse_flux_slope_ci": [
+      -0.09592030022553646,
+      0.07885448543699677
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.006496575035327835
+  },
+  {
+    "window_var": 20,
+    "n_controls": 56,
+    "fold_counts": [
+      23,
+      17,
+      16
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.01374164733083343,
+    "SE_z": 0.007401953081878184,
+    "z_estimate_diagnostic": 0.01374164733083343,
+    "scatter_mag": 0.04396242159669301,
+    "oof_bias_95_upper": 0.014978414874211247,
+    "group_medians": [
+      0.01662578276309796,
+      0.025839291311830295,
+      -0.026940849348340776
+    ],
+    "group_intervals": [
+      [
+        -0.014541391098552762,
+        0.02872663652803536
+      ],
+      [
+        -0.013107337419521954,
+        0.0551231390797281
+      ],
+      [
+        -0.08676291587626606,
+        -0.005377904690003698
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "UNSUPPORTED_TARGET_ASSOCIATION",
+    "additive_response_bound_95": 0.15134314810715493,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.5357142857142857,
+    "inverse_flux_slope_ci": [
+      -0.15134314810715493,
+      0.04231695652566674
+    ],
+    "failure_reasons": [
+      "scatter_mag>0.03",
+      "SE_z>0.005",
+      "oof_bias_95_upper>0.01",
+      "GROUP_MEDIAN_ABS>0.01"
+    ],
+    "SE_z_estimate_diagnostic": 0.007401953081878184
+  }
+]

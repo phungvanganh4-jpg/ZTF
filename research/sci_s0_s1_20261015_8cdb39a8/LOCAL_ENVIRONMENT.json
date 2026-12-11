@@ -1,0 +1,15 @@
+{
+  "python": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\.venv\\Scripts\\python.exe",
+  "version": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:12:50) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "available_modules": {
+    "numpy": false,
+    "sklearn": false,
+    "scipy": false,
+    "astropy": false
+  },
+  "disk_free_bytes": 547374952448,
+  "installed_packages_this_task": [],
+  "windows_hard_memory_path": "NOT_RUN",
+  "training": "NOT_RUN"
+}

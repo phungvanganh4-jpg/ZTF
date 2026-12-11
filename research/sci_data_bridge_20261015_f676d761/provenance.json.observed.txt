@@ -1,0 +1,39 @@
+{
+  "upstream_modules": [
+    {
+      "source_name": "egs47_ccd2_ingest.py",
+      "sha256": "1b74dc573a027546c0cec19e16f03d4b6cef0f1b86e679afb080c865d638ec84"
+    },
+    {
+      "source_name": "egs47_ccd2_calibration_sensitivity.py",
+      "sha256": "5aa1ea93935767fb781d0b7675595483763634359003152dc54efc6e807b9e91"
+    },
+    {
+      "source_name": "egs47_ccd2_variability.py",
+      "sha256": "93a550d41f7288fe58928ca72f608a94b11da1b39d302f10594b694d6f7ba6a0"
+    }
+  ],
+  "original_code_archive_sha256": "70654e049f60ed8009e35b02e36c27f8d3aa98baf2bb77ee65349cd301740fb1",
+  "modifications": [
+    "explicit CCD identity",
+    "dynamic epochs from auto_group.csv",
+    "Astropy physical column reader",
+    "CCD-specific PSF exclusions",
+    "remove target-specific historical follow-up code",
+    "batch orchestration and resume tracking",
+    "accept FULL_EXPLORATORY_GATE_AVAILABLE returned by the calibration audit"
+  ],
+  "release": "1.0.0",
+  "date": "2026-09-16",
+  "user_code_archive_comparison": {
+    "names": [
+      "AGN-curve_clean.tar.gz",
+      "AGN-curve_clean (1).tar.gz"
+    ],
+    "bytes_each": 180515201,
+    "sha256": "70654e049f60ed8009e35b02e36c27f8d3aa98baf2bb77ee65349cd301740fb1",
+    "same_bytes": true,
+    "members": 270
+  },
+  "validation_baseline": "egs47_ccd2_0p3/redteam_review/variability_channel_snr"
+}

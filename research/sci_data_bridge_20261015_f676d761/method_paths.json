@@ -1,0 +1,75 @@
+[
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/ingest.py",
+    "mode": "text",
+    "basis": "LINEAGE pipeline listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/calibration.py",
+    "mode": "text",
+    "basis": "LINEAGE pipeline listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/fits_io.py",
+    "mode": "text",
+    "basis": "LINEAGE pipeline listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve",
+    "mode": "directory",
+    "basis": "known generator root / LINEAGE workspace listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd",
+    "mode": "directory",
+    "basis": "known generator root / LINEAGE workspace listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "other_path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "historical_root_size": "475309440",
+    "historical_root_mtime_ns": "1789541447606351229",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/manifest.csv source + cached contract file 16"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "other_path": "REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+    "historical_root_size": "340557120",
+    "historical_root_mtime_ns": "1789540538890169434",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/slim_1789560088984545916_f2ecd7/manifest.csv source + cached contract file 14"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "other_path": "REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+    "historical_root_size": "507542400",
+    "historical_root_mtime_ns": "1789540530573039634",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/slim_1789560088984545916_f2ecd7/manifest.csv source + cached contract file 0"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "other_path": "REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "historical_root_size": "277176960",
+    "historical_root_mtime_ns": "1789541069443449465",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/slim_1789562817919983734_b9580d/manifest.csv source + cached contract file 15"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "other_path": "REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "historical_root_size": "434540160",
+    "historical_root_mtime_ns": "1789541028426809342",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/slim_1789562817919983734_b9580d/manifest.csv source + cached contract file 3"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "other_path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+    "historical_root_size": "491512320",
+    "historical_root_mtime_ns": "1789541456083483526",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/slim_1789565630291301473_2a0f5b/manifest.csv source + cached contract file 13"
+  }
+]

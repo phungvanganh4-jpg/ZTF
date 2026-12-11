@@ -1,0 +1,22 @@
+{
+  "archive_size_hash": "PASS",
+  "archive_crc": "PASS",
+  "png_count": 41,
+  "png_crc_dimensions_decode": "PASS",
+  "source_count": 20,
+  "reference_panels": 60,
+  "missing_image_paths": 0,
+  "science_state": "UNCHANGED",
+  "browser_file_interaction": "NOT_RUN_IAB_FILE_PROTOCOL_POLICY",
+  "raw_png_viewed": [
+    "source_18_var_02.png",
+    "source_18_var_01.png",
+    "source_18_var_20.png"
+  ],
+  "human_observations_generated": false,
+  "training": false,
+  "final_test_access": false,
+  "current_display_revision": "20261016-r2",
+  "current_display_checks": "R2_CHECKS.json",
+  "identity_selection_enabled": false
+}

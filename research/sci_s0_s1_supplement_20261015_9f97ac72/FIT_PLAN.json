@@ -1,0 +1,21 @@
+{
+  "version": "SCI-20261015-v1",
+  "limit": 24,
+  "stage": "SCI_FIRST_BASELINE_CUMULATIVE",
+  "allocations": {
+    "Dummy_3fold": 3,
+    "Q_LR_3fold": 3,
+    "P_LR_3fold": 3,
+    "P_HGB_3fold": 3,
+    "PplusQ_LR_3fold": 3,
+    "selected_development_refit": 1,
+    "two_supported_transfer_directions": 2,
+    "optional_tri_3fold_and_refit": 4,
+    "failure_retry_reserve": 2
+  },
+  "fits_this_task": 0,
+  "actual_science_fits": 0,
+  "actual_synthetic_fits": 0,
+  "ledger_simulations_are_fit_calls": false,
+  "future_training_orchestration": "DISABLED_PENDING_S2_S5_AND_ENVIRONMENT_VALIDATION"
+}

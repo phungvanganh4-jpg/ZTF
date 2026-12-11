@@ -1,0 +1,1 @@
+先阅读 REPORT.md。本地 inventory/quality 是有界审计的摘要，不是服务器完整证据副本。完整证据留在服务器，目录及 manifest 校验见 SERVER_ARTIFACT_REFERENCE.json。历史下载总账 UNKNOWN，未下载服务器文件。rules_engine.py 可在已提取数值记录上执行 cleaning_rules_v1.json；默认禁止物理特征、身份合并和训练。停止，等待 dot 审核。

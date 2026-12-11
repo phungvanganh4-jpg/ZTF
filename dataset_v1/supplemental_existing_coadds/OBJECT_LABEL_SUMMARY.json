@@ -1,0 +1,15 @@
+{
+  "matched_independent_catalog_spatial_groups": 6742,
+  "objects_by_class": {
+    "AGN": 5669,
+    "STAR_FORMING_GALAXY": 951,
+    "VARIABLE": 122
+  },
+  "matched_catalog_measurement_rows": 9235,
+  "eight_method_long_rows": 73880,
+  "label_provenance_rows_used": 6743,
+  "public_lightcurve_objects_added": 0,
+  "time_status": "TIME_UNKNOWN",
+  "absolute_calibration_status": "UNKNOWN_ZEROPOINT_NOT_ADDED",
+  "is_lightcurve_training_dataset": false
+}

@@ -1,0 +1,61 @@
+{
+  "server_directory": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319",
+  "manifest_sha256": "22cc88831bcdaeed5d8fc310c266501a063c185acdd1aa79261edc3a625894c0",
+  "manifest_entries_verified": 20,
+  "manifest_all_sizes_and_hashes_pass": true,
+  "directory_bytes_final": 407503,
+  "evidence_container": {
+    "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json",
+    "bytes": 347379,
+    "sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+  },
+  "selected_artifacts": [
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/CONTRACT_REFERENCE_CHECK.json",
+      "bytes": 1439,
+      "sha256": "3ce3af24509077da43b72878f0c82ed2b662f72bb5d2cf1024321db962f35f72"
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/SERVER_FREEZE.json",
+      "bytes": 1022,
+      "sha256": "6cbf684c3f6ba884268485cdac7edd3fc59934f11c0c73008b369ac058b227a6"
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/astrometry_evidence.json",
+      "bytes": 1452,
+      "sha256": "1703849e5d87276ebf7ddf95723bfa885e2d4b8ff1c967647e01d01ed1019b0f"
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/footprint_status_v2.csv",
+      "bytes": 3289,
+      "sha256": "fbfd43d5f1fa72a7e59608dcaf6881789d16d66d4457e13d0a67a064b7a9719f"
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/label_source_evidence.json",
+      "bytes": 754,
+      "sha256": "16bb420f94d2408e9975b2776fb9e0c4e51460230f7e5a46fe926e4ec0b36b63"
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/lineage_evidence.json",
+      "bytes": 4700,
+      "sha256": "ca1bdde4628113bbd2e7f88f2f39621169d4c4ef79c64063d9dc9622d0cccc67"
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/photometry_evidence.json",
+      "bytes": 3349,
+      "sha256": "a716363f318ba9771b026dff2311cbf68706cbfdbf0f8ad5e2c8b66026eb1de9"
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/window_membership.json",
+      "bytes": 7665,
+      "sha256": "b660f6f96f69cc8d558d7f5edbfb94e5da0db8a1d163dbc5b2cdeb628a3a1d20"
+    }
+  ],
+  "scope": "References transcribed from visible terminal; none are downloaded full server files",
+  "late_manifest_exclusions": [
+    "SERVER_ARTIFACT_MANIFEST.json itself",
+    "finalize_repair.log",
+    "finalize_repair.exit"
+  ],
+  "obsolete_file": "footprint_status.csv is header-only from failed finalizer; accepted file is footprint_status_v2.csv"
+}

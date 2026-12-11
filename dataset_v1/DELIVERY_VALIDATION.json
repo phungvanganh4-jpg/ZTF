@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "utc": "2026-10-17T03:35:54.874222+00:00",
+  "validation_scope": "One lightweight final ID/split/11-default-feature check; no fitting, hashing, prediction or test performance inspection",
+  "root_view": "PUBLISHED_ZTF_DR24_LIGHTCURVE_SUMMARIES_NOT_LOCAL_EPOCHS",
+  "root_objects": 4980,
+  "root_class_counts": {
+    "AGN": 1661,
+    "STAR_FORMING_GALAXY": 1713,
+    "VARIABLE": 1606
+  },
+  "root_feature_rows": 4980,
+  "root_default_features": [
+    "pub_r_meanmag",
+    "pub_r_medianmag",
+    "pub_r_magrms",
+    "pub_r_medianabsdev",
+    "pub_r_medmagerr",
+    "pub_r_chisq",
+    "pub_r_minmag",
+    "pub_r_maxmag",
+    "pub_r_skewness",
+    "pub_r_vonneumannratio",
+    "pub_r_mag_range"
+  ],
+  "root_all_11_finite_rows": 4980,
+  "root_finite_counts": {
+    "pub_r_meanmag": 4980,
+    "pub_r_medianmag": 4980,
+    "pub_r_magrms": 4980,
+    "pub_r_medianabsdev": 4980,
+    "pub_r_medmagerr": 4980,
+    "pub_r_chisq": 4980,
+    "pub_r_minmag": 4980,
+    "pub_r_maxmag": 4980,
+    "pub_r_skewness": 4980,
+    "pub_r_vonneumannratio": 4980,
+    "pub_r_mag_range": 4980
+  },
+  "label_provenance_rows": 5102,
+  "root_split_counts": [
+    {
+      "label": "AGN",
+      "split": "test",
+      "objects": 166
+    },
+    {
+      "label": "AGN",
+      "split": "train",
+      "objects": 1329
+    },
+    {
+      "label": "AGN",
+      "split": "validation",
+      "objects": 166
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "test",
+      "objects": 171
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "train",
+      "objects": 1371
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "validation",
+      "objects": 171
+    },
+    {
+      "label": "VARIABLE",
+      "split": "test",
+      "objects": 161
+    },
+    {
+      "label": "VARIABLE",
+      "split": "train",
+      "objects": 1284
+    },
+    {
+      "label": "VARIABLE",
+      "split": "validation",
+      "objects": 161
+    }
+  ],
+  "actual_local_epoch_objects": 185,
+  "actual_local_epoch_class_counts": {
+    "AGN": 64,
+    "STAR_FORMING_GALAXY": 62,
+    "VARIABLE": 59
+  },
+  "actual_local_epoch_rows": 63807,
+  "actual_local_valid_epoch_rows": 60021,
+  "actual_local_unique_ztf_oids": 232,
+  "local_lightcurve_5epoch_objects_by_class": {
+    "AGN": 63,
+    "STAR_FORMING_GALAXY": 62,
+    "VARIABLE": 57
+  },
+  "local_lightcurve_20epoch_objects_by_class": {
+    "AGN": 62,
+    "STAR_FORMING_GALAXY": 62,
+    "VARIABLE": 54
+  },
+  "local_epoch_split_counts": [
+    {
+      "label": "AGN",
+      "split": "test",
+      "objects": 6
+    },
+    {
+      "label": "AGN",
+      "split": "train",
+      "objects": 50
+    },
+    {
+      "label": "AGN",
+      "split": "validation",
+      "objects": 8
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "test",
+      "objects": 1
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "train",
+      "objects": 53
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "validation",
+      "objects": 8
+    },
+    {
+      "label": "VARIABLE",
+      "split": "test",
+      "objects": 3
+    },
+    {
+      "label": "VARIABLE",
+      "split": "train",
+      "objects": 52
+    },
+    {
+      "label": "VARIABLE",
+      "split": "validation",
+      "objects": 4
+    }
+  ],
+  "invalid_epoch_reason_counts": {
+    "CATFLAGS_BIT32768": 3786
+  },
+  "global_identity_groups": 11716,
+  "cross_view_known_identity_split_conflicts": 0,
+  "supplemental_coadd_objects": 6742,
+  "supplemental_coadd_class_counts": {
+    "AGN": 5669,
+    "STAR_FORMING_GALAXY": 951,
+    "VARIABLE": 122
+  },
+  "coadd_used_as_local_lightcurve": false,
+  "training_performed": false,
+  "test_sealed": true,
+  "new_hashes_computed": false
+}

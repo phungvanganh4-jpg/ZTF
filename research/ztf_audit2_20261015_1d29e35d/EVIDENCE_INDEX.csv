@@ -1,0 +1,48 @@
+topic,status,reference,server_base,local_support
+structure,VERIFIED,"header_00..21.json: HDU1 NAXIS1/2,TFIELDS,TFORM38/39",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+structure,VERIFIED,evidence_schema_lineage.png,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+generation_chain,SUPPORTED_NOT_LINKED,"text_evidence_04.json: egs47_all_ccd/README.md:5; egs47/copy_coadd_data.sh:4-5,10-13,20-22",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+generation_chain,SUPPORTED_NOT_LINKED,"text_evidence_04.json: egs47_all_results/CCD01,02,06,16/state.json: source_root",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+historical_result_consistency,CONFLICT,text_evidence_04.json: summary/REPORT.md:8; summary/batch_summary.json:5-9; CCD02/state.json:status,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+time,SUPPORTED_NOT_LINKED,"text_evidence_04.json and text_evidence_07.json: workspace_ccdid-{1,3,4,5,7,8,10,16}/auto_group.csv:1..end",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+time,SUPPORTED_NOT_LINKED,"previous SEMANTICS: auto_group.py:165-166,224-227; coadd_main_cli.py:104,140,153-155",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+coadd,SUPPORTED_NOT_LINKED,text_evidence_07.json: batch_workspace_coadd.py:103; swarp.conf:24,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+photometric_zero_point,SUPPORTED_NOT_LINKED,"text_evidence_07.json: zero_mag.py:46-48,173,181,190; PSF_final.sex:68",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+apertures,SUPPORTED_NOT_LINKED,text_evidence_07.json: PSF_final.sex:57; current headers MAG_APER/MAGERR_APER TFORM/TDIM,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+coordinates,UNKNOWN,header_00..21.json: X_WORLD/Y_WORLD TUNIT deg; sample_*.json numerical ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+coordinates,UNKNOWN,previous SEMANTICS: associated .head RADESYS/CTYPE/EQUINOX,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+quality_conventions,SUPPORTED_NOT_LINKED,sample_*.json; rules sources: official SExtractor Param/Flagging/Weighting sections,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+labels,UNKNOWN,text_evidence_04.json: summary/batch_summary.json:10-14,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+labels,UNKNOWN,"text_evidence_07.json: README_服务器运行说明.md:20,159,166,181",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+object_identity,UNKNOWN,headers lack a verified catalog/source ID; previous SEMANTICS; current root-path provenance,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+outside_scope_source_strings,VERIFIED,"text_evidence_07.json: batch_workspace_coadd.py:15,79; swarp.conf:108",REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,completion-proof.png; evidence_*.png; supplied prior reports
+header,VERIFIED,header_00.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_01.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_02.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_03.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_04.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_05.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_06.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_07.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_08.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_09.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_10.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_11.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_12.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_13.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_14.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_15.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_16.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_17.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_18.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_19.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_20.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+header,VERIFIED,header_21.json:HDUs/cards/stat,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_headers.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_16.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_01.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_18.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_02.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_20.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_21.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_07.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png
+sample,VERIFIED_POSITIONAL_ONLY,sample_13.json:aggregate/by_window/stat/approved_read_ranges,REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY,evidence_samples.png

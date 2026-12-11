@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED_HISTORY_UNKNOWN",
+  "authoritative_manifest": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/TRANSFER_MANIFEST.json",
+  "manifest_sha256": "d00fec0b2c6398b8523e5cb60e329d48cc4603dadc0ac2a79c54c7a9eb14632d",
+  "parts": 10,
+  "part_bytes_max": 134217728,
+  "planned_total_bytes": 1258994761,
+  "full_archive_retry_reserve_proposal_bytes": 1258994761,
+  "required_history_verified_upper_bound_at_most": 47482010478,
+  "actual_attempts": 0,
+  "no_download_attempted": true,
+  "note": "The bound is a proposed allowance for one full retry, not evidence of history or permission to assume zero. Verify/account each requested part and failed/repeated bytes."
+}

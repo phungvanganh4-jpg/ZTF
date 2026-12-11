@@ -1,0 +1,148 @@
+{
+  "utc": "2026-10-17T03:23:10.873723+00:00",
+  "status": "PASS_FOR_SOURCED_SUMMARY_TABULAR_BASELINE",
+  "reviewed_directory": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\features\\summary_results",
+  "files_observed_mtime_utc": {
+    "objects.csv": "2026-10-17T03:20:59.584268+00:00",
+    "labels.csv": "2026-10-17T03:20:59.616021+00:00",
+    "splits.csv": "2026-10-17T03:20:59.663127+00:00",
+    "published_summary_observables.csv.gz": "2026-10-17T03:21:00.125854+00:00",
+    "SUMMARY_BUILD_REPORT.json": "2026-10-17T03:21:00.132900+00:00"
+  },
+  "objects": 4980,
+  "label_records": 5102,
+  "checks": {
+    "object_id_duplicate_rows": 0,
+    "object_label_split_set_mismatch": 0,
+    "missing_source_members": 0,
+    "label_provenance_rule_failures": 0,
+    "catalog_label_output_mismatches": 0,
+    "catalog_conflict_members_retained": 0,
+    "association_excluded_members_retained": 0,
+    "same_oid_cross_split_groups": 0,
+    "same_spatial_group_cross_split_groups": 0,
+    "same_label_source_id_cross_split_groups": 0,
+    "label_position_pairs_within_1arcsec": 0,
+    "label_position_pairs_cross_split": 0,
+    "ztf_position_pairs_within_1arcsec": 0,
+    "ztf_position_pairs_cross_split": 0,
+    "outside_1arcsec_matches": 0,
+    "forbidden_default_feature_columns": [],
+    "test_seal_metadata_mismatches": 0
+  },
+  "failures": {},
+  "class_scope": {
+    "AGN": {
+      "independent_objects": 1661,
+      "splits": {
+        "train": 1329,
+        "validation": 166,
+        "test": 166
+      },
+      "catalogs": {
+        "VII/289/dr16q": 1661
+      },
+      "subclasses": {
+        "QSO": 1661
+      },
+      "ra_range_deg": [
+        0.259118,
+        359.952215
+      ],
+      "dec_range_deg": [
+        -12.656544,
+        79.740666
+      ],
+      "redshift_range_if_available": [
+        0.062,
+        0.999531
+      ],
+      "actual_ztf_fields": 406
+    },
+    "STAR_FORMING_GALAXY": {
+      "independent_objects": 1713,
+      "splits": {
+        "train": 1371,
+        "validation": 171,
+        "test": 171
+      },
+      "catalogs": {
+        "SDSS_DR8_MPAJHU": 1713
+      },
+      "subclasses": {
+        "BPT_STAR_FORMING": 1713
+      },
+      "ra_range_deg": [
+        0.026479,
+        359.89843
+      ],
+      "dec_range_deg": [
+        -15.849282,
+        84.270371
+      ],
+      "redshift_range_if_available": [
+        0.0001423829,
+        0.3921641
+      ],
+      "actual_ztf_fields": 401
+    },
+    "VARIABLE": {
+      "independent_objects": 1606,
+      "splits": {
+        "train": 1284,
+        "validation": 161,
+        "test": 161
+      },
+      "catalogs": {
+        "I/358/vrrlyr": 1606
+      },
+      "subclasses": {
+        "RRab": 1095,
+        "RRc": 485,
+        "RRd": 26
+      },
+      "ra_range_deg": [
+        0.04330477426,
+        359.53966144177
+      ],
+      "dec_range_deg": [
+        -24.97822492804,
+        88.74444716036
+      ],
+      "redshift_range_if_available": null,
+      "actual_ztf_fields": 699
+    }
+  },
+  "sky_fields": {
+    "distinct_ztf_field_ids": 876,
+    "distinct_field_ccd_quadrant_segments": 4196,
+    "fields_spanning_multiple_splits": 424,
+    "ccd_ids_are_not_independent_sky_fields": true
+  },
+  "max_match_sep_arcsec": 0.9993466640734974,
+  "default_predictors": [
+    "pub_r_meanmag",
+    "pub_r_medianmag",
+    "pub_r_magrms",
+    "pub_r_medianabsdev",
+    "pub_r_medmagerr",
+    "pub_r_chisq",
+    "pub_r_minmag",
+    "pub_r_maxmag",
+    "pub_r_skewness",
+    "pub_r_vonneumannratio",
+    "pub_r_mag_range"
+  ],
+  "limits": [
+    "AGN sample consists of selected low-redshift DR16Q QSOs, not all AGN subtypes.",
+    "Variable sample prioritizes Gaia RR Lyrae, not all variable subclasses.",
+    "Star-forming labels are reliable MPA-JHU BPT class1, subject to spectroscopic selection.",
+    "Random object-group split measures within-sample generalization; fields overlap splits and it is not a held-out-sky or domain-shift benchmark.",
+    "J2000/2016 label coordinate epochs lack proper motion in supplied thin tables; a 1arcsec match is conservative evidence, not universal physical identity certification.",
+    "Published DR24 summaries are real measurements but not local complete epoch series; publisher epoch filtering and time scope differ from local LC subset."
+  ],
+  "training_performed": false,
+  "hashes_computed": false,
+  "science_downloaded": false,
+  "test_used_for_model_selection": false
+}

@@ -1,0 +1,14 @@
+id,claim,evidence,scope_limit
+E01,task authority and caps,QUEUE_MASTER.txt; REPORT_TEMPLATE.txt,User supplied ZIP and standalone master SHA identical
+E02,previous completed audit,CURRENT_STATE.txt; ../ztf_audit2_20261015_1d29e35d/VALIDATION.json,Reused; old manifest hash checked via IAB
+E03,"rules, schema, dry-run, versions",dry_run_proof.png; REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DRY_RUN.json; REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/ENVIRONMENT.json,Current runtime evidence
+E04,source rows/raw preservation,worker.py; REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/result_00..21.json; checkpoints_00..21.jsonl,All chunks write/read equal; 66 independent source-row checks
+E05,source stat conservation,finalize_batch.py; REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json,22 unchanged stats; no original content hash
+E06,quantity/quality/resources,acceptance_detail.png; OBSERVED_SERVER_RESULTS.json; QUALITY_SUMMARY.json,Local aggregate transcript; full per-file counts server-only
+E07,package integrity,completion_proof.png; PACKAGE_MANIFEST.json,ZIP CRC and independent SHA passed; full 265-entry manifest server-only
+E08,transfer preparation,completion_proof.png; TRANSFER_MANIFEST.json,10 parts verified on server; no science download
+E09,download budget blocker,DOWNLOAD_LEDGER.json,Historical cumulative UNKNOWN; earlier empty 0 ledger insufficient
+E10,semantic gates,REUSED_SEMANTICS.json; DATA_CONTRACT.json; CLEANING_RULES.json,Prior evidence reused; no invented frame/time/zero point/labels
+E11,training not run,baseline.py; TRAINING_READINESS.json; BASELINE_PREFLIGHT.json,Preflight BLOCKED; fit0; final test not opened
+E12,failure and evidence limits,"FAILURE_LOG.json; HANDOFF_REPORT.txt sections7,11",One bootstrap retry; finalizer wrapper exit UNKNOWN; local manifests are reference views
+E13,local engineering checks,test_core.py; LOCAL_VALIDATION.json; LOCAL_ENVIRONMENT.json,Synthetic tests not science or training; no packages installed

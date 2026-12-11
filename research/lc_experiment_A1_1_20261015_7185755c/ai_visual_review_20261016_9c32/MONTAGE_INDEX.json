@@ -1,0 +1,565 @@
+[
+  {
+    "source_id": 18,
+    "unique_frames": 3,
+    "vars_left_to_right": [
+      2,
+      1,
+      20
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_18__cols_var_02_01_20__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_18_var_02.png",
+      "assets/source_18_var_01.png",
+      "assets/source_18_var_20.png"
+    ],
+    "source_image_sha256": [
+      "19437212247f747540e407536dc5100b77c438c537bc78c3529de1078aeeb616",
+      "e1769d3b8b0574b515c95e3aad28ff7e0c0a1f362edc9eb389db13095acc4de2",
+      "2b56a2b0f59b10fd6ce2ce4942638e1823b9086682fb67a0b821a204918b04ae"
+    ],
+    "montage_sha256": "d6d2bc908f8012760c4720d8990f40905edbf23ab7c0482dd3647b5532fbc346"
+  },
+  {
+    "source_id": 19,
+    "unique_frames": 3,
+    "vars_left_to_right": [
+      2,
+      1,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_19__cols_var_02_01_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_19_var_02.png",
+      "assets/source_19_var_01.png",
+      "assets/source_19_var_19.png"
+    ],
+    "source_image_sha256": [
+      "2dbb2846e01e76c8b4e5624b43c33a95e6e988aede3f5de387923a779ac2e585",
+      "1a7c85101c17c8a2a7015fe85ae863de06561f955730a17013057b5baede5497",
+      "83b420064e154bf67e6dca047916a20d49d36a68454ac95f6db691f83baadda3"
+    ],
+    "montage_sha256": "c266b2e3fe10336663ae26eaf5ad8f7f2c75764d6b64d160b25b064be65270ed"
+  },
+  {
+    "source_id": 14,
+    "unique_frames": 3,
+    "vars_left_to_right": [
+      2,
+      1,
+      20
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_14__cols_var_02_01_20__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_14_var_02.png",
+      "assets/source_14_var_01.png",
+      "assets/source_14_var_20.png"
+    ],
+    "source_image_sha256": [
+      "71a956af7040d6b80bf5c33505a1ab93ff0a888ac8c46f693e37fe7180ea88be",
+      "6cb7954b38c34d6ce82c1a3ad55149b02ab10c1873e2bc4d7268925efe668698",
+      "cc4bca50ab194bd29fabb86efc49cfe45b0d3b7fc83b58e2e38e402f3bf3cc98"
+    ],
+    "montage_sha256": "2203661917aec7518ce225ef303cea22224291b3ac834de398cc77946571677b"
+  },
+  {
+    "source_id": 0,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      13
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_00__cols_var_02_13__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_00_var_02.png",
+      "assets/source_00_var_13.png"
+    ],
+    "source_image_sha256": [
+      "3a9f8338a328fc3c63bb2f968f9f1b1d0f4af2113b72614794685a046fe58c4d",
+      "94cc8b7df04d7cea372edda70a8f773d4aedce7478cec92962d71007da0ff73c"
+    ],
+    "montage_sha256": "284d9fa3586a630a60706687620f22dcd0e6b909cec55cfeb3036fe33586f224"
+  },
+  {
+    "source_id": 1,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      13
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_01__cols_var_02_13__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_01_var_02.png",
+      "assets/source_01_var_13.png"
+    ],
+    "source_image_sha256": [
+      "02152144b4e13bee05fe51a7a96b1f9934d626387e9cb93a18e76f5ca5255308",
+      "fc7a2fce9fc4cdaa3e59983ad12bf5e612238c06334ca392fff59537f53355b9"
+    ],
+    "montage_sha256": "ba88d236184d13bb37c36927a4315f26b4ff5604515e03fe9a5cf5071126c8f9"
+  },
+  {
+    "source_id": 2,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      12
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_02__cols_var_02_12__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_02_var_02.png",
+      "assets/source_02_var_12.png"
+    ],
+    "source_image_sha256": [
+      "b5073f0d0a2f744a6e28991e0f83856009f435f14b612160a13d3e7f0bf1b368",
+      "56264e1fab5fe7b2fbf9347c04fd6d33d82d27af8c16ba0d2d9b95039f0e5d04"
+    ],
+    "montage_sha256": "65a1638a5a11530bf820d4ce527992860a6ff3e34d7cf9e9181768d2a2d161d5"
+  },
+  {
+    "source_id": 3,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      13
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_03__cols_var_02_13__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_03_var_02.png",
+      "assets/source_03_var_13.png"
+    ],
+    "source_image_sha256": [
+      "4e381424419e0c2a3052e7589749ce736037e1f7548132b70a7619a8bb69649e",
+      "3aa7bd382b70c9033cda974291e07dbec5c31c0aff8ca4dd134c597467bc7f4b"
+    ],
+    "montage_sha256": "7a6c32ddb2397ee6daf9046104b4b1016bc69e18795fdf1c8f1e6062dbd653e4"
+  },
+  {
+    "source_id": 4,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_04__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_04_var_02.png",
+      "assets/source_04_var_19.png"
+    ],
+    "source_image_sha256": [
+      "9ca7cf89ea0a14fad53c2b2b9f4974cf19e96dcc67c9631f6113f109bc723f0b",
+      "2dc9e4467dee72b9a68d4c99faca7df716a448bd883db0464e67063a850fb195"
+    ],
+    "montage_sha256": "f073a9db1b6d5090c27a8a8d1c5e5666bce365bf604d278f2e3c3848748def60"
+  },
+  {
+    "source_id": 5,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_05__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_05_var_02.png",
+      "assets/source_05_var_19.png"
+    ],
+    "source_image_sha256": [
+      "c62c70b63103adfc774c6d9f7c3064aff79c1a5dab0dd06375b0d0a3e1c763dc",
+      "e2779e1915dcf2ddb31af1d84345fc2c1f03150256fd58d95880d7758087f104"
+    ],
+    "montage_sha256": "59e4d8b8c962880f2af4e0c7475733c03f0428f254e024ebf599205fb94f3035"
+  },
+  {
+    "source_id": 6,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      13
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_06__cols_var_02_13__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_06_var_02.png",
+      "assets/source_06_var_13.png"
+    ],
+    "source_image_sha256": [
+      "ce8b83d0559b2673e1d2cbd4ffbeadcc291d3ac28477958de7a340635a8b0c7a",
+      "8e4736883212f6e1815d6f6af90b0ef7be3daf2841e6ab6f9611bbd11afef612"
+    ],
+    "montage_sha256": "0ad4e6d42739393cbfc0adc7b74c53e9a379b38b6d209b8e8bdfb7cae64aa6e6"
+  },
+  {
+    "source_id": 7,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_07__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_07_var_02.png",
+      "assets/source_07_var_19.png"
+    ],
+    "source_image_sha256": [
+      "5a1cd3e5182a91eaef1394d216c2dea880f1c86f641703ebec8b1b312c471933",
+      "75dca7379be1d32184a1555fe1ae783074b9cddd67e83cd3eab47a480d3e0193"
+    ],
+    "montage_sha256": "8bae214b9ee5cc95d90c0d9c3ac8aad54261122b818ea0aaa30d058af492383d"
+  },
+  {
+    "source_id": 8,
+    "unique_frames": 1,
+    "vars_left_to_right": [
+      2
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_08__cols_var_02__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_08_var_02.png"
+    ],
+    "source_image_sha256": [
+      "defd21cb31f3bd8e546f7a675ff62ad9147b258fc9af809e13ead03aee1aa629"
+    ],
+    "montage_sha256": "7475abbe270563fb09f7efe4b22a2f9b556a878edbfd1b5e83f06d6bf98e4c46"
+  },
+  {
+    "source_id": 9,
+    "unique_frames": 1,
+    "vars_left_to_right": [
+      2
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_09__cols_var_02__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_09_var_02.png"
+    ],
+    "source_image_sha256": [
+      "9c5b1f561af83f1cc6062607cd8f8c5b699a94e0b24da7a36eefc28dc1bc6ac7"
+    ],
+    "montage_sha256": "31580131c063fc00299310cb812990afe6e87aec511ef52489693d63e63ebab9"
+  },
+  {
+    "source_id": 10,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      13
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_10__cols_var_02_13__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_10_var_02.png",
+      "assets/source_10_var_13.png"
+    ],
+    "source_image_sha256": [
+      "7d23aa302b2375bc2608ba798a373bee8c949804dc06ac9b7c08fbb41c90d81c",
+      "b215dc237ea31ca7b6b4ea43c657df093c23e3712262c27c0b1722c60fc8e4f1"
+    ],
+    "montage_sha256": "7b7f2c9a90ac69f74e8fa58702e4cf7c239b58d35842ce65f0e2f4630ca926cf"
+  },
+  {
+    "source_id": 11,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      12
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_11__cols_var_02_12__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_11_var_02.png",
+      "assets/source_11_var_12.png"
+    ],
+    "source_image_sha256": [
+      "4d7da6166f913123e751e0fef7ac5517e97ca6b09b56a6fd9f4906ada0b992cd",
+      "13f84cdcc435faa014b826da813c8941266bca7f0c7941a6530ff9ebd5dc62ba"
+    ],
+    "montage_sha256": "315b94d1b57a4c6ce34b290491ebca2664b006837197e866370a395256476ce4"
+  },
+  {
+    "source_id": 12,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_12__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_12_var_02.png",
+      "assets/source_12_var_19.png"
+    ],
+    "source_image_sha256": [
+      "cf5bbc0d67ddf8f5c363bb505ae1c6a456418d86358d50e2cbbccb131116a5c4",
+      "b82e6f0d8a8129a8337a9a734475b5a44e1ed5da8dee93d3696121db9580d9fe"
+    ],
+    "montage_sha256": "21fca3a964f1652786a985e6d3e0256ee638eb812938b4fbffcecf9553801bce"
+  },
+  {
+    "source_id": 13,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_13__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_13_var_02.png",
+      "assets/source_13_var_19.png"
+    ],
+    "source_image_sha256": [
+      "2c248907ec112ba3933d9aafec532be99ec5a36aea7baedfe091769a16f48359",
+      "35deac4d056b1829b9fe6e6b072923cde0750cd7bb35b08cbc54eeb58ab736c5"
+    ],
+    "montage_sha256": "df07272ca18f7db6ac19e55c6039af0ac730778cc0c5dc743568e069b92d41a1"
+  },
+  {
+    "source_id": 15,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_15__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_15_var_02.png",
+      "assets/source_15_var_19.png"
+    ],
+    "source_image_sha256": [
+      "e717e90ab61f9b3d594f46c9c3e73c700e9dcf9672069e2cb2c1376235596696",
+      "2f5b46f411a0ff09d5bb5f2ac60b3d374aaaa38112fe360aaf71cf48e2a30a87"
+    ],
+    "montage_sha256": "7a7c0ea34729a11f69c5fdc90bac97eb95c19c2ed614f0a97c7f3555ad842432"
+  },
+  {
+    "source_id": 16,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_16__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_16_var_02.png",
+      "assets/source_16_var_19.png"
+    ],
+    "source_image_sha256": [
+      "f9619e39d90dfd7ccfef6bcb9b4a687d42ddc9384d13b2fe6d4890d6409513f0",
+      "fdf8bc8de54e73ef410e24ee88abf06d7436d65f76f2082f7c9e3916b16f305a"
+    ],
+    "montage_sha256": "988b9ae8077c86daf3753f59c484c0e3fbb71e7757a4ec3198c051904bb3657d"
+  },
+  {
+    "source_id": 17,
+    "unique_frames": 2,
+    "vars_left_to_right": [
+      2,
+      19
+    ],
+    "montage": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_17__cols_var_02_19__rows_original_dark_faint.png",
+    "rows_top_to_bottom": [
+      "original",
+      "dark",
+      "faint"
+    ],
+    "native_size": [
+      65,
+      65
+    ],
+    "display_scale": 4,
+    "source_images": [
+      "assets/source_17_var_02.png",
+      "assets/source_17_var_19.png"
+    ],
+    "source_image_sha256": [
+      "f5e5ae4465f4becad0dbfffa9b6574fbf69cfc2db58a2b5b557eec6e6333b2e5",
+      "352333f17c88a8ff0ace7fa58791025516d3143eb1f4a924c4f3ff4628e4633b"
+    ],
+    "montage_sha256": "a6a15e0618a0ec99b2d6c38c0b815a76613c752f680c9e010e111cb4e8427780"
+  }
+]

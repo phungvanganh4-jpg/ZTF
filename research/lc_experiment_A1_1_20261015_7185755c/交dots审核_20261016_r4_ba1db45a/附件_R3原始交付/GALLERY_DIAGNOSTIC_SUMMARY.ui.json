@@ -1,0 +1,27 @@
+{
+  "status": "SERVER_DIAGNOSTIC_GALLERY_READY",
+  "source_count": 20,
+  "unique_cutouts": 41,
+  "requested_unique_cutouts": 41,
+  "populated_panels": 60,
+  "missing": [],
+  "cutout_sizes": [
+    65,
+    65
+  ],
+  "archive_name": "ZTF_A1.1_real_candidate_gallery_8f21.zip",
+  "archive_bytes": 203696,
+  "archive_sha256": "5f340bfde132ca779f79f1744bd08483691db9c4b3d70002dca5a5f07ba54823",
+  "read_bytes_including_cache": 2169444,
+  "original_parent_files_read": 6,
+  "parent_stat_checks_passed": true,
+  "output_bytes_before_summary": 680177,
+  "zip_crc_and_hashes": "PASS",
+  "browser_visual_QA": "NOT_PERFORMED_AT_SERVER_STAGE",
+  "original_233_certification": "UNCHANGED_UNCERTIFIED",
+  "H": "UNKNOWN",
+  "cpu_seconds": 1.6544618340000001,
+  "wall_seconds": 42.806259118020535,
+  "maxrss_KiB": 53292,
+  "provenance": "Small summary read through authenticated IAB read-only file preview. No image/flux payload transferred through clipboard."
+}

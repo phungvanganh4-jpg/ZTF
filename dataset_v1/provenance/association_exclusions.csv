@@ -1,0 +1,4 @@
+object_rowid,reason,details_json,evidence_files
+233546,MULTIPLE_ZTF_OIDS_SAME_CAMERA_SEGMENT,"{""field"":""466"",""ccdid"":""14"",""qid"":""2"",""fid"":""2"",""oids"":[""466214200009822"",""466214200030029""],""n_oids"":2}",tap\matches_000.csv
+762005,MULTIPLE_ZTF_OIDS_SAME_CAMERA_SEGMENT,"{""field"":""1441"",""ccdid"":""6"",""qid"":""1"",""fid"":""2"",""oids"":[""1441206100036574"",""1441206100036575""],""n_oids"":2}",tap\matches_004.csv
+890785,MULTIPLE_ZTF_OIDS_SAME_CAMERA_SEGMENT,"{""field"":""521"",""ccdid"":""10"",""qid"":""4"",""fid"":""2"",""oids"":[""521210400042432"",""521210400042523""],""n_oids"":2}",tap\matches_005.csv

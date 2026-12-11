@@ -1,0 +1,61 @@
+{
+  "local_objects": 185,
+  "shared_summary_identity": 185,
+  "new_local_only_identity_objects": 0,
+  "coadd_objects": 6742,
+  "coadd_shared_summary_identity": 6,
+  "global_registry_object_ids": 11722,
+  "global_registry_identity_groups": 11716,
+  "same_object_cross_split": 0,
+  "same_identity_cross_split": 0,
+  "summary_assignments_changed": 0,
+  "local_split_counts": [
+    {
+      "label": "AGN",
+      "split": "test",
+      "n": 6
+    },
+    {
+      "label": "AGN",
+      "split": "train",
+      "n": 50
+    },
+    {
+      "label": "AGN",
+      "split": "validation",
+      "n": 8
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "test",
+      "n": 1
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "train",
+      "n": 53
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "validation",
+      "n": 8
+    },
+    {
+      "label": "VARIABLE",
+      "split": "test",
+      "n": 3
+    },
+    {
+      "label": "VARIABLE",
+      "split": "train",
+      "n": 52
+    },
+    {
+      "label": "VARIABLE",
+      "split": "validation",
+      "n": 4
+    }
+  ],
+  "new_local_only_split_counts": [],
+  "model_training_performed": false
+}

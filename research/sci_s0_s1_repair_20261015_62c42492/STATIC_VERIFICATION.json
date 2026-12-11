@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "path": "sci_core.py",
+      "sha256": "217fb4a8be67168d9e59c8235e4e27f8d686a5d21935920871e35cba47514acb",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "core_qualification.py",
+      "sha256": "1123df3af266518824903931101f13f6967278db619227366c363a744e48d7e1",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "stage_budget.py",
+      "sha256": "96cf9790df6215fa45dc1f5f3bab01ba9e4a6ceec965ce3b760ca47c742b7a2f",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "future_fit_adapter.py",
+      "sha256": "cc2f0399997f6eb3acd0e1a2435c279d4228dcdb42c38bf29c6e1ac5117ba739",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "baseline_v2.py",
+      "sha256": "0f6db388a5479dbdad86a1a24c70b37241a0c4157886f3740e4f3edd66966300",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "prepared_contract_probe.py",
+      "sha256": "92af5831d11cedd373e64a817985fb0a228f9ce8267c018fe5883690a26af979",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "test_repair.py",
+      "sha256": "f61b3a8c8c7a3ec98809bf2c5d24d9636bf6c6c8b4a7b0d5df05168460acdd90",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "package_handoff.py",
+      "sha256": "a0c6a9e89667112bad839ba6535c97204f79cc5e7482f38c5759c80a8aa56f9d",
+      "AST_parse": "PASS"
+    },
+    {
+      "path": "build_reports.py",
+      "sha256": "62d21086f71287664e6eed57b636f1bc8ef3e3dc07865dd1dca8790005663704",
+      "AST_parse": "PASS"
+    }
+  ],
+  "prepared_server_probe_execution": "NOT_RUN_LOGIN_REQUIRED",
+  "prepared_probe_import_on_Windows": "NOT_RUN_LINUX_RESOURCE_MODULE",
+  "future_fit_adapter_real_execution": "NOT_RUN",
+  "old_code_write_operations": 0
+}

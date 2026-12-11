@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "policy": "SCI-20261015-v1",
+  "approved_features": {},
+  "class_definitions_and_thresholds_changed": false,
+  "files": [
+    {
+      "path": "feature_registry_v1.json",
+      "sha256": "3e6044cdf89e3a5336bbe419f48c041971f73ddb8f55a810a189e791db08bb68",
+      "same_as_predecessor": true
+    },
+    {
+      "path": "scientific_policy_manifest.json",
+      "sha256": "7eeff6a279651122b489cc3b98fb9e04e7eb4a16d8a7c8e35a58e533bd501dd3",
+      "same_as_predecessor": true
+    },
+    {
+      "path": "actual_evidence_gates.json",
+      "sha256": "1c5ee9564316fd24eb7290ca983acc052b9388f57066e75b11c493d949a99390",
+      "same_as_predecessor": true
+    },
+    {
+      "path": "split_policy_v2.json",
+      "sha256": "e791323842b72ca2a4b67ed8d42401af8c1750666a6ca3a3ccbd5c92b7377d73",
+      "same_as_predecessor": true
+    },
+    {
+      "path": "data_contract_v2.json",
+      "sha256": "fae1a913163927a6e21cbce2aee2b152090f012b073493b1629226e9fe09147d",
+      "same_as_predecessor": true
+    },
+    {
+      "path": "FIT_PLAN.json",
+      "sha256": "474e5a0d61994164b6b64ea60a3d13ed17482792bc20e298a9c0af013f2597ae",
+      "same_as_predecessor": true
+    }
+  ]
+}

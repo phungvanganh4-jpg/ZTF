@@ -1,0 +1,72 @@
+{
+  "generation_lineage_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "coordinate_frame_epoch_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "association_error_model_validated": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "canonical_identity_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "label_adapters_and_provenance_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "class_support_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "relative_photometry_and_window_members_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "physical_features_approved": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "actual_development_assignments_frozen": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "local_payload_accepted": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "local_environment_and_limits_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "historical_download_budget_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "actual_final_holdout_assignments_exist": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  },
+  "actual_final_holdout_seal_verified": {
+    "status": "UNKNOWN",
+    "evidence_ref": null,
+    "sha256": null
+  }
+}

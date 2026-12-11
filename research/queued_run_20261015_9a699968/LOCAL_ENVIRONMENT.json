@@ -1,0 +1,27 @@
+{
+  "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:12:50) [MSC v.1942 64 bit (AMD64)]",
+  "memory": {
+    "length": 64,
+    "load": 26,
+    "total_physical": 68421775360,
+    "available_physical": 50346889216,
+    "total_page": 72716742656,
+    "available_page": 51161509888,
+    "total_virtual": 140737488224256,
+    "available_virtual": 140733077528576,
+    "available_extended": 0
+  },
+  "disk": {
+    "total": 1463527927808,
+    "used": 916147036160,
+    "free": 547380891648
+  },
+  "packages": {
+    "numpy": "UNAVAILABLE",
+    "sklearn": "UNAVAILABLE",
+    "scipy": "UNAVAILABLE",
+    "pandas": "UNAVAILABLE",
+    "astropy": "UNAVAILABLE"
+  },
+  "training_memory_cap_bytes": 8589934592
+}

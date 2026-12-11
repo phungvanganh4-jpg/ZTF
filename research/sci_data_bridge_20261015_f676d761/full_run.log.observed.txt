@@ -1,0 +1,166 @@
+nohup: ignoring input
+CCD01: preflight
+CCD03: preflight
+CCD04: preflight
+CCD05: preflight
+CCD06: preflight
+CCD07: preflight
+CCD08: preflight
+CCD09: preflight
+CCD10: preflight
+CCD11: preflight
+CCD12: preflight
+CCD13: preflight
+CCD14: preflight
+CCD15: preflight
+CCD16: preflight
+CCD01 slim: start
+CCD01 slim: complete (163.1s)
+CCD01 ingest: start
+CCD01 ingest: complete (31.6s)
+CCD01 calibration: start
+CCD01 calibration: complete (53.1s)
+CCD01 strict: start
+CCD01 strict: complete (11.0s)
+CCD01 provisional: start
+CCD01 provisional: complete (43.0s)
+CCD03 slim: start
+CCD03 slim: complete (162.7s)
+CCD03 ingest: start
+CCD03 ingest: complete (31.2s)
+CCD03 calibration: start
+CCD03 calibration: complete (39.8s)
+CCD03 strict: start
+CCD03 strict: complete (12.2s)
+CCD03 provisional: start
+CCD03 provisional: complete (43.1s)
+CCD04 slim: start
+CCD04 slim: complete (161.5s)
+CCD04 ingest: start
+CCD04 ingest: complete (27.9s)
+CCD04 calibration: start
+CCD04 calibration: complete (44.8s)
+CCD04 strict: start
+CCD04 strict: complete (11.1s)
+CCD04 provisional: start
+CCD04 provisional: complete (40.4s)
+CCD05 slim: start
+CCD05 slim: complete (163.9s)
+CCD05 ingest: start
+CCD05 ingest: complete (30.6s)
+CCD05 calibration: start
+CCD05 calibration: complete (41.2s)
+CCD05 strict: start
+CCD05 strict: complete (13.5s)
+CCD05 provisional: start
+CCD05 provisional: complete (39.8s)
+CCD06 slim: start
+CCD06 slim: complete (139.3s)
+CCD06 ingest: start
+CCD06 ingest: complete (26.6s)
+CCD06 calibration: start
+CCD06 calibration: complete (32.8s)
+CCD06 strict: start
+CCD06 strict: complete (10.6s)
+CCD06 provisional: start
+CCD06 provisional: complete (31.1s)
+CCD07 slim: start
+CCD07 slim: complete (134.6s)
+CCD07 ingest: start
+CCD07 ingest: complete (26.7s)
+CCD07 calibration: start
+CCD07 calibration: complete (37.3s)
+CCD07 strict: start
+CCD07 strict: complete (11.4s)
+CCD07 provisional: start
+CCD07 provisional: complete (38.9s)
+CCD08 slim: start
+CCD08 slim: complete (150.4s)
+CCD08 ingest: start
+CCD08 ingest: complete (23.4s)
+CCD08 calibration: start
+CCD08 calibration: complete (36.5s)
+CCD08 strict: start
+CCD08 strict: complete (10.8s)
+CCD08 provisional: start
+CCD08 provisional: complete (29.0s)
+CCD09 slim: start
+CCD09 slim: complete (167.9s)
+CCD09 ingest: start
+CCD09 ingest: complete (27.0s)
+CCD09 calibration: start
+CCD09 calibration: complete (39.3s)
+CCD09 strict: start
+CCD09 strict: complete (11.2s)
+CCD09 provisional: start
+CCD09 provisional: complete (31.7s)
+CCD10 slim: start
+CCD10 slim: complete (148.8s)
+CCD10 ingest: start
+CCD10 ingest: complete (25.7s)
+CCD10 calibration: start
+CCD10 calibration: complete (41.9s)
+CCD10 strict: start
+CCD10 strict: complete (10.8s)
+CCD10 provisional: start
+CCD10 provisional: complete (34.1s)
+CCD11 slim: start
+CCD11 slim: complete (141.8s)
+CCD11 ingest: start
+CCD11 ingest: complete (35.7s)
+CCD11 calibration: start
+CCD11 calibration: complete (39.4s)
+CCD11 strict: start
+CCD11 strict: complete (12.2s)
+CCD11 provisional: start
+CCD11 provisional: complete (36.4s)
+CCD12 slim: start
+CCD12 slim: complete (159.8s)
+CCD12 ingest: start
+CCD12 ingest: complete (28.0s)
+CCD12 calibration: start
+CCD12 calibration: complete (39.5s)
+CCD12 strict: start
+CCD12 strict: complete (9.0s)
+CCD12 provisional: start
+CCD12 provisional: complete (30.9s)
+CCD13 slim: start
+CCD13 slim: complete (143.3s)
+CCD13 ingest: start
+CCD13 ingest: complete (27.5s)
+CCD13 calibration: start
+CCD13 calibration: complete (41.6s)
+CCD13 strict: start
+CCD13 strict: complete (9.0s)
+CCD13 provisional: start
+CCD13 provisional: complete (30.6s)
+CCD14 slim: start
+CCD14 slim: complete (154.7s)
+CCD14 ingest: start
+CCD14 ingest: complete (27.7s)
+CCD14 calibration: start
+CCD14 calibration: complete (44.8s)
+CCD14 strict: start
+CCD14 strict: complete (10.8s)
+CCD14 provisional: start
+CCD14 provisional: complete (31.4s)
+CCD15 slim: start
+CCD15 slim: complete (173.1s)
+CCD15 ingest: start
+CCD15 ingest: complete (33.6s)
+CCD15 calibration: start
+CCD15 calibration: complete (42.9s)
+CCD15 strict: start
+CCD15 strict: complete (8.3s)
+CCD15 provisional: start
+CCD15 provisional: complete (32.3s)
+CCD16 slim: start
+CCD16 slim: complete (156.1s)
+CCD16 ingest: start
+CCD16 ingest: complete (25.7s)
+CCD16 calibration: start
+CCD16 calibration: complete (41.1s)
+CCD16 strict: start
+CCD16 strict: complete (8.8s)
+CCD16 provisional: start
+CCD16 provisional: complete (27.9s)

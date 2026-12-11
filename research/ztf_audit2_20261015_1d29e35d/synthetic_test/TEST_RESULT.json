@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "synthetic_rows": 1000,
+  "selected_rows": 600,
+  "tests": [
+    "FITS header parsing",
+    "disjoint windows",
+    "exact numeric decoding",
+    "negative angles preserved",
+    "99 preserved",
+    "no VIGNET request",
+    "full-row/page budget",
+    "raw CSV provenance"
+  ]
+}

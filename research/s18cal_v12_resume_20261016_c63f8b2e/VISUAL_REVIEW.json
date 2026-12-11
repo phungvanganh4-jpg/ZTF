@@ -1,0 +1,118 @@
+{
+  "reviewer": "Codex actual multimodal inspection via authenticated IAB image preview",
+  "scope": "Local image correspondence only; no object class, constancy, or total error certification",
+  "figures": [
+    "TARGET_STAMP_REVIEW_0.png",
+    "TARGET_STAMP_REVIEW_1.png",
+    "TARGET_STAMP_REVIEW_2.png"
+  ],
+  "reviewed_windows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "windows": {
+    "0": {
+      "local_feature_consistent": false,
+      "finding": "No unique source at seed; invalid-weight boundary and nearby background structure. Keep null."
+    },
+    "1": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "2": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "3": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "4": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "5": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "6": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "7": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "8": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "9": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "10": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "11": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "12": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "13": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "14": {
+      "local_feature_consistent": true,
+      "finding": "Compact candidate near seed; visual appearance does not override deblend FLAGS or association residual."
+    },
+    "15": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "16": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    },
+    "17": {
+      "local_feature_consistent": true,
+      "finding": "Faint compact candidate with a larger seed-centroid separation; preserve association uncertainty."
+    },
+    "18": {
+      "local_feature_consistent": true,
+      "finding": "Compact candidate near seed, above invalid-weight edge; retain actual ellipse support and edge-transfer gates."
+    },
+    "19": {
+      "local_feature_consistent": true,
+      "finding": "Compact candidate at marked seed; a second catalog source is 10.24 arcsec away. No visual reassignment; retain actual segmentation/isolation gates."
+    },
+    "20": {
+      "local_feature_consistent": true,
+      "finding": "Compact signal near marked seed; no competing immediate source visible. Numeric association and aperture/FLAGS gates remain authoritative."
+    }
+  }
+}

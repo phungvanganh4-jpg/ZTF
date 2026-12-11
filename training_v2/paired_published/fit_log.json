@@ -1,0 +1,26 @@
+[
+  {
+    "model": "logistic_regression",
+    "fit_rows": 4546,
+    "fit_split": "train",
+    "fit_seconds": 0.02779960000771098,
+    "iterations": [
+      73
+    ],
+    "warnings": [],
+    "input_features": 11,
+    "transformed_features": 11
+  },
+  {
+    "model": "hist_gradient_boosting",
+    "fit_rows": 4546,
+    "fit_split": "train",
+    "fit_seconds": 0.16724420001264662,
+    "iterations": [
+      100
+    ],
+    "warnings": [],
+    "input_features": 11,
+    "transformed_features": 11
+  }
+]

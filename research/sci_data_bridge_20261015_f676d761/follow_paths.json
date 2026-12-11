@@ -1,0 +1,67 @@
+[
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/sources_g.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json/stages/ingest/products/7/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/sources_r.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json/stages/ingest/products/8/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/sources_g.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json/stages/ingest/products/7/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/sources_r.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json/stages/ingest/products/8/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/sources_g.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json/stages/ingest/products/7/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/sources_r.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json/stages/ingest/products/8/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/sources_g.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json/stages/ingest/products/7/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/sources_r.csv",
+    "mode": "source_schema20",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json/stages/ingest/products/8/relative_path"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/AGN-curve/workspace_ccdid-1/auto_group.csv",
+    "mode": "csv_metadata",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/input_integrity.csv"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/AGN-curve/workspace_ccdid-1/r_data.csv",
+    "mode": "csv_metadata",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/input_integrity.csv"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/ccd1_r_lightcurves.npz",
+    "mode": "npz_schema",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/run_summary.json /bands/r/npz"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd",
+    "mode": "directory",
+    "basis": "previous read README_服务器运行说明.md and source pipeline"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/run_batch.py",
+    "mode": "text",
+    "basis": "cached README_服务器运行说明.md line97"
+  }
+]

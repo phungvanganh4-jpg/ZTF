@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-10-14T05:11:43.827566+00:00",
+  "files": [
+    {
+      "library_file_id": "libfile_7609adc038288191bbc7a659eceac2cc",
+      "file_id": "file_00000000d80c81f48b0a45684bac97f7",
+      "file_name": "进一步探索(1).doc",
+      "size_bytes": 1036288,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\进一步探索(1).doc",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    },
+    {
+      "library_file_id": "libfile_2575930f848c8191bf7e4a5493128bcb",
+      "file_id": "file_0000000058b481f591f9e887a4988ee2",
+      "file_name": "修改模型的探索(1).docx",
+      "size_bytes": 1999400,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\修改模型的探索(1).docx",
+      "actual_size_bytes": 1999400,
+      "sha256": "0251a063447d2d8d2a2a125aaeb0211c9db6f80f1f848994f536ac8f975bcc68",
+      "readable": true,
+      "status": "downloaded_verified",
+      "xattr_status": "POSIX xattrs unavailable on Windows; original metadata preserved in this manifest"
+    },
+    {
+      "library_file_id": "libfile_c343c9ed543c8191b3cff2f6a6f5e999",
+      "file_id": "file_00000000ce988230b2b121291ec947a1",
+      "file_name": "image(20261014-050632).png",
+      "size_bytes": 41939,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\image(20261014-050632).png",
+      "actual_size_bytes": 41939,
+      "sha256": "9237764e4fb17390275a7900858aa79082ad329adf0c873650e3fc0b94225b26",
+      "readable": true,
+      "status": "downloaded_verified",
+      "xattr_status": "POSIX xattrs unavailable on Windows; original metadata preserved in this manifest"
+    },
+    {
+      "library_file_id": "libfile_34920e7f635c81919c7de0967d0e28a3",
+      "file_id": "file_0000000022a88230812ae34b7cbaa1fa",
+      "file_name": "image(20261014-050633).png",
+      "size_bytes": 270962,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\image(20261014-050633).png",
+      "actual_size_bytes": 270962,
+      "sha256": "3ad4940380858b3c00b507615c801530a27d2782285ab9e527a34e9b1b0c38d3",
+      "readable": true,
+      "status": "downloaded_verified",
+      "xattr_status": "POSIX xattrs unavailable on Windows; original metadata preserved in this manifest"
+    }
+  ]
+}

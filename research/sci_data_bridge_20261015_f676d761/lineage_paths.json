@@ -1,0 +1,47 @@
+[
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline",
+    "mode": "directory",
+    "basis": "FOLLOW project listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/batch.py",
+    "mode": "text",
+    "basis": "run_batch.py from pipeline.batch import main"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/config.json",
+    "mode": "text",
+    "basis": "FOLLOW project listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/provenance.json",
+    "mode": "text",
+    "basis": "FOLLOW project listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/full_run.log",
+    "mode": "text",
+    "basis": "FOLLOW project listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/PACKAGE_SHA256.json",
+    "mode": "text",
+    "basis": "FOLLOW project listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1",
+    "mode": "directory",
+    "basis": "cached state /preflight/input_identity/42..45"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "fits_header",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/manifest.csv source band=r epoch=0"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "fits_header",
+    "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/manifest.csv source band=r epoch=2"
+  }
+]

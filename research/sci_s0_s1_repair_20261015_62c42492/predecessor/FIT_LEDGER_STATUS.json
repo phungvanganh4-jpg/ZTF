@@ -1,0 +1,14 @@
+{
+  "stage": "SCI_FIRST_BASELINE_CUMULATIVE",
+  "limit": 24,
+  "actual_science_fit_calls_this_stage": 0,
+  "actual_synthetic_fit_calls": 0,
+  "simulation_START_events": 24,
+  "simulation_calls_estimator_fit": false,
+  "real_ledger": "persistent_fit_ledger/fits.jsonl",
+  "real_ledger_events": [
+    "INIT"
+  ],
+  "historical_legacy_research_fits": "NOT_RECONSTRUCTED_NOT_CLAIMED_ZERO",
+  "prior_two_preparation_rounds_reported_fit_calls": 0
+}

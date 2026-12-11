@@ -1,0 +1,12 @@
+{
+  "features_accepted_local": false,
+  "trusted_labels_verified": false,
+  "canonical_identity_verified": false,
+  "class_definitions_verified": false,
+  "split_frozen": false,
+  "final_holdout_sealed": false,
+  "scientific_features_approved": false,
+  "status": "BLOCKED",
+  "reason": "No accepted local scientific feature payload, reliable source IDs, class definitions or truth labels; download history UNKNOWN; sklearn unavailable",
+  "actual_fit_count": 0
+}

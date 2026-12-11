@@ -1,0 +1,164 @@
+{
+  "group": "paired_p1p2",
+  "object_id": "obj_0000968071",
+  "input_file": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\paired_p1p2\\validation\\hist_gradient_boosting_predictions.csv",
+  "input_features": {
+    "p1_observed": 0.3847265972832441,
+    "p2_observed": 0.2081278319238614
+  },
+  "preprocessed_features": {
+    "p1_observed": 0.3847265972832441,
+    "p2_observed": 0.2081278319238614
+  },
+  "classes": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "rounds": 100,
+  "trees_per_round": 3,
+  "total_trees": 300,
+  "stored_leaf_scores_include_learning_rate": true,
+  "baseline_scores": {
+    "AGN": 0.025471685907744835,
+    "STAR_FORMING_GALAXY": 0.11393737356817771,
+    "VARIABLE": -0.13940905947592253
+  },
+  "sum_of_leaf_scores": {
+    "AGN": -2.7214210965932635,
+    "STAR_FORMING_GALAXY": -6.146024316330115,
+    "VARIABLE": 2.8085298860705765
+  },
+  "final_raw_scores": {
+    "AGN": -2.6959494106855186,
+    "STAR_FORMING_GALAXY": -6.032086942761937,
+    "VARIABLE": 2.669120826594654
+  },
+  "probabilities": {
+    "AGN": 0.004654587150554452,
+    "STAR_FORMING_GALAXY": 0.00016558273251129175,
+    "VARIABLE": 0.9951798301169343
+  },
+  "predicted_label": "VARIABLE",
+  "first_round_paths": {
+    "AGN": [
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 0,
+        "kind": "split",
+        "feature": "p2_observed",
+        "value": 0.2081278319238614,
+        "threshold": 0.2246543538883816,
+        "comparison": "<=",
+        "next_node": 1
+      },
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 1,
+        "kind": "split",
+        "feature": "p1_observed",
+        "value": 0.3847265972832441,
+        "threshold": 0.31749657962022193,
+        "comparison": ">",
+        "next_node": 19
+      },
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 19,
+        "kind": "leaf",
+        "leaf_score": -0.12486114311192927
+      }
+    ],
+    "STAR_FORMING_GALAXY": [
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 0,
+        "kind": "split",
+        "feature": "p1_observed",
+        "value": 0.3847265972832441,
+        "threshold": 0.2017104709563507,
+        "comparison": ">",
+        "next_node": 20
+      },
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 20,
+        "kind": "split",
+        "feature": "p1_observed",
+        "value": 0.3847265972832441,
+        "threshold": 0.25548188252986037,
+        "comparison": ">",
+        "next_node": 26
+      },
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 26,
+        "kind": "split",
+        "feature": "p1_observed",
+        "value": 0.3847265972832441,
+        "threshold": 0.30656618311578643,
+        "comparison": ">",
+        "next_node": 28
+      },
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 28,
+        "kind": "leaf",
+        "leaf_score": -0.14850889416959254
+      }
+    ],
+    "VARIABLE": [
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 0,
+        "kind": "split",
+        "feature": "p1_observed",
+        "value": 0.3847265972832441,
+        "threshold": 0.1983377230999045,
+        "comparison": ">",
+        "next_node": 4
+      },
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 4,
+        "kind": "split",
+        "feature": "p1_observed",
+        "value": 0.3847265972832441,
+        "threshold": 0.3137727590210963,
+        "comparison": ">",
+        "next_node": 16
+      },
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 16,
+        "kind": "split",
+        "feature": "p2_observed",
+        "value": 0.2081278319238614,
+        "threshold": 0.2246543538883816,
+        "comparison": "<=",
+        "next_node": 17
+      },
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 17,
+        "kind": "leaf",
+        "leaf_score": 0.29645795448433415
+      }
+    ]
+  },
+  "max_difference_from_saved_validation_probabilities": 1.1102230246251565e-16,
+  "model_fit_calls": 0,
+  "test_inference_calls": 0,
+  "note": "Exact model traversal, not a physical variability criterion or a causal feature attribution."
+}

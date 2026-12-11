@@ -1,0 +1,5 @@
+{"event":"INIT","fit_ledger_path":"D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\sci_s0_s1_repair_20261015_62c42492\\no_fit_tests\\process_restart_MOCK_FIT.jsonl","namespace":"SIMULATION_NO_FIT","version":"SCI-20261015-v1","wall_limit_seconds":3600}
+{"at_utc":1000.0,"deadline_utc":4600.0,"event":"BEGIN","idle_between_operations_charged":true,"operation_id":1,"scope":"ALL_CONTROLLED_STAGE_WORK"}
+{"at_utc":1010.0,"controlled_operation_wall_seconds":10.0,"deadline_utc":4600.0,"event":"END","failure":null,"operation_id":1,"status":"FINISHED"}
+{"at_utc":1100.0,"deadline_utc":4600.0,"event":"BEGIN","idle_between_operations_charged":true,"operation_id":2,"scope":"ALL_CONTROLLED_STAGE_WORK"}
+{"at_utc":1100.0,"controlled_operation_wall_seconds":0.0,"deadline_utc":4600.0,"event":"END","failure":null,"operation_id":2,"status":"FINISHED"}

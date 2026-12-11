@@ -1,0 +1,13 @@
+{
+  "python_executable": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_baselines_20261017\\.venv\\Scripts\\python.exe",
+  "python": "3.13.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0"
+  }
+}

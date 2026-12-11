@@ -1,0 +1,916 @@
+#!/usr/bin/env python3
+"""Read-only calibration feasibility and sensitivity audit for EGS47 per-CCD.
+
+The matched-index, qid, and ambiguity bookkeeping are read from the existing
+ingest NPZ bundles.  Photometry and quality columns are independently read
+again from the safely extracted FITS catalogues in read-only mode.  No input
+file is created, renamed, moved, or opened in update mode.  A before/after
+SHA-256 snapshot enforces that contract.
+
+This program evaluates calibration *feasibility*.  Passing a gate permits an
+exploratory calibration cell; it is not evidence for, and must not be called,
+an astrophysical discovery.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence
+
+import numpy as np
+from astropy.io import fits
+from .ingest import discover_layout
+
+
+BANDS = ("g", "r")
+QIDS = (1, 2, 3, 4)
+CLASS_THRESHOLDS = (0.5, 0.7, 0.8)
+COUNT_THRESHOLDS = (20, 30, 50, 100, 200)
+PHOTOMETRY = ("auto", "psf")
+SENTINEL_MAG = 90.0
+GATE_SCATTER = 0.03
+GATE_SE = 0.005
+GATE_SPLIT_HALF = 0.01
+PREFERRED_CLASS_THRESHOLD = 0.7
+PREFERRED_MIN_COUNT = 30
+
+
+def sha256(path: Path, block_size: int = 1024 * 1024) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(block_size), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def input_files(catalog_root: Path, ingest_dir: Path, ccd: int) -> list[Path]:
+    layout = discover_layout(catalog_root, ccd)
+    paths = list(layout.catalogs.values()) + list(layout.workspace.glob("*.csv"))
+    paths += [p for p in ingest_dir.iterdir() if p.is_file()]
+    return sorted(set(paths), key=str)
+
+
+def fingerprint(paths: Iterable[Path]) -> dict[str, dict[str, Any]]:
+    output: dict[str, dict[str, Any]] = {}
+    for path in paths:
+        stat = path.stat()
+        output[str(path)] = {
+            "size_bytes": int(stat.st_size),
+            "mtime_ns": int(stat.st_mtime_ns),
+            "sha256": sha256(path),
+        }
+    return output
+
+
+def write_csv(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:
+    if not rows:
+        raise ValueError("refusing to write empty CSV: %s" % path)
+    fields: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in fields:
+                fields.append(key)
+    with path.open("x", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _inside(child: Path, parent: Path) -> bool:
+    try:
+        child.resolve().relative_to(parent.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def discover_catalogues(root: Path, ccd: int) -> dict[tuple[str, int], Path]:
+    return discover_layout(root, ccd).catalogs
+
+
+def _find_table(hdul: fits.HDUList) -> fits.BinTableHDU:
+    tables = [h for h in hdul if isinstance(h, fits.BinTableHDU)]
+    if not tables:
+        raise ValueError("FITS file has no binary table")
+    for hdu in tables:
+        if hdu.name.upper() in {"LDAC_OBJECTS", "OBJECTS"}:
+            return hdu
+    return tables[-1]
+
+
+def _column(table: fits.FITS_rec, name: str, dtype: Any) -> np.ndarray:
+    lookup = {value.upper(): value for value in (table.dtype.names or ())}
+    if name.upper() not in lookup:
+        raise ValueError("missing FITS column %s" % name)
+    return np.asarray(table[lookup[name.upper()]], dtype=dtype)
+
+
+def read_catalog_photometry(path: Path) -> dict[str, np.ndarray]:
+    """Read only the columns used by this audit; FITS mode is explicitly readonly."""
+
+    with fits.open(path, mode="readonly", memmap=True, lazy_load_hdus=False) as hdul:
+        table = _find_table(hdul).data
+        if table is None:
+            raise ValueError("empty binary table: %s" % path)
+        flags = _column(table, "FLAGS", np.int16).copy()
+        flags_weight = _column(table, "FLAGS_WEIGHT", np.int16).copy()
+        snr = _column(table, "SNR_WIN", np.float32).copy()
+        class_star = _column(table, "CLASS_STAR", np.float32).copy()
+        output: dict[str, np.ndarray] = {
+            "flags": flags,
+            "flags_weight": flags_weight,
+            "snr": snr,
+            "class_star": class_star,
+        }
+        flags_ok = (flags == 0) & (flags_weight == 0)
+        for mode in PHOTOMETRY:
+            upper = mode.upper()
+            inst = _column(table, "MAG_%s" % upper, np.float32).copy()
+            error = _column(table, "MAGERR_%s" % upper, np.float32).copy()
+            flux = _column(table, "FLUX_%s" % upper, np.float32).copy()
+            flux_error = _column(table, "FLUXERR_%s" % upper, np.float32).copy()
+            zero = _column(table, "zero_mag_%s" % mode, np.float32).copy()
+            valid = (
+                np.isfinite(inst) & (inst < SENTINEL_MAG)
+                & np.isfinite(error) & (error > 0) & (error < SENTINEL_MAG)
+                & np.isfinite(flux) & (flux > 0)
+                & np.isfinite(flux_error) & (flux_error > 0)
+                & np.isfinite(zero)
+            )
+            output["mag_%s" % mode] = np.where(valid, inst + zero, np.nan).astype(np.float32)
+            output["good_%s" % mode] = valid & flags_ok
+            output["flux_%s" % mode] = flux
+            output["fluxerr_%s" % mode] = flux_error
+    return output
+
+
+def map_raw_catalogues(
+    band: str,
+    epochs: np.ndarray,
+    matched_index: np.ndarray,
+    catalogues: Mapping[tuple[str, int], Path],
+    ingest: Mapping[str, np.ndarray],
+) -> tuple[dict[str, np.ndarray], list[dict[str, Any]]]:
+    """Map raw FITS measurements through existing match indices and reconcile them."""
+
+    n_sources, n_epochs = matched_index.shape
+    raw: dict[str, np.ndarray] = {
+        "mag_auto": np.full((n_sources, n_epochs), np.nan, np.float32),
+        "mag_psf": np.full((n_sources, n_epochs), np.nan, np.float32),
+        "flux_auto": np.full((n_sources, n_epochs), np.nan, np.float32),
+        "fluxerr_auto": np.full((n_sources, n_epochs), np.nan, np.float32),
+        "flux_psf": np.full((n_sources, n_epochs), np.nan, np.float32),
+        "fluxerr_psf": np.full((n_sources, n_epochs), np.nan, np.float32),
+        "good_auto": np.zeros((n_sources, n_epochs), bool),
+        "good_psf": np.zeros((n_sources, n_epochs), bool),
+        "snr": np.full((n_sources, n_epochs), np.nan, np.float32),
+        "class_star": np.full((n_sources, n_epochs), np.nan, np.float32),
+    }
+    reconciliation: list[dict[str, Any]] = []
+    for column, epoch_value in enumerate(epochs):
+        epoch = int(epoch_value)
+        catalogue = read_catalog_photometry(catalogues[(band, epoch)])
+        index = np.asarray(matched_index[:, column], dtype=np.int64)
+        selected = index >= 0
+        if np.any(index[selected] >= len(catalogue["snr"])):
+            raise ValueError("matched index exceeds raw catalogue at %s var_%d" % (band, epoch))
+        for key in raw:
+            raw[key][selected, column] = catalogue[key][index[selected]]
+            existing = np.asarray(ingest[key][:, column])
+            if raw[key].dtype == bool:
+                mismatch = selected & (raw[key][:, column] != existing)
+                maximum = 0.0
+            else:
+                lhs = np.asarray(raw[key][:, column], dtype=np.float64)
+                rhs = np.asarray(existing, dtype=np.float64)
+                mismatch = selected & ~np.isclose(lhs, rhs, rtol=0.0, atol=2e-6, equal_nan=True)
+                finite = selected & np.isfinite(lhs) & np.isfinite(rhs)
+                maximum = float(np.max(np.abs(lhs[finite] - rhs[finite]))) if finite.any() else 0.0
+            reconciliation.append({
+                "band": band,
+                "epoch": epoch,
+                "field": key,
+                "matched_rows": int(selected.sum()),
+                "mismatch_rows": int(mismatch.sum()),
+                "maximum_absolute_difference": maximum,
+                "ok": not bool(mismatch.any()),
+            })
+    return raw, reconciliation
+
+
+def robust_clip(values: np.ndarray) -> np.ndarray:
+    values = np.asarray(values, dtype=np.float64)
+    values = values[np.isfinite(values)]
+    if values.size == 0:
+        return values
+    keep = np.ones(values.size, dtype=bool)
+    for _ in range(4):
+        current = values[keep]
+        center = np.median(current)
+        scatter = 1.4826 * np.median(np.abs(current - center))
+        if not np.isfinite(scatter) or scatter <= 0:
+            break
+        new_keep = np.abs(values - center) <= 4.0 * scatter
+        if np.array_equal(keep, new_keep):
+            break
+        keep = new_keep
+    return values[keep]
+
+
+def deterministic_seed(*parts: Any, base_seed: int = 4702) -> int:
+    text = "|".join([str(base_seed)] + [str(value) for value in parts])
+    return int.from_bytes(hashlib.sha256(text.encode("utf-8")).digest()[:8], "little") % (2**32)
+
+
+def resampling_metrics(
+    values: np.ndarray,
+    *,
+    seed: int,
+    bootstrap_repeats: int = 500,
+    split_repeats: int = 250,
+    leave_repeats: int = 250,
+) -> dict[str, Any]:
+    """Return deterministic robust offset and repeated-resampling diagnostics."""
+
+    clipped = robust_clip(values)
+    n = int(clipped.size)
+    if n == 0:
+        return {key: (0 if key == "calibrator_count" else float("nan")) for key in (
+            "calibrator_count", "offset_mag", "mad_scatter_mag", "bootstrap_se_mag",
+            "bootstrap_ci_low_mag", "bootstrap_ci_high_mag", "split_half_median_abs_diff_mag",
+            "split_half_p95_abs_diff_mag", "split_half_max_abs_diff_mag",
+            "leave20_median_abs_shift_mag", "leave20_p95_abs_shift_mag", "leave20_max_abs_shift_mag")}
+    offset = float(np.median(clipped))
+    scatter = float(1.4826 * np.median(np.abs(clipped - offset)))
+    rng = np.random.default_rng(seed)
+
+    bootstrap = np.empty(bootstrap_repeats, dtype=np.float64)
+    for index in range(bootstrap_repeats):
+        bootstrap[index] = np.median(clipped[rng.integers(0, n, size=n)])
+    bootstrap_se = float(np.std(bootstrap, ddof=1)) if bootstrap_repeats > 1 and n > 1 else float("nan")
+    ci_low, ci_high = np.quantile(bootstrap, [0.025, 0.975]) if bootstrap_repeats else (np.nan, np.nan)
+
+    split = np.full(split_repeats, np.nan, dtype=np.float64)
+    if n >= 4:
+        half = n // 2
+        for index in range(split_repeats):
+            order = rng.permutation(n)
+            split[index] = abs(float(np.median(clipped[order[:half]])) - float(np.median(clipped[order[half:]])))
+
+    leave = np.full(leave_repeats, np.nan, dtype=np.float64)
+    if n >= 5:
+        retain = max(1, int(math.floor(0.8 * n)))
+        for index in range(leave_repeats):
+            chosen = rng.choice(n, size=retain, replace=False)
+            leave[index] = abs(float(np.median(clipped[chosen])) - offset)
+
+    def finite_stat(array: np.ndarray, function: Any) -> float:
+        finite = array[np.isfinite(array)]
+        return float(function(finite)) if finite.size else float("nan")
+
+    return {
+        "calibrator_count": n,
+        "offset_mag": offset,
+        "mad_scatter_mag": scatter,
+        "bootstrap_se_mag": bootstrap_se,
+        "bootstrap_ci_low_mag": float(ci_low),
+        "bootstrap_ci_high_mag": float(ci_high),
+        "split_half_median_abs_diff_mag": finite_stat(split, np.median),
+        "split_half_p95_abs_diff_mag": finite_stat(split, lambda x: np.quantile(x, 0.95)),
+        "split_half_max_abs_diff_mag": finite_stat(split, np.max),
+        "leave20_median_abs_shift_mag": finite_stat(leave, np.median),
+        "leave20_p95_abs_shift_mag": finite_stat(leave, lambda x: np.quantile(x, 0.95)),
+        "leave20_max_abs_shift_mag": finite_stat(leave, np.max),
+    }
+
+
+def passes_gate(row: Mapping[str, Any], minimum_count: int) -> bool:
+    values = [
+        float(row["mad_scatter_mag"]),
+        float(row["bootstrap_se_mag"]),
+        float(row["split_half_p95_abs_diff_mag"]),
+    ]
+    return (
+        int(row["calibrator_count"]) >= minimum_count
+        and all(math.isfinite(value) for value in values)
+        and values[0] <= GATE_SCATTER
+        and values[1] <= GATE_SE
+        and values[2] <= GATE_SPLIT_HALF
+    )
+
+
+def gate_failure_reasons(row: Mapping[str, Any], minimum_count: int) -> list[str]:
+    reasons: list[str] = []
+    if int(row["calibrator_count"]) < minimum_count:
+        reasons.append("count_below_%d" % minimum_count)
+    scatter = float(row["mad_scatter_mag"])
+    if not math.isfinite(scatter) or scatter > GATE_SCATTER:
+        reasons.append("mad_scatter_above_%.3f_or_nonfinite" % GATE_SCATTER)
+    se = float(row["bootstrap_se_mag"])
+    if not math.isfinite(se) or se > GATE_SE:
+        reasons.append("bootstrap_se_above_%.3f_or_nonfinite" % GATE_SE)
+    split = float(row["split_half_p95_abs_diff_mag"])
+    if not math.isfinite(split) or split > GATE_SPLIT_HALF:
+        reasons.append("split_half_p95_above_%.3f_or_nonfinite" % GATE_SPLIT_HALF)
+    return reasons
+
+
+def calibration_mask(
+    raw: Mapping[str, np.ndarray],
+    ingest: Mapping[str, np.ndarray],
+    ref_column: int,
+    column: int,
+    qid: int,
+    class_threshold: float,
+    mode: str,
+) -> np.ndarray:
+    """Prespecified matched, same-qid, clean, high-S/N reference-defined sample."""
+
+    magnitude = raw["mag_%s" % mode]
+    flux = np.asarray(raw["flux_%s" % mode], dtype=float)
+    flux_error = np.asarray(raw["fluxerr_%s" % mode], dtype=float)
+    channel_snr = np.full(flux.shape, np.nan, dtype=float)
+    valid_channel_snr = (
+        np.isfinite(flux) & np.isfinite(flux_error) & (flux > 0) & (flux_error > 0)
+    )
+    np.divide(flux, flux_error, out=channel_snr, where=valid_channel_snr)
+    return (
+        (np.asarray(ingest["matched_index"][:, ref_column]) >= 0)
+        & (np.asarray(ingest["matched_index"][:, column]) >= 0)
+        & (np.asarray(ingest["qid"][:, ref_column]) == qid)
+        & (np.asarray(ingest["qid"][:, column]) == qid)
+        & ~np.asarray(ingest["time_axis_ambiguous"][:, ref_column], dtype=bool)
+        & ~np.asarray(ingest["time_axis_ambiguous"][:, column], dtype=bool)
+        & ~np.asarray(ingest["match_ambiguous"][:, ref_column], dtype=bool)
+        & ~np.asarray(ingest["match_ambiguous"][:, column], dtype=bool)
+        & np.asarray(raw["good_%s" % mode][:, ref_column], dtype=bool)
+        & np.asarray(raw["good_%s" % mode][:, column], dtype=bool)
+        & np.isfinite(raw["snr"][:, ref_column])
+        & np.isfinite(raw["snr"][:, column])
+        & (raw["snr"][:, ref_column] > 20.0)
+        & (raw["snr"][:, column] > 20.0)
+        & (channel_snr[:, ref_column] > 20.0)
+        & (channel_snr[:, column] > 20.0)
+        & np.isfinite(raw["class_star"][:, ref_column])
+        & np.isfinite(raw["class_star"][:, column])
+        & (raw["class_star"][:, ref_column] >= class_threshold)
+        & (raw["class_star"][:, column] >= class_threshold)
+        & np.isfinite(magnitude[:, ref_column])
+        & np.isfinite(magnitude[:, column])
+        & (magnitude[:, ref_column] > 15.0)
+        & (magnitude[:, ref_column] < 20.5)
+    )
+
+
+def compute_band_metrics(
+    band: str,
+    ingest: Mapping[str, np.ndarray],
+    raw: Mapping[str, np.ndarray],
+    *,
+    base_seed: int,
+    bootstrap_repeats: int,
+    split_repeats: int,
+    leave_repeats: int,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    epochs = np.asarray(ingest["vars"], dtype=int)
+    reference_epoch = int(np.asarray(ingest["reference_var"]).item())
+    ref_column = int(np.flatnonzero(epochs == reference_epoch)[0])
+    cells: list[dict[str, Any]] = []
+    globals_: list[dict[str, Any]] = []
+    for class_threshold in CLASS_THRESHOLDS:
+        for column, epoch_value in enumerate(epochs):
+            epoch = int(epoch_value)
+            for mode in PHOTOMETRY:
+                per_qid_values: dict[int, np.ndarray] = {}
+                for qid in QIDS:
+                    mask = calibration_mask(raw, ingest, ref_column, column, qid, class_threshold, mode)
+                    delta = raw["mag_%s" % mode][mask, column] - raw["mag_%s" % mode][mask, ref_column]
+                    per_qid_values[qid] = np.asarray(delta, dtype=np.float64)
+                all_values = np.concatenate(list(per_qid_values.values()))
+                global_metrics = resampling_metrics(
+                    all_values,
+                    seed=deterministic_seed(band, epoch, "global", class_threshold, mode, base_seed=base_seed),
+                    bootstrap_repeats=bootstrap_repeats,
+                    split_repeats=split_repeats,
+                    leave_repeats=leave_repeats,
+                )
+                global_row: dict[str, Any] = {
+                    "band": band, "epoch": epoch, "reference_epoch": reference_epoch,
+                    "is_reference_epoch": epoch == reference_epoch,
+                    "class_star_threshold": class_threshold, "photometry": mode,
+                }
+                global_row.update(global_metrics)
+                globals_.append(global_row)
+                for qid, values in per_qid_values.items():
+                    metrics = resampling_metrics(
+                        values,
+                        seed=deterministic_seed(band, epoch, qid, class_threshold, mode, base_seed=base_seed),
+                        bootstrap_repeats=bootstrap_repeats,
+                        split_repeats=split_repeats,
+                        leave_repeats=leave_repeats,
+                    )
+                    row: dict[str, Any] = {
+                        "band": band, "epoch": epoch, "qid": qid,
+                        "reference_epoch": reference_epoch,
+                        "is_reference_epoch": epoch == reference_epoch,
+                        "class_star_threshold": class_threshold,
+                        "photometry": mode,
+                    }
+                    row.update(metrics)
+                    row["global_offset_mag"] = global_metrics["offset_mag"]
+                    if math.isfinite(float(metrics["offset_mag"])) and math.isfinite(float(global_metrics["offset_mag"])):
+                        difference = float(metrics["offset_mag"]) - float(global_metrics["offset_mag"])
+                    else:
+                        difference = float("nan")
+                    row["qid_minus_global_offset_mag"] = difference
+                    row["abs_qid_minus_global_offset_mag"] = abs(difference)
+                    cells.append(row)
+    return cells, globals_
+
+
+def class_sensitivity_rows(cell_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    lookup = {(r["band"], int(r["epoch"]), int(r["qid"]), r["photometry"], float(r["class_star_threshold"])): r for r in cell_rows}
+    output: list[dict[str, Any]] = []
+    identities = sorted({key[:4] for key in lookup})
+    for identity in identities:
+        rows = [lookup[identity + (threshold,)] for threshold in CLASS_THRESHOLDS]
+        offsets = [float(row["offset_mag"]) for row in rows]
+        counts = [int(row["calibrator_count"]) for row in rows]
+        finite = [value for value in offsets if math.isfinite(value)]
+        output.append({
+            "band": identity[0], "epoch": identity[1], "qid": identity[2], "photometry": identity[3],
+            "is_reference_epoch": bool(rows[0]["is_reference_epoch"]),
+            "count_class_0p5": counts[0], "count_class_0p7": counts[1], "count_class_0p8": counts[2],
+            "offset_class_0p5_mag": offsets[0], "offset_class_0p7_mag": offsets[1], "offset_class_0p8_mag": offsets[2],
+            "abs_offset_0p5_minus_0p7_mag": abs(offsets[0] - offsets[1]) if all(math.isfinite(x) for x in offsets[:2]) else float("nan"),
+            "abs_offset_0p7_minus_0p8_mag": abs(offsets[1] - offsets[2]) if all(math.isfinite(x) for x in offsets[1:]) else float("nan"),
+            "offset_range_across_class_thresholds_mag": max(finite) - min(finite) if finite else float("nan"),
+        })
+    return output
+
+
+def _qualified_map(
+    rows: Sequence[Mapping[str, Any]], class_threshold: float, minimum_count: int, mode: str
+) -> dict[tuple[str, int, int], bool]:
+    return {
+        (str(row["band"]), int(row["epoch"]), int(row["qid"])): passes_gate(row, minimum_count)
+        for row in rows
+        if float(row["class_star_threshold"]) == class_threshold and row["photometry"] == mode
+    }
+
+
+def source_coverage(
+    band: str,
+    ingest: Mapping[str, np.ndarray],
+    raw: Mapping[str, np.ndarray],
+    qualified: Mapping[tuple[str, int, int], bool],
+    mode: str,
+) -> dict[str, Any]:
+    epochs = np.asarray(ingest["vars"], dtype=int)
+    n_sources, n_epochs = np.asarray(ingest["qid"]).shape
+    channel_ok: dict[str, np.ndarray] = {}
+    for channel in PHOTOMETRY:
+        flux = np.asarray(raw["flux_%s" % channel], dtype=float)
+        flux_error = np.asarray(raw["fluxerr_%s" % channel], dtype=float)
+        ratio = np.full(flux.shape, np.nan, dtype=float)
+        valid = np.isfinite(flux) & np.isfinite(flux_error) & (flux > 0) & (flux_error > 0)
+        np.divide(flux, flux_error, out=ratio, where=valid)
+        channel_ok[channel] = (
+            np.asarray(raw["good_%s" % channel], bool)
+            & np.isfinite(raw["snr"])
+            & (np.asarray(raw["snr"], dtype=float) >= 10.0)
+            & (ratio >= 10.0)
+        )
+    if mode == "joint":
+        good = channel_ok["auto"] & channel_ok["psf"]
+    else:
+        good = channel_ok[mode]
+    usable = (
+        good
+        & (np.asarray(ingest["matched_index"]) >= 0)
+        & ~np.asarray(ingest["match_ambiguous"], bool)
+        & ~np.asarray(ingest["time_axis_ambiguous"], bool)
+        & np.isin(np.asarray(ingest["qid"]), QIDS)
+    )
+    calibrated = np.zeros_like(usable)
+    for column, epoch_value in enumerate(epochs):
+        for qid in QIDS:
+            if qualified.get((band, int(epoch_value), qid), False):
+                calibrated[:, column] |= usable[:, column] & (np.asarray(ingest["qid"][:, column]) == qid)
+    usable_counts = usable.sum(axis=1)
+    calibrated_counts = calibrated.sum(axis=1)
+    threshold = min(12, n_epochs)
+    eligible = usable_counts >= threshold
+    reaching = calibrated_counts >= threshold
+    return {
+        "sources": int(n_sources),
+        "epoch_target": threshold,
+        "sources_with_raw_usable_target_epochs": int(eligible.sum()),
+        "sources_with_qualified_target_epochs": int(reaching.sum()),
+        "fraction_all_sources_with_qualified_target_epochs": float(reaching.mean()) if n_sources else float("nan"),
+        "fraction_raw_eligible_sources_retaining_target_epochs": float((reaching & eligible).sum() / eligible.sum()) if eligible.any() else float("nan"),
+        "median_qualified_epochs_per_source": float(np.median(calibrated_counts)) if n_sources else float("nan"),
+    }
+
+
+def build_threshold_grid(
+    cell_rows: Sequence[Mapping[str, Any]],
+    band_data: Mapping[str, tuple[Mapping[str, np.ndarray], Mapping[str, np.ndarray]]],
+) -> list[dict[str, Any]]:
+    output: list[dict[str, Any]] = []
+    for class_threshold in CLASS_THRESHOLDS:
+        for minimum_count in COUNT_THRESHOLDS:
+            maps = {mode: _qualified_map(cell_rows, class_threshold, minimum_count, mode) for mode in PHOTOMETRY}
+            maps["joint"] = {key: maps["auto"].get(key, False) and maps["psf"].get(key, False) for key in set(maps["auto"]) | set(maps["psf"])}
+            for mode in ("auto", "psf", "joint"):
+                for band_scope in (*BANDS, "all"):
+                    keys = [key for key in maps[mode] if band_scope == "all" or key[0] == band_scope]
+                    reference_by_band = {
+                        band: int(np.asarray(band_data[band][0]["reference_var"]).item()) for band in BANDS
+                    }
+                    nonref = [key for key in keys if key[1] != reference_by_band[key[0]]]
+                    passed = [key for key in keys if maps[mode][key]]
+                    passed_nonref = [key for key in nonref if maps[mode][key]]
+                    row: dict[str, Any] = {
+                        "class_star_threshold": class_threshold,
+                        "minimum_calibrators": minimum_count,
+                        "photometry": mode,
+                        "band_scope": band_scope,
+                        "cell_total_including_reference": len(keys),
+                        "cell_qualified_including_reference": len(passed),
+                        "cell_fraction_including_reference": len(passed) / len(keys) if keys else float("nan"),
+                        "nonreference_cell_total": len(nonref),
+                        "nonreference_cell_qualified": len(passed_nonref),
+                        "nonreference_cell_fraction": len(passed_nonref) / len(nonref) if nonref else float("nan"),
+                        "scatter_limit_mag": GATE_SCATTER,
+                        "bootstrap_se_limit_mag": GATE_SE,
+                        "split_half_p95_limit_mag": GATE_SPLIT_HALF,
+                    }
+                    if band_scope in BANDS:
+                        ingest, raw = band_data[band_scope]
+                        row.update(source_coverage(band_scope, ingest, raw, maps[mode], mode))
+                    output.append(row)
+    return output
+
+
+def build_gate_decisions(cell_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    lookup = {
+        (str(row["band"]), int(row["epoch"]), int(row["qid"]), float(row["class_star_threshold"]), str(row["photometry"])): row
+        for row in cell_rows
+    }
+    output: list[dict[str, Any]] = []
+    identities = sorted({key[:4] for key in lookup})
+    for minimum_count in COUNT_THRESHOLDS:
+        for identity in identities:
+            mode_rows = {mode: lookup[identity + (mode,)] for mode in PHOTOMETRY}
+            for mode in PHOTOMETRY:
+                row = mode_rows[mode]
+                reasons = gate_failure_reasons(row, minimum_count)
+                output.append({
+                    "band": identity[0], "epoch": identity[1], "qid": identity[2],
+                    "class_star_threshold": identity[3], "minimum_calibrators": minimum_count,
+                    "photometry": mode, "is_reference_epoch": bool(row["is_reference_epoch"]),
+                    "calibrator_count": int(row["calibrator_count"]),
+                    "mad_scatter_mag": row["mad_scatter_mag"],
+                    "bootstrap_se_mag": row["bootstrap_se_mag"],
+                    "split_half_p95_abs_diff_mag": row["split_half_p95_abs_diff_mag"],
+                    "qualified": not reasons,
+                    "failure_reasons": ";".join(reasons),
+                })
+            auto_reasons = gate_failure_reasons(mode_rows["auto"], minimum_count)
+            psf_reasons = gate_failure_reasons(mode_rows["psf"], minimum_count)
+            joint_reasons = (["auto:" + reason for reason in auto_reasons]
+                             + ["psf:" + reason for reason in psf_reasons])
+            output.append({
+                "band": identity[0], "epoch": identity[1], "qid": identity[2],
+                "class_star_threshold": identity[3], "minimum_calibrators": minimum_count,
+                "photometry": "joint", "is_reference_epoch": bool(mode_rows["auto"]["is_reference_epoch"]),
+                "calibrator_count": min(int(mode_rows["auto"]["calibrator_count"]), int(mode_rows["psf"]["calibrator_count"])),
+                "mad_scatter_mag": max(float(mode_rows["auto"]["mad_scatter_mag"]), float(mode_rows["psf"]["mad_scatter_mag"])),
+                "bootstrap_se_mag": max(float(mode_rows["auto"]["bootstrap_se_mag"]), float(mode_rows["psf"]["bootstrap_se_mag"])),
+                "split_half_p95_abs_diff_mag": max(float(mode_rows["auto"]["split_half_p95_abs_diff_mag"]), float(mode_rows["psf"]["split_half_p95_abs_diff_mag"])),
+                "qualified": not joint_reasons,
+                "failure_reasons": ";".join(joint_reasons),
+            })
+    return output
+
+
+def _quantile(values: Iterable[float], level: float) -> float:
+    array = np.asarray([value for value in values if math.isfinite(float(value))], dtype=float)
+    return float(np.quantile(array, level)) if array.size else float("nan")
+
+
+def build_summary(
+    cell_rows: Sequence[Mapping[str, Any]],
+    grid: Sequence[Mapping[str, Any]],
+    sensitivity: Sequence[Mapping[str, Any]],
+    reconciliation: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    preferred = [row for row in grid if float(row["class_star_threshold"]) == PREFERRED_CLASS_THRESHOLD and int(row["minimum_calibrators"]) == PREFERRED_MIN_COUNT and row["photometry"] == "joint"]
+    preferred_by_scope = {str(row["band_scope"]): dict(row) for row in preferred}
+    preferred_cells = [row for row in cell_rows if float(row["class_star_threshold"]) == PREFERRED_CLASS_THRESHOLD and not bool(row["is_reference_epoch"]) and passes_gate(row, PREFERRED_MIN_COUNT)]
+    global_differences = [float(row["abs_qid_minus_global_offset_mag"]) for row in preferred_cells]
+    threshold_differences = [float(row["abs_offset_0p7_minus_0p8_mag"]) for row in sensitivity if not bool(row["is_reference_epoch"])]
+    g_row = preferred_by_scope.get("g", {})
+    r_row = preferred_by_scope.get("r", {})
+    timeseries_supported = any(int(row.get("sources_with_qualified_target_epochs", 0)) > 0 for row in (g_row, r_row))
+    any_cells = int(preferred_by_scope.get("all", {}).get("nonreference_cell_qualified", 0)) > 0
+    all_cells = int(preferred_by_scope.get("all", {}).get("nonreference_cell_qualified", 0)) == int(preferred_by_scope.get("all", {}).get("nonreference_cell_total", -1))
+    status = (
+        "FULL_EXPLORATORY_GATE_AVAILABLE" if timeseries_supported and all_cells
+        else "PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING" if timeseries_supported
+        else "PARTIAL_CELL_GATE_ONLY" if any_cells
+        else "BLOCKED_NO_DEFENSIBLE_CELL_GATE"
+    )
+    preferred_auto = _qualified_map(cell_rows, PREFERRED_CLASS_THRESHOLD, PREFERRED_MIN_COUNT, "auto")
+    preferred_psf = _qualified_map(cell_rows, PREFERRED_CLASS_THRESHOLD, PREFERRED_MIN_COUNT, "psf")
+    references = {str(row["band"]): int(row["reference_epoch"]) for row in cell_rows if bool(row["is_reference_epoch"])}
+    blocked = []
+    for key in sorted(set(preferred_auto) | set(preferred_psf)):
+        if key[1] == references[key[0]]:
+            continue
+        if not (preferred_auto.get(key, False) and preferred_psf.get(key, False)):
+            blocked.append({"band": key[0], "epoch": key[1], "qid": key[2], "auto_qualified": preferred_auto.get(key, False), "psf_qualified": preferred_psf.get(key, False)})
+    preferred_leave20 = [float(row["leave20_p95_abs_shift_mag"]) for row in preferred_cells]
+    return {
+        "scope": "Per-CCD g/r calibration feasibility; no discovery claim",
+        "input_mode": "read-only with before/after SHA-256 enforcement",
+        "calibrator_snr_contract": (
+            "SNR_WIN>20 and the selected photometry channel FLUX/FLUXERR>20 "
+            "in both reference and target epochs"
+        ),
+        "class_star_thresholds": list(CLASS_THRESHOLDS),
+        "minimum_calibrator_thresholds": list(COUNT_THRESHOLDS),
+        "resampling": {
+            "deterministic": True,
+            "bootstrap_statistic": "standard deviation of bootstrapped medians",
+            "split_half_gate_statistic": "95th percentile absolute difference between random halves",
+            "leave20_statistic": "absolute change from full median after retaining random 80%",
+        },
+        "exploratory_gate": {
+            "class_star_threshold": PREFERRED_CLASS_THRESHOLD,
+            "minimum_calibrators": PREFERRED_MIN_COUNT,
+            "maximum_mad_scatter_mag": GATE_SCATTER,
+            "maximum_bootstrap_median_se_mag": GATE_SE,
+            "maximum_split_half_p95_abs_difference_mag": GATE_SPLIT_HALF,
+            "status": status,
+            "coverage": preferred_by_scope,
+            "blocked_nonreference_cells": blocked,
+        },
+        "sensitivity": {
+            "preferred_passing_cell_qid_global_abs_difference_median_mag": _quantile(global_differences, 0.5),
+            "preferred_passing_cell_qid_global_abs_difference_p95_mag": _quantile(global_differences, 0.95),
+            "class_0p7_vs_0p8_abs_offset_difference_median_mag": _quantile(threshold_differences, 0.5),
+            "class_0p7_vs_0p8_abs_offset_difference_p95_mag": _quantile(threshold_differences, 0.95),
+            "preferred_passing_cell_leave20_p95_shift_median_mag": _quantile(preferred_leave20, 0.5),
+            "preferred_passing_cell_leave20_p95_shift_max_mag": max(preferred_leave20) if preferred_leave20 else float("nan"),
+        },
+        "raw_ingest_reconciliation": {
+            "checks": len(reconciliation),
+            "failed_checks": sum(not bool(row["ok"]) for row in reconciliation),
+        },
+        "claim_ceiling": "Exploratory calibration feasibility only; candidates produced later must not be called discoveries.",
+    }
+
+
+def make_plots(
+    output_dir: Path,
+    cell_rows: Sequence[Mapping[str, Any]],
+    grid: Sequence[Mapping[str, Any]],
+) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    # Joint non-reference cell coverage across the full threshold grid.
+    fig, ax = plt.subplots(figsize=(8, 4.8), constrained_layout=True)
+    image = np.full((len(CLASS_THRESHOLDS), len(COUNT_THRESHOLDS)), np.nan)
+    for i, threshold in enumerate(CLASS_THRESHOLDS):
+        for j, count in enumerate(COUNT_THRESHOLDS):
+            row = next(r for r in grid if r["band_scope"] == "all" and r["photometry"] == "joint" and float(r["class_star_threshold"]) == threshold and int(r["minimum_calibrators"]) == count)
+            image[i, j] = 100.0 * float(row["nonreference_cell_fraction"])
+    shown = ax.imshow(image, aspect="auto", vmin=0, vmax=100, cmap="viridis")
+    ax.set_xticks(range(len(COUNT_THRESHOLDS)), COUNT_THRESHOLDS)
+    ax.set_yticks(range(len(CLASS_THRESHOLDS)), CLASS_THRESHOLDS)
+    ax.set_xlabel("Minimum calibrators")
+    ax.set_ylabel("CLASS_STAR threshold")
+    ax.set_title("Joint AUTO+PSF qualified non-reference cells (%)")
+    for i in range(image.shape[0]):
+        for j in range(image.shape[1]):
+            ax.text(j, i, "%.1f" % image[i, j], ha="center", va="center", color="white" if image[i, j] < 55 else "black")
+    fig.colorbar(shown, ax=ax, label="Qualified cells (%)")
+    fig.savefig(output_dir / "calibration_gate_coverage.png", dpi=170)
+    plt.close(fig)
+
+    # Conservative qid-minus-global comparison at the preferred class cut.
+    fig, axes = plt.subplots(2, 2, figsize=(12, 7), sharex=True, sharey=True, constrained_layout=True)
+    for row_index, band in enumerate(BANDS):
+        for col_index, mode in enumerate(PHOTOMETRY):
+            ax = axes[row_index, col_index]
+            selected = [r for r in cell_rows if r["band"] == band and r["photometry"] == mode and float(r["class_star_threshold"]) == PREFERRED_CLASS_THRESHOLD and not bool(r["is_reference_epoch"])]
+            for qid in QIDS:
+                rows = sorted((r for r in selected if int(r["qid"]) == qid), key=lambda r: int(r["epoch"]))
+                ax.plot([int(r["epoch"]) for r in rows], [float(r["qid_minus_global_offset_mag"]) for r in rows], marker="o", ms=3, lw=1, label="qid %d" % qid)
+            ax.axhline(0, color="black", lw=0.8)
+            ax.set_title("%s %s" % (band, mode.upper()))
+            ax.set_ylabel("qid - global offset (mag)")
+            ax.set_xlabel("Epoch")
+            ax.grid(alpha=0.25)
+    axes[0, 1].legend(ncol=2, fontsize=8)
+    fig.suptitle("Spatial calibration structure at CLASS_STAR >= 0.7")
+    fig.savefig(output_dir / "qid_global_difference.png", dpi=170)
+    plt.close(fig)
+
+    # Resampling stability versus available sample count.
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), constrained_layout=True)
+    colors = {0.5: "#4c78a8", 0.7: "#f58518", 0.8: "#54a24b"}
+    for threshold in CLASS_THRESHOLDS:
+        rows = [r for r in cell_rows if float(r["class_star_threshold"]) == threshold and not bool(r["is_reference_epoch"])]
+        count = np.asarray([r["calibrator_count"] for r in rows], float)
+        se = np.asarray([r["bootstrap_se_mag"] for r in rows], float)
+        split = np.asarray([r["split_half_p95_abs_diff_mag"] for r in rows], float)
+        axes[0].scatter(count, se, s=10, alpha=0.55, label=str(threshold), color=colors[threshold])
+        axes[1].scatter(count, split, s=10, alpha=0.55, label=str(threshold), color=colors[threshold])
+    axes[0].axhline(GATE_SE, color="black", ls="--", lw=1)
+    axes[1].axhline(GATE_SPLIT_HALF, color="black", ls="--", lw=1)
+    for ax in axes:
+        ax.axvline(PREFERRED_MIN_COUNT, color="grey", ls=":", lw=1)
+        ax.set_xlabel("Clipped calibrator count")
+        ax.set_yscale("log")
+        ax.grid(alpha=0.25)
+    axes[0].set_ylabel("Bootstrap median SE (mag)")
+    axes[1].set_ylabel("Split-half p95 difference (mag)")
+    axes[0].legend(title="CLASS_STAR")
+    fig.suptitle("Deterministic resampling stability, non-reference cells")
+    fig.savefig(output_dir / "stability_diagnostics.png", dpi=170)
+    plt.close(fig)
+
+
+def write_findings(path: Path, summary: Mapping[str, Any]) -> None:
+    gate = summary["exploratory_gate"]
+    coverage = gate["coverage"]
+    all_row = coverage.get("all", {})
+    lines = [
+        "# EGS47 per-CCD 校准可行性与敏感性审计",
+        "",
+        "## 结论",
+        "",
+        "- 状态：`%s`。" % gate["status"],
+        "- 预先指定的探索性门槛为 `CLASS_STAR >= 0.7`、每个 band×qid×epoch 至少 30 颗校准星、MAD scatter ≤0.03 mag、bootstrap 中位数 SE ≤0.005 mag、重复 split-half 差的 95 分位数 ≤0.01 mag。",
+        "- 参考历元会机械地产生零残差，因此覆盖率的主要数字只统计非参考历元。联合 AUTO+PSF 通过 %s/%s 个非参考 cell（%.1f%%）。" % (
+            all_row.get("nonreference_cell_qualified", 0), all_row.get("nonreference_cell_total", 0),
+            100.0 * float(all_row.get("nonreference_cell_fraction", float("nan")))),
+        "- 其余 cell 必须明确屏蔽，不能借用 global offset 或降低门槛后悄悄补齐。屏蔽清单：%s。" % (
+            ", ".join("%s-e%d-q%d" % (row["band"], row["epoch"], row["qid"]) for row in gate.get("blocked_nonreference_cells", [])) or "无"),
+        "",
+        "## 每源时间覆盖",
+        "",
+    ]
+    for band in BANDS:
+        row = coverage.get(band, {})
+        lines.append("- %s 波段：%s/%s 个参考源拥有至少 %s 个可用且校准 cell 已通过门槛的历元（%.2f%%）；原本拥有足够原始可用历元的源中保留比例 %.2f%%。" % (
+            band, row.get("sources_with_qualified_target_epochs", 0), row.get("sources", 0), row.get("epoch_target", 12),
+            100.0 * float(row.get("fraction_all_sources_with_qualified_target_epochs", float("nan"))),
+            100.0 * float(row.get("fraction_raw_eligible_sources_retaining_target_epochs", float("nan")))))
+    sensitivity = summary["sensitivity"]
+    lines += [
+        "",
+        "## 稳定性解释",
+        "",
+        "- 通过首选门槛的 cell 中，qid offset 与同历元 global offset 的绝对差：中位数 %.5f mag，95 分位数 %.5f mag。该比较用于判断是否必须保留 qid 级校准。" % (
+            sensitivity["preferred_passing_cell_qid_global_abs_difference_median_mag"], sensitivity["preferred_passing_cell_qid_global_abs_difference_p95_mag"]),
+        "- CLASS_STAR 0.7 与 0.8 的 offset 绝对差：非参考 cell 中位数 %.5f mag，95 分位数 %.5f mag。" % (
+            sensitivity["class_0p7_vs_0p8_abs_offset_difference_median_mag"], sensitivity["class_0p7_vs_0p8_abs_offset_difference_p95_mag"]),
+        "- leave-20%-out 结果已逐 cell 写入 `cell_metrics.csv`，但没有在看到数据后把它偷偷加入通过门槛；它只作为额外压力测试。",
+        "- 首选门槛下已通过的单方法 cell，其 leave-20%%-out p95 shift 的中位数 %.5f mag、最大值 %.5f mag。" % (
+            sensitivity["preferred_passing_cell_leave20_p95_shift_median_mag"], sensitivity["preferred_passing_cell_leave20_p95_shift_max_mag"]),
+        "",
+        "## 数据完整性和结论边界",
+        "",
+        "- 原 FITS 星表以 readonly 模式读取；既有 ingest 与安全解包目录均经过运行前后 SHA-256、大小和修改时间核对。",
+        "- 校准星在参考与目标历元都同时要求 SNR_WIN>20，以及对应 AUTO/PSF 通道的 FLUX/FLUXERR>20。",
+        "- 原星表重新读取值与 ingest 匹配数组的核对失败数为 %s。" % summary["raw_ingest_reconciliation"]["failed_checks"],
+        "- 本审计只能支持或阻断“探索性校准”。以后筛出的对象仍是探索性候选，不能称为发现。",
+    ]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def run_audit(
+    catalog_root: Path,
+    ingest_dir: Path,
+    output_dir: Path,
+    *,
+    base_seed: int = 4702,
+    ccd: int = 2,
+    bootstrap_repeats: int = 500,
+    split_repeats: int = 250,
+    leave_repeats: int = 250,
+) -> dict[str, Any]:
+    catalog_root = catalog_root.expanduser().resolve()
+    ingest_dir = ingest_dir.expanduser().resolve()
+    output_dir = output_dir.expanduser().resolve()
+    if not catalog_root.is_dir() or not ingest_dir.is_dir():
+        raise NotADirectoryError("catalog root and ingest directory must already exist")
+    if _inside(output_dir, catalog_root) or _inside(output_dir, ingest_dir):
+        raise ValueError("output directory must be outside both read-only input trees")
+    if output_dir.exists():
+        raise FileExistsError("refusing to overwrite existing output directory: %s" % output_dir)
+    catalogues = discover_catalogues(catalog_root, ccd)
+    tracked = input_files(catalog_root, ingest_dir, ccd)
+    before = fingerprint(tracked)
+    output_dir.mkdir(parents=True, exist_ok=False)
+
+    cell_rows: list[dict[str, Any]] = []
+    global_rows: list[dict[str, Any]] = []
+    reconciliation: list[dict[str, Any]] = []
+    band_data: dict[str, tuple[Mapping[str, np.ndarray], Mapping[str, np.ndarray]]] = {}
+    for band in BANDS:
+        npz_path = ingest_dir / f"ccd{ccd}_{band}_lightcurves.npz"
+        needed = (
+            "vars", "reference_var", "matched_index", "qid",
+            "time_axis_ambiguous", "match_ambiguous",
+            "mag_auto", "mag_psf", "flux_auto", "fluxerr_auto", "flux_psf", "fluxerr_psf",
+            "good_auto", "good_psf", "snr", "class_star",
+        )
+        with np.load(npz_path, allow_pickle=False) as loaded:
+            missing = sorted(set(needed) - set(loaded.files))
+            if missing:
+                raise ValueError("ingest bundle is missing keys %r" % missing)
+            ingest = {key: np.array(loaded[key], copy=True) for key in needed}
+        epochs = np.asarray(ingest["vars"], dtype=int)
+        if epochs.tolist() != list(discover_layout(catalog_root, ccd).epochs):
+            raise ValueError("ingest epochs disagree with catalogue metadata for band %s" % band)
+        raw, checks = map_raw_catalogues(band, epochs, np.asarray(ingest["matched_index"]), catalogues, ingest)
+        reconciliation.extend(checks)
+        band_cells, band_globals = compute_band_metrics(
+            band, ingest, raw, base_seed=base_seed,
+            bootstrap_repeats=bootstrap_repeats,
+            split_repeats=split_repeats,
+            leave_repeats=leave_repeats,
+        )
+        cell_rows.extend(band_cells)
+        global_rows.extend(band_globals)
+        band_data[band] = (ingest, raw)
+
+    failures = [row for row in reconciliation if not bool(row["ok"])]
+    if failures:
+        raise ValueError("raw FITS versus ingest reconciliation failed (%d checks)" % len(failures))
+    sensitivity = class_sensitivity_rows(cell_rows)
+    grid = build_threshold_grid(cell_rows, band_data)
+    decisions = build_gate_decisions(cell_rows)
+    summary = build_summary(cell_rows, grid, sensitivity, reconciliation)
+    summary["ccd"] = ccd
+    summary["epochs"] = epochs.tolist()
+
+    write_csv(output_dir / "cell_metrics.csv", cell_rows)
+    write_csv(output_dir / "global_metrics.csv", global_rows)
+    write_csv(output_dir / "class_threshold_sensitivity.csv", sensitivity)
+    write_csv(output_dir / "threshold_grid.csv", grid)
+    write_csv(output_dir / "gate_decisions.csv", decisions)
+    write_csv(output_dir / "raw_ingest_reconciliation.csv", reconciliation)
+    make_plots(output_dir, cell_rows, grid)
+    write_findings(output_dir / "findings.md", summary)
+
+    after = fingerprint(tracked)
+    integrity_rows: list[dict[str, Any]] = []
+    for path in tracked:
+        name = str(path)
+        same = before[name] == after[name]
+        integrity_rows.append({
+            "path": name,
+            "size_before": before[name]["size_bytes"], "size_after": after[name]["size_bytes"],
+            "mtime_ns_before": before[name]["mtime_ns"], "mtime_ns_after": after[name]["mtime_ns"],
+            "sha256_before": before[name]["sha256"], "sha256_after": after[name]["sha256"],
+            "unchanged": same,
+        })
+    write_csv(output_dir / "input_integrity.csv", integrity_rows)
+    if not all(bool(row["unchanged"]) for row in integrity_rows):
+        raise RuntimeError("one or more read-only inputs changed during the audit")
+    summary["input_integrity"] = {"tracked_files": len(integrity_rows), "changed_files": 0}
+    summary["outputs"] = sorted(path.name for path in output_dir.iterdir() if path.is_file()) + ["summary.json"]
+    with (output_dir / "summary.json").open("x", encoding="utf-8") as handle:
+        json.dump(json_safe(summary), handle, ensure_ascii=False, indent=2, allow_nan=False)
+    return summary
+
+
+def json_safe(value: Any) -> Any:
+    """Replace non-finite floats with JSON null while retaining numeric finite values."""
+
+    if isinstance(value, Mapping):
+        return {str(key): json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_safe(item) for item in value]
+    if isinstance(value, (float, np.floating)):
+        return float(value) if math.isfinite(float(value)) else None
+    if isinstance(value, (np.integer,)):
+        return int(value)
+    if isinstance(value, (np.bool_,)):
+        return bool(value)
+    return value
+

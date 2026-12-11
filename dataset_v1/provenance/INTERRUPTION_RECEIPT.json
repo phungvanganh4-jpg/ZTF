@@ -1,0 +1,9 @@
+{
+  "reason": "40-OID bulk requests repeatedly hit approximately60-second proxy disconnect. Interrupted own downloader and resumed remaining IDs in smaller10-OID batches, reusing TAP metadata and completed responses.",
+  "completed_responses": "Recorded exactly in bulk_transport.jsonl and requests.jsonl",
+  "interrupted_inflight_request_count_upper": 2,
+  "unlogged_inflight_response_bytes_upper": 33554432,
+  "unlogged_inflight_response_bytes_exact": "UNKNOWN",
+  "historical_H": "UNKNOWN",
+  "no_global_cumulative_download_claim": true
+}

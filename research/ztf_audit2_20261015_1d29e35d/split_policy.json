@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "status": "BLOCKED_PENDING_IDENTITY_AND_LABELS",
+  "allocation_performed": false,
+  "measurement_id": "source file identity + HDU + zero-based original row, accompanied by stat fingerprint",
+  "trusted_catalog_source_id": null,
+  "canonical_id": null,
+  "grouping": "Same physical source across all files, CCDs, filters and exposures must be one group",
+  "ccd_is_sky_domain": false,
+  "matching": {
+    "enabled": false,
+    "prerequisites": [
+      "identified coordinate columns and units",
+      "verified axes/reference frame",
+      "epoch and proper-motion model or justified bound",
+      "astrometric errors, density and ambiguity audit"
+    ],
+    "radius_arcsec": null,
+    "threshold_policy": "Derive from covariance propagated to common epoch, systematic registration error, and proper-motion envelope; fix acceptance and ambiguity rules on development evidence before test selection. No arbitrary fixed 2 arcsec.",
+    "geometry": "Spherical matching, RA modulo 360; both-side alternatives and many-to-one associations recorded",
+    "ambiguity": "Reject/quarantine ambiguous components, duplicates and unmatched uncertain identities; never spread across splits",
+    "example_executed": false,
+    "reason": "Frame/axis linkage lacks evidence, so a numeric proximity example would not validate source identity"
+  },
+  "domains": {
+    "22_header_files": "UNLABELED_DEVELOPMENT_CANDIDATE_ONLY",
+    "final_holdout_assigned": false,
+    "future_sky_holdout": "Only verified footprint/field boundaries and source overlap audit qualify",
+    "future_time_holdout": "Confirmed exposure membership with no overlapping coadds across split boundary; source group constraint still applies"
+  },
+  "historical_538": "Development/reused; never relabel as a fresh blind test",
+  "final_test": {
+    "labels_opened_this_round": false,
+    "selection_before_training": true,
+    "seal_before_feature_selection": true,
+    "unlock_once_after_model_and_rules_frozen": true,
+    "use_for_tuning": false,
+    "separate_development_monitor": true
+  },
+  "labels": {
+    "class_definitions": "AGN/SF/Var unresolved; do not assume exclusive classes",
+    "min_supplement": "Versioned provenance and class definitions first; then a small development-only adjudicated set with 30 confirmed unique sources per proposed class and 30 ambiguous/negative controls as an engineering starting point, not a power or performance guarantee; prevent overlap with 538 historical sources and final holdout",
+    "external_proposal": "After explicit next-round scope and budget reconciliation, select authoritative spectroscopic/variability catalogs and exact versions appropriate to defined classes. No external star-catalog queries/downloads this round; source and volume currently UNKNOWN."
+  }
+}

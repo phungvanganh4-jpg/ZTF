@@ -1,0 +1,31 @@
+{
+  "artifact_scope": "LOCAL_SUMMARY_VIEW_NOT_SERVER_FULL_FILE",
+  "source_container": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json",
+  "source_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632",
+  "state": "PARTIAL",
+  "status": "UNKNOWN",
+  "refs": [
+    15,
+    16
+  ],
+  "header_cache_paths": [
+    "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+    "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_01.json"
+  ],
+  "new_fits_reads": 0,
+  "inspected_WCS_epoch_filter_fields_present_by_header_and_HDU": [
+    [
+      {},
+      {}
+    ],
+    [
+      {},
+      {}
+    ]
+  ],
+  "axes_frame_epoch": "UNKNOWN",
+  "footprint": "UNKNOWN",
+  "canonical_identity": "UNKNOWN",
+  "association_enabled": false,
+  "note": "Empty selected fields in each of the two cached headers; not a claim that all possible headers/evidence anywhere are absent."
+}

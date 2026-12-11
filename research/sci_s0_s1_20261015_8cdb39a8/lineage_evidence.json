@@ -1,0 +1,36 @@
+{
+  "artifact_scope": "LOCAL_SUMMARY_VIEW_NOT_SERVER_FULL_FILE",
+  "source_container": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json",
+  "source_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632",
+  "state": "PARTIAL",
+  "status": "SUPPORTED_NOT_LINKED",
+  "refs": [
+    1,
+    2,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "expected_contract_sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+  "manifest_and_dry_run_reference_agree": true,
+  "actual_contract_content_hash_reverified": false,
+  "copy_script_base": "REDACTED_LOCAL_PATH/egs47/AGN-curve",
+  "copy_destination": "REDACTED_LOCAL_PATH/egs47",
+  "state_CCDs": [
+    1,
+    2,
+    6,
+    16
+  ],
+  "state_values": [
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE"
+  ],
+  "state_source_root": "REDACTED_LOCAL_PATH/egs47",
+  "root_CCD_target_copy_mapping": "UNKNOWN",
+  "user_location_note": "egs47/CCD1..16 has g/r coadds and catalogs; AGN-curve has code/details. User statement is retained but not treated as a per-file lineage certificate."
+}

@@ -1,0 +1,25 @@
+{
+  "group": "all_published",
+  "features": [
+    "pub_meanmag",
+    "pub_medianmag",
+    "pub_magrms",
+    "pub_medianabsdev",
+    "pub_medmagerr",
+    "pub_chisq",
+    "pub_minmag",
+    "pub_maxmag",
+    "pub_skewness",
+    "pub_vonneumannratio",
+    "pub_mag_range"
+  ],
+  "classes": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "band": "r",
+  "view": "published_comparison",
+  "qualification": "Published single-band summary statistics",
+  "ignored_columns": "All input columns outside this whitelist, including IDs/labels/catalogs/counts/period/redshift/coordinates"
+}

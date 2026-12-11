@@ -1,0 +1,189 @@
+{
+  "majority": {
+    "n_objects": 498,
+    "macro_f1": 0.1704035874439462,
+    "balanced_accuracy": 0.3333333333333333,
+    "accuracy": 0.3433734939759036,
+    "class_order": [
+      "AGN",
+      "STAR_FORMING_GALAXY",
+      "VARIABLE"
+    ],
+    "classification_report": {
+      "AGN": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 166.0
+      },
+      "STAR_FORMING_GALAXY": {
+        "precision": 0.3433734939759036,
+        "recall": 1.0,
+        "f1-score": 0.5112107623318386,
+        "support": 171.0
+      },
+      "VARIABLE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 161.0
+      },
+      "accuracy": 0.3433734939759036,
+      "macro avg": {
+        "precision": 0.1144578313253012,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.1704035874439462,
+        "support": 498.0
+      },
+      "weighted avg": {
+        "precision": 0.11790535636521991,
+        "recall": 0.3433734939759036,
+        "f1-score": 0.17553622561996868,
+        "support": 498.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        166,
+        0
+      ],
+      [
+        0,
+        171,
+        0
+      ],
+      [
+        0,
+        161,
+        0
+      ]
+    ]
+  },
+  "logistic_regression": {
+    "n_objects": 498,
+    "macro_f1": 0.9024579943919351,
+    "balanced_accuracy": 0.902451839977687,
+    "accuracy": 0.9036144578313253,
+    "class_order": [
+      "AGN",
+      "STAR_FORMING_GALAXY",
+      "VARIABLE"
+    ],
+    "classification_report": {
+      "AGN": {
+        "precision": 0.9028571428571428,
+        "recall": 0.9518072289156626,
+        "f1-score": 0.9266862170087976,
+        "support": 166.0
+      },
+      "STAR_FORMING_GALAXY": {
+        "precision": 0.8791208791208791,
+        "recall": 0.935672514619883,
+        "f1-score": 0.9065155807365439,
+        "support": 171.0
+      },
+      "VARIABLE": {
+        "precision": 0.9361702127659575,
+        "recall": 0.8198757763975155,
+        "f1-score": 0.8741721854304636,
+        "support": 161.0
+      },
+      "accuracy": 0.9036144578313253,
+      "macro avg": {
+        "precision": 0.9060494115813263,
+        "recall": 0.902451839977687,
+        "f1-score": 0.9024579943919351,
+        "support": 498.0
+      },
+      "weighted avg": {
+        "precision": 0.9054766271069783,
+        "recall": 0.9036144578313253,
+        "f1-score": 0.9027827272765342,
+        "support": 498.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        158,
+        4,
+        4
+      ],
+      [
+        6,
+        160,
+        5
+      ],
+      [
+        11,
+        18,
+        132
+      ]
+    ],
+    "fit_seconds": 0.022850300010759383,
+    "warnings": []
+  },
+  "hist_gradient_boosting": {
+    "n_objects": 498,
+    "macro_f1": 0.9213160375200283,
+    "balanced_accuracy": 0.9211513884530896,
+    "accuracy": 0.9216867469879518,
+    "class_order": [
+      "AGN",
+      "STAR_FORMING_GALAXY",
+      "VARIABLE"
+    ],
+    "classification_report": {
+      "AGN": {
+        "precision": 0.9281437125748503,
+        "recall": 0.9337349397590361,
+        "f1-score": 0.9309309309309309,
+        "support": 166.0
+      },
+      "STAR_FORMING_GALAXY": {
+        "precision": 0.9147727272727273,
+        "recall": 0.9415204678362573,
+        "f1-score": 0.9279538904899135,
+        "support": 171.0
+      },
+      "VARIABLE": {
+        "precision": 0.9225806451612903,
+        "recall": 0.8881987577639752,
+        "f1-score": 0.9050632911392406,
+        "support": 161.0
+      },
+      "accuracy": 0.9216867469879518,
+      "macro avg": {
+        "precision": 0.9218323616696228,
+        "recall": 0.9211513884530896,
+        "f1-score": 0.9213160375200283,
+        "support": 498.0
+      },
+      "weighted avg": {
+        "precision": 0.9217539689197374,
+        "recall": 0.9216867469879518,
+        "f1-score": 0.9215458628147138,
+        "support": 498.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        155,
+        4,
+        7
+      ],
+      [
+        5,
+        161,
+        5
+      ],
+      [
+        7,
+        11,
+        143
+      ]
+    ],
+    "fit_seconds": 0.18980459999875166,
+    "warnings": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS_PREPARATION_WITH_DECLARED_BLOCKERS",
+  "synthetic_reader": "PASS_2_SCHEMAS_6_SYNTHETIC_ROWS",
+  "scripts_python36_ast": "PASS",
+  "rules_local_server_hash_equal": true,
+  "server_files_passed": 22,
+  "server_source_stats_unchanged": 22,
+  "server_independent_archive_sha": "PASS",
+  "server_transfer_parts_verified": 10,
+  "baseline_preflight": "BLOCKED_EXPECTED",
+  "baseline_training_path": "NOT_EXECUTED",
+  "resume_verifier": "GENERATED_NOT_EXECUTED",
+  "full_local_server_manifest_copy": false,
+  "historical_download_upper_bound": "UNKNOWN",
+  "final_test_opened": false
+}

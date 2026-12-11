@@ -1,0 +1,12 @@
+[
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0/ztf_coadd_WEIGHTED.psf1.cat",
+    "mode": "ldac_header",
+    "basis": "IMAGE_LINK actual .psf1.cat listing + sex_warp.py lines69-74,129-141: LDAC first pass and final FITS_1.0 pass use the same image"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.psf1.cat",
+    "mode": "ldac_header",
+    "basis": "IMAGE_LINK actual .psf1.cat listing + sex_warp.py lines69-74,129-141: LDAC first pass and final FITS_1.0 pass use the same image"
+  }
+]

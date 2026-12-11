@@ -1,0 +1,27 @@
+{
+  "status": "PASS_WITH_DISCLOSED_GAPS",
+  "task_package_hashes_passed": 9,
+  "rules_selftest": "PASS",
+  "synthetic_bounded_reader_test": {
+    "status": "PASS",
+    "synthetic_rows": 1000,
+    "selected_rows": 600,
+    "tests": [
+      "FITS header parsing",
+      "disjoint windows",
+      "exact numeric decoding",
+      "negative angles preserved",
+      "99 preserved",
+      "no VIGNET request",
+      "full-row/page budget",
+      "raw CSV provenance"
+    ]
+  },
+  "header_count": 22,
+  "sample_rows": 4800,
+  "server_manifest_verified": true,
+  "server_source_stats_unchanged": 59,
+  "local_tables_scope": "SUMMARY_ONLY_WHERE_MARKED",
+  "full_session_resource_accounting": "PARTIAL",
+  "training_ready": false
+}

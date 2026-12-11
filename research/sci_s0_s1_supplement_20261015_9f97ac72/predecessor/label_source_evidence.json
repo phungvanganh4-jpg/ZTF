@@ -1,0 +1,25 @@
+{
+  "artifact_scope": "LOCAL_SUMMARY_VIEW_NOT_SERVER_FULL_FILE",
+  "source_container": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json",
+  "source_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632",
+  "state": "PARTIAL",
+  "status": "UNLABELED",
+  "refs": [
+    17
+  ],
+  "guide_lines": [
+    14,
+    20,
+    159,
+    166,
+    181,
+    183
+  ],
+  "reliable_labels_added_this_task": 0,
+  "reliable_labels_total": null,
+  "canonical_objects": null,
+  "public_document_evidence": "catalog_document_evidence.json",
+  "private_catalog_queries": 0,
+  "policy_definitions_frozen": true,
+  "object_evidence_verified": false
+}

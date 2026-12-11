@@ -1,0 +1,35 @@
+{
+  "local_directory": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\ztf_audit2_20261015_1d29e35d",
+  "browser_inventory": {
+    "Chrome": "detected, not used",
+    "Codex In-app Browser": "detected; requested and used"
+  },
+  "portal": "REDACTED_PRIVATE_PORTAL_URL",
+  "terminal": "https://science.china-vo.org/sp/portal/shell/cluster_admin1/10.2.100.40REDACTED_LOCAL_PATH/",
+  "account": "linjq",
+  "server_hostname": "admin1",
+  "portal_node_label": "vegalogin01",
+  "python": "3.6.8",
+  "numpy": "1.19.5",
+  "astropy": "4.1",
+  "local_gpu": "NVIDIA GeForce RTX 5070",
+  "local_vram_mib": 12227,
+  "local_D_free_bytes_at_start": 547388776448,
+  "local_memory_bytes": null,
+  "local_memory_probe": "Get-CimInstance Win32_ComputerSystem failed: 无法从客户端中访问 CIM 资源",
+  "local_astropy": "ModuleNotFoundError in project venv; no installation attempted; bounded reader uses standard library",
+  "inputs_read": [
+    "01_TASK.md",
+    "02_VERIFIED_CONTEXT.md",
+    "04_CONTRACT.json",
+    "03_REPORT_TEMPLATE.md",
+    "PACKAGE_MANIFEST.json",
+    "ZTF_服务器环境须知_交接给Agent.txt",
+    "local prior SEMANTICS.json",
+    "local prior 试点完成报告.txt",
+    "local prior FITS头信息与表结构检查报告"
+  ],
+  "credentials_accessed": false,
+  "settings_modified": false,
+  "old_scripts_executed": false
+}

@@ -1,0 +1,1 @@
+{"event": "INIT", "version": "SCI-20261015-v1", "namespace": "REAL_SCI_STAGE", "fit_limit": 24, "wall_limit_seconds": 3600, "stage": "SCI_FIRST_BASELINE_CUMULATIVE", "known_started_fits": 0, "basis": "New SCI stage; prior two rounds report zero fit; this S0 runs no estimator.fit. Earlier legacy research counts not claimed."}

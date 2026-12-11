@@ -1,0 +1,138 @@
+import os
+
+
+
+def _call_swarp_order(
+    fits_name_list,
+    input_prefix,
+    output_name,
+    output_prefix,
+    resample_dir,
+    swarp_config_dict = {},
+    # def_confg = "default_config/swarp.conf",
+):
+    
+    fits_path_list = [
+        input_prefix + fits_name
+        for fits_name in fits_name_list
+    ]
+
+    fits_path_str = " ".join(fits_path_list)
+
+    output_path = output_prefix + output_name
+    output_weight = output_prefix + output_name.replace(".fits",".weight.fits")
+
+
+    if os.path.exists(output_path) and os.path.exists(output_weight):
+        print(f"  Output already exists: {output_path} and {output_weight}")
+        return "echo 'Output already exists, skipping swarp execution.'"
+    
+    order = f"swarp {fits_path_str}"
+    order += f" -IMAGEOUT_NAME {output_path}"
+    order += f" -WEIGHTOUT_NAME {output_weight}"
+    order += f" -RESAMPLE_DIR {resample_dir}"
+    
+    for swarp_c in swarp_config_dict.keys():
+        value = swarp_config_dict[swarp_c]
+        order += f" -{swarp_c} {value}"
+
+    return order
+
+    # -SUBTRACT_BACK N \
+    # -COMBINE_TYPE {COMBINE_TYPE} \
+    # -RESAMPLING_TYPE LANCZOS3 \
+    # -PIXELSCALE_TYPE MEDIAN \
+    # -CENTER_TYPE ALL \
+    # -IMAGE_SIZE 0"
+
+def call_swarp_ztf(
+    fits_name_list,
+    input_prefix,
+    output_prefix,
+    resample_dir,
+
+    # combine
+    combine_type,
+    clip_ampfrac = 0.3,
+    clip_sigma = 4.0,
+    # astrometry
+    celestial_type = "NATIVE",
+    projection_type = "TPV",
+    center_type = "ALL",
+    center_coordinates = "00:00:00.0,+00:00:00.0",
+    pixelscale_type = "MEDIAN",
+    pixelscale = "0.0",
+    image_size = "0",
+    # resampling
+    resampling_type = "LANCZOS3",
+    oversampling = "0",
+    interpolate = "Y",
+    gain_keyword = "GAIN",
+    gain_default = "1.012",
+    satlev_keywork = "SATURATE",
+    satlev_default = "50000.0",
+    subtract_back = "N",
+    dry_run = False
+):
+    
+    if not os.path.exists(resample_dir):
+        os.system(f"mkdir -p {resample_dir}")
+    
+    if not os.path.exists(output_prefix):
+        os.system(f"mkdir -p {output_prefix}")
+    
+    swarp_config_dict = {
+        "SUBTRACT_BACK": subtract_back,
+
+        "WEIGHT_TYPE": "MAP_WEIGHT",
+        "WEIGHT_SUFFIX": ".weight.fits",
+
+        # combine
+        "COMBINE":"Y",
+        "COMBINE_TYPE": combine_type,
+        "CLIP_AMPFRAC": clip_ampfrac,
+        "CLIP_SIGMA": clip_sigma,
+
+        # Astrometry
+        "CELESTIAL_TYPE":celestial_type,
+        "PROJECTION_TYPE":projection_type,
+        "PROJECTION_ERR": "0.001",
+        "CENTER_TYPE":center_type,
+        "CENTER":center_coordinates,
+        "PIXELSCALE_TYPE":pixelscale_type,
+        "PIXEL_SCALE":pixelscale,
+        "IMAGE_SIZE":image_size,
+
+        # resampling
+        "RESAMPLE":"Y",
+        "RESAMPLE_DIR":resample_dir,
+        "RESAMPLING_TYPE":resampling_type,
+        "OVERSAMPLING":oversampling,
+        "INTERPOLATE":interpolate,
+        "GAIN_KEYWORD":gain_keyword,
+        "GAIN_DEFAULT":gain_default,
+        "SATLEV_KEYWORD":satlev_keywork,
+        "SATLEV_DEFAULT":satlev_default,
+
+        "VERBOSE_TYPE":"QUIET"
+    }
+
+    output_name = f"ztf_coadd_{combine_type}.fits"
+    
+    order = _call_swarp_order(
+        fits_name_list,
+        input_prefix,
+        output_name,
+        output_prefix,
+        resample_dir,
+        swarp_config_dict
+    )
+    print(order)
+    if not dry_run:
+        os.system(order)
+    
+
+
+
+
+    

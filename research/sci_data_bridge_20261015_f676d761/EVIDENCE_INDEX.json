@@ -1,0 +1,803 @@
+[
+  {
+    "id": "E001",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/findings.md",
+    "mode": "full_text",
+    "bytes_read": 2501,
+    "error": null
+  },
+  {
+    "id": "E002",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/global_metrics.csv",
+    "mode": "full_text",
+    "bytes_read": 64573,
+    "error": null
+  },
+  {
+    "id": "E003",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/2",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/input_integrity.csv",
+    "mode": "full_text",
+    "bytes_read": 18060,
+    "error": null
+  },
+  {
+    "id": "E004",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/3",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/raw_ingest_reconciliation.csv",
+    "mode": "full_text",
+    "bytes_read": 13529,
+    "error": null
+  },
+  {
+    "id": "E005",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/4",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee/summary.json",
+    "mode": "full_text",
+    "bytes_read": 10480,
+    "error": null
+  },
+  {
+    "id": "E006",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/5",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/checksum_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 11603,
+    "error": null
+  },
+  {
+    "id": "E007",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/6",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/epoch_map.csv",
+    "mode": "full_text",
+    "bytes_read": 31814,
+    "error": null
+  },
+  {
+    "id": "E008",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/7",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/match_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 9145,
+    "error": null
+  },
+  {
+    "id": "E009",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/8",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/run_summary.json",
+    "mode": "full_text",
+    "bytes_read": 2250,
+    "error": null
+  },
+  {
+    "id": "E010",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/9",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/zeropoint_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 32576,
+    "error": null
+  },
+  {
+    "id": "E011",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/10",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/manifest.csv",
+    "mode": "full_text",
+    "bytes_read": 9295,
+    "error": null
+  },
+  {
+    "id": "E012",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/11",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/calibration_1789560256857792844_958c7d/findings.md",
+    "mode": "full_text",
+    "bytes_read": 2283,
+    "error": null
+  },
+  {
+    "id": "E013",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/12",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/calibration_1789560256857792844_958c7d/global_metrics.csv",
+    "mode": "full_text",
+    "bytes_read": 48702,
+    "error": null
+  },
+  {
+    "id": "E014",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/13",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/calibration_1789560256857792844_958c7d/input_integrity.csv",
+    "mode": "full_text",
+    "bytes_read": 14766,
+    "error": null
+  },
+  {
+    "id": "E015",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/14",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/calibration_1789560256857792844_958c7d/raw_ingest_reconciliation.csv",
+    "mode": "full_text",
+    "bytes_read": 10279,
+    "error": null
+  },
+  {
+    "id": "E016",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/15",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/calibration_1789560256857792844_958c7d/summary.json",
+    "mode": "full_text",
+    "bytes_read": 7064,
+    "error": null
+  },
+  {
+    "id": "E017",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/16",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/checksum_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 8843,
+    "error": null
+  },
+  {
+    "id": "E018",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/17",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/epoch_map.csv",
+    "mode": "full_text",
+    "bytes_read": 24234,
+    "error": null
+  },
+  {
+    "id": "E019",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/18",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/match_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 7073,
+    "error": null
+  },
+  {
+    "id": "E020",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/19",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/run_summary.json",
+    "mode": "full_text",
+    "bytes_read": 2210,
+    "error": null
+  },
+  {
+    "id": "E021",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/20",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/zeropoint_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 24963,
+    "error": null
+  },
+  {
+    "id": "E022",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/21",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/slim_1789560088984545916_f2ecd7/manifest.csv",
+    "mode": "full_text",
+    "bytes_read": 7085,
+    "error": null
+  },
+  {
+    "id": "E023",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/22",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/calibration_1789562983819252672_14608c/findings.md",
+    "mode": "full_text",
+    "bytes_read": 2534,
+    "error": null
+  },
+  {
+    "id": "E024",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/23",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/calibration_1789562983819252672_14608c/global_metrics.csv",
+    "mode": "full_text",
+    "bytes_read": 48405,
+    "error": null
+  },
+  {
+    "id": "E025",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/24",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/calibration_1789562983819252672_14608c/input_integrity.csv",
+    "mode": "full_text",
+    "bytes_read": 14764,
+    "error": null
+  },
+  {
+    "id": "E026",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/25",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/calibration_1789562983819252672_14608c/raw_ingest_reconciliation.csv",
+    "mode": "full_text",
+    "bytes_read": 10279,
+    "error": null
+  },
+  {
+    "id": "E027",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/26",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/calibration_1789562983819252672_14608c/summary.json",
+    "mode": "full_text",
+    "bytes_read": 10827,
+    "error": null
+  },
+  {
+    "id": "E028",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/27",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/checksum_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 8843,
+    "error": null
+  },
+  {
+    "id": "E029",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/28",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/epoch_map.csv",
+    "mode": "full_text",
+    "bytes_read": 24381,
+    "error": null
+  },
+  {
+    "id": "E030",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/29",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/match_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 6968,
+    "error": null
+  },
+  {
+    "id": "E031",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/30",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/run_summary.json",
+    "mode": "full_text",
+    "bytes_read": 2209,
+    "error": null
+  },
+  {
+    "id": "E032",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/31",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/zeropoint_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 23576,
+    "error": null
+  },
+  {
+    "id": "E033",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/32",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/slim_1789562817919983734_b9580d/manifest.csv",
+    "mode": "full_text",
+    "bytes_read": 7084,
+    "error": null
+  },
+  {
+    "id": "E034",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/33",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/calibration_1789565812112701722_073ea2/findings.md",
+    "mode": "full_text",
+    "bytes_read": 2957,
+    "error": null
+  },
+  {
+    "id": "E035",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/34",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/calibration_1789565812112701722_073ea2/global_metrics.csv",
+    "mode": "full_text",
+    "bytes_read": 64109,
+    "error": null
+  },
+  {
+    "id": "E036",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/35",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/calibration_1789565812112701722_073ea2/input_integrity.csv",
+    "mode": "full_text",
+    "bytes_read": 18150,
+    "error": null
+  },
+  {
+    "id": "E037",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/36",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/calibration_1789565812112701722_073ea2/raw_ingest_reconciliation.csv",
+    "mode": "full_text",
+    "bytes_read": 13529,
+    "error": null
+  },
+  {
+    "id": "E038",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/37",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/calibration_1789565812112701722_073ea2/summary.json",
+    "mode": "full_text",
+    "bytes_read": 17189,
+    "error": null
+  },
+  {
+    "id": "E039",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/38",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/checksum_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 11687,
+    "error": null
+  },
+  {
+    "id": "E040",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/39",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/epoch_map.csv",
+    "mode": "full_text",
+    "bytes_read": 31680,
+    "error": null
+  },
+  {
+    "id": "E041",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/40",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/match_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 8925,
+    "error": null
+  },
+  {
+    "id": "E042",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/41",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/run_summary.json",
+    "mode": "full_text",
+    "bytes_read": 2255,
+    "error": null
+  },
+  {
+    "id": "E043",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/42",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/zeropoint_audit.csv",
+    "mode": "full_text",
+    "bytes_read": 29726,
+    "error": null
+  },
+  {
+    "id": "E044",
+    "local_report": "EVIDENCE_44.ui.json",
+    "json_pointer": "/records/43",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/slim_1789565630291301473_2a0f5b/manifest.csv",
+    "mode": "full_text",
+    "bytes_read": 9505,
+    "error": null
+  },
+  {
+    "id": "E045",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/sources_g.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1762,
+    "error": null
+  },
+  {
+    "id": "E046",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/sources_r.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1747,
+    "error": null
+  },
+  {
+    "id": "E047",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/2",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/sources_g.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1728,
+    "error": null
+  },
+  {
+    "id": "E048",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/3",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0/sources_r.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1708,
+    "error": null
+  },
+  {
+    "id": "E049",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/4",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/sources_g.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1720,
+    "error": null
+  },
+  {
+    "id": "E050",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/5",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7/sources_r.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1730,
+    "error": null
+  },
+  {
+    "id": "E051",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/6",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/sources_g.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1773,
+    "error": null
+  },
+  {
+    "id": "E052",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/7",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22/sources_r.csv",
+    "mode": "source_schema20",
+    "bytes_read": 1761,
+    "error": null
+  },
+  {
+    "id": "E053",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/8",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/AGN-curve/workspace_ccdid-1/auto_group.csv",
+    "mode": "csv_metadata",
+    "bytes_read": 865,
+    "error": null
+  },
+  {
+    "id": "E054",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/9",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/AGN-curve/workspace_ccdid-1/r_data.csv",
+    "mode": "csv_metadata",
+    "bytes_read": 889324,
+    "error": null
+  },
+  {
+    "id": "E055",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/10",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79/ccd1_r_lightcurves.npz",
+    "mode": "npz_schema",
+    "bytes_read": 241239,
+    "error": null
+  },
+  {
+    "id": "E056",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/11",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd",
+    "mode": "directory",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E057",
+    "local_report": "FOLLOW_EVIDENCE.ui.json",
+    "json_pointer": "/records/12",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/run_batch.py",
+    "mode": "text",
+    "bytes_read": 539,
+    "error": null
+  },
+  {
+    "id": "E058",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline",
+    "mode": "directory",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E059",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/batch.py",
+    "mode": "text",
+    "bytes_read": 21656,
+    "error": null
+  },
+  {
+    "id": "E060",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/2",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/config.json",
+    "mode": "text",
+    "bytes_read": 657,
+    "error": null
+  },
+  {
+    "id": "E061",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/3",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/provenance.json",
+    "mode": "text",
+    "bytes_read": 1381,
+    "error": null
+  },
+  {
+    "id": "E062",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/4",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/full_run.log",
+    "mode": "text",
+    "bytes_read": 4353,
+    "error": null
+  },
+  {
+    "id": "E063",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/5",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/PACKAGE_SHA256.json",
+    "mode": "text",
+    "bytes_read": 2800,
+    "error": null
+  },
+  {
+    "id": "E064",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/6",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1",
+    "mode": "directory",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E065",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/7",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "fits_header",
+    "bytes_read": 17280,
+    "error": null
+  },
+  {
+    "id": "E066",
+    "local_report": "LINEAGE_EVIDENCE.ui.json",
+    "json_pointer": "/records/8",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "fits_header",
+    "bytes_read": 17280,
+    "error": null
+  },
+  {
+    "id": "E067",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/ingest.py",
+    "mode": "text",
+    "bytes_read": 51938,
+    "error": null
+  },
+  {
+    "id": "E068",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/calibration.py",
+    "mode": "text",
+    "bytes_read": 46314,
+    "error": null
+  },
+  {
+    "id": "E069",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/2",
+    "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/fits_io.py",
+    "mode": "text",
+    "bytes_read": 2631,
+    "error": null
+  },
+  {
+    "id": "E070",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/3",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve",
+    "mode": "directory",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E071",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/4",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd",
+    "mode": "directory",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E072",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/5",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E073",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/6",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E074",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/7",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E075",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/8",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E076",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/9",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E077",
+    "local_report": "METHOD_EVIDENCE.ui.json",
+    "json_pointer": "/records/10",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+    "mode": "stat_pair",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E078",
+    "local_report": "IMAGE_LINK_EVIDENCE.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0",
+    "mode": "directory",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E079",
+    "local_report": "IMAGE_LINK_EVIDENCE.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2",
+    "mode": "directory",
+    "bytes_read": 0,
+    "error": null
+  },
+  {
+    "id": "E080",
+    "local_report": "IMAGE_LINK_EVIDENCE.ui.json",
+    "json_pointer": "/records/2",
+    "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/text_evidence_07.json",
+    "mode": "text",
+    "bytes_read": 148429,
+    "error": null
+  },
+  {
+    "id": "E081",
+    "local_report": "HEADER_LINK_EVIDENCE.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0/ztf_coadd_WEIGHTED.cat",
+    "mode": "ldac_header",
+    "bytes_read": 17280,
+    "error": null
+  },
+  {
+    "id": "E082",
+    "local_report": "HEADER_LINK_EVIDENCE.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.cat",
+    "mode": "ldac_header",
+    "bytes_read": 17280,
+    "error": null
+  },
+  {
+    "id": "E083",
+    "local_report": "RUNTIME_EVIDENCE.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/swarp.xml",
+    "mode": "text",
+    "bytes_read": 189740,
+    "error": null
+  },
+  {
+    "id": "E084",
+    "local_report": "RUNTIME_EVIDENCE.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/scamp.xml",
+    "mode": "text",
+    "bytes_read": 24875,
+    "error": null
+  },
+  {
+    "id": "E085",
+    "local_report": "RUNTIME_EVIDENCE.ui.json",
+    "json_pointer": "/records/2",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/catalog/sex_warp.py",
+    "mode": "text",
+    "bytes_read": 5840,
+    "error": null
+  },
+  {
+    "id": "E086",
+    "local_report": "RUNTIME_EVIDENCE.ui.json",
+    "json_pointer": "/records/3",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/coadd/swarp_warp.py",
+    "mode": "text",
+    "bytes_read": 3399,
+    "error": null
+  },
+  {
+    "id": "E087",
+    "local_report": "RUNTIME_EVIDENCE.ui.json",
+    "json_pointer": "/records/4",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/preprocessing/weighting.py",
+    "mode": "text",
+    "bytes_read": 3111,
+    "error": null
+  },
+  {
+    "id": "E088",
+    "local_report": "PSF_HEADER_EVIDENCE.ui.json",
+    "json_pointer": "/records/0",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0/ztf_coadd_WEIGHTED.psf1.cat",
+    "mode": "ldac_header",
+    "bytes_read": 27600,
+    "error": null
+  },
+  {
+    "id": "E089",
+    "local_report": "PSF_HEADER_EVIDENCE.ui.json",
+    "json_pointer": "/records/1",
+    "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.psf1.cat",
+    "mode": "ldac_header",
+    "bytes_read": 27600,
+    "error": null
+  }
+]

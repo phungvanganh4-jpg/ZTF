@@ -1,0 +1,40 @@
+{
+  "scope": "Read-only reuse; old policies superseded by SCI-20261015-v1",
+  "records": [
+    {
+      "source": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\queued_run_20261015_9a699968\\baseline.py",
+      "local_copy": "historical_references\\baseline.py",
+      "bytes": 8833,
+      "sha256": "9ba05b49f34c71c1d94c428a9f0362151e4cb318ae85bfd35b55278d19ad7e38",
+      "copy_equal": true
+    },
+    {
+      "source": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\queued_run_20261015_9a699968\\HANDOFF_REPORT.txt",
+      "local_copy": "historical_references\\HANDOFF_REPORT.txt",
+      "bytes": 10314,
+      "sha256": "1e5e861e2e0b7aea7b44a1c2fbd44d75079810897b8292870991b9b1b8e1dd14",
+      "copy_equal": true
+    },
+    {
+      "source": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\queued_run_20261015_9a699968\\SPLIT_CONTRACT.json",
+      "local_copy": "historical_references\\SPLIT_CONTRACT.json",
+      "bytes": 1096,
+      "sha256": "92d263fcdcf0fc5b0972af83a66f8a1bd3a14273c5536067632726bc2ff0a18b",
+      "copy_equal": true
+    },
+    {
+      "source": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\queued_run_20261015_9a699968\\SELECTED_INPUTS.csv",
+      "local_copy": "historical_references\\SELECTED_INPUTS.csv",
+      "bytes": 2885,
+      "sha256": "3e3fbf256f4e55ac550f0af0123add33e3cf41d51a7aa78e464d76805ef622c0",
+      "copy_equal": true
+    },
+    {
+      "source": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\ztf_audit2_20261015_1d29e35d\\SEMANTICS.json",
+      "local_copy": "historical_references\\SEMANTICS.json",
+      "bytes": 6225,
+      "sha256": "25eb68178c79e30b9782220efc2ea8b3da3dffa792966fbf3ade313d4bfe4343",
+      "copy_equal": true
+    }
+  ]
+}

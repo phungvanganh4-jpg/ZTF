@@ -1,0 +1,5586 @@
+[
+  {
+    "bytes_read": 14576,
+    "lines": [
+      {
+        "line": 1,
+        "text": "# EGS47 \u5168 16 \u4e2a CCD \u5904\u7406\u5305"
+      },
+      {
+        "line": 2,
+        "text": ""
+      },
+      {
+        "line": 3,
+        "text": "\u7248\u672c\uff1a1.0.0 \u00b7 2026-09-16"
+      },
+      {
+        "line": 4,
+        "text": ""
+      },
+      {
+        "line": 5,
+        "text": "## 1. \u8fd9\u6b21\u80fd\u76f4\u63a5\u505a\u4ec0\u4e48"
+      },
+      {
+        "line": 6,
+        "text": ""
+      },
+      {
+        "line": 7,
+        "text": "\u5bf9\u670d\u52a1\u5668\u5df2\u6709\u7684 **EGS47 CCD1\u2013CCD16\u3001g/r \u4e24\u6ce2\u6bb5\u53e0\u52a0\u661f\u8868**\uff0c\u9010 CCD \u5b8c\u6210\uff1a"
+      },
+      {
+        "line": 8,
+        "text": ""
+      },
+      {
+        "line": 9,
+        "text": "1. \u8f93\u5165\u5b8c\u6574\u6027\u548c\u65f6\u95f4\u5206\u7ec4\u9884\u68c0\u67e5\u3002"
+      },
+      {
+        "line": 10,
+        "text": "2. \u53bb\u6389\u661f\u8868\u4e2d\u5360\u7a7a\u95f4\u5f88\u5927\u7684 `VIGNET` \u50cf\u7d20\u5c0f\u56fe\u5217\uff0c\u4fdd\u5b58\u72ec\u7acb\u7684\u7cbe\u7b80\u526f\u672c\u3002"
+      },
+      {
+        "line": 11,
+        "text": "3. \u91cd\u5efa\u5404\u6e90\u5149\u53d8\u3001\u5339\u914d\u5173\u7cfb\u3001\u8c61\u9650\u65f6\u95f4\u8f74\u548c\u4e25\u683c\u76f8\u5bf9\u5b9a\u6807\u3002"
+      },
+      {
+        "line": 12,
+        "text": "4. \u8fdb\u884c\u5b9a\u6807\u661f\u6570\u91cf\u3001\u5f62\u6001\u9608\u503c\u3001Bootstrap\u3001\u968f\u673a\u5206\u534a\u53ca\u7559\u51fa\u538b\u529b\u68c0\u9a8c\u3002"
+      },
+      {
+        "line": 13,
+        "text": "5. \u5206\u522b\u8fd0\u884c\u4e25\u683c\u7b5b\u9009\u548c\u901a\u8fc7\u5b9a\u6807\u95e8\u69db\u540e\u7684\u63a2\u7d22\u6027\u7b5b\u9009\u3002"
+      },
+      {
+        "line": 14,
+        "text": "6. \u8f93\u51fa\u6bcf\u4e2a CCD \u7684\u5019\u9009\u3001\u8d28\u91cf\u6307\u6807\u3001\u5149\u53d8\u56fe\uff0c\u6c47\u603b\u5168\u573a\u5019\u9009\u548c\u56fe\u50cf\u590d\u6838\u8bf7\u6c42\u3002"
+      },
+      {
+        "line": 15,
+        "text": ""
+      },
+      {
+        "line": 16,
+        "text": "\u6bcf\u4e2a CCD \u72ec\u7acb\u5b9a\u6807\u548c\u8ba1\u7b97\u7b5b\u9009\u7edf\u8ba1\u91cf\u3002\u7f16\u53f7\u5199\u4e3a `EGS47:CCD02:g:1234`\uff0c\u907f\u514d\u4e0d\u540c CCD \u7684\u5c40\u90e8\u6e90\u7f16\u53f7\u6df7\u6dc6\u3002\u9ed8\u8ba4\u4e32\u884c\u8fd0\u884c\uff0c\u4e00\u4e2a CCD \u51fa\u9519\u540e\u7ee7\u7eed\u5904\u7406\u540e\u9762\u7684 CCD\uff1b\u91cd\u65b0\u6267\u884c\u540c\u4e00\u547d\u4ee4\u4f1a\u6838\u5bf9\u68c0\u67e5\u70b9\u5e76\u7eed\u8dd1\u3002"
+      },
+      {
+        "line": 17,
+        "text": ""
+      },
+      {
+        "line": 18,
+        "text": "**\u672c\u5305\u5df2\u5728\u672c\u5730\u771f\u5b9e CCD2 \u548c\u5408\u6210\u7684\u975e 16 \u5386\u5143\u6570\u636e\u4e0a\u9a8c\u8bc1\uff1b\u5176\u4f59 15 \u4e2a CCD \u7684\u771f\u5b9e\u6570\u636e\u4ecd\u987b\u5728\u670d\u52a1\u5668\u6267\u884c\u3002** \u9a8c\u8bc1\u8bc1\u636e\u89c1 `validation/\u9a8c\u8bc1\u62a5\u544a.md`\u3002"
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": "\u8fd9\u662f\u201c\u5df2\u6709\u53e0\u52a0\u56fe/\u661f\u8868 \u2192 \u5168 CCD \u5149\u53d8\u548c\u5019\u9009\u201d\u7684\u5904\u7406\u5305\u3002\u5c1a\u672a\u6267\u884c\u5168 CCD \u7684 Gaia \u8eab\u4efd\u6838\u67e5\u3001\u8fd0\u52a8\u6e90/\u77ac\u53d8\u4e13\u95e8\u5206\u652f\u3001\u5468\u671f\u641c\u7d22\u3001\u8de8 CCD \u5929\u4f53\u53bb\u91cd\u4ee5\u53ca\u56fe\u50cf\u7ea7\u786e\u8ba4\u3002\u539f\u6210\u679c\u4e2d J22/J27 \u7b49\u5355\u6e90\u56fe\u50cf\u5206\u6790\u7ed3\u8bba\u4e0d\u5411\u5176\u4ed6 CCD \u5916\u63a8\u3002\u56fe\u50cf\u8bf7\u6c42\u8868\u662f\u5f85\u590d\u6838\u6e05\u5355\uff0c\u4e0d\u662f\u786e\u8ba4\u7ed3\u679c\u3002"
+      },
+      {
+        "line": 21,
+        "text": ""
+      },
+      {
+        "line": 22,
+        "text": "## 2. \u4e0a\u4f20\u540e\u76f4\u63a5\u8fd0\u884c"
+      },
+      {
+        "line": 23,
+        "text": ""
+      },
+      {
+        "line": 24,
+        "text": "\u5c06 ZIP \u4e0a\u4f20\u81f3\u670d\u52a1\u5668\uff0c\u4f8b\u5982 `REDACTED_LOCAL_PATH/`\uff0c\u89e3\u538b\u540e\u8fdb\u5165 `egs47_all_ccd`\u3002\u5305\u76ee\u5f55\u548c\u8f93\u51fa\u76ee\u5f55\u90fd\u5efa\u8bae\u653e\u5728\u539f `egs47` \u6570\u636e\u76ee\u5f55\u4e4b\u5916\u3002"
+      },
+      {
+        "line": 25,
+        "text": ""
+      },
+      {
+        "line": 26,
+        "text": "```bash"
+      },
+      {
+        "line": 27,
+        "text": "cd REDACTED_LOCAL_PATH/"
+      },
+      {
+        "line": 28,
+        "text": "unzip EGS47_CCD1-16_processing_v1.0.0.zip"
+      },
+      {
+        "line": 29,
+        "text": "cd egs47_all_ccd"
+      },
+      {
+        "line": 30,
+        "text": "bash setup_env.sh"
+      },
+      {
+        "line": 31,
+        "text": "bash run_egs47_all.sh --preflight-only"
+      },
+      {
+        "line": 32,
+        "text": "bash run_egs47_all.sh"
+      },
+      {
+        "line": 33,
+        "text": "```"
+      },
+      {
+        "line": 34,
+        "text": ""
+      },
+      {
+        "line": 35,
+        "text": "\u9ed8\u8ba4\u8bfb\u53d6\uff1a`REDACTED_LOCAL_PATH/egs47`"
+      },
+      {
+        "line": 36,
+        "text": ""
+      },
+      {
+        "line": 37,
+        "text": "\u9ed8\u8ba4\u5199\u5165\uff1a`REDACTED_LOCAL_PATH/egs47_all_results`"
+      },
+      {
+        "line": 38,
+        "text": ""
+      },
+      {
+        "line": 39,
+        "text": "`setup_env.sh` \u521b\u5efa\u5305\u5185\u72ec\u7acb `.venv`\uff0c\u9700\u8981\u80fd\u8bbf\u95ee Python \u8f6f\u4ef6\u5305\u6e90\uff0c\u4e0d\u6539\u539f AGN-curve \u73af\u5883\u3002\u56fa\u5b9a\u4f9d\u8d56\u89c1 `requirements.txt`\u3002\u9700\u8981 **Python 3.10\u30013.11 \u6216 3.12**\uff1b\u672c\u5730\u5b9e\u6d4b 3.10.20\u3002\u6ca1\u6709\u5047\u5b9a VEGA \u5f53\u524d\u7684 Python \u7248\u672c\u5df2\u6ee1\u8db3\u8981\u6c42\u3002\u82e5\u9ed8\u8ba4 `python3` \u592a\u65e7\uff0c\u4f7f\u7528\u5df2\u6709\u7684\u65b0\u7248\u672c\u53ef\u6267\u884c\u6587\u4ef6\uff1a"
+      },
+      {
+        "line": 40,
+        "text": ""
+      },
+      {
+        "line": 41,
+        "text": "```bash"
+      },
+      {
+        "line": 42,
+        "text": "PYTHON_BIN=/\u4f60\u7684\u8def\u5f84/python3.11 bash setup_env.sh"
+      },
+      {
+        "line": 43,
+        "text": "```"
+      },
+      {
+        "line": 44,
+        "text": ""
+      },
+      {
+        "line": 45,
+        "text": "\u8fd9\u91cc\u4f7f\u7528\u5df2\u7ecf\u5b8c\u6210\u53e0\u52a0\u548c\u6d4b\u5149\u7684 FITS \u661f\u8868\uff0c\u56e0\u6b64\u672c\u5305\u8fd0\u884c\u65f6\u4e0d\u9700\u8981\u91cd\u65b0\u5b89\u88c5\u6216\u542f\u52a8 SWarp\u3001SCAMP\u3001SExtractor \u6216\u539f\u6765\u7684 Bokeh \u670d\u52a1\u3002"
+      },
+      {
+        "line": 46,
+        "text": ""
+      },
+      {
+        "line": 47,
+        "text": "\u957f\u65f6\u95f4\u8fd0\u884c\u53ef\u4f7f\u7528\uff1a"
+      },
+      {
+        "line": 48,
+        "text": ""
+      },
+      {
+        "line": 49,
+        "text": "```bash"
+      },
+      {
+        "line": 50,
+        "text": "nohup bash run_egs47_all.sh > full_run.log 2>&1 &"
+      },
+      {
+        "line": 51,
+        "text": "tail -f full_run.log"
+      },
+      {
+        "line": 52,
+        "text": "```"
+      },
+      {
+        "line": 53,
+        "text": ""
+      },
+      {
+        "line": 54,
+        "text": "\u6bcf\u4e2a CCD \u53e6\u6709\u72ec\u7acb\u65e5\u5fd7\uff1b`Ctrl+C` \u53ef\u7ed3\u675f\u524d\u53f0\u6267\u884c\u3002\u91cd\u65b0\u8fd0\u884c\u539f\u547d\u4ee4\u4f1a\u6062\u590d\uff0c\u4e0d\u9700\u8981\u6e05\u7406\u76ee\u5f55\u3002\u4e0d\u8981\u8ba9\u591a\u4e2a\u4efb\u52a1\u540c\u65f6\u5199\u540c\u4e00\u4e2a\u8f93\u51fa\u76ee\u5f55\uff0c\u7a0b\u5e8f\u4e5f\u4f1a\u7528\u64cd\u4f5c\u7cfb\u7edf\u6587\u4ef6\u9501\u963b\u6b62\u8fd9\u79cd\u60c5\u51b5\u3002"
+      },
+      {
+        "line": 55,
+        "text": ""
+      },
+      {
+        "line": 56,
+        "text": "## 3. \u8def\u5f84\u3001\u8bd5\u8dd1\u548c\u9884\u68c0\u67e5"
+      },
+      {
+        "line": 57,
+        "text": ""
+      },
+      {
+        "line": 58,
+        "text": "\u6570\u636e\u7ed3\u6784\u5fc5\u987b\u662f\uff1a"
+      },
+      {
+        "line": 59,
+        "text": ""
+      },
+      {
+        "line": 60,
+        "text": "```text"
+      },
+      {
+        "line": 61,
+        "text": "egs47/"
+      },
+      {
+        "line": 62,
+        "text": "  CCD1/"
+      },
+      {
+        "line": 63,
+        "text": "    ccd1_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits"
+      },
+      {
+        "line": 64,
+        "text": "    ccd1_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits"
+      },
+      {
+        "line": 65,
+        "text": "    ..."
+      },
+      {
+        "line": 66,
+        "text": "  ..."
+      },
+      {
+        "line": 67,
+        "text": "  CCD16/"
+      },
+      {
+        "line": 68,
+        "text": "  AGN-curve/"
+      },
+      {
+        "line": 69,
+        "text": "    workspace_ccdid-1/"
+      },
+      {
+        "line": 70,
+        "text": "      auto_group.csv"
+      },
+      {
+        "line": 71,
+        "text": "      g_data.csv"
+      },
+      {
+        "line": 72,
+        "text": "      r_data.csv"
+      },
+      {
+        "line": 73,
+        "text": "      this_ccdid.csv"
+      },
+      {
+        "line": 74,
+        "text": "    ..."
+      },
+      {
+        "line": 75,
+        "text": "    workspace_ccdid-16/"
+      },
+      {
+        "line": 76,
+        "text": "```"
+      },
+      {
+        "line": 77,
+        "text": ""
+      },
+      {
+        "line": 78,
+        "text": "\u4e5f\u652f\u6301 `egs47/workspace_ccdid-N/` \u8fd9\u4e00\u5c42\u7ea7\uff1b\u540c\u4e00 CCD \u7684\u4e24\u4e2a\u5143\u6570\u636e\u4f4d\u7f6e\u4e0d\u80fd\u540c\u65f6\u5b58\u5728\uff0c\u4ee5\u514d\u8bfb\u9519\u7248\u672c\u3002\u8f93\u5165\u76ee\u5f55\u548c\u8f93\u51fa\u76ee\u5f55\u4e0d\u80fd\u4e92\u76f8\u5305\u542b\u3002\u539f FITS\u3001CSV \u53ea\u8bfb\uff1b\u6240\u6709\u4e2d\u95f4\u4ea7\u54c1\u5728\u8f93\u51fa\u76ee\u5f55\u4ea7\u751f\u3002"
+      },
+      {
+        "line": 79,
+        "text": ""
+      },
+      {
+        "line": 80,
+        "text": "\u81ea\u5b9a\u4e49\u8def\u5f84\uff1a"
+      },
+      {
+        "line": 81,
+        "text": ""
+      },
+      {
+        "line": 82,
+        "text": "```bash"
+      },
+      {
+        "line": 83,
+        "text": "EGS47_ROOT=/\u4f60\u7684/egs47 EGS47_OUTPUT=/\u4f60\u7684/egs47_results bash run_egs47_all.sh"
+      },
+      {
+        "line": 84,
+        "text": "```"
+      },
+      {
+        "line": 85,
+        "text": ""
+      },
+      {
+        "line": 86,
+        "text": "\u5148\u8bd5 CCD2\uff1a"
+      },
+      {
+        "line": 87,
+        "text": ""
+      },
+      {
+        "line": 88,
+        "text": "```bash"
+      },
+      {
+        "line": 89,
+        "text": "bash run_egs47_all.sh --ccds 2"
+      },
+      {
+        "line": 90,
+        "text": "# \u518d\u6269\u5c55\u81f3\u5168 16 CCD\uff1bCCD2 \u8f93\u51fa\u5b8c\u6574\u4e14\u8f93\u5165/\u914d\u7f6e/\u4ee3\u7801\u4e0d\u53d8\u65f6\u4f1a\u590d\u7528\u3002"
+      },
+      {
+        "line": 91,
+        "text": "bash run_egs47_all.sh"
+      },
+      {
+        "line": 92,
+        "text": "```"
+      },
+      {
+        "line": 93,
+        "text": ""
+      },
+      {
+        "line": 94,
+        "text": "Python \u7b49\u4ef7\u5165\u53e3\uff08\u53ef\u7528\u4e8e\u8c03\u5ea6\u7cfb\u7edf\uff09\uff1a"
+      },
+      {
+        "line": 95,
+        "text": ""
+      },
+      {
+        "line": 96,
+        "text": "```bash"
+      },
+      {
+        "line": 97,
+        "text": ".venv/bin/python run_batch.py --root REDACTED_LOCAL_PATH/egs47 --out REDACTED_LOCAL_PATH/egs47_all_results --ccds all"
+      },
+      {
+        "line": 98,
+        "text": "```"
+      },
+      {
+        "line": 99,
+        "text": ""
+      },
+      {
+        "line": 100,
+        "text": "`--ccds` \u63a5\u53d7 `all` \u6216 `1,2,16`\uff0c\u4e0d\u63a5\u53d7 `1-16`\u3002\u9884\u68c0\u67e5\u4f1a\u8bfb\u53d6\u5168\u90e8\u6240\u9009 CCD \u7684\u56db\u4efd\u5143\u6570\u636e\u548c FITS \u8868\u7ed3\u6784\uff1b\u53d1\u73b0\u7f3a\u6587\u4ef6\u3001\u5386\u5143\u7f16\u53f7\u4e0d\u8fde\u7eed\u3001\u65f6\u95f4\u7ec4\u91cd\u53e0\u3001\u9519\u8bef CCD\u3001\u7f3a\u5217\u6216\u7a7a\u661f\u8868\u65f6\u4f1a\u8bb0\u5f55\u5177\u4f53\u95ee\u9898\u3002\u9884\u68c0\u67e5\u53ea\u751f\u6210\u68c0\u67e5\u62a5\u544a\uff0c\u4e0d\u8fd0\u884c\u5019\u9009\u7b5b\u9009\u3002"
+      },
+      {
+        "line": 101,
+        "text": ""
+      },
+      {
+        "line": 102,
+        "text": "\u5386\u53f2\u6e05\u5355\u91cc\u7684\u5404\u6ce2\u6bb5\u5386\u5143\u6570\u5982\u4e0b\uff1b\u8fd9\u4e0d\u662f\u5f3a\u884c\u5957\u7528\u7684\u5e38\u6570\uff0c\u8fd0\u884c\u65f6\u4ee5\u5404 CCD \u7684 `auto_group.csv` \u4e3a\u51c6\uff1a"
+      },
+      {
+        "line": 103,
+        "text": ""
+      },
+      {
+        "line": 104,
+        "text": "| CCD | g \u5386\u5143 | r \u5386\u5143 |"
+      },
+      {
+        "line": 105,
+        "text": "|---|---:|---:|"
+      },
+      {
+        "line": 106,
+        "text": "| 1 | 21 | 21 |"
+      },
+      {
+        "line": 107,
+        "text": "| 2 | 16 | 16 |"
+      },
+      {
+        "line": 108,
+        "text": "| 3 | 19 | 19 |"
+      },
+      {
+        "line": 109,
+        "text": "| 4 | 21 | 21 |"
+      },
+      {
+        "line": 110,
+        "text": "| 5 | 20 | 20 |"
+      },
+      {
+        "line": 111,
+        "text": "| 6 | 16 | 16 |"
+      },
+      {
+        "line": 112,
+        "text": "| 7 | 18 | 18 |"
+      },
+      {
+        "line": 113,
+        "text": "| 8 | 18 | 18 |"
+      },
+      {
+        "line": 114,
+        "text": "| 9 | 20 | 20 |"
+      },
+      {
+        "line": 115,
+        "text": "| 10 | 19 | 19 |"
+      },
+      {
+        "line": 116,
+        "text": "| 11 | 19 | 19 |"
+      },
+      {
+        "line": 117,
+        "text": "| 12 | 20 | 20 |"
+      },
+      {
+        "line": 118,
+        "text": "| 13 | 20 | 20 |"
+      },
+      {
+        "line": 119,
+        "text": "| 14 | 22 | 22 |"
+      },
+      {
+        "line": 120,
+        "text": "| 15 | 22 | 22 |"
+      },
+      {
+        "line": 121,
+        "text": "| 16 | 21 | 21 |"
+      },
+      {
+        "line": 122,
+        "text": ""
+      },
+      {
+        "line": 123,
+        "text": "\u5408\u8ba1 624 \u4efd\u661f\u8868\u3001624 \u4efd\u53e0\u52a0\u79d1\u5b66\u56fe\u3002\u5386\u53f2\u5217\u8868\u4e2d\u661f\u8868\u7ea6 231.69 GB\uff0c\u79d1\u5b66\u56fe\u7ea6 117.79 GB\uff1b\u7a0b\u5e8f\u7684\u76ee\u5f55\u7ea7\u5206\u6790\u4e0d\u4f1a\u590d\u5236\u8fd9\u4e9b\u6574\u5e45\u79d1\u5b66\u56fe\u3002"
+      },
+      {
+        "line": 124,
+        "text": ""
+      },
+      {
+        "line": 125,
+        "text": "## 4. \u8fd0\u884c\u5b8c\u770b\u54ea\u4e9b\u6587\u4ef6"
+      },
+      {
+        "line": 126,
+        "text": ""
+      },
+      {
+        "line": 127,
+        "text": "```text"
+      },
+      {
+        "line": 128,
+        "text": "egs47_all_results/"
+      },
+      {
+        "line": 129,
+        "text": "  preflight.json                   \u672c\u6b21\u8f93\u5165\u68c0\u67e5\u4e0e\u6307\u7eb9"
+      },
+      {
+        "line": 130,
+        "text": "  invocation.json                  \u672c\u6b21\u53c2\u6570\u3001\u914d\u7f6e\u3001\u4ee3\u7801\u6821\u9a8c\u503c"
+      },
+      {
+        "line": 131,
+        "text": "  logs/                           \u6309 CCD \u4fdd\u5b58\u7684\u8fd0\u884c\u65e5\u5fd7"
+      },
+      {
+        "line": 132,
+        "text": "  CCD01/state.json                 \u9636\u6bb5\u72b6\u6001\u3001\u6709\u6548\u8f93\u51fa\u8def\u5f84\u3001\u4ea7\u54c1 SHA-256"
+      },
+      {
+        "line": 133,
+        "text": "  CCD01/attempts/"
+      },
+      {
+        "line": 134,
+        "text": "    slim_.../                     \u7cbe\u7b80\u661f\u8868\u548c\u5bfc\u51fa\u6e05\u5355"
+      },
+      {
+        "line": 135,
+        "text": "    ingest_.../                   \u5149\u53d8 NPZ\u3001\u65f6\u95f4\u8868\u3001\u5339\u914d\u548c\u96f6\u70b9\u5ba1\u8ba1"
+      },
+      {
+        "line": 136,
+        "text": "    calibration_.../              \u5b9a\u6807\u654f\u611f\u6027\u4e0e\u91cd\u91c7\u6837\u7ed3\u679c"
+      },
+      {
+        "line": 137,
+        "text": "    strict_.../                   \u4e25\u683c\u95e8\u69db\u7684\u7b5b\u9009\u7ed3\u679c"
+      },
+      {
+        "line": 138,
+        "text": "    provisional_.../              \u63a2\u7d22\u6027\u7b5b\u9009\u7ed3\u679c\uff08\u5b9a\u6807\u5141\u8bb8\u65f6\u624d\u751f\u6210\uff09"
+      },
+      {
+        "line": 139,
+        "text": "  ..."
+      },
+      {
+        "line": 140,
+        "text": "  summary/"
+      },
+      {
+        "line": 141,
+        "text": "    REPORT.md                     \u4f18\u5148\u67e5\u770b\uff1a16 CCD \u72b6\u6001\u548c\u5019\u9009\u6982\u89c8"
+      },
+      {
+        "line": 142,
+        "text": "    batch_summary.json            \u673a\u5668\u53ef\u8bfb\u603b\u72b6\u6001"
+      },
+      {
+        "line": 143,
+        "text": "    ccd_status.csv                \u5404 CCD \u8986\u76d6\u3001\u72b6\u6001\u3001\u5019\u9009\u548c\u53ef\u5206\u6790\u6e90\u6570"
+      },
+      {
+        "line": 144,
+        "text": "    candidates_all.csv            \u4e24\u79cd\u6a21\u5f0f\u3001\u4e24\u6ce2\u6bb5\u7684\u5019\u9009\u660e\u7ec6"
+      },
+      {
+        "line": 145,
+        "text": "    joint_candidates_all.csv      \u540c\u4e00 CCD \u5185\u7684 g/r \u914d\u5bf9"
+      },
+      {
+        "line": 146,
+        "text": "    image_review_requests.csv     \u7cfb\u7edf\u8bef\u5dee\u7b5b\u67e5\u901a\u8fc7\u5019\u9009\u7684\u9010\u5386\u5143\u56fe\u50cf\u8bf7\u6c42"
+      },
+      {
+        "line": 147,
+        "text": "```"
+      },
+      {
+        "line": 148,
+        "text": ""
+      },
+      {
+        "line": 149,
+        "text": "\u6bcf\u4e2a\u9636\u6bb5\u4f7f\u7528\u72ec\u7acb\u5c1d\u8bd5\u76ee\u5f55\uff0c`state.json/current_products` \u6307\u5411\u5f53\u524d\u6709\u6548\u7248\u672c\u3002\u65e7\u5c1d\u8bd5\u7559\u4f5c\u8ffd\u6eaf\uff0c\u4e0d\u4f1a\u5728\u6062\u590d\u65f6\u88ab\u5220\u9664\u3002\u5168\u573a\u6c47\u603b\u53ea\u91c7\u7528**\u672c\u6b21\u8c03\u7528\u5df2\u9a8c\u8bc1\u7684 CCD \u72b6\u6001**\uff1b\u53ea\u8fd0\u884c CCD2 \u65f6\uff0c\u5176\u4f59\u663e\u793a `NOT_SELECTED`\uff0c\u4e0d\u4f1a\u6cbf\u7528\u672a\u7ecf\u672c\u6b21\u9a8c\u8bc1\u7684\u65e7\u7ed3\u679c\u3002"
+      },
+      {
+        "line": 150,
+        "text": ""
+      },
+      {
+        "line": 151,
+        "text": "`candidates_all.csv` \u7684\u5173\u952e\u5b57\u6bb5\uff1a"
+      },
+      {
+        "line": 152,
+        "text": ""
+      },
+      {
+        "line": 153,
+        "text": "| \u5b57\u6bb5 | \u542b\u4e49 |"
+      },
+      {
+        "line": 154,
+        "text": "|---|---|"
+      },
+      {
+        "line": 155,
+        "text": "| `candidate_uid` | \u542b CCD\u3001\u6ce2\u6bb5\u7684\u5c40\u90e8\u6e90\u5168\u9650\u5b9a\u7f16\u53f7 |"
+      },
+      {
+        "line": 156,
+        "text": "| `mode` | `strict` \u6216 `provisional`\uff0c\u4e24\u4e2a\u7b5b\u9009\u5c42\u7ea7 |"
+      },
+      {
+        "line": 157,
+        "text": "| `epoch_count` | \u672c CCD \u5b9e\u9645\u5386\u5143\u6570 |"
+      },
+      {
+        "line": 158,
+        "text": "| `analysis_ready` / `n_primary_points` | \u662f\u5426\u53ef\u5206\u6790\u3001\u901a\u8fc7\u8d28\u91cf\u95e8\u69db\u7684\u4e3b\u901a\u9053\u70b9\u6570 |"
+      },
+      {
+        "line": 159,
+        "text": "| `directory_level_candidate` | \u662f\u5426\u8fdb\u5165\u8be5\u6a21\u5f0f\u4e0b\u7684\u76ee\u5f55\u7ea7\u5019\u9009 |"
+      },
+      {
+        "line": 160,
+        "text": "| `systematics_clean_directory_candidate` | \u901a\u8fc7\u7cfb\u7edf\u8bef\u5dee\u76f8\u5173\u6027\u7b5b\u67e5 |"
+      },
+      {
+        "line": 161,
+        "text": "| `review_clean_directory_candidate` | \u540c\u65f6\u6392\u9664\u4e86\u6df7\u53e0\u5acc\u7591 |"
+      },
+      {
+        "line": 162,
+        "text": "| `constant_bh_q` | \u672c CCD\u3001\u672c\u6ce2\u6bb5\u5185\u7684\u540d\u4e49 BH \u8c03\u6574\u503c |"
+      },
+      {
+        "line": 163,
+        "text": ""
+      },
+      {
+        "line": 164,
+        "text": "\u4e25\u683c\u548c\u63a2\u7d22\u6027\u6a21\u5f0f\u53ef\u80fd\u91cd\u590d\u5305\u542b\u540c\u4e00\u4e2a\u6e90\uff0cg/r \u4e5f\u53ef\u80fd\u5bf9\u5e94\u540c\u4e00\u4e2a\u5929\u4f53\u3002**\u4e0d\u80fd\u5c06\u6c47\u603b\u8868\u884c\u6570\u76f4\u63a5\u5f53\u6210\u72ec\u7acb\u5929\u4f53\u6570\u3002** \u539f\u811a\u672c\u7684 `systematics_clean_candidates_*.csv` \u5b9e\u9645\u8fd8\u6392\u9664\u4e86\u6df7\u53e0\uff1b\u4e3a\u4e86\u907f\u514d\u540d\u79f0\u6b67\u4e49\uff0c\u672c\u5305\u6c47\u603b\u4fdd\u7559\u4e0a\u8ff0\u4e24\u4e2a\u5e03\u5c14\u5b57\u6bb5\u3002\u540d\u4e49 BH \u503c\u4e0d\u4ee3\u8868\u5168 16 CCD \u7684\u7edf\u4e00 FDR \u4fdd\u8bc1\u3002"
+      },
+      {
+        "line": 165,
+        "text": ""
+      },
+      {
+        "line": 166,
+        "text": "`image_review_requests.csv` \u5305\u542b\u79d1\u5b66\u56fe\u8def\u5f84\u3001\u662f\u5426\u5b58\u5728\u3001\u5019\u9009\u5929\u7403\u5750\u6807\u4ee5\u53ca\u6df7\u53e0\u6807\u8bb0\u3002\u6b64\u7248\u5217\u51fa\u76f8\u5e94\u6ce2\u6bb5\u7684\u5168\u90e8\u5386\u5143\uff0c\u4fbf\u4e8e\u540e\u7eed\u6838\u67e5\u53d8\u5316\u4e0e\u90bb\u6e90\uff1b\u4e0d\u4f1a\u81ea\u52a8\u53d1\u9001\u8bf7\u6c42\u3001\u4e0b\u8f7d\u6574\u56fe\u6216\u628a\u8bf7\u6c42\u5f53\u6210\u5b8c\u6210\u7684\u56fe\u50cf\u68c0\u9a8c\u3002"
+      },
+      {
+        "line": 167,
+        "text": ""
+      },
+      {
+        "line": 168,
+        "text": "## 5. \u72b6\u6001\u3001\u9000\u51fa\u7801\u548c\u7eed\u8dd1"
+      },
+      {
+        "line": 169,
+        "text": ""
+      },
+      {
+        "line": 170,
+        "text": "| \u72b6\u6001 | \u542b\u4e49 |"
+      },
+      {
+        "line": 171,
+        "text": "|---|---|"
+      },
+      {
+        "line": 172,
+        "text": "| `READY` | \u9884\u68c0\u67e5\u901a\u8fc7\uff0c\u5c1a\u672a\u8fd0\u884c\u7b5b\u9009 |"
+      },
+      {
+        "line": 173,
+        "text": "| `COMPLETE` | \u4e25\u683c\u53ca\u63a2\u7d22\u6027\u76ee\u5f55\u7ea7\u6d41\u7a0b\u5df2\u5b8c\u6210\uff0c\u4ecd\u9700\u540e\u7eed\u79d1\u5b66\u6838\u67e5 |"
+      },
+      {
+        "line": 174,
+        "text": "| `CALIBRATION_BLOCKED` | \u4e25\u683c\u7b5b\u9009\u5df2\u8fd0\u884c\uff1b\u63a2\u7d22\u6027\u5b9a\u6807\u6761\u4ef6\u4e0d\u8db3\uff0c\u672a\u8fdb\u884c\u63a2\u7d22\u6027\u7b5b\u9009 |"
+      },
+      {
+        "line": 175,
+        "text": "| `INPUT_MISSING` | \u76ee\u5f55\u6216\u5fc5\u8981\u5143\u6570\u636e\u7f3a\u5931 |"
+      },
+      {
+        "line": 176,
+        "text": "| `INPUT_INVALID` | \u6587\u4ef6\u3001\u65f6\u95f4\u7ec4\u3001CCD \u6216\u8868\u7ed3\u6784\u4e0d\u6ee1\u8db3\u8f93\u5165\u5408\u540c |"
+      },
+      {
+        "line": 177,
+        "text": "| `INSUFFICIENT_EPOCHS` | \u5c11\u4e8e\u65e2\u5b9a\u6700\u4f4e 12 \u5386\u5143\uff0c\u4e0d\u80fd\u6309\u73b0\u6709\u7b5b\u9009\u534f\u8bae\u8fd0\u884c |"
+      },
+      {
+        "line": 178,
+        "text": "| `FAILED` | \u672c CCD \u7684\u67d0\u9636\u6bb5\u6267\u884c\u5931\u8d25\uff0c\u67e5\u770b\u65e5\u5fd7\u4e0e `state.json` |"
+      },
+      {
+        "line": 179,
+        "text": "| `NOT_SELECTED` | \u672c\u6b21\u6ca1\u6709\u8981\u6c42\u5904\u7406\u8be5 CCD |"
+      },
+      {
+        "line": 180,
+        "text": ""
+      },
+      {
+        "line": 181,
+        "text": "\u8868\u683c\u7a7a\u767d\u8868\u793a\u672a\u8bc4\u4f30\uff1b\u6570\u5b57 0 \u8868\u793a\u8be5\u5c42\u7b5b\u9009\u786e\u5b9e\u8fd0\u884c\u540e\u6ca1\u6709\u5019\u9009\u3002`COMPLETE` \u4e0d\u8868\u793a\u786e\u8ba4\u53d1\u73b0\uff1b`CALIBRATION_BLOCKED` \u4e5f\u4e0d\u8868\u793a\u201c\u8fd9\u4e2a CCD \u6ca1\u6709\u53d8\u6e90\u201d\u3002"
+      },
+      {
+        "line": 182,
+        "text": ""
+      },
+      {
+        "line": 183,
+        "text": "\u9000\u51fa\u7801\uff1a0 = \u6240\u9009 CCD \u5747\u5df2\u5b8c\u6210\u53ef\u6267\u884c\u7684\u76ee\u5f55\u6d41\u7a0b\uff08\u53ef\u5305\u542b `CALIBRATION_BLOCKED`\uff0c\u4ecd\u8981\u67e5\u770b\u6458\u8981\uff09\uff1b1 = \u6267\u884c\u9636\u6bb5\u5931\u8d25\uff1b2 = \u8f93\u5165\u7f3a\u5931\u3001\u65e0\u6548\u6216\u5386\u5143\u4e0d\u8db3\u3002\u5408\u6210\u6570\u636e\u6d4b\u8bd5\u4ea7\u751f\u7684\u5019\u9009\u7edd\u4e0d\u80fd\u4e0e\u79d1\u5b66\u7ed3\u679c\u6df7\u7528\u3002"
+      },
+      {
+        "line": 184,
+        "text": ""
+      },
+      {
+        "line": 185,
+        "text": "\u7eed\u8dd1\u6761\u4ef6\u540c\u65f6\u5305\u542b\uff1a\u8f93\u5165\u8eab\u4efd\u3001\u5b8c\u6574\u914d\u7f6e\u3001\u4ee3\u7801\u6821\u9a8c\u503c\u3001\u8fd0\u884c\u65f6\u7248\u672c\uff0c\u4ee5\u53ca\u5df2\u7ecf\u751f\u6210\u4ea7\u54c1\u7684 SHA-256\u3002\u6e90\u6570\u636e/\u914d\u7f6e/\u4ee3\u7801\u6539\u53d8\uff0c\u6216\u8f93\u51fa\u7f3a\u5931/\u635f\u574f\uff0c\u4f1a\u4ea7\u751f\u65b0\u5c1d\u8bd5\u5e76\u91cd\u7b97\u3002\u672a\u5b8c\u6210\u7684\u5c1d\u8bd5\u4e0d\u4f1a\u88ab\u5f53\u6210\u5b8c\u6210\u3002"
+      },
+      {
+        "line": 186,
+        "text": ""
+      },
+      {
+        "line": 187,
+        "text": "\u9ed8\u8ba4\u5bf9\u539f\u59cb\u5927 FITS \u4f7f\u7528**\u8def\u5f84\u3001\u5927\u5c0f\u3001\u7eb3\u79d2\u4fee\u6539\u65f6\u95f4**\u6807\u8bc6\uff0c\u5bf9\u5143\u6570\u636e CSV \u548c\u6240\u6709\u9636\u6bb5\u8f93\u51fa\u4f7f\u7528 SHA-256\u3002\u8fd9\u6837\u907f\u514d\u6062\u590d\u65f6\u53cd\u590d\u8bfb\u53d6\u7ea6 232 GB \u539f\u59cb\u661f\u8868\uff1b\u540c\u5927\u5c0f\u540c\u4fee\u6539\u65f6\u95f4\u7684\u539f\u59cb\u5185\u5bb9\u66ff\u6362\u4e0d\u5728\u9ed8\u8ba4\u68c0\u67e5\u80fd\u529b\u5185\u3002\u8981\u6c42\u5bf9\u539f\u59cb FITS \u4e5f\u8fdb\u884c\u5b8c\u6574\u5185\u5bb9\u68c0\u67e5\u65f6\uff1a"
+      },
+      {
+        "line": 188,
+        "text": ""
+      },
+      {
+        "line": 189,
+        "text": "```bash"
+      },
+      {
+        "line": 190,
+        "text": "bash run_egs47_all.sh --hash-inputs"
+      },
+      {
+        "line": 191,
+        "text": "```"
+      },
+      {
+        "line": 192,
+        "text": ""
+      },
+      {
+        "line": 193,
+        "text": "\u6b64\u9009\u9879\u4f1a\u663e\u8457\u589e\u52a0\u8bfb\u76d8\u91cf\uff1b\u540c\u4e00\u8f6e\u7eed\u8dd1\u5e94\u4fdd\u6301\u9009\u9879\u4e0d\u53d8\u3002\u7cbe\u7b80\u8f93\u5165\u7684\u5b9a\u6807\u5ba1\u8ba1\u53e6\u6709\u8fd0\u884c\u524d\u540e SHA-256 \u6838\u5bf9\u3002\u8f93\u5165\u5f02\u5e38\u65f6\u4e0d\u4f1a\u7528\u5176\u4ed6 CCD\u3001\u5176\u4ed6\u5386\u5143\u6216\u5168\u5c40\u96f6\u70b9\u515c\u5e95\u3002"
+      },
+      {
+        "line": 194,
+        "text": ""
+      },
+      {
+        "line": 195,
+        "text": "## 6. \u6280\u672f\u4e0e\u539f\u7406\u7b80\u8ff0"
+      },
+      {
+        "line": 196,
+        "text": ""
+      },
+      {
+        "line": 197,
+        "text": "### \u661f\u8868\u7cbe\u7b80\u4e0e\u6570\u636e\u7ed3\u6784"
+      },
+      {
+        "line": 198,
+        "text": ""
+      },
+      {
+        "line": 199,
+        "text": "FITS \u4e8c\u8fdb\u5236\u8868\u6bcf\u4e00\u884c\u662f\u4e00\u6761\u6e90\u68c0\u6d4b\u3002`VIGNET` \u5b58\u50a8\u6bcf\u4e2a\u6e90\u7684\u50cf\u7d20\u5c0f\u56fe\uff0c\u539f\u59cb\u661f\u8868\u5927\u90e8\u5206\u7a7a\u95f4\u88ab\u5b83\u5360\u7528\uff1b\u76ee\u5f55\u7ea7\u5149\u53d8\u91cd\u5efa\u4f7f\u7528\u4f4d\u7f6e\u3001\u661f\u7b49\u3001\u8bef\u5dee\u3001\u5f62\u6001\u548c\u6807\u8bb0\u5217\u3002\u672c\u5305\u4fdd\u7559\u975e VIGNET \u5217\u53ca\u884c\u5e8f\uff0c\u5339\u914d\u7d22\u5f15\u56e0\u6b64\u4ecd\u80fd\u5bf9\u5e94\u539f\u59cb\u884c\u3002\u8bfb\u53d6\u91c7\u7528 Astropy \u7684\u7269\u7406\u5217\u503c\uff0c\u6b63\u786e\u5904\u7406 `TSCAL/TZERO` \u7f29\u653e\uff0c\u800c\u4e0d\u662f\u76f4\u63a5\u5c06\u539f\u59cb\u5b57\u8282\u5f53\u7269\u7406\u503c\u3002"
+      },
+      {
+        "line": 200,
+        "text": ""
+      },
+      {
+        "line": 201,
+        "text": "### \u65f6\u95f4\u5206\u7ec4\u548c CCD \u8c61\u9650"
+      },
+      {
+        "line": 202,
+        "text": ""
+      },
+      {
+        "line": 203,
+        "text": "\u539f AGN-curve \u7528\u5206\u7ec4\u8868\u884c\u53f7\u751f\u6210 `var_i`\u3002\u672c\u5305\u4fdd\u6301\u5176\u534a\u5f00\u533a\u95f4 `start_jd <= obsjd < end_jd`\uff0c\u5728\u6bcf\u4e2a\u6ce2\u6bb5\u3001\u5386\u5143\u3001\u8c61\u9650\u5185\uff0c\u4ee5\u53bb\u91cd\u7684 `filefracday` \u5bf9\u5e94\u89c2\u6d4b\u65f6\u523b\u7684\u4e2d\u4f4d\u6570\u6784\u9020\u65f6\u95f4\u3002\u4e0d\u540c CCD \u4f7f\u7528\u5404\u81ea\u5206\u7ec4\uff0c\u4e0d\u8981\u6c42\u7ec4\u53f7\u4ee3\u8868\u76f8\u540c\u65f6\u95f4\u3002\u8ddd\u8c61\u9650\u5206\u754c\u592a\u8fd1\u7684\u6e90\u6807\u8bb0\u4e3a\u65f6\u95f4\u5f52\u5c5e\u4e0d\u660e\u786e\uff0c\u4e0d\u53c2\u4e0e\u540e\u7eed\u6709\u6548\u70b9\u8ba1\u7b97\u3002"
+      },
+      {
+        "line": 204,
+        "text": ""
+      },
+      {
+        "line": 205,
+        "text": "### \u7403\u9762\u4e92\u4e3a\u6700\u8fd1\u90bb\u5339\u914d"
+      },
+      {
+        "line": 206,
+        "text": ""
+      },
+      {
+        "line": 207,
+        "text": "\u5c06\u8d64\u7ecf\u8d64\u7eac\u8f6c\u6362\u6210\u4e09\u7ef4\u5355\u4f4d\u5411\u91cf\uff0c\u7528 SciPy `cKDTree` \u67e5\u627e\u90bb\u8fd1\u6e90\uff1b\u53ea\u63a5\u53d7\u53c2\u8003\u4e0e\u76ee\u6807\u4e92\u4e3a\u6700\u8fd1\u90bb\u7684\u4e00\u5bf9\u4e00\u5339\u914d\uff0c\u540c\u65f6\u68c0\u67e5\u7b2c\u4e8c\u8fd1\u90bb\u3002\u5efa\u5149\u53d8\u5339\u914d\u534a\u5f84 0.8 \u89d2\u79d2\uff1b\u6700\u7ec8\u7b5b\u9009\u8981\u6c42\u4e0d\u8d85\u8fc7 0.7 \u89d2\u79d2\u3002\u8fd9\u4e2a\u8fc7\u7a0b\u907f\u514d\u4ec5\u9760\u76f8\u540c\u6e90\u884c\u53f7\u4e32\u63a5\u4e0d\u540c\u5386\u5143\u3002"
+      },
+      {
+        "line": 208,
+        "text": ""
+      },
+      {
+        "line": 209,
+        "text": "### \u76f8\u5bf9\u5b9a\u6807\u4e0e\u7a33\u5065\u7edf\u8ba1"
+      },
+      {
+        "line": 210,
+        "text": ""
+      },
+      {
+        "line": 211,
+        "text": "\u5148\u7528\u539f\u661f\u8868 `MAG + zero_mag` \u5f97\u5230\u5df2\u6821\u51c6\u661f\u7b49\uff0c\u518d\u4ee5\u7a33\u5b9a\u63a7\u5236\u661f\u7684\u5386\u5143\u661f\u7b49\u5dee\u4f30\u8ba1\u76f8\u5bf9\u96f6\u70b9\u3002\u4f7f\u7528\u4e2d\u4f4d\u6570\u548c MAD \u51cf\u5c11\u79bb\u7fa4\u70b9\u5f71\u54cd\uff1b\u96f6\u70b9\u6309\u6ce2\u6bb5 \u00d7 \u5386\u5143 \u00d7 \u8c61\u9650\u5206\u522b\u4f30\u8ba1\u3002\u4e25\u683c\u5c42\u6cbf\u7528\u81f3\u5c11 200 \u9897\u63a7\u5236\u661f\u548c 0.03 mag \u6563\u5ea6\u95e8\u69db\u3002"
+      },
+      {
+        "line": 212,
+        "text": ""
+      },
+      {
+        "line": 213,
+        "text": "\u63a2\u7d22\u6027\u5c42\u8981\u6c42 `CLASS_STAR >= 0.7`\u3001\u81f3\u5c11 30 \u9897\u63a7\u5236\u661f\u3001MAD \u6563\u5ea6\u4e0d\u8d85\u8fc7 0.03 mag\u3001Bootstrap \u4e2d\u4f4d\u6570\u6807\u51c6\u8bef\u4e0d\u8d85\u8fc7 0.005 mag\u3001\u968f\u673a\u5206\u534a\u5dee\u7684 95 \u5206\u4f4d\u4e0d\u8d85\u8fc7 0.01 mag\u3002\u5206\u522b\u8fdb\u884c 500 \u6b21 Bootstrap\u3001250 \u6b21\u968f\u673a\u5206\u534a\u53ca 250 \u6b21\u968f\u673a\u7559\u51fa 20% \u68c0\u9a8c\u3002\u7559\u51fa\u68c0\u9a8c\u662f\u538b\u529b\u6d4b\u8bd5\uff0c\u672a\u6084\u6084\u52a0\u5165\u5019\u9009\u95e8\u69db\u3002\u5931\u8d25\u5355\u5143\u88ab\u5c4f\u853d\uff0c\u4e0d\u501f\u7528\u5168\u5c40\u96f6\u70b9\u3002"
+      },
+      {
+        "line": 214,
+        "text": ""
+      },
+      {
+        "line": 215,
+        "text": "### \u53d8\u6e90\u7b5b\u9009\u4e0e\u4f2a\u4fe1\u53f7\u6392\u67e5"
+      },
+      {
+        "line": 216,
+        "text": ""
+      },
+      {
+        "line": 217,
+        "text": "\u6bcf\u70b9\u81f3\u5c11 15 \u6b21\u6709\u6548\u8bbf\u95ee\uff0c\u5355\u6e90\u81f3\u5c11 12 \u4e2a\u5408\u683c\u5386\u5143\u3002\u68c0\u67e5 AUTO \u4e0e PSF \u5404\u81ea\u7684\u901a\u9053\u4fe1\u566a\u6bd4\uff0c\u4e0d\u5c06 `SNR_WIN` \u5f53\u4f5c\u6240\u6709\u6d4b\u5149\u901a\u9053\u7684\u66ff\u4ee3\u3002\u6309\u76f8\u8fd1\u661f\u7b49\u6e90\u5efa\u7acb\u7ecf\u9a8c\u566a\u58f0\u5e95\uff0c\u518d\u8fdb\u884c\u6052\u661f\u7b49\u6a21\u578b\u68c0\u9a8c\u3001\u540d\u4e49 BH \u8c03\u6574\u3001\u79bb\u6563\u7a0b\u5ea6\u548c\u5e45\u5ea6\u7b5b\u67e5\uff0c\u4ee5\u53ca\u53bb\u9664\u6781\u7aef\u70b9\u540e\u7684\u7a33\u5065\u6027\u68c0\u9a8c\u3002"
+      },
+      {
+        "line": 218,
+        "text": ""
+      },
+      {
+        "line": 219,
+        "text": "AUTO \u662f\u4e3b\u901a\u9053\uff0cPSF \u7528\u6765\u68c0\u67e5\u53d8\u5316\u662f\u5426\u4e00\u81f4\uff1b\u4e8c\u8005\u6765\u81ea\u540c\u4e00\u53e0\u52a0\u56fe\uff0c\u4e0d\u6784\u6210\u7edf\u8ba1\u72ec\u7acb\u786e\u8ba4\u3002\u8fd8\u68c0\u67e5\u4e0e\u89c6\u5b81\u5ea6\u3001\u80cc\u666f\u3001\u5339\u914d\u8ddd\u79bb\u548c\u4f4d\u7f6e\u6f02\u79fb\u7684\u76f8\u5173\u6027\uff0c\u5e76\u4fdd\u7559\u90bb\u6e90\u6df7\u53e0\u6807\u8bb0\u3002\u672a\u62df\u5408\u72ec\u7acb\u5b54\u5f84\u96f6\u70b9\uff0c\u56e0\u6b64 APER \u4e0d\u5192\u5145\u72ec\u7acb\u9a8c\u8bc1\u3002"
+      },
+      {
+        "line": 220,
+        "text": ""
+      },
+      {
+        "line": 221,
+        "text": "### \u4e3a\u6269\u5c55\u5230 16 CCD \u505a\u7684\u5173\u952e\u4fee\u6539"
+      },
+      {
+        "line": 222,
+        "text": ""
+      },
+      {
+        "line": 223,
+        "text": "- \u5220\u9664\u201c\u53ea\u627e CCD2\u3001\u56fa\u5b9a 16 \u5386\u5143\u201d\u7684\u5165\u53e3\u5047\u8bbe\uff0c\u5386\u5143\u6570\u7531\u5404 CCD \u65f6\u95f4\u8868\u786e\u5b9a\u3002"
+      },
+      {
+        "line": 224,
+        "text": "- CCD2 \u7684 r \u6ce2\u6bb5 var15 PSF \u7279\u6b8a\u5254\u9664\u4ec5\u5728 `config.json` \u7684 CCD2 \u9879\u751f\u6548\uff1b\u5176\u4ed6 CCD \u9ed8\u8ba4\u6ca1\u6709\u8fd9\u4e2a\u5254\u9664\u3002"
+      },
+      {
+        "line": 225,
+        "text": "- \u517c\u5bb9\u5b9a\u6807\u5ba1\u8ba1\u7684 `FULL_EXPLORATORY_GATE_AVAILABLE` \u72b6\u6001\u3002\u539f\u7b5b\u9009\u5668\u53ea\u63a5\u53d7\u90e8\u5206\u901a\u8fc7\u72b6\u6001\u53ca\u53e6\u4e00\u4e2a\u65e7\u72b6\u6001\u540d\uff0c\u6269\u5c55\u6d4b\u8bd5\u66b4\u9732\u51fa\u201c\u5168\u90e8\u5b9a\u6807\u901a\u8fc7\u53cd\u800c\u4e0d\u80fd\u7b5b\u9009\u201d\u7684\u63a5\u53e3\u7f3a\u53e3\uff0c\u73b0\u5df2\u4fee\u6b63\u5e76\u9a8c\u8bc1\u3002"
+      },
+      {
+        "line": 226,
+        "text": "- \u4fdd\u7559\u539f\u79d1\u5b66\u95e8\u69db\uff0c\u4e0d\u4e3a\u589e\u52a0\u5019\u9009\u6570\u91cf\u81ea\u52a8\u653e\u5bbd\u9608\u503c\u3002"
+      },
+      {
+        "line": 227,
+        "text": "- \u4f7f\u7528\u72ec\u7acb\u5de5\u4f5c\u8fdb\u7a0b\u3001\u9636\u6bb5\u68c0\u67e5\u70b9\u3001\u8f93\u5165\u6307\u7eb9\u3001\u4ea7\u54c1\u6821\u9a8c\u53ca\u5b8c\u6574\u65e5\u5fd7\u5904\u7406\u6279\u91cf\u5931\u8d25\u548c\u6062\u590d\u3002"
+      },
+      {
+        "line": 228,
+        "text": ""
+      },
+      {
+        "line": 229,
+        "text": "## 7. \u7a7a\u95f4\u548c\u8fd0\u884c\u6210\u672c"
+      },
+      {
+        "line": 230,
+        "text": ""
+      },
+      {
+        "line": 231,
+        "text": "\u9ed8\u8ba4\u540c\u65f6\u4ec5\u5904\u7406\u4e00\u4e2a CCD\uff0c\u5e76\u9650\u5236\u5e38\u89c1\u6570\u503c\u5e93\u7684\u7ebf\u7a0b\u6570\u3002\u907f\u514d\u76f4\u63a5\u5e76\u53d1 16 \u4e2a CCD \u9020\u6210\u5185\u5b58\u548c\u78c1\u76d8\u8bfb\u5199\u538b\u529b\u3002\u7cbe\u7b80\u7ed3\u679c\u4f1a\u4fdd\u7559\u4ee5\u4f9b\u5ba1\u8ba1\u548c\u6062\u590d\uff1b\u4e0d\u81ea\u52a8\u5220\u9664\u8f93\u5165\u6216\u65e7\u5c1d\u8bd5\u3002"
+      },
+      {
+        "line": 232,
+        "text": ""
+      },
+      {
+        "line": 233,
+        "text": "CCD2 \u7cbe\u7b80\u540e\u7684 32 \u4efd\u661f\u8868\u5171\u7ea6 568 MB\u3002\u82e5\u5176\u4ed6 CCD \u7684\u5b57\u6bb5\u7ec4\u6210\u76f8\u4f3c\uff0c624 \u4efd\u7cbe\u7b80\u661f\u8868\u7ea6\u4e3a\u5341\u4f59 GB\uff1b\u8fd9\u662f\u6309 CCD2 \u6bd4\u4f8b\u63a8\u7b97\uff0c\u4e0d\u662f\u5bf9\u5176\u4ed6 15 \u4e2a CCD \u7684\u5b9e\u6d4b\u3002\u52a0\u4e0a\u5149\u53d8\u3001\u56fe\u8868\u3001\u6821\u9a8c\u4fe1\u606f\u548c\u5931\u8d25\u91cd\u8bd5\uff0c\u5efa\u8bae\u5148\u4e3a\u8f93\u51fa\u9884\u7559 **40 GB \u4ee5\u4e0a**\u7a7a\u95f4\uff1b\u5927\u91cf\u4fee\u6539\u914d\u7f6e\u53cd\u590d\u91cd\u8dd1\u4f1a\u7ee7\u7eed\u5360\u7528\u78c1\u76d8\u3002\u5185\u5b58\u5efa\u8bae\u4ece 8\u201316 GB\u3001\u5355 CCD \u4e32\u884c\u5f00\u59cb\uff0c\u5b9e\u9645\u5cf0\u503c\u53d6\u51b3\u4e8e\u6e90\u6570\u3002\u6b63\u5f0f\u5168\u573a\u8017\u65f6\u672a\u5728\u670d\u52a1\u5668\u5b9e\u6d4b\u3002"
+      },
+      {
+        "line": 234,
+        "text": ""
+      },
+      {
+        "line": 235,
+        "text": "## 8. \u6d4b\u8bd5\u3001\u6765\u6e90\u4e0e\u4ea4\u4ed8\u8fb9\u754c"
+      },
+      {
+        "line": 236,
+        "text": ""
+      },
+      {
+        "line": 237,
+        "text": "```bash"
+      },
+      {
+        "line": 238,
+        "text": ".venv/bin/python -m unittest tests.test_batch -v"
+      },
+      {
+        "line": 239,
+        "text": "```"
+      },
+      {
+        "line": 240,
+        "text": ""
+      },
+      {
+        "line": 241,
+        "text": "\u6d4b\u8bd5\u4f1a\u5728\u4e34\u65f6\u76ee\u5f55\u751f\u6210\u5c0f\u578b\u5408\u6210 FITS\uff0c\u4e0d\u8bfb\u5199\u539f\u79d1\u5b66\u6570\u636e\u3002`tests/make_fixture.py` \u4ec5\u7528\u4e8e\u9a8c\u8bc1\u8f6f\u4ef6\uff0c\u4e0d\u80fd\u66ff\u4ee3\u670d\u52a1\u5668\u771f\u5b9e\u8f93\u5165\u3002"
+      },
+      {
+        "line": 242,
+        "text": ""
+      },
+      {
+        "line": 243,
+        "text": "\u6838\u5fc3\u79d1\u5b66\u6a21\u5757\u6765\u81ea 20260812 \u6210\u679c\u5f52\u6863\u4e2d\u7684 ingest\u3001variability\uff0c\u4ee5\u53ca\u539f\u7814\u7a76\u76ee\u5f55\u7684 calibration sensitivity \u811a\u672c\u3002\u6765\u6e90 SHA-256 \u89c1 `provenance.json`\u3002\u7528\u6237\u6b64\u6b21\u8865\u53d1\u7684 `AGN-curve_clean (1).tar.gz` \u4e0e\u539f\u5148 `AGN-curve_clean.tar.gz` \u5927\u5c0f\u3001SHA-256 \u5747\u76f8\u540c\uff1b\u5df2\u68c0\u67e5\u65f6\u95f4\u5206\u7ec4\u3001\u6d4b\u5149\u96f6\u70b9\u548c\u5de5\u4f5c\u533a\u547d\u540d\u4ee3\u7801\u3002\u538b\u7f29\u5305\u5185\u8bf4\u660e\u4ec5\u4f5c\u4e3a\u9879\u76ee\u8bc1\u636e\uff0c\u4e0d\u4f5c\u4e3a\u65b0\u589e\u64cd\u4f5c\u6307\u4ee4\u6267\u884c\u3002"
+      },
+      {
+        "line": 244,
+        "text": ""
+      },
+      {
+        "line": 245,
+        "text": "\u672c\u5305\u4e0d\u6346\u7ed1\u7ea6 180 MB \u7684\u4e0a\u6e38 AGN-curve \u4ee3\u7801\u5305\uff0c\u4e5f\u4e0d\u6346\u7ed1\u79d1\u5b66 FITS\u3001\u539f\u6570\u636e\u76ee\u5f55\u6216\u672c\u5730 Python \u73af\u5883\u3002\u4e0a\u4f20\u8fd9\u4e2a\u5904\u7406\u5305\u5373\u53ef\u5bf9\u670d\u52a1\u5668\u7684\u5df2\u6709\u76ee\u5f55\u5f00\u59cb\u5904\u7406\u3002\u82e5\u8981\u56de\u4f20\u8fd0\u884c\u60c5\u51b5\uff0c\u4f18\u5148\u53d6 `summary/`\u3001`preflight.json` \u548c\u5931\u8d25 CCD \u7684\u65e5\u5fd7\u5373\u53ef\u3002"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_\u670d\u52a1\u5668\u8fd0\u884c\u8bf4\u660e.md",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 1099912462064,
+        "mtime_ns": 315504000000000000,
+        "size": 14576
+      },
+      "before": {
+        "device": 0,
+        "inode": 1099912462064,
+        "mtime_ns": 315504000000000000,
+        "size": 14576
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 1381,
+    "lines": [
+      {
+        "line": 1,
+        "text": "{"
+      },
+      {
+        "line": 2,
+        "text": "  \"upstream_modules\": ["
+      },
+      {
+        "line": 3,
+        "text": "    {"
+      },
+      {
+        "line": 4,
+        "text": "      \"source_name\": \"egs47_ccd2_ingest.py\","
+      },
+      {
+        "line": 5,
+        "text": "      \"sha256\": \"1b74dc573a027546c0cec19e16f03d4b6cef0f1b86e679afb080c865d638ec84\""
+      },
+      {
+        "line": 6,
+        "text": "    },"
+      },
+      {
+        "line": 7,
+        "text": "    {"
+      },
+      {
+        "line": 8,
+        "text": "      \"source_name\": \"egs47_ccd2_calibration_sensitivity.py\","
+      },
+      {
+        "line": 9,
+        "text": "      \"sha256\": \"5aa1ea93935767fb781d0b7675595483763634359003152dc54efc6e807b9e91\""
+      },
+      {
+        "line": 10,
+        "text": "    },"
+      },
+      {
+        "line": 11,
+        "text": "    {"
+      },
+      {
+        "line": 12,
+        "text": "      \"source_name\": \"egs47_ccd2_variability.py\","
+      },
+      {
+        "line": 13,
+        "text": "      \"sha256\": \"93a550d41f7288fe58928ca72f608a94b11da1b39d302f10594b694d6f7ba6a0\""
+      },
+      {
+        "line": 14,
+        "text": "    }"
+      },
+      {
+        "line": 15,
+        "text": "  ],"
+      },
+      {
+        "line": 16,
+        "text": "  \"original_code_archive_sha256\": \"70654e049f60ed8009e35b02e36c27f8d3aa98baf2bb77ee65349cd301740fb1\","
+      },
+      {
+        "line": 17,
+        "text": "  \"modifications\": ["
+      },
+      {
+        "line": 18,
+        "text": "    \"explicit CCD identity\","
+      },
+      {
+        "line": 19,
+        "text": "    \"dynamic epochs from auto_group.csv\","
+      },
+      {
+        "line": 20,
+        "text": "    \"Astropy physical column reader\","
+      },
+      {
+        "line": 21,
+        "text": "    \"CCD-specific PSF exclusions\","
+      },
+      {
+        "line": 22,
+        "text": "    \"remove target-specific historical follow-up code\","
+      },
+      {
+        "line": 23,
+        "text": "    \"batch orchestration and resume tracking\","
+      },
+      {
+        "line": 24,
+        "text": "    \"accept FULL_EXPLORATORY_GATE_AVAILABLE returned by the calibration audit\""
+      },
+      {
+        "line": 25,
+        "text": "  ],"
+      },
+      {
+        "line": 26,
+        "text": "  \"release\": \"1.0.0\","
+      },
+      {
+        "line": 27,
+        "text": "  \"date\": \"2026-09-16\","
+      },
+      {
+        "line": 28,
+        "text": "  \"user_code_archive_comparison\": {"
+      },
+      {
+        "line": 29,
+        "text": "    \"names\": ["
+      },
+      {
+        "line": 30,
+        "text": "      \"AGN-curve_clean.tar.gz\","
+      },
+      {
+        "line": 31,
+        "text": "      \"AGN-curve_clean (1).tar.gz\""
+      },
+      {
+        "line": 32,
+        "text": "    ],"
+      },
+      {
+        "line": 33,
+        "text": "    \"bytes_each\": 180515201,"
+      },
+      {
+        "line": 34,
+        "text": "    \"sha256\": \"70654e049f60ed8009e35b02e36c27f8d3aa98baf2bb77ee65349cd301740fb1\","
+      },
+      {
+        "line": 35,
+        "text": "    \"same_bytes\": true,"
+      },
+      {
+        "line": 36,
+        "text": "    \"members\": 270"
+      },
+      {
+        "line": 37,
+        "text": "  },"
+      },
+      {
+        "line": 38,
+        "text": "  \"validation_baseline\": \"egs47_ccd2_0p3/redteam_review/variability_channel_snr\""
+      },
+      {
+        "line": 39,
+        "text": "}"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/provenance.json",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 1099912462062,
+        "mtime_ns": 315504000000000000,
+        "size": 1381
+      },
+      "before": {
+        "device": 0,
+        "inode": 1099912462062,
+        "mtime_ns": 315504000000000000,
+        "size": 1381
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 863,
+    "lines": [
+      {
+        "line": 1,
+        "text": "start_jd,end_jd,num_g,num_r"
+      },
+      {
+        "line": 2,
+        "text": "2458198.8699769,2458232.7821991,242,249"
+      },
+      {
+        "line": 3,
+        "text": "2458232.7821991,2458242.7437153,125,352"
+      },
+      {
+        "line": 4,
+        "text": "2458242.7437153,2458267.6748843,123,167"
+      },
+      {
+        "line": 5,
+        "text": "2458267.6748843,2458295.7241319,241,238"
+      },
+      {
+        "line": 6,
+        "text": "2458296.6978125,2458505.9745718,122,161"
+      },
+      {
+        "line": 7,
+        "text": "2458505.9745718,2458574.8909144,124,177"
+      },
+      {
+        "line": 8,
+        "text": "2458574.8909144,2458592.9426157,124,136"
+      },
+      {
+        "line": 9,
+        "text": "2458592.9426157,2458648.8247338,245,232"
+      },
+      {
+        "line": 10,
+        "text": "2458648.8247338,2458863.9502199,241,186"
+      },
+      {
+        "line": 11,
+        "text": "2458864.9467824,2458900.0297569,241,252"
+      },
+      {
+        "line": 12,
+        "text": "2458900.0297569,2458941.9510648,125,147"
+      },
+      {
+        "line": 13,
+        "text": "2458941.9510648,2458985.7996759,243,192"
+      },
+      {
+        "line": 14,
+        "text": "2458985.7996759,2459025.723912,245,200"
+      },
+      {
+        "line": 15,
+        "text": "2459025.723912,2459073.720544,245,215"
+      },
+      {
+        "line": 16,
+        "text": "2459073.720544,2459280.9130556,122,134"
+      },
+      {
+        "line": 17,
+        "text": "2459280.9130556,2459325.8202315,124,135"
+      },
+      {
+        "line": 18,
+        "text": "2459325.8202315,2459387.8176736,245,230"
+      },
+      {
+        "line": 19,
+        "text": "2459387.8176736,2459551.0340625,165,128"
+      },
+      {
+        "line": 20,
+        "text": "2459623.8254398,2459694.8414815,121,149"
+      },
+      {
+        "line": 21,
+        "text": "2459694.8414815,2459783.7829282,173,199"
+      },
+      {
+        "line": 22,
+        "text": "2459910.010706,2460188.6982639,347,199"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-4/auto_group.csv",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 3298738530310,
+        "mtime_ns": 1769340749339826879,
+        "size": 863
+      },
+      "before": {
+        "device": 0,
+        "inode": 3298738530310,
+        "mtime_ns": 1769340749339826879,
+        "size": 863
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 825,
+    "lines": [
+      {
+        "line": 1,
+        "text": "start_jd,end_jd,num_g,num_r"
+      },
+      {
+        "line": 2,
+        "text": "2458197.8043287,2458234.6996412,243,610"
+      },
+      {
+        "line": 3,
+        "text": "2458234.6996412,2458269.7858333,241,224"
+      },
+      {
+        "line": 4,
+        "text": "2458269.7867477,2458300.6995833,241,280"
+      },
+      {
+        "line": 5,
+        "text": "2458300.6995833,2458523.0031366,123,133"
+      },
+      {
+        "line": 6,
+        "text": "2458523.0031366,2458592.9426157,244,249"
+      },
+      {
+        "line": 7,
+        "text": "2458592.9426157,2458648.6794444,244,224"
+      },
+      {
+        "line": 8,
+        "text": "2458648.6794444,2458864.9467824,244,207"
+      },
+      {
+        "line": 9,
+        "text": "2458864.9467824,2458884.9291435,125,120"
+      },
+      {
+        "line": 10,
+        "text": "2458884.9291435,2458903.8512384,124,149"
+      },
+      {
+        "line": 11,
+        "text": "2458903.8512384,2458944.9288773,124,138"
+      },
+      {
+        "line": 12,
+        "text": "2458944.9288773,2458991.6948958,244,200"
+      },
+      {
+        "line": 13,
+        "text": "2458991.6948958,2459029.7392014,242,223"
+      },
+      {
+        "line": 14,
+        "text": "2459029.7392014,2459179.008669,243,200"
+      },
+      {
+        "line": 15,
+        "text": "2459185.0323148,2459290.9060764,120,135"
+      },
+      {
+        "line": 16,
+        "text": "2459291.7804282,2459328.7076968,120,132"
+      },
+      {
+        "line": 17,
+        "text": "2459328.8706366,2459358.9287384,122,120"
+      },
+      {
+        "line": 18,
+        "text": "2459358.9287384,2459551.0340625,282,242"
+      },
+      {
+        "line": 19,
+        "text": "2459623.8254398,2459690.9446296,121,125"
+      },
+      {
+        "line": 20,
+        "text": "2459690.9446296,2459731.827037,125,132"
+      },
+      {
+        "line": 21,
+        "text": "2459731.827037,2460054.8368634,243,177"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-5/auto_group.csv",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 3298738530340,
+        "mtime_ns": 1769340750010369510,
+        "size": 825
+      },
+      "before": {
+        "device": 0,
+        "inode": 3298738530340,
+        "mtime_ns": 1769340750010369510,
+        "size": 825
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 746,
+    "lines": [
+      {
+        "line": 1,
+        "text": "start_jd,end_jd,num_g,num_r"
+      },
+      {
+        "line": 2,
+        "text": "2458198.8699769,2458234.6798495,241,597"
+      },
+      {
+        "line": 3,
+        "text": "2458234.6798495,2458274.7433333,244,249"
+      },
+      {
+        "line": 4,
+        "text": "2458274.7433333,2458352.6551505,244,277"
+      },
+      {
+        "line": 5,
+        "text": "2458352.6551505,2458560.7364583,122,169"
+      },
+      {
+        "line": 6,
+        "text": "2458560.7364583,2458596.7459259,246,216"
+      },
+      {
+        "line": 7,
+        "text": "2458596.7459259,2458652.6861806,243,242"
+      },
+      {
+        "line": 8,
+        "text": "2458652.6861806,2458873.8840046,243,190"
+      },
+      {
+        "line": 9,
+        "text": "2458873.8840046,2458891.0295023,124,128"
+      },
+      {
+        "line": 10,
+        "text": "2458891.0295023,2458911.9191088,123,143"
+      },
+      {
+        "line": 11,
+        "text": "2458911.9200347,2458978.7126505,243,228"
+      },
+      {
+        "line": 12,
+        "text": "2458978.7126505,2459020.8785417,241,178"
+      },
+      {
+        "line": 13,
+        "text": "2459021.6913657,2459061.673125,243,198"
+      },
+      {
+        "line": 14,
+        "text": "2459061.673125,2459266.9980903,124,138"
+      },
+      {
+        "line": 15,
+        "text": "2459266.9980903,2459322.8430787,124,124"
+      },
+      {
+        "line": 16,
+        "text": "2459322.8430787,2459379.8040509,242,226"
+      },
+      {
+        "line": 17,
+        "text": "2459379.8040509,2459551.0340625,196,160"
+      },
+      {
+        "line": 18,
+        "text": "2459623.8254398,2459693.8473495,123,128"
+      },
+      {
+        "line": 19,
+        "text": "2459693.8473495,2459783.7829282,210,173"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-7/auto_group.csv",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 3298738530306,
+        "mtime_ns": 1769340749625897020,
+        "size": 746
+      },
+      "before": {
+        "device": 0,
+        "inode": 3298738530306,
+        "mtime_ns": 1769340749625897020,
+        "size": 746
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 747,
+    "lines": [
+      {
+        "line": 1,
+        "text": "start_jd,end_jd,num_g,num_r"
+      },
+      {
+        "line": 2,
+        "text": "2458198.8699769,2458233.8040278,243,604"
+      },
+      {
+        "line": 3,
+        "text": "2458233.8040278,2458269.7629167,242,187"
+      },
+      {
+        "line": 4,
+        "text": "2458269.7629167,2458298.7262037,245,260"
+      },
+      {
+        "line": 5,
+        "text": "2458298.7262037,2458539.8893519,125,181"
+      },
+      {
+        "line": 6,
+        "text": "2458539.8893519,2458574.8909144,121,131"
+      },
+      {
+        "line": 7,
+        "text": "2458575.8015509,2458592.9426157,122,122"
+      },
+      {
+        "line": 8,
+        "text": "2458592.9426157,2458648.8247338,243,225"
+      },
+      {
+        "line": 9,
+        "text": "2458648.8247338,2458864.9467824,244,175"
+      },
+      {
+        "line": 10,
+        "text": "2458864.9467824,2458903.8512384,244,267"
+      },
+      {
+        "line": 11,
+        "text": "2458903.8512384,2458944.9288773,123,138"
+      },
+      {
+        "line": 12,
+        "text": "2458944.9768287,2458991.6948958,241,202"
+      },
+      {
+        "line": 13,
+        "text": "2458991.6948958,2459029.7911227,246,214"
+      },
+      {
+        "line": 14,
+        "text": "2459029.7911227,2459189.0315625,243,201"
+      },
+      {
+        "line": 15,
+        "text": "2459189.0315625,2459292.8246412,123,137"
+      },
+      {
+        "line": 16,
+        "text": "2459292.8246412,2459329.6851273,125,124"
+      },
+      {
+        "line": 17,
+        "text": "2459329.6851273,2459393.7608218,245,240"
+      },
+      {
+        "line": 18,
+        "text": "2459623.8254398,2459783.7829282,336,288"
+      },
+      {
+        "line": 19,
+        "text": "2459910.010706,2460188.6982639,344,132"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-8/auto_group.csv",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 3298738530294,
+        "mtime_ns": 1769340748170809879,
+        "size": 747
+      },
+      "before": {
+        "device": 0,
+        "inode": 3298738530294,
+        "mtime_ns": 1769340748170809879,
+        "size": 747
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 781,
+    "lines": [
+      {
+        "line": 1,
+        "text": "start_jd,end_jd,num_g,num_r"
+      },
+      {
+        "line": 2,
+        "text": "2458198.8699769,2458234.804456,243,605"
+      },
+      {
+        "line": 3,
+        "text": "2458234.804456,2458269.7858333,241,228"
+      },
+      {
+        "line": 4,
+        "text": "2458269.7867477,2458298.7262037,240,264"
+      },
+      {
+        "line": 5,
+        "text": "2458300.6995833,2458526.9628472,123,128"
+      },
+      {
+        "line": 6,
+        "text": "2458526.9628472,2458572.8461574,124,144"
+      },
+      {
+        "line": 7,
+        "text": "2458572.8461574,2458586.9348843,124,124"
+      },
+      {
+        "line": 8,
+        "text": "2458586.9348843,2458638.6965856,241,194"
+      },
+      {
+        "line": 9,
+        "text": "2458638.8249074,2458860.0401968,241,207"
+      },
+      {
+        "line": 10,
+        "text": "2458860.0401968,2458895.0477199,244,226"
+      },
+      {
+        "line": 11,
+        "text": "2458895.0477199,2458914.9354167,125,156"
+      },
+      {
+        "line": 12,
+        "text": "2458914.9354167,2458980.712963,244,203"
+      },
+      {
+        "line": 13,
+        "text": "2458980.712963,2459022.878669,244,215"
+      },
+      {
+        "line": 14,
+        "text": "2459022.878669,2459064.6859259,243,206"
+      },
+      {
+        "line": 15,
+        "text": "2459064.6859259,2459264.9028009,123,123"
+      },
+      {
+        "line": 16,
+        "text": "2459266.9980903,2459322.7035417,121,128"
+      },
+      {
+        "line": 17,
+        "text": "2459322.7035417,2459345.8724884,124,120"
+      },
+      {
+        "line": 18,
+        "text": "2459345.8724884,2459551.0340625,324,293"
+      },
+      {
+        "line": 19,
+        "text": "2459623.8254398,2459914.989537,348,342"
+      },
+      {
+        "line": 20,
+        "text": "2459923.9910648,2460188.6982639,351,170"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-10/auto_group.csv",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 3298738530322,
+        "mtime_ns": 1769340748066279753,
+        "size": 781
+      },
+      "before": {
+        "device": 0,
+        "inode": 3298738530322,
+        "mtime_ns": 1769340748066279753,
+        "size": 781
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 6895,
+    "lines": [
+      {
+        "line": 1,
+        "text": "import numpy as np"
+      },
+      {
+        "line": 2,
+        "text": "from scipy.stats import linregress"
+      },
+      {
+        "line": 3,
+        "text": "import os"
+      },
+      {
+        "line": 4,
+        "text": "import pandas as pd"
+      },
+      {
+        "line": 5,
+        "text": "from pandas import DataFrame"
+      },
+      {
+        "line": 6,
+        "text": "from astropy.table import Table"
+      },
+      {
+        "line": 7,
+        "text": "from astropy.coordinates import SkyCoord"
+      },
+      {
+        "line": 8,
+        "text": "from astropy import units as u"
+      },
+      {
+        "line": 9,
+        "text": "import astropy.stats as stats"
+      },
+      {
+        "line": 10,
+        "text": "import matplotlib"
+      },
+      {
+        "line": 11,
+        "text": "matplotlib.use('Agg')"
+      },
+      {
+        "line": 12,
+        "text": "import matplotlib.pyplot as plt"
+      },
+      {
+        "line": 13,
+        "text": ""
+      },
+      {
+        "line": 14,
+        "text": "def _match_two("
+      },
+      {
+        "line": 15,
+        "text": "        tagart_coords: SkyCoord,"
+      },
+      {
+        "line": 16,
+        "text": "        reference_coords: SkyCoord,"
+      },
+      {
+        "line": 17,
+        "text": "        sep=1.0 * u.arcsec,"
+      },
+      {
+        "line": 18,
+        "text": "    ):"
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": "    reference_id, targart_id, d2d, _ = tagart_coords.search_around_sky(reference_coords, sep)"
+      },
+      {
+        "line": 21,
+        "text": ""
+      },
+      {
+        "line": 22,
+        "text": "    return reference_id, targart_id, d2d"
+      },
+      {
+        "line": 23,
+        "text": ""
+      },
+      {
+        "line": 24,
+        "text": ""
+      },
+      {
+        "line": 25,
+        "text": "def select_match_cat(matched_ref_mag,matched_org_mag,num=3,sigma=1.5):"
+      },
+      {
+        "line": 26,
+        "text": ""
+      },
+      {
+        "line": 27,
+        "text": "    mask1 = (matched_ref_mag >= 14) & (matched_ref_mag <= 18)"
+      },
+      {
+        "line": 28,
+        "text": ""
+      },
+      {
+        "line": 29,
+        "text": "    mask2 = matched_org_mag < 80"
+      },
+      {
+        "line": 30,
+        "text": ""
+      },
+      {
+        "line": 31,
+        "text": "    matched_org_mag = matched_org_mag[mask1 & mask2]"
+      },
+      {
+        "line": 32,
+        "text": "    matched_ref_mag = matched_ref_mag[mask1 & mask2]"
+      },
+      {
+        "line": 33,
+        "text": ""
+      },
+      {
+        "line": 34,
+        "text": "    for i in range(num):"
+      },
+      {
+        "line": 35,
+        "text": "        mask_id = np.where("
+      },
+      {
+        "line": 36,
+        "text": "            stats.sigma_clip("
+      },
+      {
+        "line": 37,
+        "text": "                matched_ref_mag-matched_org_mag,"
+      },
+      {
+        "line": 38,
+        "text": "                sigma=sigma).mask"
+      },
+      {
+        "line": 39,
+        "text": "        )[0] #\u79bb\u7fa4\u503c\uff0c\u9700\u8981\u6254\u6389"
+      },
+      {
+        "line": 40,
+        "text": ""
+      },
+      {
+        "line": 41,
+        "text": "        matched_ref_mag = np.delete(matched_ref_mag,mask_id)"
+      },
+      {
+        "line": 42,
+        "text": "        matched_org_mag = np.delete(matched_org_mag,mask_id)"
+      },
+      {
+        "line": 43,
+        "text": ""
+      },
+      {
+        "line": 44,
+        "text": "    return matched_ref_mag,matched_org_mag"
+      },
+      {
+        "line": 45,
+        "text": ""
+      },
+      {
+        "line": 46,
+        "text": "def get_zero_mag(matched_ref_mag,matched_org_mag):"
+      },
+      {
+        "line": 47,
+        "text": "    zero_mag = np.median(matched_ref_mag-matched_org_mag)"
+      },
+      {
+        "line": 48,
+        "text": "    return zero_mag"
+      },
+      {
+        "line": 49,
+        "text": ""
+      },
+      {
+        "line": 50,
+        "text": "def _plot_zero_mag_fit_line(matched_ref_mag, matched_org_mag,"
+      },
+      {
+        "line": 51,
+        "text": "                            matched_ref_mag_org,matched_org_mag_org, "
+      },
+      {
+        "line": 52,
+        "text": "                            image_path):"
+      },
+      {
+        "line": 53,
+        "text": "    plt.figure()"
+      },
+      {
+        "line": 54,
+        "text": "    plt.scatter(matched_ref_mag, matched_org_mag, marker='X')"
+      },
+      {
+        "line": 55,
+        "text": ""
+      },
+      {
+        "line": 56,
+        "text": "    mask2 = matched_org_mag_org < 80"
+      },
+      {
+        "line": 57,
+        "text": "    matched_ref_mag_org = matched_ref_mag_org[mask2]"
+      },
+      {
+        "line": 58,
+        "text": "    matched_org_mag_org = matched_org_mag_org[mask2]"
+      },
+      {
+        "line": 59,
+        "text": ""
+      },
+      {
+        "line": 60,
+        "text": "    plt.scatter("
+      },
+      {
+        "line": 61,
+        "text": "        matched_ref_mag_org, "
+      },
+      {
+        "line": 62,
+        "text": "        matched_org_mag_org, "
+      },
+      {
+        "line": 63,
+        "text": "        marker='o', "
+      },
+      {
+        "line": 64,
+        "text": "        color='red',"
+      },
+      {
+        "line": 65,
+        "text": "        alpha=0.5,"
+      },
+      {
+        "line": 66,
+        "text": "        s=0.2"
+      },
+      {
+        "line": 67,
+        "text": "    )"
+      },
+      {
+        "line": 68,
+        "text": "    "
+      },
+      {
+        "line": 69,
+        "text": "    # Perform linear regression"
+      },
+      {
+        "line": 70,
+        "text": "    slope, intercept, r_value, p_value, std_err = linregress(matched_ref_mag, matched_org_mag)"
+      },
+      {
+        "line": 71,
+        "text": "    "
+      },
+      {
+        "line": 72,
+        "text": "    # Plot the fit line"
+      },
+      {
+        "line": 73,
+        "text": "    fit_line = slope * np.array(matched_ref_mag) + intercept"
+      },
+      {
+        "line": 74,
+        "text": "    plt.plot(matched_ref_mag, fit_line, color='red')"
+      },
+      {
+        "line": 75,
+        "text": "    "
+      },
+      {
+        "line": 76,
+        "text": "    # Add text with the fit results"
+      },
+      {
+        "line": 77,
+        "text": "    fit_text = f'y = {slope:.2f}x + {intercept:.2f}\\nR\u00b2 = {r_value**2:.2f}'"
+      },
+      {
+        "line": 78,
+        "text": "    plt.text(0.05, 0.95, fit_text, transform=plt.gca().transAxes, fontsize=12, verticalalignment='top')"
+      },
+      {
+        "line": 79,
+        "text": "    "
+      },
+      {
+        "line": 80,
+        "text": "    plt.xlabel(\"ref_mag\")"
+      },
+      {
+        "line": 81,
+        "text": "    plt.ylabel(\"org_mag\")"
+      },
+      {
+        "line": 82,
+        "text": "    plt.savefig(image_path)"
+      },
+      {
+        "line": 83,
+        "text": "    plt.close()"
+      },
+      {
+        "line": 84,
+        "text": ""
+      },
+      {
+        "line": 85,
+        "text": "def _cala_zero_mag(orgin_catalog : DataFrame,"
+      },
+      {
+        "line": 86,
+        "text": "                   refence_catalog : DataFrame,"
+      },
+      {
+        "line": 87,
+        "text": "                   refence_mag=0,ref_mag_key=\"MAG_AUTO\",orgin_mag_key=\"MAG_AUTO\","
+      },
+      {
+        "line": 88,
+        "text": "                   ref_ra_key=\"XWIN_WORLD\",ref_dec_key=\"YWIN_WORLD\","
+      },
+      {
+        "line": 89,
+        "text": "                   orgin_ra_key=\"XWIN_WORLD\",orgin_dec_key=\"YWIN_WORLD\",plot=None"
+      },
+      {
+        "line": 90,
+        "text": "    ):"
+      },
+      {
+        "line": 91,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 92,
+        "text": "    Calculate the zero magnitude of the AGN curve."
+      },
+      {
+        "line": 93,
+        "text": "    \"\"\""
+      },
+      {
+        "line": 94,
+        "text": ""
+      },
+      {
+        "line": 95,
+        "text": "    refence_catalog[\"corr_mag\"] = refence_catalog[ref_mag_key] + refence_mag"
+      },
+      {
+        "line": 96,
+        "text": ""
+      },
+      {
+        "line": 97,
+        "text": "    # print(refence_catalog[\"corr_mag\"])"
+      },
+      {
+        "line": 98,
+        "text": ""
+      },
+      {
+        "line": 99,
+        "text": "    refence_coords = SkyCoord("
+      },
+      {
+        "line": 100,
+        "text": "        ra=refence_catalog[ref_ra_key].values * u.deg,"
+      },
+      {
+        "line": 101,
+        "text": "        dec=refence_catalog[ref_dec_key].values * u.deg"
+      },
+      {
+        "line": 102,
+        "text": "    )"
+      },
+      {
+        "line": 103,
+        "text": ""
+      },
+      {
+        "line": 104,
+        "text": "    orgin_coords = SkyCoord("
+      },
+      {
+        "line": 105,
+        "text": "        ra=orgin_catalog[orgin_ra_key].values * u.deg,"
+      },
+      {
+        "line": 106,
+        "text": "        dec=orgin_catalog[orgin_dec_key].values * u.deg"
+      },
+      {
+        "line": 107,
+        "text": "    )"
+      },
+      {
+        "line": 108,
+        "text": ""
+      },
+      {
+        "line": 109,
+        "text": "    reference_id, orgin_id, d2d = _match_two(orgin_coords,refence_coords)"
+      },
+      {
+        "line": 110,
+        "text": ""
+      },
+      {
+        "line": 111,
+        "text": "    matched_refence_catalog = refence_catalog.loc[reference_id]"
+      },
+      {
+        "line": 112,
+        "text": "    matched_orgin_catalog = orgin_catalog.loc[orgin_id]"
+      },
+      {
+        "line": 113,
+        "text": ""
+      },
+      {
+        "line": 114,
+        "text": "    # print(matched_refence_catalog.shape,matched_orgin_catalog.shape)"
+      },
+      {
+        "line": 115,
+        "text": ""
+      },
+      {
+        "line": 116,
+        "text": "    matched_ref_mag_org = matched_refence_catalog[\"corr_mag\"].to_numpy()"
+      },
+      {
+        "line": 117,
+        "text": "    matched_org_mag_org = matched_orgin_catalog[orgin_mag_key].to_numpy()"
+      },
+      {
+        "line": 118,
+        "text": ""
+      },
+      {
+        "line": 119,
+        "text": "    matched_ref_mag,matched_org_mag = select_match_cat(matched_ref_mag_org.copy(),matched_org_mag_org.copy())"
+      },
+      {
+        "line": 120,
+        "text": ""
+      },
+      {
+        "line": 121,
+        "text": "    # TODO: \u9700\u8981\u8f93\u51fa\u4e00\u5f20\u56fe\uff0c\u770b\u770b\u8fd9\u4e2a\u5339\u914d\u7684\u6548\u679c"
+      },
+      {
+        "line": 122,
+        "text": "    if plot is not None:"
+      },
+      {
+        "line": 123,
+        "text": "        _plot_zero_mag_fit_line("
+      },
+      {
+        "line": 124,
+        "text": "            matched_ref_mag,"
+      },
+      {
+        "line": 125,
+        "text": "            matched_org_mag,"
+      },
+      {
+        "line": 126,
+        "text": "            matched_ref_mag_org,"
+      },
+      {
+        "line": 127,
+        "text": "            matched_org_mag_org,"
+      },
+      {
+        "line": 128,
+        "text": "            plot"
+      },
+      {
+        "line": 129,
+        "text": "        )"
+      },
+      {
+        "line": 130,
+        "text": "    "
+      },
+      {
+        "line": 131,
+        "text": ""
+      },
+      {
+        "line": 132,
+        "text": "    # print(matched_ref_mag.shape,matched_org_mag.shape)"
+      },
+      {
+        "line": 133,
+        "text": "    zero_mag = get_zero_mag(matched_ref_mag,matched_org_mag)"
+      },
+      {
+        "line": 134,
+        "text": "    "
+      },
+      {
+        "line": 135,
+        "text": "    return zero_mag"
+      },
+      {
+        "line": 136,
+        "text": ""
+      },
+      {
+        "line": 137,
+        "text": ""
+      },
+      {
+        "line": 138,
+        "text": "def zero_mag_ztf(orgin_catalog_fits,"
+      },
+      {
+        "line": 139,
+        "text": "                 refence_catalog_fits,"
+      },
+      {
+        "line": 140,
+        "text": "                 refence_mag,"
+      },
+      {
+        "line": 141,
+        "text": "                ref_mag_key=\"MAG_AUTO\",orgin_mag_key=\"MAG_AUTO\","
+      },
+      {
+        "line": 142,
+        "text": "                ref_ra_key=\"XWIN_WORLD\",ref_dec_key=\"YWIN_WORLD\","
+      },
+      {
+        "line": 143,
+        "text": "                orgin_ra_key=\"XWIN_WORLD\",orgin_dec_key=\"YWIN_WORLD\","
+      },
+      {
+        "line": 144,
+        "text": "                write=True, use_psf=True"
+      },
+      {
+        "line": 145,
+        "text": "                ):"
+      },
+      {
+        "line": 146,
+        "text": ""
+      },
+      {
+        "line": 147,
+        "text": "    orgin_catalog = Table.read(orgin_catalog_fits)"
+      },
+      {
+        "line": 148,
+        "text": "    refence_catalog = Table.read(refence_catalog_fits)"
+      },
+      {
+        "line": 149,
+        "text": ""
+      },
+      {
+        "line": 150,
+        "text": "    orgin_names = [orgin_ra_key,orgin_dec_key,orgin_mag_key]"
+      },
+      {
+        "line": 151,
+        "text": "    if use_psf:"
+      },
+      {
+        "line": 152,
+        "text": "        orgin_names.append(\"MAG_PSF\")"
+      },
+      {
+        "line": 153,
+        "text": "    refence_names = [ref_ra_key,ref_dec_key,ref_mag_key]"
+      },
+      {
+        "line": 154,
+        "text": ""
+      },
+      {
+        "line": 155,
+        "text": "    orgin_catalog_df = orgin_catalog[orgin_names].to_pandas()"
+      },
+      {
+        "line": 156,
+        "text": "    refence_catalog_df = refence_catalog[refence_names].to_pandas()"
+      },
+      {
+        "line": 157,
+        "text": ""
+      },
+      {
+        "line": 158,
+        "text": "    for aper_id in range(orgin_catalog[\"MAG_APER\"].data.shape[1]):"
+      },
+      {
+        "line": 159,
+        "text": "        orgin_catalog_df[f\"MAG_{aper_id}\"] = orgin_catalog[\"MAG_APER\"].data[:,aper_id].astype(float)"
+      },
+      {
+        "line": 160,
+        "text": ""
+      },
+      {
+        "line": 161,
+        "text": "    "
+      },
+      {
+        "line": 162,
+        "text": "    # \u4eceorgin_catalog_fits\u63d0\u53d6\u8def\u5f84\uff0c\u800c\u4e0d\u662f\u6587\u4ef6\u540d"
+      },
+      {
+        "line": 163,
+        "text": "    prefix_path = os.path.dirname(orgin_catalog_fits)"
+      },
+      {
+        "line": 164,
+        "text": "    "
+      },
+      {
+        "line": 165,
+        "text": ""
+      },
+      {
+        "line": 166,
+        "text": "    for aper_id in range(orgin_catalog[\"MAG_APER\"].data.shape[1]):"
+      },
+      {
+        "line": 167,
+        "text": "        zero_mag = _cala_zero_mag("
+      },
+      {
+        "line": 168,
+        "text": "                orgin_catalog_df,refence_catalog_df,refence_mag,"
+      },
+      {
+        "line": 169,
+        "text": "                ref_mag_key=ref_mag_key,orgin_mag_key=f\"MAG_{aper_id}\","
+      },
+      {
+        "line": 170,
+        "text": "                ref_ra_key=ref_ra_key,ref_dec_key=ref_dec_key,"
+      },
+      {
+        "line": 171,
+        "text": "                orgin_ra_key=orgin_ra_key,orgin_dec_key=orgin_dec_key,plot = f\"{prefix_path}/zero_mag_{aper_id}.png\""
+      },
+      {
+        "line": 172,
+        "text": "            )"
+      },
+      {
+        "line": 173,
+        "text": "        orgin_catalog[f\"zero_mag_{aper_id}\"] = zero_mag"
+      },
+      {
+        "line": 174,
+        "text": ""
+      },
+      {
+        "line": 175,
+        "text": "    zero_mag = _cala_zero_mag("
+      },
+      {
+        "line": 176,
+        "text": "            orgin_catalog_df,refence_catalog_df,refence_mag,"
+      },
+      {
+        "line": 177,
+        "text": "            ref_mag_key=ref_mag_key,orgin_mag_key=orgin_mag_key,"
+      },
+      {
+        "line": 178,
+        "text": "            ref_ra_key=ref_ra_key,ref_dec_key=ref_dec_key,"
+      },
+      {
+        "line": 179,
+        "text": "            orgin_ra_key=orgin_ra_key,orgin_dec_key=orgin_dec_key,plot = f\"{prefix_path}/zero_mag_auto.png\""
+      },
+      {
+        "line": 180,
+        "text": "        )"
+      },
+      {
+        "line": 181,
+        "text": "    orgin_catalog[\"zero_mag_auto\"] = zero_mag"
+      },
+      {
+        "line": 182,
+        "text": ""
+      },
+      {
+        "line": 183,
+        "text": "    if use_psf:"
+      },
+      {
+        "line": 184,
+        "text": "        zero_mag = _cala_zero_mag("
+      },
+      {
+        "line": 185,
+        "text": "                orgin_catalog_df,refence_catalog_df,refence_mag,"
+      },
+      {
+        "line": 186,
+        "text": "                ref_mag_key=ref_mag_key,orgin_mag_key=\"MAG_PSF\","
+      },
+      {
+        "line": 187,
+        "text": "                ref_ra_key=ref_ra_key,ref_dec_key=ref_dec_key,"
+      },
+      {
+        "line": 188,
+        "text": "                orgin_ra_key=orgin_ra_key,orgin_dec_key=orgin_dec_key,plot = f\"{prefix_path}/zero_mag_psf.png\""
+      },
+      {
+        "line": 189,
+        "text": "            )"
+      },
+      {
+        "line": 190,
+        "text": "        orgin_catalog[\"zero_mag_psf\"] = zero_mag"
+      },
+      {
+        "line": 191,
+        "text": "    "
+      },
+      {
+        "line": 192,
+        "text": "    if write:"
+      },
+      {
+        "line": 193,
+        "text": "        output_fits = orgin_catalog_fits.replace(\".cat\",\".cat.fits\")"
+      },
+      {
+        "line": 194,
+        "text": "        orgin_catalog.write(output_fits,overwrite=True)"
+      },
+      {
+        "line": 195,
+        "text": "        # Table.write(orgin_catalog,orgin_catalog_fits,overwrite=True)"
+      },
+      {
+        "line": 196,
+        "text": ""
+      },
+      {
+        "line": 197,
+        "text": "    return zero_mag,orgin_catalog"
+      },
+      {
+        "line": 198,
+        "text": ""
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/catalog/zero_mag.py",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 2199345577741,
+        "mtime_ns": 1769331842779332350,
+        "size": 6895
+      },
+      "before": {
+        "device": 0,
+        "inode": 2199345577741,
+        "mtime_ns": 1769331842779332350,
+        "size": 6895
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 12036,
+    "lines": [
+      {
+        "line": 1,
+        "text": "import argparse"
+      },
+      {
+        "line": 2,
+        "text": "import numpy as np"
+      },
+      {
+        "line": 3,
+        "text": "from astropy.io import fits"
+      },
+      {
+        "line": 4,
+        "text": ""
+      },
+      {
+        "line": 5,
+        "text": ""
+      },
+      {
+        "line": 6,
+        "text": "from AGN_curve.preprocessing.selecting import ("
+      },
+      {
+        "line": 7,
+        "text": "    check_csv_file,"
+      },
+      {
+        "line": 8,
+        "text": "    selecting_infobits,"
+      },
+      {
+        "line": 9,
+        "text": "    selecting_exp_time"
+      },
+      {
+        "line": 10,
+        "text": ")"
+      },
+      {
+        "line": 11,
+        "text": ""
+      },
+      {
+        "line": 12,
+        "text": "from AGN_curve.preprocessing.timeslice import ("
+      },
+      {
+        "line": 13,
+        "text": "    get_timebin_dataframe,"
+      },
+      {
+        "line": 14,
+        "text": "    regroup_timebin,"
+      },
+      {
+        "line": 15,
+        "text": "    regroup_timebin_with_bins,"
+      },
+      {
+        "line": 16,
+        "text": "    regroup_timebin_with_group_df,"
+      },
+      {
+        "line": 17,
+        "text": "    regroup_df_to_fits"
+      },
+      {
+        "line": 18,
+        "text": ")"
+      },
+      {
+        "line": 19,
+        "text": ""
+      },
+      {
+        "line": 20,
+        "text": "from AGN_curve.preprocessing.backgroud import ("
+      },
+      {
+        "line": 21,
+        "text": "    subtrack_with_mask_fits_ztf"
+      },
+      {
+        "line": 22,
+        "text": ")"
+      },
+      {
+        "line": 23,
+        "text": ""
+      },
+      {
+        "line": 24,
+        "text": "from AGN_curve.preprocessing.weighting import ("
+      },
+      {
+        "line": 25,
+        "text": "    generate_weight_fits_ztf,"
+      },
+      {
+        "line": 26,
+        "text": "    get_zero_mag_list_ztf"
+      },
+      {
+        "line": 27,
+        "text": ")"
+      },
+      {
+        "line": 28,
+        "text": ""
+      },
+      {
+        "line": 29,
+        "text": "from AGN_curve.coadd.swarp_warp import ("
+      },
+      {
+        "line": 30,
+        "text": "    call_swarp_ztf"
+      },
+      {
+        "line": 31,
+        "text": ")"
+      },
+      {
+        "line": 32,
+        "text": ""
+      },
+      {
+        "line": 33,
+        "text": "from AGN_curve.cal.scamp_warp import ("
+      },
+      {
+        "line": 34,
+        "text": "    scamp_coadd_image_ztf"
+      },
+      {
+        "line": 35,
+        "text": ")"
+      },
+      {
+        "line": 36,
+        "text": "from AGN_curve.catalog.sex_warp import ("
+      },
+      {
+        "line": 37,
+        "text": "    sextrector_coadd_image_ztf,"
+      },
+      {
+        "line": 38,
+        "text": "    sex_psf_ztf"
+      },
+      {
+        "line": 39,
+        "text": ")"
+      },
+      {
+        "line": 40,
+        "text": ""
+      },
+      {
+        "line": 41,
+        "text": "from AGN_curve.catalog.zero_mag import ("
+      },
+      {
+        "line": 42,
+        "text": "    zero_mag_ztf,"
+      },
+      {
+        "line": 43,
+        "text": ")"
+      },
+      {
+        "line": 44,
+        "text": ""
+      },
+      {
+        "line": 45,
+        "text": "from AGN_curve.preprocessing.auto_group import ("
+      },
+      {
+        "line": 46,
+        "text": "    auto_group_func,"
+      },
+      {
+        "line": 47,
+        "text": ")"
+      },
+      {
+        "line": 48,
+        "text": ""
+      },
+      {
+        "line": 49,
+        "text": "import pandas as pd"
+      },
+      {
+        "line": 50,
+        "text": "import os"
+      },
+      {
+        "line": 51,
+        "text": ""
+      },
+      {
+        "line": 52,
+        "text": "from concurrent.futures import ProcessPoolExecutor, as_completed"
+      },
+      {
+        "line": 53,
+        "text": ""
+      },
+      {
+        "line": 54,
+        "text": "def parse_args():"
+      },
+      {
+        "line": 55,
+        "text": "    "
+      },
+      {
+        "line": 56,
+        "text": "    parser = argparse.ArgumentParser(description='AGN_curve')"
+      },
+      {
+        "line": 57,
+        "text": "    parser.add_argument('--mode', type=str, help='mode')"
+      },
+      {
+        "line": 58,
+        "text": ""
+      },
+      {
+        "line": 59,
+        "text": "    parser.add_argument('--csv_file', type=str, help='csv file')"
+      },
+      {
+        "line": 60,
+        "text": ""
+      },
+      {
+        "line": 61,
+        "text": "    parser.add_argument(\"--group_csv_file\",type=str,help=\"group csv file for time binning\")"
+      },
+      {
+        "line": 62,
+        "text": ""
+      },
+      {
+        "line": 63,
+        "text": "    parser.add_argument('--start_point', type=float, help='start point in JD')"
+      },
+      {
+        "line": 64,
+        "text": "    parser.add_argument('--end_point', type=float, help='end point in JD')"
+      },
+      {
+        "line": 65,
+        "text": ""
+      },
+      {
+        "line": 66,
+        "text": "    parser.add_argument('--min_group_size', type=int, help='min group size')"
+      },
+      {
+        "line": 67,
+        "text": ""
+      },
+      {
+        "line": 68,
+        "text": "    parser.add_argument('--input_prefix', type=str, help='input prefix')"
+      },
+      {
+        "line": 69,
+        "text": "    parser.add_argument('--output_before_coadd_prefix', type=str, help='output before coadd prefix')"
+      },
+      {
+        "line": 70,
+        "text": "    parser.add_argument('--checkimg_before_coadd_prefix', type=str, help='checkimg before coadd prefix')"
+      },
+      {
+        "line": 71,
+        "text": ""
+      },
+      {
+        "line": 72,
+        "text": "    parser.add_argument('--output_weight_suffix', type=str, help='.weight.fits')"
+      },
+      {
+        "line": 73,
+        "text": ""
+      },
+      {
+        "line": 74,
+        "text": "    parser.add_argument('--bkg_bw', type=int, help='bkg bw')"
+      },
+      {
+        "line": 75,
+        "text": "    parser.add_argument('--bkg_bh', type=int, help='bkg bh')"
+      },
+      {
+        "line": 76,
+        "text": "    parser.add_argument('--bkg_fw', type=int, help='bkg fw')"
+      },
+      {
+        "line": 77,
+        "text": "    parser.add_argument('--bkg_fh', type=int, help='bkg fh')"
+      },
+      {
+        "line": 78,
+        "text": "    parser.add_argument('--bkg_addiatonal_threshold', type=int, help='bkg addiatonal threshold')"
+      },
+      {
+        "line": 79,
+        "text": ""
+      },
+      {
+        "line": 80,
+        "text": "    parser.add_argument('--output_coadd_prefix', type=str, help='output coadd prefix')"
+      },
+      {
+        "line": 81,
+        "text": "    parser.add_argument('--resample_prefix', type=str, help='resample prefix')"
+      },
+      {
+        "line": 82,
+        "text": "    parser.add_argument('--combine_type', type=str, help='combine type')"
+      },
+      {
+        "line": 83,
+        "text": ""
+      },
+      {
+        "line": 84,
+        "text": "    parser.add_argument('--sex_checkimage_type', type=str, help='sex checkimage type')"
+      },
+      {
+        "line": 85,
+        "text": ""
+      },
+      {
+        "line": 86,
+        "text": "    parser.add_argument('--zero_mag_column', type=str, help='zero mag column')  "
+      },
+      {
+        "line": 87,
+        "text": ""
+      },
+      {
+        "line": 88,
+        "text": "    parser.add_argument('--scamp_ref_catalog', type=str, help='scamp ref catalog')"
+      },
+      {
+        "line": 89,
+        "text": "    parser.add_argument('--zero_mag_ref_catalog', type=str, help='zero mag ref catalog')"
+      },
+      {
+        "line": 90,
+        "text": ""
+      },
+      {
+        "line": 91,
+        "text": "    parser.add_argument('--min_group_size_g', type=int, help='min group size g for auto group')"
+      },
+      {
+        "line": 92,
+        "text": "    parser.add_argument('--min_group_size_r', type=int, help='min group size r for auto group')"
+      },
+      {
+        "line": 93,
+        "text": ""
+      },
+      {
+        "line": 94,
+        "text": "    parser.add_argument('--number_of_bins', type=int, help='number of bins')"
+      },
+      {
+        "line": 95,
+        "text": "    parser.add_argument('--window_size', type=int, help='window size')"
+      },
+      {
+        "line": 96,
+        "text": "    parser.add_argument('--zero_threshold', type=int, help='zero threshold')"
+      },
+      {
+        "line": 97,
+        "text": "    parser.add_argument('--neighborhood_size', type=int, help='neighborhood size')"
+      },
+      {
+        "line": 98,
+        "text": ""
+      },
+      {
+        "line": 99,
+        "text": "    args = parser.parse_args()"
+      },
+      {
+        "line": 100,
+        "text": "    return args"
+      },
+      {
+        "line": 101,
+        "text": ""
+      },
+      {
+        "line": 102,
+        "text": "def Preprocessing(args,regroup_list):"
+      },
+      {
+        "line": 103,
+        "text": "    print(\"=================Preprocessing=================\")"
+      },
+      {
+        "line": 104,
+        "text": "    for idx,regroup_df in enumerate(regroup_list):"
+      },
+      {
+        "line": 105,
+        "text": "        fits_list = regroup_df_to_fits(regroup_df)"
+      },
+      {
+        "line": 106,
+        "text": "        zero_mag_list = get_zero_mag_list_ztf("
+      },
+      {
+        "line": 107,
+        "text": "            fits_list,"
+      },
+      {
+        "line": 108,
+        "text": "            input_prefix=args.input_prefix"
+      },
+      {
+        "line": 109,
+        "text": "        )"
+      },
+      {
+        "line": 110,
+        "text": "        for fits_index,fits_name in enumerate(fits_list):"
+      },
+      {
+        "line": 111,
+        "text": "            print(\"Processing: \",\"regroupID: \",idx,fits_name,\"...\")"
+      },
+      {
+        "line": 112,
+        "text": ""
+      },
+      {
+        "line": 113,
+        "text": "            subtrack_with_mask_fits_ztf("
+      },
+      {
+        "line": 114,
+        "text": "                fits_name,"
+      },
+      {
+        "line": 115,
+        "text": "                input_prefix=args.input_prefix,"
+      },
+      {
+        "line": 116,
+        "text": "                output_prefix=args.output_before_coadd_prefix,"
+      },
+      {
+        "line": 117,
+        "text": "                bw=args.bkg_bw,bh=args.bkg_bh,"
+      },
+      {
+        "line": 118,
+        "text": "                fw=args.bkg_fw,fh=args.bkg_fh,"
+      },
+      {
+        "line": 119,
+        "text": "                bkg_prefix=args.checkimg_before_coadd_prefix,"
+      },
+      {
+        "line": 120,
+        "text": "                threshold=args.bkg_addiatonal_threshold"
+      },
+      {
+        "line": 121,
+        "text": "            )"
+      },
+      {
+        "line": 122,
+        "text": ""
+      },
+      {
+        "line": 123,
+        "text": "            generate_weight_fits_ztf("
+      },
+      {
+        "line": 124,
+        "text": "                fits_name,"
+      },
+      {
+        "line": 125,
+        "text": "                input_prefix=args.input_prefix,"
+      },
+      {
+        "line": 126,
+        "text": "                output_prefix=args.output_before_coadd_prefix,"
+      },
+      {
+        "line": 127,
+        "text": "                output_suffix=args.output_weight_suffix,"
+      },
+      {
+        "line": 128,
+        "text": "                seeing=regroup_df.iloc[fits_index][\"seeing\"],"
+      },
+      {
+        "line": 129,
+        "text": "                zero_mag_max=np.max(zero_mag_list),"
+      },
+      {
+        "line": 130,
+        "text": "                zero_mag = zero_mag_list[fits_index]"
+      },
+      {
+        "line": 131,
+        "text": "            )   "
+      },
+      {
+        "line": 132,
+        "text": ""
+      },
+      {
+        "line": 133,
+        "text": "def Coadd(args,regroup_list):"
+      },
+      {
+        "line": 134,
+        "text": "    print(\"=================Coadd=================\")"
+      },
+      {
+        "line": 135,
+        "text": "    for idx,regroup_df in enumerate(regroup_list):"
+      },
+      {
+        "line": 136,
+        "text": ""
+      },
+      {
+        "line": 137,
+        "text": "        print(\"---->Coadd: \",idx,\"...\")"
+      },
+      {
+        "line": 138,
+        "text": "        fits_list = regroup_df_to_fits(regroup_df)"
+      },
+      {
+        "line": 139,
+        "text": ""
+      },
+      {
+        "line": 140,
+        "text": "        output_coadd_prefix = args.output_coadd_prefix + f\"var_{idx}/\""
+      },
+      {
+        "line": 141,
+        "text": "        resample_dir = args.resample_prefix + f\"resample_{idx}/\""
+      },
+      {
+        "line": 142,
+        "text": "        call_swarp_ztf("
+      },
+      {
+        "line": 143,
+        "text": "            fits_list,"
+      },
+      {
+        "line": 144,
+        "text": "            input_prefix=args.output_before_coadd_prefix,"
+      },
+      {
+        "line": 145,
+        "text": "            output_prefix=output_coadd_prefix,"
+      },
+      {
+        "line": 146,
+        "text": "            resample_dir=resample_dir,"
+      },
+      {
+        "line": 147,
+        "text": "            combine_type=args.combine_type,"
+      },
+      {
+        "line": 148,
+        "text": "        )"
+      },
+      {
+        "line": 149,
+        "text": ""
+      },
+      {
+        "line": 150,
+        "text": "def Scamp(args,regroup_list):"
+      },
+      {
+        "line": 151,
+        "text": "    print(\"=================Scamp=================\")"
+      },
+      {
+        "line": 152,
+        "text": ""
+      },
+      {
+        "line": 153,
+        "text": "    for idx,regroup_df in enumerate(regroup_list):"
+      },
+      {
+        "line": 154,
+        "text": "        output_coadd_prefix = args.output_coadd_prefix + f\"var_{idx}/\""
+      },
+      {
+        "line": 155,
+        "text": "        output_name = f\"ztf_coadd_{args.combine_type}.fits\""
+      },
+      {
+        "line": 156,
+        "text": ""
+      },
+      {
+        "line": 157,
+        "text": "        if os.path.exists(os.path.join(output_coadd_prefix,output_name+\".back\")):"
+      },
+      {
+        "line": 158,
+        "text": "            print(f\"Coadd file {os.path.join(output_coadd_prefix,output_name+'.back')} exist. Skipping Scamp.\")"
+      },
+      {
+        "line": 159,
+        "text": "            continue"
+      },
+      {
+        "line": 160,
+        "text": ""
+      },
+      {
+        "line": 161,
+        "text": "        print(\"---->Scamp: \",idx,\"...\")"
+      },
+      {
+        "line": 162,
+        "text": "        # TODO: \u8fd9\u91cc\u6682\u65f6\u6ca1\u4ec0\u4e48\u95ee\u9898\uff0c\u6240\u4ee5\u5148\u7528\u7b80\u5355\u7684\u53c2\u6570"
+      },
+      {
+        "line": 163,
+        "text": "        scamp_coadd_image_ztf("
+      },
+      {
+        "line": 164,
+        "text": "            output_name,"
+      },
+      {
+        "line": 165,
+        "text": "            output_coadd_prefix,"
+      },
+      {
+        "line": 166,
+        "text": "            sex_default_config_file = \"default_config/default.sex\","
+      },
+      {
+        "line": 167,
+        "text": "            sex_params_file=\"default_config/sextractor.param\","
+      },
+      {
+        "line": 168,
+        "text": "            sex_starnnw_file=\"default_config/default.nnw\","
+      },
+      {
+        "line": 169,
+        "text": "            scamp_ref_catalog=args.scamp_ref_catalog,"
+      },
+      {
+        "line": 170,
+        "text": "            # sex_dry_run = True,"
+      },
+      {
+        "line": 171,
+        "text": "            # scamp_dry_run = True,"
+      },
+      {
+        "line": 172,
+        "text": "            # missfits_dry_run = True,"
+      },
+      {
+        "line": 173,
+        "text": "            # reset=True,"
+      },
+      {
+        "line": 174,
+        "text": "        )"
+      },
+      {
+        "line": 175,
+        "text": "        # if idx==2:"
+      },
+      {
+        "line": 176,
+        "text": "        #     exit(0)"
+      },
+      {
+        "line": 177,
+        "text": ""
+      },
+      {
+        "line": 178,
+        "text": "def Catalog(args,regroup_list):"
+      },
+      {
+        "line": 179,
+        "text": "    print(\"=================Catalog=================\")"
+      },
+      {
+        "line": 180,
+        "text": "    for idx,regroup_df in enumerate(regroup_list):"
+      },
+      {
+        "line": 181,
+        "text": "        output_coadd_prefix = args.output_coadd_prefix + f\"var_{idx}/\""
+      },
+      {
+        "line": 182,
+        "text": "        output_name = f\"ztf_coadd_{args.combine_type}.fits\""
+      },
+      {
+        "line": 183,
+        "text": ""
+      },
+      {
+        "line": 184,
+        "text": "        cat_name = output_name.replace(\".fits\",\".cat\")"
+      },
+      {
+        "line": 185,
+        "text": "        if os.path.exists(os.path.join(output_coadd_prefix,cat_name)):"
+      },
+      {
+        "line": 186,
+        "text": "            print(f\"Coadd file {os.path.join(output_coadd_prefix,cat_name)} exist. Skipping Catalog.\")"
+      },
+      {
+        "line": 187,
+        "text": "            continue"
+      },
+      {
+        "line": 188,
+        "text": ""
+      },
+      {
+        "line": 189,
+        "text": "        print(\"---->Catalog: \",idx,\"...\")"
+      },
+      {
+        "line": 190,
+        "text": "        sextrector_coadd_image_ztf("
+      },
+      {
+        "line": 191,
+        "text": "            output_name,"
+      },
+      {
+        "line": 192,
+        "text": "            output_coadd_prefix,"
+      },
+      {
+        "line": 193,
+        "text": "            sex_default_config_file = \"default_config/default.sex\","
+      },
+      {
+        "line": 194,
+        "text": "            sex_params_file=\"default_config/sextractor.param\","
+      },
+      {
+        "line": 195,
+        "text": "            sex_starnnw_file=\"default_config/default.nnw\","
+      },
+      {
+        "line": 196,
+        "text": "            sex_checkimage_type = args.sex_checkimage_type,"
+      },
+      {
+        "line": 197,
+        "text": "        )"
+      },
+      {
+        "line": 198,
+        "text": ""
+      },
+      {
+        "line": 199,
+        "text": "def Catalog_psf(args,regroup_list):"
+      },
+      {
+        "line": 200,
+        "text": "    print(\"=================Catalog=================\")"
+      },
+      {
+        "line": 201,
+        "text": "    for idx,regroup_df in enumerate(regroup_list):"
+      },
+      {
+        "line": 202,
+        "text": "        output_coadd_prefix = args.output_coadd_prefix + f\"var_{idx}/\""
+      },
+      {
+        "line": 203,
+        "text": "        output_name = f\"ztf_coadd_{args.combine_type}.fits\""
+      },
+      {
+        "line": 204,
+        "text": "        print(\"---->Catalog_psf: \",idx,\"...\")"
+      },
+      {
+        "line": 205,
+        "text": "        sex_psf_ztf("
+      },
+      {
+        "line": 206,
+        "text": "            output_name,"
+      },
+      {
+        "line": 207,
+        "text": "            output_coadd_prefix"
+      },
+      {
+        "line": 208,
+        "text": "        )"
+      },
+      {
+        "line": 209,
+        "text": ""
+      },
+      {
+        "line": 210,
+        "text": "def ZeroMag(args,regroup_list):"
+      },
+      {
+        "line": 211,
+        "text": "    print(\"=================ZeroMag=================\")"
+      },
+      {
+        "line": 212,
+        "text": ""
+      },
+      {
+        "line": 213,
+        "text": ""
+      },
+      {
+        "line": 214,
+        "text": "    first_fits = args.input_prefix + regroup_df_to_fits(regroup_list[0])[0]"
+      },
+      {
+        "line": 215,
+        "text": "    header = fits.getheader(first_fits)"
+      },
+      {
+        "line": 216,
+        "text": ""
+      },
+      {
+        "line": 217,
+        "text": "    refence_catalog_fits = args.zero_mag_ref_catalog"
+      },
+      {
+        "line": 218,
+        "text": "    # refence_catalog_fits = refence_catalog_fits.replace(\"_sciimg.fits\",\"_sexcat.fits\")"
+      },
+      {
+        "line": 219,
+        "text": "    refence_mag = float(header[\"MAGZP\"])"
+      },
+      {
+        "line": 220,
+        "text": ""
+      },
+      {
+        "line": 221,
+        "text": "    Pool = ProcessPoolExecutor(max_workers=144)"
+      },
+      {
+        "line": 222,
+        "text": "    future_list = []"
+      },
+      {
+        "line": 223,
+        "text": "    for idx,regroup_df in enumerate(regroup_list):"
+      },
+      {
+        "line": 224,
+        "text": "        output_coadd_prefix = args.output_coadd_prefix + f\"var_{idx}/\""
+      },
+      {
+        "line": 225,
+        "text": "        output_name = f\"ztf_coadd_{args.combine_type}.fits\""
+      },
+      {
+        "line": 226,
+        "text": ""
+      },
+      {
+        "line": 227,
+        "text": "        orgin_catalog_fits = output_coadd_prefix + output_name.replace(\".fits\",\".cat\")"
+      },
+      {
+        "line": 228,
+        "text": ""
+      },
+      {
+        "line": 229,
+        "text": "        if os.path.exists(orgin_catalog_fits):"
+      },
+      {
+        "line": 230,
+        "text": "            print(f\"Coadd file {orgin_catalog_fits} exist. Skipping ZeroMag.\")"
+      },
+      {
+        "line": 231,
+        "text": "            continue"
+      },
+      {
+        "line": 232,
+        "text": "    "
+      },
+      {
+        "line": 233,
+        "text": "        print(\"---->ZeroMag: \",idx,\"...\")"
+      },
+      {
+        "line": 234,
+        "text": "        future = Pool.submit("
+      },
+      {
+        "line": 235,
+        "text": "            zero_mag_ztf,"
+      },
+      {
+        "line": 236,
+        "text": "            orgin_catalog_fits,"
+      },
+      {
+        "line": 237,
+        "text": "            refence_catalog_fits,"
+      },
+      {
+        "line": 238,
+        "text": "            refence_mag,"
+      },
+      {
+        "line": 239,
+        "text": ""
+      },
+      {
+        "line": 240,
+        "text": "        )"
+      },
+      {
+        "line": 241,
+        "text": "        future_list.append(future)"
+      },
+      {
+        "line": 242,
+        "text": "    "
+      },
+      {
+        "line": 243,
+        "text": "    for future in as_completed(future_list):"
+      },
+      {
+        "line": 244,
+        "text": "        future.result()"
+      },
+      {
+        "line": 245,
+        "text": ""
+      },
+      {
+        "line": 246,
+        "text": "def ZeroMag_ref_cat(args,regroup_list):"
+      },
+      {
+        "line": 247,
+        "text": "    print(\"=================ZeroMag=================\")"
+      },
+      {
+        "line": 248,
+        "text": ""
+      },
+      {
+        "line": 249,
+        "text": "    #\"PANSTARTS-EGS-REF.fits\""
+      },
+      {
+        "line": 250,
+        "text": "    refence_catalog_fits = args.zero_mag_ref_catalog"
+      },
+      {
+        "line": 251,
+        "text": "    refence_mag = 0.0"
+      },
+      {
+        "line": 252,
+        "text": ""
+      },
+      {
+        "line": 253,
+        "text": "    Pool = ProcessPoolExecutor(max_workers=144)"
+      },
+      {
+        "line": 254,
+        "text": "    future_list = []"
+      },
+      {
+        "line": 255,
+        "text": ""
+      },
+      {
+        "line": 256,
+        "text": "    for idx,regroup_df in enumerate(regroup_list):"
+      },
+      {
+        "line": 257,
+        "text": "        output_coadd_prefix = args.output_coadd_prefix + f\"var_{idx}/\""
+      },
+      {
+        "line": 258,
+        "text": "        output_name = f\"ztf_coadd_{args.combine_type}.fits\""
+      },
+      {
+        "line": 259,
+        "text": ""
+      },
+      {
+        "line": 260,
+        "text": "        orgin_catalog_fits = output_coadd_prefix + output_name.replace(\".fits\",\".cat\")"
+      },
+      {
+        "line": 261,
+        "text": "        zero_png = os.path.join(output_coadd_prefix,\"zero_mag_psf.png\")"
+      },
+      {
+        "line": 262,
+        "text": "        if os.path.exists(zero_png):"
+      },
+      {
+        "line": 263,
+        "text": "            print(f\"Coadd file {zero_png} exist. Skipping ZeroMag.\")"
+      },
+      {
+        "line": 264,
+        "text": "            continue"
+      },
+      {
+        "line": 265,
+        "text": ""
+      },
+      {
+        "line": 266,
+        "text": "        print(\"---->ZeroMag: \",idx,\"...\")"
+      },
+      {
+        "line": 267,
+        "text": "        future = Pool.submit("
+      },
+      {
+        "line": 268,
+        "text": "            zero_mag_ztf,"
+      },
+      {
+        "line": 269,
+        "text": "            orgin_catalog_fits,"
+      },
+      {
+        "line": 270,
+        "text": "            refence_catalog_fits,"
+      },
+      {
+        "line": 271,
+        "text": "            refence_mag,"
+      },
+      {
+        "line": 272,
+        "text": "            ref_mag_key=args.zero_mag_column,"
+      },
+      {
+        "line": 273,
+        "text": "            ref_ra_key=\"RAJ2000\","
+      },
+      {
+        "line": 274,
+        "text": "            ref_dec_key=\"DEJ2000\""
+      },
+      {
+        "line": 275,
+        "text": "        )"
+      },
+      {
+        "line": 276,
+        "text": "        future_list.append(future)"
+      },
+      {
+        "line": 277,
+        "text": "    "
+      },
+      {
+        "line": 278,
+        "text": "    for future in as_completed(future_list):"
+      },
+      {
+        "line": 279,
+        "text": "        future.result()"
+      },
+      {
+        "line": 280,
+        "text": ""
+      },
+      {
+        "line": 281,
+        "text": "def Auto_group(args):"
+      },
+      {
+        "line": 282,
+        "text": "    df_all = pd.read_csv(args.csv_file)"
+      },
+      {
+        "line": 283,
+        "text": ""
+      },
+      {
+        "line": 284,
+        "text": "    df_g = df_all[df_all[\"filtercode\"]==\"zg\"].copy().reset_index(drop=True)"
+      },
+      {
+        "line": 285,
+        "text": "    df_r = df_all[df_all[\"filtercode\"]==\"zr\"].copy().reset_index(drop=True)"
+      },
+      {
+        "line": 286,
+        "text": ""
+      },
+      {
+        "line": 287,
+        "text": "    df_g = check_csv_file(df_g,f\"{args.input_prefix}/g_data/\")"
+      },
+      {
+        "line": 288,
+        "text": "    df_r = check_csv_file(df_r,f\"{args.input_prefix}/r_data/\")"
+      },
+      {
+        "line": 289,
+        "text": ""
+      },
+      {
+        "line": 290,
+        "text": "    df_g, df_r = auto_group_func("
+      },
+      {
+        "line": 291,
+        "text": "        df_g,df_r, args.input_prefix,"
+      },
+      {
+        "line": 292,
+        "text": "        number_of_bins=args.number_of_bins,"
+      },
+      {
+        "line": 293,
+        "text": "        window_size=args.window_size,"
+      },
+      {
+        "line": 294,
+        "text": "        zero_threshold=args.zero_threshold,"
+      },
+      {
+        "line": 295,
+        "text": "        neighborhood_size=args.neighborhood_size,"
+      },
+      {
+        "line": 296,
+        "text": "        min_points_g=args.min_group_size_g,"
+      },
+      {
+        "line": 297,
+        "text": "        min_points_r=args.min_group_size_r,"
+      },
+      {
+        "line": 298,
+        "text": "    )"
+      },
+      {
+        "line": 299,
+        "text": ""
+      },
+      {
+        "line": 300,
+        "text": "    # save df_g and df_r for next step"
+      },
+      {
+        "line": 301,
+        "text": "    df_g.to_csv(f\"{args.input_prefix}/g_data.csv\",index=False)"
+      },
+      {
+        "line": 302,
+        "text": "    df_r.to_csv(f\"{args.input_prefix}/r_data.csv\",index=False)"
+      },
+      {
+        "line": 303,
+        "text": ""
+      },
+      {
+        "line": 304,
+        "text": ""
+      },
+      {
+        "line": 305,
+        "text": "def main():"
+      },
+      {
+        "line": 306,
+        "text": "    args = parse_args()"
+      },
+      {
+        "line": 307,
+        "text": "    print(args.mode)"
+      },
+      {
+        "line": 308,
+        "text": ""
+      },
+      {
+        "line": 309,
+        "text": "    if args.mode == \"auto_group\":"
+      },
+      {
+        "line": 310,
+        "text": "        Auto_group(args)"
+      },
+      {
+        "line": 311,
+        "text": "        return"
+      },
+      {
+        "line": 312,
+        "text": ""
+      },
+      {
+        "line": 313,
+        "text": "    df = pd.read_csv(args.csv_file)"
+      },
+      {
+        "line": 314,
+        "text": "    if args.group_csv_file is not None:"
+      },
+      {
+        "line": 315,
+        "text": "        group_df = pd.read_csv(args.group_csv_file)"
+      },
+      {
+        "line": 316,
+        "text": "        regroup_list = regroup_timebin_with_group_df(df,group_df)"
+      },
+      {
+        "line": 317,
+        "text": "    else:"
+      },
+      {
+        "line": 318,
+        "text": "        regroup_list = regroup_timebin_with_bins(df,args.start_point,args.end_point)"
+      },
+      {
+        "line": 319,
+        "text": ""
+      },
+      {
+        "line": 320,
+        "text": "    if args.mode == 'preprocessing':"
+      },
+      {
+        "line": 321,
+        "text": "        # TODO: need to implement parallel processing"
+      },
+      {
+        "line": 322,
+        "text": "        Preprocessing(args,regroup_list)"
+      },
+      {
+        "line": 323,
+        "text": "    elif args.mode == 'coadd':"
+      },
+      {
+        "line": 324,
+        "text": "        Coadd(args,regroup_list)"
+      },
+      {
+        "line": 325,
+        "text": "    elif args.mode == \"scamp\":"
+      },
+      {
+        "line": 326,
+        "text": "        Scamp(args,regroup_list)"
+      },
+      {
+        "line": 327,
+        "text": "    elif args.mode == \"catalog\":"
+      },
+      {
+        "line": 328,
+        "text": "        Catalog(args,regroup_list)"
+      },
+      {
+        "line": 329,
+        "text": "    elif args.mode == \"zero_mag\":"
+      },
+      {
+        "line": 330,
+        "text": "        # ZeroMag(args,regroup_list)"
+      },
+      {
+        "line": 331,
+        "text": "        ZeroMag_ref_cat(args,regroup_list)"
+      },
+      {
+        "line": 332,
+        "text": "    elif args.mode == \"all\":"
+      },
+      {
+        "line": 333,
+        "text": "        Preprocessing(args,regroup_list)"
+      },
+      {
+        "line": 334,
+        "text": "        Coadd(args,regroup_list)"
+      },
+      {
+        "line": 335,
+        "text": "        Scamp(args,regroup_list)"
+      },
+      {
+        "line": 336,
+        "text": "        Catalog(args,regroup_list)"
+      },
+      {
+        "line": 337,
+        "text": "        ZeroMag(args,regroup_list)"
+      },
+      {
+        "line": 338,
+        "text": ""
+      },
+      {
+        "line": 339,
+        "text": ""
+      },
+      {
+        "line": 340,
+        "text": "if __name__ == '__main__':"
+      },
+      {
+        "line": 341,
+        "text": "    main()"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/coadd_main_cli.py",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 2199345577743,
+        "mtime_ns": 1773573387303445477,
+        "size": 12036
+      },
+      "before": {
+        "device": 0,
+        "inode": 2199345577743,
+        "mtime_ns": 1773573387303445477,
+        "size": 12036
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 5054,
+    "lines": [
+      {
+        "line": 1,
+        "text": "import os"
+      },
+      {
+        "line": 2,
+        "text": "import subprocess"
+      },
+      {
+        "line": 3,
+        "text": ""
+      },
+      {
+        "line": 4,
+        "text": ""
+      },
+      {
+        "line": 5,
+        "text": ""
+      },
+      {
+        "line": 6,
+        "text": "def main_group():"
+      },
+      {
+        "line": 7,
+        "text": "    source_list = ["
+      },
+      {
+        "line": 8,
+        "text": "              \"CHQ01\",\"CHQ02\",\"CHQ03\",\"CHQ04\","
+      },
+      {
+        "line": 9,
+        "text": "              \"CHQ05\",\"CHQ07\",\"CHQ06\",\"CHQ08\","
+      },
+      {
+        "line": 10,
+        "text": "              \"CHQ09\",\"CHQ10\",\"CHQ11\""
+      },
+      {
+        "line": 11,
+        "text": "            ]"
+      },
+      {
+        "line": 12,
+        "text": "    "
+      },
+      {
+        "line": 13,
+        "text": ""
+      },
+      {
+        "line": 14,
+        "text": "    workspace_dir_list = ["
+      },
+      {
+        "line": 15,
+        "text": "        f\"/data1/jiaqi/S82_ztf/AGN-curve/workspace_{source}\" for source in source_list"
+      },
+      {
+        "line": 16,
+        "text": "    ]"
+      },
+      {
+        "line": 17,
+        "text": ""
+      },
+      {
+        "line": 18,
+        "text": "    main_csv_list = ["
+      },
+      {
+        "line": 19,
+        "text": "        f\"/data1/jiaqi/S82_ztf/ztf_csv/{source}_ztf.csv\" for source in source_list"
+      },
+      {
+        "line": 20,
+        "text": "    ]"
+      },
+      {
+        "line": 21,
+        "text": ""
+      },
+      {
+        "line": 22,
+        "text": "    min_group_size_g_list = [15,15,15,32,32,32,20,25,25,40,40]"
+      },
+      {
+        "line": 23,
+        "text": "    min_group_size_r_list = [15,15,15,28,28,28,20,25,25,40,40]"
+      },
+      {
+        "line": 24,
+        "text": ""
+      },
+      {
+        "line": 25,
+        "text": "    number_of_bins_list = [170,170,170,170,170,170,160,170,170,170,170]"
+      },
+      {
+        "line": 26,
+        "text": "    window_size_list = [8,8,8,8,8,8,8,8,8,8,8]"
+      },
+      {
+        "line": 27,
+        "text": "    zero_threshold_list = [6,6,6,6,6,6,6,6,6,6,6]"
+      },
+      {
+        "line": 28,
+        "text": "    neighborhood_size_list = [20,20,20,20,20,20,15,20,20,20,20]"
+      },
+      {
+        "line": 29,
+        "text": ""
+      },
+      {
+        "line": 30,
+        "text": "    sub_processes = []"
+      },
+      {
+        "line": 31,
+        "text": "    for ("
+      },
+      {
+        "line": 32,
+        "text": "        source,"
+      },
+      {
+        "line": 33,
+        "text": "        workspace_dir,main_csv,min_g,min_r,"
+      },
+      {
+        "line": 34,
+        "text": "        number_of_bins,window_size,zero_threshold,neighborhood_size"
+      },
+      {
+        "line": 35,
+        "text": "    ) in zip("
+      },
+      {
+        "line": 36,
+        "text": "        source_list,"
+      },
+      {
+        "line": 37,
+        "text": "        workspace_dir_list,"
+      },
+      {
+        "line": 38,
+        "text": "        main_csv_list,"
+      },
+      {
+        "line": 39,
+        "text": "        min_group_size_g_list,"
+      },
+      {
+        "line": 40,
+        "text": "        min_group_size_r_list,"
+      },
+      {
+        "line": 41,
+        "text": "        number_of_bins_list,"
+      },
+      {
+        "line": 42,
+        "text": "        window_size_list,"
+      },
+      {
+        "line": 43,
+        "text": "        zero_threshold_list,"
+      },
+      {
+        "line": 44,
+        "text": "        neighborhood_size_list,"
+      },
+      {
+        "line": 45,
+        "text": "    ):"
+      },
+      {
+        "line": 46,
+        "text": "        if not (source in [\"CHQ04\",\"CHQ05\",\"CHQ07\"]):"
+      },
+      {
+        "line": 47,
+        "text": "            continue"
+      },
+      {
+        "line": 48,
+        "text": "        "
+      },
+      {
+        "line": 49,
+        "text": "        cmdline = ["
+      },
+      {
+        "line": 50,
+        "text": "            \"python\",\"-m\",\"AGN_curve.coadd_main_cli\","
+      },
+      {
+        "line": 51,
+        "text": "            \"--mode\",\"auto_group\","
+      },
+      {
+        "line": 52,
+        "text": "            \"--csv_file\",main_csv,"
+      },
+      {
+        "line": 53,
+        "text": "            \"--input_prefix\",workspace_dir,"
+      },
+      {
+        "line": 54,
+        "text": "            \"--min_group_size_g\",str(min_g),"
+      },
+      {
+        "line": 55,
+        "text": "            \"--min_group_size_r\",str(min_r),"
+      },
+      {
+        "line": 56,
+        "text": "            \"--number_of_bins\",str(number_of_bins),"
+      },
+      {
+        "line": 57,
+        "text": "            \"--window_size\",str(window_size),"
+      },
+      {
+        "line": 58,
+        "text": "            \"--zero_threshold\",str(zero_threshold),"
+      },
+      {
+        "line": 59,
+        "text": "            \"--neighborhood_size\",str(neighborhood_size),"
+      },
+      {
+        "line": 60,
+        "text": "        ]"
+      },
+      {
+        "line": 61,
+        "text": ""
+      },
+      {
+        "line": 62,
+        "text": "        print(\" \".join(cmdline))"
+      },
+      {
+        "line": 63,
+        "text": "        # submit subprocess asynchronously"
+      },
+      {
+        "line": 64,
+        "text": "        p = subprocess.Popen(cmdline)"
+      },
+      {
+        "line": 65,
+        "text": "        sub_processes.append(p)"
+      },
+      {
+        "line": 66,
+        "text": "    "
+      },
+      {
+        "line": 67,
+        "text": "    for p in sub_processes:"
+      },
+      {
+        "line": 68,
+        "text": "        p.wait()"
+      },
+      {
+        "line": 69,
+        "text": ""
+      },
+      {
+        "line": 70,
+        "text": "def main_process(mode='preprocessing'):"
+      },
+      {
+        "line": 71,
+        "text": "    source_list = ["
+      },
+      {
+        "line": 72,
+        "text": "              \"CHQ01\",\"CHQ02\",\"CHQ03\",\"CHQ04\","
+      },
+      {
+        "line": 73,
+        "text": "              \"CHQ05\",\"CHQ07\",\"CHQ06\",\"CHQ08\","
+      },
+      {
+        "line": 74,
+        "text": "              \"CHQ09\",\"CHQ10\",\"CHQ11\""
+      },
+      {
+        "line": 75,
+        "text": "            ]"
+      },
+      {
+        "line": 76,
+        "text": "    "
+      },
+      {
+        "line": 77,
+        "text": ""
+      },
+      {
+        "line": 78,
+        "text": "    workspace_dir_list = ["
+      },
+      {
+        "line": 79,
+        "text": "        f\"/data1/jiaqi/S82_ztf/AGN-curve/workspace_{source}\" for source in source_list"
+      },
+      {
+        "line": 80,
+        "text": "    ]"
+      },
+      {
+        "line": 81,
+        "text": ""
+      },
+      {
+        "line": 82,
+        "text": "    subprocesses = []"
+      },
+      {
+        "line": 83,
+        "text": "    for source, workspace_dir in zip("
+      },
+      {
+        "line": 84,
+        "text": "        source_list,"
+      },
+      {
+        "line": 85,
+        "text": "        workspace_dir_list"
+      },
+      {
+        "line": 86,
+        "text": "    ):"
+      },
+      {
+        "line": 87,
+        "text": "        if not (source in [\"CHQ04\",\"CHQ05\",\"CHQ07\"]):"
+      },
+      {
+        "line": 88,
+        "text": "            continue"
+      },
+      {
+        "line": 89,
+        "text": ""
+      },
+      {
+        "line": 90,
+        "text": "        group_csv_file = f\"{workspace_dir}/auto_group.csv\""
+      },
+      {
+        "line": 91,
+        "text": "        for band in ['g','r']:"
+      },
+      {
+        "line": 92,
+        "text": "            csv_file = f\"{workspace_dir}/{band}_data.csv\""
+      },
+      {
+        "line": 93,
+        "text": "            input_prefix = f\"{workspace_dir}/{band}_data/\""
+      },
+      {
+        "line": 94,
+        "text": "            cmdline = ["
+      },
+      {
+        "line": 95,
+        "text": "                \"python\",\"-m\",\"AGN_curve.coadd_main_cli\","
+      },
+      {
+        "line": 96,
+        "text": "                \"--mode\",mode,"
+      },
+      {
+        "line": 97,
+        "text": "                \"--csv_file\",csv_file,"
+      },
+      {
+        "line": 98,
+        "text": "                \"--group_csv_file\",group_csv_file,"
+      },
+      {
+        "line": 99,
+        "text": "                \"--input_prefix\",input_prefix,"
+      },
+      {
+        "line": 100,
+        "text": "                \"--output_weight_suffix\",\".weight.fits\","
+      },
+      {
+        "line": 101,
+        "text": "                \"--output_before_coadd_prefix\",f\"{workspace_dir}/{band}_data_preprocessed/\","
+      },
+      {
+        "line": 102,
+        "text": "                \"--resample_prefix\",f\"{workspace_dir}/{band}_resample/\","
+      },
+      {
+        "line": 103,
+        "text": "                \"--combine_type\", \"WEIGHTED\","
+      },
+      {
+        "line": 104,
+        "text": "                \"--output_coadd_prefix\",f\"{workspace_dir}/{band}_coadd/\","
+      },
+      {
+        "line": 105,
+        "text": "                \"--scamp_ref_catalog\", \"GAIA-EDR3_0209+0055_r91.cat\","
+      },
+      {
+        "line": 106,
+        "text": "                \"--zero_mag_ref_catalog\", \"ps1_ref_cat.fits\","
+      },
+      {
+        "line": 107,
+        "text": "                \"--zero_mag_column\", \"gmag\" if band=='g' else \"rmag\","
+      },
+      {
+        "line": 108,
+        "text": "                \"--checkimg_before_coadd_prefix\",f\"{workspace_dir}/{band}_checkimg_preprocessed/\","
+      },
+      {
+        "line": 109,
+        "text": "                \"--sex_checkimage_type\", \"OBJECTS,APERTURES\","
+      },
+      {
+        "line": 110,
+        "text": "                \"--bkg_bw\",\"256\","
+      },
+      {
+        "line": 111,
+        "text": "                \"--bkg_bh\",\"256\","
+      },
+      {
+        "line": 112,
+        "text": "                \"--bkg_fw\",\"3\","
+      },
+      {
+        "line": 113,
+        "text": "                \"--bkg_fh\",\"3\","
+      },
+      {
+        "line": 114,
+        "text": "                \"--bkg_addiatonal_threshold\",\"10\""
+      },
+      {
+        "line": 115,
+        "text": "            ]"
+      },
+      {
+        "line": 116,
+        "text": ""
+      },
+      {
+        "line": 117,
+        "text": "            print(\" \".join(cmdline))"
+      },
+      {
+        "line": 118,
+        "text": "            # submit subprocess asynchronously"
+      },
+      {
+        "line": 119,
+        "text": "            p = subprocess.Popen(cmdline)"
+      },
+      {
+        "line": 120,
+        "text": "            subprocesses.append(p)"
+      },
+      {
+        "line": 121,
+        "text": ""
+      },
+      {
+        "line": 122,
+        "text": "    for p in subprocesses:"
+      },
+      {
+        "line": 123,
+        "text": "        p.wait()"
+      },
+      {
+        "line": 124,
+        "text": "    "
+      },
+      {
+        "line": 125,
+        "text": "def main_coadd():"
+      },
+      {
+        "line": 126,
+        "text": "    pass"
+      },
+      {
+        "line": 127,
+        "text": ""
+      },
+      {
+        "line": 128,
+        "text": ""
+      },
+      {
+        "line": 129,
+        "text": "if __name__ == \"__main__\":"
+      },
+      {
+        "line": 130,
+        "text": "    #main_group()"
+      },
+      {
+        "line": 131,
+        "text": "    #main_process(mode='preprocessing')"
+      },
+      {
+        "line": 132,
+        "text": "    #main_process(mode='coadd')"
+      },
+      {
+        "line": 133,
+        "text": "    #main_process(mode='scamp')"
+      },
+      {
+        "line": 134,
+        "text": "    #main_process(mode='catalog')"
+      },
+      {
+        "line": 135,
+        "text": "    main_process(mode='zero_mag')"
+      },
+      {
+        "line": 136,
+        "text": ""
+      },
+      {
+        "line": 137,
+        "text": "\"\"\""
+      },
+      {
+        "line": 138,
+        "text": "swarp workspace_CHQ01/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 139,
+        "text": "      workspace_CHQ02/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 140,
+        "text": "      workspace_CHQ03/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 141,
+        "text": "      workspace_CHQ04/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 142,
+        "text": "      workspace_CHQ05/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 143,
+        "text": "      workspace_CHQ06/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 144,
+        "text": "      workspace_CHQ07/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 145,
+        "text": "      workspace_CHQ08/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 146,
+        "text": "      workspace_CHQ09/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 147,
+        "text": "      workspace_CHQ10/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \\"
+      },
+      {
+        "line": 148,
+        "text": "      workspace_CHQ11/r_coadd/var_0/ztf_coadd_WEIGHTED.fits"
+      },
+      {
+        "line": 149,
+        "text": "\"\"\""
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/batch_workspace_coadd.py",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 2199345577737,
+        "mtime_ns": 1769331842772332245,
+        "size": 5054
+      },
+      "before": {
+        "device": 0,
+        "inode": 2199345577737,
+        "mtime_ns": 1769331842772332245,
+        "size": 5054
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 7403,
+    "lines": [
+      {
+        "line": 1,
+        "text": "# Default configuration file for SExtractor 2.28.0"
+      },
+      {
+        "line": 2,
+        "text": "# EB 2023-07-31"
+      },
+      {
+        "line": 3,
+        "text": "#"
+      },
+      {
+        "line": 4,
+        "text": " "
+      },
+      {
+        "line": 5,
+        "text": "#-------------------------------- Catalog ------------------------------------"
+      },
+      {
+        "line": 6,
+        "text": " "
+      },
+      {
+        "line": 7,
+        "text": "CATALOG_NAME     test.cat       # name of the output catalog"
+      },
+      {
+        "line": 8,
+        "text": "CATALOG_TYPE     FITS_1.0     # NONE,ASCII,ASCII_HEAD, ASCII_SKYCAT,"
+      },
+      {
+        "line": 9,
+        "text": "                                # ASCII_VOTABLE, FITS_1.0 or FITS_LDAC"
+      },
+      {
+        "line": 10,
+        "text": "PARAMETERS_NAME  PSF_SEX1.param  # name of the file containing catalog contents"
+      },
+      {
+        "line": 11,
+        "text": " "
+      },
+      {
+        "line": 12,
+        "text": "#------------------------------- Extraction ----------------------------------"
+      },
+      {
+        "line": 13,
+        "text": " "
+      },
+      {
+        "line": 14,
+        "text": "DETECT_TYPE      CCD            # CCD (linear) or PHOTO (with gamma correction)"
+      },
+      {
+        "line": 15,
+        "text": "DETECT_MINAREA   5              # min. # of pixels above threshold"
+      },
+      {
+        "line": 16,
+        "text": "DETECT_MAXAREA   0              # max. # of pixels above threshold (0=unlimited)"
+      },
+      {
+        "line": 17,
+        "text": "THRESH_TYPE      RELATIVE       # threshold type: RELATIVE (in sigmas)"
+      },
+      {
+        "line": 18,
+        "text": "                                # or ABSOLUTE (in ADUs)"
+      },
+      {
+        "line": 19,
+        "text": "DETECT_THRESH    1.5            # <sigmas> or <threshold>,<ZP> in mag.arcsec-2"
+      },
+      {
+        "line": 20,
+        "text": "ANALYSIS_THRESH  1.5            # <sigmas> or <threshold>,<ZP> in mag.arcsec-2"
+      },
+      {
+        "line": 21,
+        "text": " "
+      },
+      {
+        "line": 22,
+        "text": "FILTER           N              # apply filter for detection (Y or N)?"
+      },
+      {
+        "line": 23,
+        "text": "FILTER_NAME      default.conv   # name of the file containing the filter"
+      },
+      {
+        "line": 24,
+        "text": "FILTER_THRESH                   # Threshold[s] for retina filtering"
+      },
+      {
+        "line": 25,
+        "text": " "
+      },
+      {
+        "line": 26,
+        "text": "DEBLEND_NTHRESH  64             # Number of deblending sub-thresholds"
+      },
+      {
+        "line": 27,
+        "text": "DEBLEND_MINCONT  0.005          # Minimum contrast parameter for deblending"
+      },
+      {
+        "line": 28,
+        "text": " "
+      },
+      {
+        "line": 29,
+        "text": "CLEAN            Y              # Clean spurious detections? (Y or N)?"
+      },
+      {
+        "line": 30,
+        "text": "CLEAN_PARAM      1.0            # Cleaning efficiency"
+      },
+      {
+        "line": 31,
+        "text": " "
+      },
+      {
+        "line": 32,
+        "text": "MASK_TYPE        CORRECT        # type of detection MASKing: can be one of"
+      },
+      {
+        "line": 33,
+        "text": "                                # NONE, BLANK or CORRECT"
+      },
+      {
+        "line": 34,
+        "text": " "
+      },
+      {
+        "line": 35,
+        "text": "#-------------------------------- WEIGHTing ----------------------------------"
+      },
+      {
+        "line": 36,
+        "text": ""
+      },
+      {
+        "line": 37,
+        "text": "WEIGHT_TYPE      NONE           # type of WEIGHTing: NONE, BACKGROUND,"
+      },
+      {
+        "line": 38,
+        "text": "                                # MAP_RMS, MAP_VAR or MAP_WEIGHT"
+      },
+      {
+        "line": 39,
+        "text": "RESCALE_WEIGHTS  Y              # Rescale input weights/variances (Y/N)?"
+      },
+      {
+        "line": 40,
+        "text": "WEIGHT_IMAGE     weight.fits    # weight-map filename"
+      },
+      {
+        "line": 41,
+        "text": "WEIGHT_GAIN      Y              # modulate gain (E/ADU) with weights? (Y/N)"
+      },
+      {
+        "line": 42,
+        "text": "WEIGHT_THRESH                   # weight threshold[s] for bad pixels"
+      },
+      {
+        "line": 43,
+        "text": ""
+      },
+      {
+        "line": 44,
+        "text": "#-------------------------------- FLAGging -----------------------------------"
+      },
+      {
+        "line": 45,
+        "text": ""
+      },
+      {
+        "line": 46,
+        "text": "FLAG_IMAGE       flag.fits      # filename for an input FLAG-image"
+      },
+      {
+        "line": 47,
+        "text": "FLAG_TYPE        OR             # flag pixel combination: OR, AND, MIN, MAX"
+      },
+      {
+        "line": 48,
+        "text": "                                # or MOST"
+      },
+      {
+        "line": 49,
+        "text": ""
+      },
+      {
+        "line": 50,
+        "text": "#----------------------- Differential Geometry Map ---------------------------"
+      },
+      {
+        "line": 51,
+        "text": ""
+      },
+      {
+        "line": 52,
+        "text": "DGEO_TYPE        NONE           # Differential geometry map type: NONE or PIXEL"
+      },
+      {
+        "line": 53,
+        "text": "DGEO_IMAGE       dgeo.fits      # Filename for input differential geometry image"
+      },
+      {
+        "line": 54,
+        "text": ""
+      },
+      {
+        "line": 55,
+        "text": "#------------------------------ Photometry -----------------------------------"
+      },
+      {
+        "line": 56,
+        "text": " "
+      },
+      {
+        "line": 57,
+        "text": "PHOT_APERTURES   2,4,6,8,10,12              # MAG_APER aperture diameter(s) in pixels"
+      },
+      {
+        "line": 58,
+        "text": "PHOT_AUTOPARAMS  2.5, 3.5       # MAG_AUTO parameters: <Kron_fact>,<min_radius>"
+      },
+      {
+        "line": 59,
+        "text": "PHOT_PETROPARAMS 2.0, 3.5       # MAG_PETRO parameters: <Petrosian_fact>,"
+      },
+      {
+        "line": 60,
+        "text": "                                # <min_radius>"
+      },
+      {
+        "line": 61,
+        "text": "PHOT_AUTOAPERS   0.0,0.0        # <estimation>,<measurement> minimum apertures"
+      },
+      {
+        "line": 62,
+        "text": "                                # for MAG_AUTO and MAG_PETRO"
+      },
+      {
+        "line": 63,
+        "text": "PHOT_FLUXFRAC    0.5            # flux fraction[s] used for FLUX_RADIUS"
+      },
+      {
+        "line": 64,
+        "text": " "
+      },
+      {
+        "line": 65,
+        "text": "SATUR_LEVEL      50000.0        # level (in ADUs) at which arises saturation"
+      },
+      {
+        "line": 66,
+        "text": "SATUR_KEY        SATURATE       # keyword for saturation level (in ADUs)"
+      },
+      {
+        "line": 67,
+        "text": " "
+      },
+      {
+        "line": 68,
+        "text": "MAG_ZEROPOINT    0.0            # magnitude zero-point"
+      },
+      {
+        "line": 69,
+        "text": "MAG_GAMMA        4.0            # gamma of emulsion (for photographic scans)"
+      },
+      {
+        "line": 70,
+        "text": "GAIN             0.0            # detector gain in e-/ADU"
+      },
+      {
+        "line": 71,
+        "text": "GAIN_KEY         GAIN           # keyword for detector gain in e-/ADU"
+      },
+      {
+        "line": 72,
+        "text": "PIXEL_SCALE      1.0            # size of pixel in arcsec (0=use FITS WCS info)"
+      },
+      {
+        "line": 73,
+        "text": " "
+      },
+      {
+        "line": 74,
+        "text": "#------------------------- Star/Galaxy Separation ----------------------------"
+      },
+      {
+        "line": 75,
+        "text": " "
+      },
+      {
+        "line": 76,
+        "text": "SEEING_FWHM      1.2            # stellar FWHM in arcsec"
+      },
+      {
+        "line": 77,
+        "text": "STARNNW_NAME     default.nnw    # Neural-Network_Weight table filename"
+      },
+      {
+        "line": 78,
+        "text": " "
+      },
+      {
+        "line": 79,
+        "text": "#------------------------------ Background -----------------------------------"
+      },
+      {
+        "line": 80,
+        "text": " "
+      },
+      {
+        "line": 81,
+        "text": "BACK_TYPE        AUTO           # AUTO or MANUAL"
+      },
+      {
+        "line": 82,
+        "text": "BACK_VALUE       0.0            # Default background value in MANUAL mode"
+      },
+      {
+        "line": 83,
+        "text": "BACK_PEARSON     2.5            # Pearson's factor alpha >= 1 with"
+      },
+      {
+        "line": 84,
+        "text": "                                # (mode - mean) ~ alpha * (median - mean)"
+      },
+      {
+        "line": 85,
+        "text": "                                # Legacy value is 2.5, but 3.5 is more accurate"
+      },
+      {
+        "line": 86,
+        "text": "BACK_SIZE        256             # Background mesh: <size> or <width>,<height>"
+      },
+      {
+        "line": 87,
+        "text": "BACK_FILTERSIZE  3              # Background filter: <size> or <width>,<height>"
+      },
+      {
+        "line": 88,
+        "text": " "
+      },
+      {
+        "line": 89,
+        "text": "BACKPHOTO_TYPE   GLOBAL         # can be GLOBAL or LOCAL"
+      },
+      {
+        "line": 90,
+        "text": "BACKPHOTO_THICK  24             # thickness of the background LOCAL annulus"
+      },
+      {
+        "line": 91,
+        "text": "BACK_FILTTHRESH  0.0            # Threshold above which the background-"
+      },
+      {
+        "line": 92,
+        "text": "                                # map filter operates"
+      },
+      {
+        "line": 93,
+        "text": " "
+      },
+      {
+        "line": 94,
+        "text": "#------------------------------ Check Image ----------------------------------"
+      },
+      {
+        "line": 95,
+        "text": " "
+      },
+      {
+        "line": 96,
+        "text": "CHECKIMAGE_TYPE  NONE           # can be NONE, BACKGROUND, BACKGROUND_RMS,"
+      },
+      {
+        "line": 97,
+        "text": "                                # MINIBACKGROUND, MINIBACK_RMS, -BACKGROUND,"
+      },
+      {
+        "line": 98,
+        "text": "                                # FILTERED, OBJECTS, -OBJECTS, SEGMENTATION,"
+      },
+      {
+        "line": 99,
+        "text": "                                # or APERTURES"
+      },
+      {
+        "line": 100,
+        "text": "CHECKIMAGE_NAME  check.fits     # Filename for the check-image"
+      },
+      {
+        "line": 101,
+        "text": " "
+      },
+      {
+        "line": 102,
+        "text": "#--------------------- Memory (change with caution!) -------------------------"
+      },
+      {
+        "line": 103,
+        "text": " "
+      },
+      {
+        "line": 104,
+        "text": "MEMORY_OBJSTACK  3000           # number of objects in stack"
+      },
+      {
+        "line": 105,
+        "text": "MEMORY_PIXSTACK  300000         # number of pixels in stack"
+      },
+      {
+        "line": 106,
+        "text": "MEMORY_BUFSIZE   1024           # number of lines in buffer"
+      },
+      {
+        "line": 107,
+        "text": " "
+      },
+      {
+        "line": 108,
+        "text": "#------------------------------- ASSOCiation ---------------------------------"
+      },
+      {
+        "line": 109,
+        "text": ""
+      },
+      {
+        "line": 110,
+        "text": "ASSOC_NAME       sky.list       # name of the ASCII file to ASSOCiate"
+      },
+      {
+        "line": 111,
+        "text": "ASSOC_DATA       2,3,4          # columns of the data to replicate (0=all)"
+      },
+      {
+        "line": 112,
+        "text": "ASSOC_PARAMS     2,3,4          # columns of xpos,ypos[,mag]"
+      },
+      {
+        "line": 113,
+        "text": "ASSOCCOORD_TYPE  PIXEL          # ASSOC coordinates: PIXEL or WORLD"
+      },
+      {
+        "line": 114,
+        "text": "ASSOC_RADIUS     2.0            # cross-matching radius (pixels)"
+      },
+      {
+        "line": 115,
+        "text": "ASSOC_TYPE       NEAREST        # ASSOCiation method: FIRST, NEAREST, MEAN,"
+      },
+      {
+        "line": 116,
+        "text": "                                # MAG_MEAN, SUM, MAG_SUM, MIN or MAX"
+      },
+      {
+        "line": 117,
+        "text": "ASSOCSELEC_TYPE  MATCHED        # ASSOC selection type: ALL, MATCHED or -MATCHED"
+      },
+      {
+        "line": 118,
+        "text": ""
+      },
+      {
+        "line": 119,
+        "text": "#----------------------------- Miscellaneous ---------------------------------"
+      },
+      {
+        "line": 120,
+        "text": " "
+      },
+      {
+        "line": 121,
+        "text": "VERBOSE_TYPE     NORMAL         # can be QUIET, NORMAL or FULL"
+      },
+      {
+        "line": 122,
+        "text": "HEADER_SUFFIX    .head          # Filename extension for additional headers"
+      },
+      {
+        "line": 123,
+        "text": "WRITE_XML        N              # Write XML file (Y/N)?"
+      },
+      {
+        "line": 124,
+        "text": "XML_NAME         sex.xml        # Filename for XML output"
+      },
+      {
+        "line": 125,
+        "text": "XSL_URL          file://REDACTED_LOCAL_PATH/miniconda3/envs/photu/share/sextractor/sextractor.xsl"
+      },
+      {
+        "line": 126,
+        "text": "                                # Filename for XSL style-sheet"
+      },
+      {
+        "line": 127,
+        "text": "NTHREADS         1              # 1 single thread"
+      },
+      {
+        "line": 128,
+        "text": ""
+      },
+      {
+        "line": 129,
+        "text": "FITS_UNSIGNED    N              # Treat FITS integer values as unsigned (Y/N)?"
+      },
+      {
+        "line": 130,
+        "text": "INTERP_MAXXLAG   16             # Max. lag along X for 0-weight interpolation"
+      },
+      {
+        "line": 131,
+        "text": "INTERP_MAXYLAG   16             # Max. lag along Y for 0-weight interpolation"
+      },
+      {
+        "line": 132,
+        "text": "INTERP_TYPE      ALL            # Interpolation type: NONE, VAR_ONLY or ALL"
+      },
+      {
+        "line": 133,
+        "text": ""
+      },
+      {
+        "line": 134,
+        "text": "#--------------------------- Experimental Stuff -----------------------------"
+      },
+      {
+        "line": 135,
+        "text": ""
+      },
+      {
+        "line": 136,
+        "text": "PSF_NAME         default.psf    # File containing the PSF model"
+      },
+      {
+        "line": 137,
+        "text": "PSF_NMAX         1              # Max.number of PSFs fitted simultaneously"
+      },
+      {
+        "line": 138,
+        "text": "PATTERN_TYPE     RINGS-HARMONIC # can RINGS-QUADPOLE, RINGS-OCTOPOLE,"
+      },
+      {
+        "line": 139,
+        "text": "                                # RINGS-HARMONICS or GAUSS-LAGUERRE"
+      },
+      {
+        "line": 140,
+        "text": "SOM_NAME         default.som    # File containing Self-Organizing Map weights"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/default_config/PSF_final.sex",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 2199346203125,
+        "mtime_ns": 1769331625228874306,
+        "size": 7403
+      },
+      "before": {
+        "device": 0,
+        "inode": 2199346203125,
+        "mtime_ns": 1769331625228874306,
+        "size": 7403
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  },
+  {
+    "bytes_read": 6869,
+    "lines": [
+      {
+        "line": 1,
+        "text": "# Default configuration file for SWarp 2.38.0"
+      },
+      {
+        "line": 2,
+        "text": "# EB 2019-07-10"
+      },
+      {
+        "line": 3,
+        "text": "#"
+      },
+      {
+        "line": 4,
+        "text": "#----------------------------------- Output -----------------------------------"
+      },
+      {
+        "line": 5,
+        "text": "IMAGEOUT_NAME          coadd.fits      # Output filename"
+      },
+      {
+        "line": 6,
+        "text": "WEIGHTOUT_NAME       coadd.weight.fits # Output weight-map filename"
+      },
+      {
+        "line": 7,
+        "text": " "
+      },
+      {
+        "line": 8,
+        "text": "HEADER_ONLY            N               # Only a header as an output file (Y/N)?"
+      },
+      {
+        "line": 9,
+        "text": "HEADER_SUFFIX          .head           # Filename extension for additional headers"
+      },
+      {
+        "line": 10,
+        "text": " "
+      },
+      {
+        "line": 11,
+        "text": "#------------------------------- Input Weights --------------------------------"
+      },
+      {
+        "line": 12,
+        "text": " "
+      },
+      {
+        "line": 13,
+        "text": "WEIGHT_TYPE            NONE            # BACKGROUND,MAP_RMS,MAP_VARIANCE"
+      },
+      {
+        "line": 14,
+        "text": "                                       # or MAP_WEIGHT"
+      },
+      {
+        "line": 15,
+        "text": "RESCALE_WEIGHTS        Y               # Rescale input weights/variances (Y/N)?"
+      },
+      {
+        "line": 16,
+        "text": "WEIGHT_SUFFIX          .weight.fits    # Suffix to use for weight-maps"
+      },
+      {
+        "line": 17,
+        "text": "WEIGHT_IMAGE                           # Weightmap filename if suffix not used"
+      },
+      {
+        "line": 18,
+        "text": "                                       # (all or for each weight-map)"
+      },
+      {
+        "line": 19,
+        "text": "WEIGHT_THRESH                         # Bad pixel weight-threshold"
+      },
+      {
+        "line": 20,
+        "text": " "
+      },
+      {
+        "line": 21,
+        "text": "#------------------------------- Co-addition ----------------------------------"
+      },
+      {
+        "line": 22,
+        "text": " "
+      },
+      {
+        "line": 23,
+        "text": "COMBINE                Y               # Combine resampled images (Y/N)?"
+      },
+      {
+        "line": 24,
+        "text": "COMBINE_TYPE           MEDIAN          # MEDIAN,AVERAGE,MIN,MAX,WEIGHTED,CLIPPED"
+      },
+      {
+        "line": 25,
+        "text": "                                       # CHI-OLD,CHI-MODE,CHI-MEAN,SUM,"
+      },
+      {
+        "line": 26,
+        "text": "                                       # WEIGHTED_WEIGHT,MEDIAN_WEIGHT,"
+      },
+      {
+        "line": 27,
+        "text": "                                       # AND,NAND,OR or NOR"
+      },
+      {
+        "line": 28,
+        "text": "CLIP_AMPFRAC           0.3             # Fraction of flux variation allowed"
+      },
+      {
+        "line": 29,
+        "text": "                                       # with clipping"
+      },
+      {
+        "line": 30,
+        "text": "CLIP_SIGMA             4.0             # RMS error multiple variation allowed"
+      },
+      {
+        "line": 31,
+        "text": "                                       # with clipping"
+      },
+      {
+        "line": 32,
+        "text": "CLIP_WRITELOG          N               # Write output file with coordinates of"
+      },
+      {
+        "line": 33,
+        "text": "                                       # clipped pixels (Y/N) "
+      },
+      {
+        "line": 34,
+        "text": "CLIP_LOGNAME           clipped.log     # Name of output file with coordinates"
+      },
+      {
+        "line": 35,
+        "text": "                                       # of clipped pixels"
+      },
+      {
+        "line": 36,
+        "text": "BLANK_BADPIXELS        N               # Set to 0 pixels having a weight of 0"
+      },
+      {
+        "line": 37,
+        "text": " "
+      },
+      {
+        "line": 38,
+        "text": "#-------------------------------- Astrometry ----------------------------------"
+      },
+      {
+        "line": 39,
+        "text": " "
+      },
+      {
+        "line": 40,
+        "text": "CELESTIAL_TYPE         NATIVE          # NATIVE, PIXEL, EQUATORIAL,"
+      },
+      {
+        "line": 41,
+        "text": "                                       # GALACTIC,ECLIPTIC, or SUPERGALACTIC"
+      },
+      {
+        "line": 42,
+        "text": "PROJECTION_TYPE        TAN             # Any WCS projection code or NONE"
+      },
+      {
+        "line": 43,
+        "text": "PROJECTION_ERR         0.001           # Maximum projection error (in output"
+      },
+      {
+        "line": 44,
+        "text": "                                       # pixels), or 0 for no approximation"
+      },
+      {
+        "line": 45,
+        "text": "CENTER_TYPE            ALL             # MANUAL, ALL or MOST"
+      },
+      {
+        "line": 46,
+        "text": "CENTER         00:00:00.0, +00:00:00.0 # Coordinates of the image center"
+      },
+      {
+        "line": 47,
+        "text": "PIXELSCALE_TYPE        MEDIAN          # MANUAL,FIT,MIN,MAX or MEDIAN"
+      },
+      {
+        "line": 48,
+        "text": "PIXEL_SCALE            0.0             # Pixel scale"
+      },
+      {
+        "line": 49,
+        "text": "IMAGE_SIZE             0               # Image size (0 = AUTOMATIC)"
+      },
+      {
+        "line": 50,
+        "text": " "
+      },
+      {
+        "line": 51,
+        "text": "#-------------------------------- Resampling ----------------------------------"
+      },
+      {
+        "line": 52,
+        "text": " "
+      },
+      {
+        "line": 53,
+        "text": "RESAMPLE               Y               # Resample input images (Y/N)?"
+      },
+      {
+        "line": 54,
+        "text": "RESAMPLE_DIR           .               # Directory path for resampled images"
+      },
+      {
+        "line": 55,
+        "text": "RESAMPLE_SUFFIX        .resamp.fits    # filename extension for resampled images"
+      },
+      {
+        "line": 56,
+        "text": " "
+      },
+      {
+        "line": 57,
+        "text": "RESAMPLING_TYPE        LANCZOS3        # NEAREST,BILINEAR,LANCZOS2,LANCZOS3"
+      },
+      {
+        "line": 58,
+        "text": "                                       # LANCZOS4 (1 per axis) or FLAGS"
+      },
+      {
+        "line": 59,
+        "text": "OVERSAMPLING           0               # Oversampling in each dimension"
+      },
+      {
+        "line": 60,
+        "text": "                                       # (0 = automatic)"
+      },
+      {
+        "line": 61,
+        "text": "INTERPOLATE            N               # Interpolate bad input pixels (Y/N)?"
+      },
+      {
+        "line": 62,
+        "text": "                                       # (all or for each image)"
+      },
+      {
+        "line": 63,
+        "text": " "
+      },
+      {
+        "line": 64,
+        "text": "FSCALASTRO_TYPE        FIXED           # NONE,FIXED, or VARIABLE"
+      },
+      {
+        "line": 65,
+        "text": "FSCALE_KEYWORD         FLXSCALE        # FITS keyword for the multiplicative"
+      },
+      {
+        "line": 66,
+        "text": "                                       # factor applied to each input image"
+      },
+      {
+        "line": 67,
+        "text": "FSCALE_DEFAULT         1.0             # Default FSCALE value if not in header"
+      },
+      {
+        "line": 68,
+        "text": " "
+      },
+      {
+        "line": 69,
+        "text": "GAIN_KEYWORD           GAIN            # FITS keyword for effect. gain (e-/ADU)"
+      },
+      {
+        "line": 70,
+        "text": "GAIN_DEFAULT           0.0             # Default gain if no FITS keyword found"
+      },
+      {
+        "line": 71,
+        "text": "                                       # 0 = infinity (all or for each image)"
+      },
+      {
+        "line": 72,
+        "text": "SATLEV_KEYWORD         SATURATE        # FITS keyword for saturation level (ADU)"
+      },
+      {
+        "line": 73,
+        "text": "SATLEV_DEFAULT         50000.0         # Default saturation if no FITS keyword"
+      },
+      {
+        "line": 74,
+        "text": " "
+      },
+      {
+        "line": 75,
+        "text": "#--------------------------- Background subtraction ---------------------------"
+      },
+      {
+        "line": 76,
+        "text": " "
+      },
+      {
+        "line": 77,
+        "text": "SUBTRACT_BACK          Y               # Subtraction sky background (Y/N)?"
+      },
+      {
+        "line": 78,
+        "text": "                                       # (all or for each image)"
+      },
+      {
+        "line": 79,
+        "text": " "
+      },
+      {
+        "line": 80,
+        "text": "BACK_TYPE              AUTO            # AUTO or MANUAL"
+      },
+      {
+        "line": 81,
+        "text": "                                       # (all or for each image)"
+      },
+      {
+        "line": 82,
+        "text": "BACK_DEFAULT           0.0             # Default background value in MANUAL"
+      },
+      {
+        "line": 83,
+        "text": "                                       # (all or for each image)"
+      },
+      {
+        "line": 84,
+        "text": "BACK_SIZE              128             # Background mesh size (pixels)"
+      },
+      {
+        "line": 85,
+        "text": "                                       # (all or for each image)"
+      },
+      {
+        "line": 86,
+        "text": "BACK_FILTERSIZE        3               # Background map filter range (meshes)"
+      },
+      {
+        "line": 87,
+        "text": "                                       # (all or for each image)"
+      },
+      {
+        "line": 88,
+        "text": "BACK_FILTTHRESH        0.0             # Threshold above which the background-"
+      },
+      {
+        "line": 89,
+        "text": "                                       # map filter operates"
+      },
+      {
+        "line": 90,
+        "text": " "
+      },
+      {
+        "line": 91,
+        "text": "#------------------------------ Memory management -----------------------------"
+      },
+      {
+        "line": 92,
+        "text": " "
+      },
+      {
+        "line": 93,
+        "text": "VMEM_DIR               .               # Directory path for swap files"
+      },
+      {
+        "line": 94,
+        "text": "VMEM_MAX               2047            # Maximum amount of virtual memory (MB)"
+      },
+      {
+        "line": 95,
+        "text": "MEM_MAX                256             # Maximum amount of usable RAM (MB)"
+      },
+      {
+        "line": 96,
+        "text": "COMBINE_BUFSIZE        256             # RAM dedicated to co-addition(MB)"
+      },
+      {
+        "line": 97,
+        "text": " "
+      },
+      {
+        "line": 98,
+        "text": "#------------------------------ Miscellaneous ---------------------------------"
+      },
+      {
+        "line": 99,
+        "text": " "
+      },
+      {
+        "line": 100,
+        "text": "DELETE_TMPFILES        Y               # Delete temporary resampled FITS files"
+      },
+      {
+        "line": 101,
+        "text": "                                       # (Y/N)?"
+      },
+      {
+        "line": 102,
+        "text": "COPY_KEYWORDS          OBJECT          # List of FITS keywords to propagate"
+      },
+      {
+        "line": 103,
+        "text": "                                       # from the input to the output headers"
+      },
+      {
+        "line": 104,
+        "text": "WRITE_FILEINFO         N               # Write information about each input"
+      },
+      {
+        "line": 105,
+        "text": "                                       # file in the output image header?"
+      },
+      {
+        "line": 106,
+        "text": "WRITE_XML              Y               # Write XML file (Y/N)?"
+      },
+      {
+        "line": 107,
+        "text": "XML_NAME               swarp.xml       # Filename for XML output"
+      },
+      {
+        "line": 108,
+        "text": "XSL_URL                file://REDACTED_LOCAL_PATH/miniconda3/envs/AGN-curve/share/swarp/swarp.xsl"
+      },
+      {
+        "line": 109,
+        "text": "                                       # Filename for XSL style-sheet"
+      },
+      {
+        "line": 110,
+        "text": "VERBOSE_TYPE           NORMAL          # QUIET,LOG,NORMAL, or FULL"
+      },
+      {
+        "line": 111,
+        "text": "NNODES                 1               # Number of nodes (for clusters)"
+      },
+      {
+        "line": 112,
+        "text": "NODE_INDEX             0               # Node index (for clusters)"
+      },
+      {
+        "line": 113,
+        "text": " "
+      },
+      {
+        "line": 114,
+        "text": "NTHREADS               0               # Number of simultaneous threads for"
+      },
+      {
+        "line": 115,
+        "text": "                                       # the SMP version of SWarp"
+      },
+      {
+        "line": 116,
+        "text": "                                       # 0 = automatic"
+      },
+      {
+        "line": 117,
+        "text": "NOPENFILES_MAX         512             # Maximum number of files opened by SWarp"
+      }
+    ],
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/default_config/swarp.conf",
+    "stat": {
+      "after": {
+        "device": 0,
+        "inode": 2199346203130,
+        "mtime_ns": 1769331625231874352,
+        "size": 6869
+      },
+      "before": {
+        "device": 0,
+        "inode": 2199346203130,
+        "mtime_ns": 1769331625231874352,
+        "size": 6869
+      },
+      "unchanged": true
+    },
+    "truncated": false
+  }
+]

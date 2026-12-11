@@ -1,0 +1,2 @@
+Only new mask behavior checked. Previous test suites not rerun.
+AUTO=99 excluded; PSF=20 retained; APER[0]=50 retained; APER[1]=50.01 excluded; missing masked. Raw inputs unchanged.

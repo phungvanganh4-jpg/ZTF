@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "one_cli_check_per_group": true,
+  "test_predictions_called": 0,
+  "groups": {
+    "all_published": {
+      "validation_examples": 12,
+      "labels_identical": true,
+      "max_probability_difference": 0.0
+    },
+    "paired_p1p2": {
+      "validation_examples": 12,
+      "labels_identical": true,
+      "max_probability_difference": 0.0
+    },
+    "paired_published": {
+      "validation_examples": 12,
+      "labels_identical": true,
+      "max_probability_difference": 0.0
+    }
+  }
+}

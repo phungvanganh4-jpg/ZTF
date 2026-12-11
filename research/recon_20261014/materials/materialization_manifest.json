@@ -1,0 +1,73 @@
+{
+  "created_utc": "2026-10-14T05:10:34.883385+00:00",
+  "files": [
+    {
+      "library_file_id": "libfile_7609adc038288191bbc7a659eceac2cc",
+      "file_id": "file_00000000d80c81f48b0a45684bac97f7",
+      "file_name": "进一步探索(1).doc",
+      "size_bytes": 1036288,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\进一步探索(1).doc",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+    },
+    {
+      "library_file_id": "libfile_2575930f848c8191bf7e4a5493128bcb",
+      "file_id": "file_0000000058b481f591f9e887a4988ee2",
+      "file_name": "修改模型的探索(1).docx",
+      "size_bytes": 1999400,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\修改模型的探索(1).docx",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+    },
+    {
+      "library_file_id": "libfile_c343c9ed543c8191b3cff2f6a6f5e999",
+      "file_id": "file_00000000ce988230b2b121291ec947a1",
+      "file_name": "image(20261014-050632).png",
+      "size_bytes": 41939,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\image(20261014-050632).png",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+    },
+    {
+      "library_file_id": "libfile_34920e7f635c81919c7de0967d0e28a3",
+      "file_id": "file_0000000022a88230812ae34b7cbaa1fa",
+      "file_name": "image(20261014-050633).png",
+      "size_bytes": 270962,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "current_version_number": 0,
+      "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\image(20261014-050633).png",
+      "status": "error",
+      "error_type": "URLError",
+      "error": "<urlopen error [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。>"
+    }
+  ]
+}

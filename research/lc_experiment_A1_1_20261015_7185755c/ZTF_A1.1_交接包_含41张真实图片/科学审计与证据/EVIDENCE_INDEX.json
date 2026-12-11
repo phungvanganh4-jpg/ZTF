@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "fact": "Current IAB session and terminal usable, new directory created",
+      "evidence": "A1_LIVE DIR_EXISTS False; A1_DIR_CREATED terminal receipts",
+      "status": "OBSERVED"
+    },
+    {
+      "fact": "420 slots and 233 existing measurements assembled",
+      "server_path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/STAGE_A_B_RECEIPT.json",
+      "source_bytes": 1333467,
+      "status": "EXECUTED"
+    },
+    {
+      "fact": "21 coadd and 21 weight headers read",
+      "server_path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/PARENT_PRODUCT_EVIDENCE_SERVER_ONLY.json",
+      "status": "EXECUTED"
+    },
+    {
+      "fact": "All21 correctly named resample directories empty, none unreadable or truncated",
+      "server_path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/RESAMPLE_AND_SUPPORT_CHECK.json",
+      "status": "EXECUTED"
+    },
+    {
+      "fact": "Only ORIGIN among provenance keyword scan; var2 value is node26; no input HISTORY or runtime records in21 coadd dirs",
+      "server_path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/RESAMPLE_AND_SUPPORT_CHECK.json",
+      "status": "EXECUTED; cannot infer exposure support"
+    },
+    {
+      "fact": "21 source/workspace catalogue pairs samefile=False",
+      "evidence": "Bounded terminal os.path.samefile call across21 pairs",
+      "status": "OBSERVED; not proof of content difference"
+    },
+    {
+      "fact": "New experiment counts null and no calibration executed",
+      "local": "RESULT_SERVER_SUMMARY.ui.json",
+      "server_path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/RESULT_SERVER_SUMMARY.json",
+      "status": "READ_ONLY_UI_COPY; report/status/counts only, no raw flux/images"
+    },
+    {
+      "fact": "Prior science rules only",
+      "local": "task_package/科学规范_A1.1_原版/01_统一科学决策与Codex执行规范.md",
+      "status": "UNIQUE_SCIENTIFIC_AUTHORITY"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "started_utc": "2026-10-17T04:44:30.988957+00:00",
+  "python_executable": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_baselines_20261017\\.venv\\Scripts\\python.exe",
+  "scikit_learn": "1.7.2",
+  "scope": "12 frozen validation examples, saved validation predictions, and training feature statistics",
+  "test_labels_or_feature_values_selected": false,
+  "test_inference_calls": 0,
+  "model_fit_calls": 0,
+  "passed": true,
+  "validation_example": {
+    "rows": 12,
+    "object_ids": [
+      "obj_0000002893",
+      "obj_0000010314",
+      "obj_0000022557",
+      "obj_0000030666",
+      "obj_0000038160",
+      "obj_0000038530",
+      "obj_0000048486",
+      "obj_0000052581",
+      "obj_0000053419",
+      "obj_0000055911",
+      "obj_0000079214",
+      "obj_0000088886"
+    ],
+    "all_ids_in_frozen_validation_split": true
+  },
+  "models": {
+    "logistic_regression": {
+      "cli_vs_saved_validation": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      },
+      "api_vs_cli": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 1.1102230246251565e-16
+      },
+      "id_label_catalog_do_not_affect_predictions": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      },
+      "input_column_order_does_not_affect_predictions": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      },
+      "missing_feature": {
+        "rejected": true,
+        "message": "Missing required feature columns: pub_r_meanmag"
+      },
+      "nonnumeric_feature": {
+        "rejected": true,
+        "message": "Feature 'pub_r_meanmag' contains a nonnumeric value: Unable to parse string \"not_numeric\" at position 0"
+      },
+      "infinite_feature": {
+        "rejected": true,
+        "message": "Infinite feature values are not allowed (0-based input positions): row 0, pub_r_meanmag"
+      },
+      "nan_supported": {
+        "rows": 12,
+        "all_probabilities_finite": true
+      },
+      "input_row_without_id": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      }
+    },
+    "hist_gradient_boosting": {
+      "cli_vs_saved_validation": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      },
+      "api_vs_cli": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 1.1102230246251565e-16
+      },
+      "id_label_catalog_do_not_affect_predictions": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      },
+      "input_column_order_does_not_affect_predictions": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      },
+      "missing_feature": {
+        "rejected": true,
+        "message": "Missing required feature columns: pub_r_meanmag"
+      },
+      "nonnumeric_feature": {
+        "rejected": true,
+        "message": "Feature 'pub_r_meanmag' contains a nonnumeric value: Unable to parse string \"not_numeric\" at position 0"
+      },
+      "infinite_feature": {
+        "rejected": true,
+        "message": "Infinite feature values are not allowed (0-based input positions): row 0, pub_r_meanmag"
+      },
+      "nan_supported": {
+        "rows": 12,
+        "all_probabilities_finite": true
+      },
+      "input_row_without_id": {
+        "labels_identical": true,
+        "max_probability_absolute_difference": 0.0
+      }
+    }
+  },
+  "default_cli_selected_model": {
+    "labels_identical": true,
+    "max_probability_absolute_difference": 1.1102230246251565e-16,
+    "output_file": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_baselines_20261017\\prediction_example_output.csv"
+  },
+  "input_overwrite_rejected": {
+    "exit_code": 2,
+    "input_bytes_unchanged": true,
+    "message": "error: Output must not overwrite the input CSV"
+  },
+  "separate_preprocessor_estimator_match_pipeline": {
+    "exact_probability_match": true,
+    "rows": 12
+  },
+  "training_only_preprocessing": {
+    "rows": 3984,
+    "features": [
+      "pub_r_meanmag",
+      "pub_r_medianmag",
+      "pub_r_magrms",
+      "pub_r_medianabsdev",
+      "pub_r_medmagerr",
+      "pub_r_chisq",
+      "pub_r_minmag",
+      "pub_r_maxmag",
+      "pub_r_skewness",
+      "pub_r_vonneumannratio",
+      "pub_r_mag_range"
+    ],
+    "training_medians": [
+      18.646345,
+      18.65493,
+      0.17022045,
+      0.10726355000000001,
+      0.050194185,
+      2.4162714999999997,
+      18.006335,
+      19.119475,
+      -0.42180615,
+      1.326514,
+      1.092270000000001
+    ],
+    "models": {
+      "logistic_regression": {
+        "imputer_medians_exactly_match_training": true,
+        "saved_imputer_statistics": [
+          18.646345,
+          18.65493,
+          0.17022045,
+          0.10726355000000001,
+          0.050194185,
+          2.4162714999999997,
+          18.006335,
+          19.119475,
+          -0.42180615,
+          1.326514,
+          1.092270000000001
+        ]
+      },
+      "hist_gradient_boosting": {
+        "imputer_medians_exactly_match_training": true,
+        "saved_imputer_statistics": [
+          18.646345,
+          18.65493,
+          0.17022045,
+          0.10726355000000001,
+          0.050194185,
+          2.4162714999999997,
+          18.006335,
+          19.119475,
+          -0.42180615,
+          1.326514,
+          1.092270000000001
+        ]
+      }
+    },
+    "logistic_regression_scaler": {
+      "n_samples_seen": 3984,
+      "saved_mean": [
+        18.55500477660645,
+        18.570606287650616,
+        0.17902808194026076,
+        0.11169587105070283,
+        0.07645401215160637,
+        4.470100887399598,
+        17.914241772088314,
+        19.030303699799155,
+        -0.44175235045381495,
+        1.258823537748494,
+        1.1160619277108401
+      ],
+      "training_imputed_mean": [
+        18.55500477660645,
+        18.570606287650616,
+        0.17902808194026076,
+        0.11169587105070283,
+        0.07645401215160637,
+        4.470100887399598,
+        17.914241772088314,
+        19.030303699799155,
+        -0.44175235045381495,
+        1.258823537748494,
+        1.1160619277108401
+      ],
+      "max_mean_absolute_difference": 0.0,
+      "means_match_training": true
+    }
+  },
+  "finished_utc": "2026-10-17T04:44:38.210868+00:00"
+}

@@ -1,0 +1,11 @@
+dataset_v2 本地入口
+
+1. 先读 TRAINING_HANDOFF.md，类别对象数与真实时序数量分别列出。
+2. 当前可复现版本由 CURRENT_RELEASE.json 指定；不要把缓存目录行数当样本数。
+3. 从项目根目录使用 from dataset_v2.loader import load_objects, load_features, iter_measurements。
+4. objects.csv、labels.csv、splits.csv、published_features.csv 是当前完整批次的便捷副本。
+5. measurement_coverage.csv 给每个对象真实覆盖；实际测量文件由当前批次 feature_snapshot.json 和其中 measurement_parts.csv 定位。
+6. 默认加载器仅train/validation，测试集显式放行，待定与quarantine不作为训练标签。
+7. 本轮未训练；dataset_v1及既有模型未覆盖。work/cache为断点与原始来源保留区，不是额外已确认样本。
+
+将此文件、TRAINING_HANDOFF.md、CURRENT_RELEASE.json和本目录路径交给新对话，即可定位数据与加载器。

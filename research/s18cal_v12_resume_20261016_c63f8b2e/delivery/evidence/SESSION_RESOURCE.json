@@ -1,0 +1,37 @@
+{
+  "start_unix": 1792159638.1575775,
+  "cpu_completed_s": 650.107942521,
+  "stages": [
+    {
+      "stage": "measure",
+      "wall_s": 1300.1969656944275,
+      "self_cpu_s": 412.615503135,
+      "child_cpu_s": 154.991443,
+      "maxrss_kib": 439544
+    },
+    {
+      "stage": "stamps",
+      "wall_s": 8.299354553222656,
+      "self_cpu_s": 8.86392414,
+      "child_cpu_s": 0.0,
+      "maxrss_kib": 778604
+    },
+    {
+      "stage": "calibration",
+      "wall_s": 81.22020077705383,
+      "self_cpu_s": 72.845480408,
+      "child_cpu_s": 0.0,
+      "maxrss_kib": 705204
+    },
+    {
+      "stage": "package",
+      "wall_s": 0.11727237701416016,
+      "self_cpu_s": 0.791678986,
+      "child_cpu_s": 0.0,
+      "maxrss_kib": 82860
+    }
+  ],
+  "elapsed_wall_s": 2603.30943274498,
+  "peak_combined_rss_bytes": 797290496,
+  "last_checkpoint_unix": 1792162241.4670167
+}

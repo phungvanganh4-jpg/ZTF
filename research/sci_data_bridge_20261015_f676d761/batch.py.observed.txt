@@ -1,0 +1,412 @@
+"""Sequential CCD orchestration, atomic checkpoints and explicit field summaries."""
+from __future__ import annotations
+import argparse
+from contextlib import contextmanager
+import csv
+from datetime import datetime, timezone
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+import uuid
+
+PACKAGE = Path(__file__).resolve().parents[1]
+METADATA = ("auto_group.csv", "g_data.csv", "r_data.csv", "this_ccdid.csv")
+ACCEPTED_GATES = {"FULL_EXPLORATORY_GATE_AVAILABLE", "EXPLORATORY_TIMESERIES_GATE_AVAILABLE", "PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING"}
+
+
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def atomic_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + "." + uuid.uuid4().hex + ".tmp")
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    os.replace(temp, path)
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def read_csv(path):
+    with Path(path).open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def write_csv(path, rows, fields=None):
+    fields = fields or list(dict.fromkeys(k for row in rows for k in row))
+    if not fields:
+        raise ValueError("Empty tables require an explicit schema")
+    temp = Path(path).with_name(Path(path).name + ".tmp")
+    with temp.open("w", encoding="utf-8-sig", newline="") as handle:
+        w = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+    os.replace(temp, path)
+
+
+def true(value):
+    return str(value).lower() in {"true", "1"}
+
+
+def file_identity(path, hash_content):
+    stat = path.stat()
+    row = {"path": str(path.resolve()), "bytes": stat.st_size, "mtime_ns": stat.st_mtime_ns}
+    if hash_content:
+        row["sha256"] = sha256(path)
+    return row
+
+
+def input_identity(layout, full_hash=False):
+    paths = sorted(layout.catalogs.values()) + [layout.workspace / n for n in METADATA]
+    return [file_identity(p, full_hash or p.suffix == ".csv") for p in paths]
+
+
+def runtime():
+    return {"python": platform.python_version(), "platform": platform.platform(),
+            **{n: importlib.metadata.version(n) for n in ("numpy", "scipy", "astropy", "matplotlib")}}
+
+
+def code_identity():
+    return {p.relative_to(PACKAGE).as_posix(): sha256(p) for p in sorted((PACKAGE / "pipeline").glob("*.py"))}
+
+
+def validate_config(config):
+    # Threshold changes require a new documented scientific protocol and audit,
+    # rather than silently tuning the batch on the candidates it produces.
+    expected = {"class_star_threshold": .7, "minimum_calibrators": 30,
+                "maximum_mad_scatter_mag": .03, "maximum_bootstrap_median_se_mag": .005,
+                "maximum_split_half_p95_abs_difference_mag": .01}
+    if config.get("region") != "EGS47" or config.get("provisional_policy") != expected:
+        raise ValueError("This release supports the frozen EGS47 provisional protocol only")
+    if config.get("top_n", -1) < 0:
+        raise ValueError("top_n must be nonnegative")
+    for key in ("bootstrap_repeats", "split_repeats", "leave_repeats"):
+        if config["calibration"][key] < 2:
+            raise ValueError(f"{key} must be >= 2")
+    for ccd, bands in config.get("psf_exclusions", {}).items():
+        if not 1 <= int(ccd) <= 16 or not set(bands) <= {"g", "r"}:
+            raise ValueError("Invalid CCD/band PSF exclusion")
+        for band, epochs in bands.items():
+            if len(epochs) != len(set(epochs)) or any(not isinstance(v, int) or v < 0 for v in epochs):
+                raise ValueError("Invalid exclusion epoch list")
+            for var in epochs:
+                if not config.get("exclusion_reasons", {}).get(f"{ccd}:{band}:{var}"):
+                    raise ValueError("Every exclusion needs a recorded reason")
+
+
+def preflight(root, ccd, full_hash=False):
+    from .ingest import discover_layout, build_epoch_map, REQUIRED_COLUMNS
+    from .fits_io import inspect_catalog
+    layout = discover_layout(root, ccd)
+    epoch_rows, _ = build_epoch_map(layout)
+    catalogs = []
+    for (band, var), path in sorted(layout.catalogs.items()):
+        catalogs.append({"band": band, "var": var, **inspect_catalog(path, REQUIRED_COLUMNS)})
+    return layout, {"ccd": ccd, "status": "READY", "epochs": len(layout.epochs),
+                    "catalogs": len(catalogs), "detections": sum(r["rows"] for r in catalogs),
+                    "timing_rows": len(epoch_rows), "catalog_details": catalogs,
+                    "input_identity": input_identity(layout, full_hash)}
+
+
+def product_manifest(path):
+    return [{"relative_path": p.relative_to(path).as_posix(), "bytes": p.stat().st_size, "sha256": sha256(p)}
+            for p in sorted(path.rglob("*")) if p.is_file()]
+
+
+def reusable(record, signature):
+    if not record or record.get("status") != "COMPLETE" or record.get("signature") != signature:
+        return False
+    root = Path(record["path"]).resolve()
+    if not root.is_dir() or not record.get("products"):
+        return False
+    for product in record["products"]:
+        p = (root / product["relative_path"]).resolve()
+        if not p.is_relative_to(root) or not p.is_file():
+            return False
+        if p.stat().st_size != product["bytes"] or sha256(p) != product["sha256"]:
+            return False
+    return True
+
+
+def stage(state, state_path, name, signature, callback):
+    previous = state.setdefault("stages", {}).get(name)
+    if reusable(previous, signature):
+        print(f"CCD{state['ccd']:02d} {name}: reused after output SHA-256 verification", flush=True)
+        return Path(previous["path"]), digest(previous)
+    path = state_path.parent / "attempts" / f"{name}_{time.time_ns()}_{uuid.uuid4().hex[:6]}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = {"status": "RUNNING", "path": str(path), "signature": signature, "started_utc": utc()}
+    state["stages"][name] = record
+    state["active_stage"] = name
+    atomic_json(state_path, state)
+    print(f"CCD{state['ccd']:02d} {name}: start", flush=True)
+    start = time.monotonic()
+    callback(path)
+    products = product_manifest(path)
+    if not products:
+        raise ValueError(f"Stage {name} returned no products")
+    record.update(status="COMPLETE", elapsed_seconds=round(time.monotonic()-start, 3),
+                  finished_utc=utc(), products=products)
+    atomic_json(state_path, state)
+    print(f"CCD{state['ccd']:02d} {name}: complete ({record['elapsed_seconds']:.1f}s)", flush=True)
+    return path, digest(record)
+
+
+def export_slim(layout, output):
+    from .fits_io import slim_one
+    output.mkdir()
+    rows = []
+    for (band, var), source in sorted(layout.catalogs.items()):
+        dest = output / f"CCD{layout.ccd}" / source.name
+        details = slim_one(source, dest)
+        rows.append({"ccd": layout.ccd, "band": band, "epoch": var,
+                     "source": str(source), "output": dest.relative_to(output).as_posix(),
+                     "output_sha256": sha256(dest), **details})
+    metadata = output / "AGN-curve" / f"workspace_ccdid-{layout.ccd}"
+    metadata.mkdir(parents=True)
+    for name in METADATA:
+        shutil.copy2(layout.workspace / name, metadata / name)
+    write_csv(output / "manifest.csv", rows)
+
+
+def process_ccd(root, out, ccd, config, full_hash=False):
+    from . import ingest, calibration, variability
+    state_path = out / f"CCD{ccd:02d}" / "state.json"
+    state = read_json(state_path) if state_path.exists() else {"ccd": ccd, "stages": {}}
+    state.update(status="RUNNING", started_utc=utc(), source_root=str(root), error=None)
+    atomic_json(state_path, state)
+    try:
+        layout, inspection = preflight(root, ccd, full_hash)
+        state["preflight"] = inspection
+        state["runtime"] = runtime()
+        base = digest({"config": config, "code": code_identity(), "runtime": runtime(),
+                       "inputs": inspection["input_identity"], "ccd": ccd, "full_hash": full_hash})
+        state["run_signature"] = base
+        slim, slim_token = stage(state, state_path, "slim", base, lambda p: export_slim(layout, p))
+        ingest_dir, ingest_token = stage(state, state_path, "ingest", digest([base, slim_token]),
+            lambda p: ingest.run_pipeline(slim, p, ccd=ccd, verify_checksums=True))
+        audit, audit_token = stage(state, state_path, "calibration", digest([base, ingest_token]),
+            lambda p: calibration.run_audit(slim, ingest_dir, p, ccd=ccd, **config["calibration"]))
+        exclusions = config.get("psf_exclusions", {}).get(str(ccd), {})
+        strict, _ = stage(state, state_path, "strict", digest([base, ingest_token]),
+            lambda p: variability.run_pipeline(ingest_dir, p, ccd=ccd, top_n=config["top_n"], psf_exclusions=exclusions))
+        gate = read_json(audit / "summary.json")["exploratory_gate"]["status"]
+        state["calibration_gate"] = gate
+        state["current_products"] = {"slim": str(slim), "ingest": str(ingest_dir),
+                                     "calibration": str(audit), "strict": str(strict)}
+        if gate in ACCEPTED_GATES:
+            provisional, _ = stage(state, state_path, "provisional", digest([base, ingest_token, audit_token]),
+                lambda p: variability.run_pipeline(ingest_dir, p, ccd=ccd, top_n=config["top_n"],
+                    psf_exclusions=exclusions, calibration_mode="provisional", calibration_audit_dir=audit,
+                    provisional_policy=config["provisional_policy"]))
+            state["current_products"]["provisional"] = str(provisional)
+            state["status"] = "COMPLETE"
+        else:
+            state["status"] = "CALIBRATION_BLOCKED"
+        if input_identity(layout, full_hash) != inspection["input_identity"]:
+            raise RuntimeError("Original input identity changed during processing")
+        state["finished_utc"] = utc()
+        state["active_stage"] = None
+        atomic_json(state_path, state)
+        return 0
+    except Exception as error:
+        state.update(status="FAILED", error=f"{type(error).__name__}: {error}", finished_utc=utc())
+        atomic_json(state_path, state)
+        traceback.print_exc()
+        return 1
+
+
+def aggregate(root, out, statuses):
+    """Use only states evaluated in this invocation; never turn absent data into zeros."""
+    summary_dir = out / "summary"
+    summary_dir.mkdir(exist_ok=True)
+    coverage, candidates, joint, requests = [], [], [], []
+    for ccd in range(1, 17):
+        entry = statuses.get(ccd, {"status": "NOT_SELECTED"})
+        status = entry["status"]
+        row = {"region": "EGS47", "ccd": ccd, "status": status, "epochs": entry.get("epochs", ""),
+               "error": entry.get("error", ""), "strict_g_candidates": "", "strict_r_candidates": "",
+               "exploratory_g_candidates": "", "exploratory_r_candidates": "",
+               "exploratory_g_analysis_ready": "", "exploratory_r_analysis_ready": ""}
+        if status in {"COMPLETE", "CALIBRATION_BLOCKED"}:
+            state = read_json(out / f"CCD{ccd:02d}" / "state.json")
+            row["epochs"] = state["preflight"]["epochs"]
+            row["calibration_gate"] = state["calibration_gate"]
+            for mode in ("strict", "provisional"):
+                stage_path = state["current_products"].get(mode)
+                if not stage_path:
+                    continue
+                directory = Path(stage_path)
+                screen = read_json(directory / "summary.json")
+                label = "exploratory" if mode == "provisional" else "strict"
+                for band in ("g", "r"):
+                    row[f"{label}_{band}_candidates"] = screen["bands"][band]["directory_level_candidates"]
+                    row[f"{label}_{band}_analysis_ready"] = screen["bands"][band]["analysis_ready"]
+                    for metric in read_csv(directory / f"metrics_{band}.csv"):
+                        if not true(metric["directory_level_candidate"]):
+                            continue
+                        uid = f"EGS47:CCD{ccd:02d}:{band}:{metric['source_id']}"
+                        candidates.append({"region": "EGS47", "ccd": ccd, "mode": mode, "candidate_uid": uid,
+                                           "epoch_count": row["epochs"], **metric})
+                        if mode == "provisional" and true(metric["systematics_clean_directory_candidate"]):
+                            for var in range(row["epochs"]):
+                                image = root / f"CCD{ccd}" / f"ccd{ccd}_{band}_coadd_var_{var}_ztf_coadd_WEIGHTED.fits"
+                                requests.append({"candidate_uid": uid, "ccd": ccd, "band": band, "var": var,
+                                                 "ra_deg": metric["ra_deg"], "dec_deg": metric["dec_deg"],
+                                                 "blend_suspect": metric["blend_suspect"],
+                                                 "science_path": str(image), "science_exists": image.is_file(),
+                                                 "status": "REQUEST_ONLY_NOT_IMAGE_VERIFIED"})
+                for link in read_csv(directory / "joint_candidates.csv"):
+                    joint.append({"region": "EGS47", "ccd": ccd, "mode": mode,
+                                  "joint_uid": f"EGS47:CCD{ccd:02d}:{mode}:{link['joint_id']}", **link})
+        coverage.append(row)
+    write_csv(summary_dir / "ccd_status.csv", coverage)
+    write_csv(summary_dir / "candidates_all.csv", candidates,
+              list(dict.fromkeys(k for r in candidates for k in r)) or ["region", "ccd", "mode", "candidate_uid"])
+    write_csv(summary_dir / "joint_candidates_all.csv", joint,
+              list(dict.fromkeys(k for r in joint for k in r)) or ["region", "ccd", "mode", "joint_uid"])
+    write_csv(summary_dir / "image_review_requests.csv", requests,
+              ["candidate_uid", "ccd", "band", "var", "ra_deg", "dec_deg", "blend_suspect", "science_path", "science_exists", "status"])
+    counts = {s: sum(r["status"] == s for r in coverage) for s in sorted({r["status"] for r in coverage})}
+    result = {"region": "EGS47", "requested_scope": "CCD1-CCD16", "updated_utc": utc(), "status_counts": counts,
+              "all_16_catalog_screens_finished": sum(counts.get(s, 0) for s in ("COMPLETE", "CALIBRATION_BLOCKED")) == 16,
+              "candidate_measurement_rows": len(candidates), "image_request_rows": len(requests),
+              "cross_ccd_deduplicated": False, "field_wide_fdr_claim": False,
+              "interpretation": "Band/source/mode rows are not counts of distinct objects. Candidates are unconfirmed. Blank counts mean not assessed."}
+    atomic_json(summary_dir / "batch_summary.json", result)
+    lines = ["# EGS47 全 CCD 运行摘要", "", f"更新时间（UTC）：{result['updated_utc']}", "",
+             "| CCD | 状态 | 历元 | g 探索候选 | r 探索候选 |", "|---|---|---:|---:|---:|"]
+    lines += [f"| {r['ccd']} | {r['status']} | {r['epochs']} | {r['exploratory_g_candidates']} | {r['exploratory_r_candidates']} |" for r in coverage]
+    lines += ["", "空白表示未评估，0 表示该层筛选已运行且无候选。候选行按 CCD、波段和筛选模式分别保留；不能相加为独立天体数。",
+              "未执行跨 CCD 去重、全场 FDR 重新校正、Gaia 身份核查、图像确认、运动源追踪或周期搜索。",
+              "图像复核请求表仅列出待核查的现有叠加图，不代表已经切图或通过图像检验。"]
+    (summary_dir / "REPORT.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+    return result
+
+
+@contextmanager
+def output_lock(out):
+    """OS advisory lock is released on process exit, including crashes."""
+    handle = (out / ".run.lock").open("a+b")
+    try:
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            if handle.read(1) == b"":
+                handle.write(b"0")
+                handle.flush()
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+    finally:
+        handle.close()
+
+
+def parse_ccds(text):
+    values = list(range(1, 17)) if text == "all" else [int(v.strip()) for v in text.split(",")]
+    if not values or len(set(values)) != len(values) or not all(1 <= v <= 16 for v in values):
+        raise argparse.ArgumentTypeError("Use all or unique comma-separated CCD integers in 1..16")
+    return values
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="EGS47 CCD1-CCD16 read-only-input catalogue pipeline")
+    p.add_argument("--root", type=Path, default=Path("REDACTED_LOCAL_PATH/egs47"))
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--ccds", type=parse_ccds, default=list(range(1, 17)))
+    p.add_argument("--config", type=Path, default=PACKAGE / "config.json")
+    p.add_argument("--preflight-only", action="store_true")
+    p.add_argument("--hash-inputs", action="store_true", help="Also hash original large FITS; default checks size/mtime plus CSV hashes")
+    p.add_argument("--worker", type=int, help=argparse.SUPPRESS)
+    args = p.parse_args(argv)
+    root, out = args.root.resolve(), args.out.resolve()
+    if out == root or out.is_relative_to(root) or root.is_relative_to(out):
+        p.error("Input and output trees must be separate (neither may contain the other)")
+    config = read_json(args.config)
+    validate_config(config)
+    if args.worker is not None:
+        return process_ccd(root, out, args.worker, config, args.hash_inputs)
+    out.mkdir(parents=True, exist_ok=True)
+    with output_lock(out):
+        statuses, preflights = {}, []
+        for ccd in args.ccds:
+            print(f"CCD{ccd:02d}: preflight", flush=True)
+            try:
+                _, inspection = preflight(root, ccd, args.hash_inputs)
+                if inspection["epochs"] < 12:
+                    inspection["status"] = "INSUFFICIENT_EPOCHS"
+                statuses[ccd] = {k: v for k, v in inspection.items() if k in {"ccd", "status", "epochs", "catalogs", "detections"}}
+                preflights.append(inspection)
+            except Exception as error:
+                statuses[ccd] = {"ccd": ccd, "status": "INPUT_MISSING" if isinstance(error, FileNotFoundError) else "INPUT_INVALID",
+                                 "error": f"{type(error).__name__}: {error}"}
+                preflights.append(statuses[ccd])
+        atomic_json(out / "preflight.json", {"created_utc": utc(), "root": str(root), "ccds": preflights, "runtime": runtime()})
+        atomic_json(out / "invocation.json", {"config": config, "code": code_identity(), "args": {**vars(args), "root": str(root), "out": str(out), "config": str(args.config)}, "utc": utc()})
+        aggregate(root, out, statuses)
+        if args.preflight_only:
+            return 0 if all(r["status"] == "READY" for r in statuses.values()) else 2
+        for ccd in args.ccds:
+            if statuses[ccd]["status"] != "READY":
+                print(f"CCD{ccd:02d}: {statuses[ccd]['status']} -- see preflight.json", flush=True)
+                continue
+            logs = out / "logs"
+            logs.mkdir(exist_ok=True)
+            command = [sys.executable, "-u", "-m", "pipeline.batch", "--root", str(root), "--out", str(out),
+                       "--config", str(args.config.resolve()), "--worker", str(ccd)]
+            if args.hash_inputs:
+                command.append("--hash-inputs")
+            with (logs / f"CCD{ccd:02d}_{time.time_ns()}.log").open("w", encoding="utf-8") as log:
+                env = dict(os.environ, MPLBACKEND="Agg", PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
+                proc = subprocess.Popen(command, cwd=PACKAGE, env=env, stdout=subprocess.PIPE,
+                                        stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
+                try:
+                    for line in proc.stdout:
+                        log.write(line)
+                        log.flush()
+                        print(line, end="", flush=True)
+                    code = proc.wait()
+                except BaseException:
+                    proc.terminate()
+                    proc.wait()
+                    raise
+            state_path = out / f"CCD{ccd:02d}" / "state.json"
+            state = read_json(state_path) if state_path.exists() else {}
+            statuses[ccd] = {"status": state.get("status", "FAILED"), "error": state.get("error") or "",
+                             "epochs": statuses[ccd]["epochs"]}
+            if code != 0 or statuses[ccd]["status"] == "RUNNING":
+                statuses[ccd]["status"] = "FAILED"
+            aggregate(root, out, statuses)
+        failed = any(r["status"] == "FAILED" for r in statuses.values())
+        incomplete = any(r["status"] not in {"COMPLETE", "CALIBRATION_BLOCKED"} for r in statuses.values())
+        return 1 if failed else (2 if incomplete else 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

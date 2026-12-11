@@ -1,0 +1,19 @@
+合同全文核验与差异：PASS_VERSION_ONLY。
+大小688961B，SHA256=293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7，前/后/收尾stat一致。与历史引用版本无字节差异；这不等于原始科学表重新核验。
+完整合同留在服务器，本地是摘要引用视图。UI复制报告仅因CRLF/LF换行有字节差异，LF归一化后与服务器报告hash一致；原始UI文本也保留。纳秒时间按原文本由Python整数解析，未用JavaScript浮点重写。
+
+准确键和值：
+/version = queued-thin-1.0；这是历史薄表契约版本，当前科学政策仍SCI-20261015-v1。
+/files 包含22项，/columns_by_file共1056项（22×48）；/files/i/stat、/dtype、/rows、/row_width、/data_offset及/original_header_evidence记录来源。逐表见CONTRACT_22_FILE_REFERENCE.csv，全部dtype及第一表48字段见CONTRACT_FIELD_REFERENCE.json。
+/files/i/hint_evidence = FILENAME_ONLY；/band_verified、/time_verified、/independent_sky_domain均UNKNOWN。16个CCD编号不能当独立天区。每个名义CCD×band只有一个所选文件，不能由此得到对象多历元曲线。
+22个合同内header均无本轮明确列出的WCS/epoch/filter等关键字；这是对合同内这22份header的检查，不是对服务器所有影像头的否定。
+/coordinates/unit = deg as header；/axes_frame、/epoch = UNKNOWN；/EQUINOX_not_epoch = true。
+/time/membership、/timescale = UNKNOWN；/filename_window_is_not_epoch = true。
+/photometry/aperture_assignment、/zero_point_application、/AB_Vega = UNKNOWN。
+/canonical_source_id = UNKNOWN；/measurement_identity仅为exact source path | HDU1 | zero-based original row，不是天体身份。
+/labels/state = UNLABELED；/trusted_label_count = UNKNOWN；AGN/SF/Var字符串为历史未决说明，不替换SCI冻结的AGN/SF_SPEC/VSTAR定义。
+/split_eligibility=false、/final_test_access=false；未读取最终测试集。
+X/Y WORLD字段unit=deg，FLUX/FLUXERR字段unit=count；zero_mag_*字段unit=UNKNOWN，不能自动加到MAG上。MAG=99候选哨兵仍保留原值且科学视图禁用；FLAGS不按数值大小筛选；CLASS_STAR不当真值。
+
+生成链和后续定位：缓存state给出了slim/ingest/calibration路径、products相对路径及登记bytes/hash。发现epoch_map.csv、zeropoint_audit.csv、input_integrity.csv、raw_ingest_reconciliation.csv、findings.md、summary.json、sources_*.csv、match_audit.csv及lightcurve NPZ的引用。准确JSON指针见OBSERVED_CANDIDATE_POINTERS；组合路径是由已见stage path + relative_path推导，未跟读、未重新stat。
+这些指针改善下一轮定向取证位置，不能证明成员表已包含曝光ID或相对标定已符合SCI。候选表和历史COMPLETE状态不等于可信标签。科学门仍保持关闭。

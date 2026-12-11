@@ -1,0 +1,9 @@
+本次定向补证和无fit修复已交付并停止，不继续S2—S6。
+无需再读688961B合同或重洗22表。下一项最小依赖：证据持有人按PRECISE_EVIDENCE_REQUESTS与OBSERVED_CANDIDATE_POINTERS确认已定位的小文件能提供哪些字段，并给下一轮明确读取范围。
+优先核查缓存登记的calibration/findings.md、summary.json、input_integrity.csv、raw_ingest_reconciliation.csv和ingest/epoch_map.csv、zeropoint_audit.csv：它们是否可绑定根CCD副本版本、真实r滤光片/时标、曝光成员/权重/机会分母、同方法相对标定及协方差？这里只定位了指针，没有自动读这些新路径。
+候选指针表含历史登记大小/hash；超过128KiB的目标不能按旧单文件额度直接读取。当前20个原始路径额度已用尽，合同唯一例外已用一次；新路径需要下一轮明确授权，不能靠剩余资源自动扩范围。
+当前累计服务器CPU275/300秒、受控墙钟310/600秒、原始文本995294/2097152B。剩余25CPU秒/290墙钟秒不自动使用，不重置。
+对象身份、可信标签、P资格、真实开发折分仍缺证；白名单仍{}，不能训练。H仍UNKNOWN，科学下载BLOCKED。
+现有科学问题仅保留Gaia DR3专类质量接纳，尤其EB global_ranking的用途/阈值。只有未来证明r多历元/相对标定/成员不可取得才考虑另立静态形态试点；目前不放弃P。
+Windows硬限制与真实sklearn集成仍NOT_RUN；本次40项无fit通过记录已按代码hash复核沿用，没有重复fit或模拟测试。
+最终测试集未读取；实际名单/封存证明仍UNKNOWN。交用户转dot/Pro审核后等待下一步。

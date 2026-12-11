@@ -1,0 +1,282 @@
+{
+  "train": {
+    "all_published": {
+      "objects": 50848,
+      "class_counts": {
+        "AGN": 16826,
+        "STAR_FORMING_GALAXY": 18495,
+        "VARIABLE": 15527
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_p1p2": {
+      "objects": 4546,
+      "class_counts": {
+        "AGN": 1546,
+        "STAR_FORMING_GALAXY": 1689,
+        "VARIABLE": 1311
+      },
+      "features": [
+        "p1_observed",
+        "p2_observed"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_published": {
+      "objects": 4546,
+      "class_counts": {
+        "AGN": 1546,
+        "STAR_FORMING_GALAXY": 1689,
+        "VARIABLE": 1311
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "availability": {
+      "accepted_objects": 53217,
+      "published_r_objects": 50848,
+      "observed_r_ge20_objects": 6161,
+      "paired_objects": 4546,
+      "observed_without_published_r": 1615,
+      "same_pair_object_order_and_labels": true
+    }
+  },
+  "validation": {
+    "all_published": {
+      "objects": 5698,
+      "class_counts": {
+        "AGN": 1906,
+        "STAR_FORMING_GALAXY": 2072,
+        "VARIABLE": 1720
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_p1p2": {
+      "objects": 563,
+      "class_counts": {
+        "AGN": 185,
+        "STAR_FORMING_GALAXY": 210,
+        "VARIABLE": 168
+      },
+      "features": [
+        "p1_observed",
+        "p2_observed"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_published": {
+      "objects": 563,
+      "class_counts": {
+        "AGN": 185,
+        "STAR_FORMING_GALAXY": 210,
+        "VARIABLE": 168
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "availability": {
+      "accepted_objects": 5962,
+      "published_r_objects": 5698,
+      "observed_r_ge20_objects": 743,
+      "paired_objects": 563,
+      "observed_without_published_r": 180,
+      "same_pair_object_order_and_labels": true
+    }
+  },
+  "test": {
+    "all_published": {
+      "objects": 498,
+      "class_counts": {
+        "AGN": 166,
+        "STAR_FORMING_GALAXY": 171,
+        "VARIABLE": 161
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_p1p2": {
+      "objects": 497,
+      "class_counts": {
+        "AGN": 166,
+        "STAR_FORMING_GALAXY": 171,
+        "VARIABLE": 160
+      },
+      "features": [
+        "p1_observed",
+        "p2_observed"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_published": {
+      "objects": 497,
+      "class_counts": {
+        "AGN": 166,
+        "STAR_FORMING_GALAXY": 171,
+        "VARIABLE": 160
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "availability": {
+      "accepted_objects": 498,
+      "published_r_objects": 498,
+      "observed_r_ge20_objects": 497,
+      "paired_objects": 497,
+      "observed_without_published_r": 0,
+      "same_pair_object_order_and_labels": true
+    }
+  },
+  "test_new_sky": {
+    "all_published": {
+      "objects": 782,
+      "class_counts": {
+        "AGN": 102,
+        "STAR_FORMING_GALAXY": 13,
+        "VARIABLE": 667
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_p1p2": {
+      "objects": 489,
+      "class_counts": {
+        "AGN": 99,
+        "STAR_FORMING_GALAXY": 13,
+        "VARIABLE": 377
+      },
+      "features": [
+        "p1_observed",
+        "p2_observed"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "paired_published": {
+      "objects": 489,
+      "class_counts": {
+        "AGN": 99,
+        "STAR_FORMING_GALAXY": 13,
+        "VARIABLE": 377
+      },
+      "features": [
+        "pub_meanmag",
+        "pub_medianmag",
+        "pub_magrms",
+        "pub_medianabsdev",
+        "pub_medmagerr",
+        "pub_chisq",
+        "pub_minmag",
+        "pub_maxmag",
+        "pub_skewness",
+        "pub_vonneumannratio",
+        "pub_mag_range"
+      ],
+      "missing_cells": 0,
+      "rows_with_missing": 0
+    },
+    "availability": {
+      "accepted_objects": 802,
+      "published_r_objects": 782,
+      "observed_r_ge20_objects": 489,
+      "paired_objects": 489,
+      "observed_without_published_r": 0,
+      "same_pair_object_order_and_labels": true
+    }
+  }
+}

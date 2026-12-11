@@ -1,0 +1,94 @@
+{
+  "created_utc": "2026-10-17T04:42:05.594658+00:00",
+  "data_root": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1",
+  "split_sizes": {
+    "train": 3984,
+    "validation": 498,
+    "test": 498
+  },
+  "features": [
+    "pub_r_meanmag",
+    "pub_r_medianmag",
+    "pub_r_magrms",
+    "pub_r_medianabsdev",
+    "pub_r_medmagerr",
+    "pub_r_chisq",
+    "pub_r_minmag",
+    "pub_r_maxmag",
+    "pub_r_skewness",
+    "pub_r_vonneumannratio",
+    "pub_r_mag_range"
+  ],
+  "classes": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "fit_split": "train",
+  "selection_rule": "Highest validation macro-F1, then balanced accuracy; exact tie favors logistic regression.",
+  "post_selection_refit": false,
+  "hyperparameter_search": false,
+  "loader_reused": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\load_dataset.py",
+  "model_factory_reused": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\sci_s0_s1_supplement_20261015_9f97ac72\\baseline_v2.py",
+  "model_params": {
+    "logistic_regression": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 500,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 20261015,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "hist_gradient_boosting": {
+      "categorical_features": "from_dtype",
+      "class_weight": null,
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.1,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "random_state": 20261015,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "preprocessing": {
+    "imputer": "training-median, add_indicator=True (no indicators added because training has no missing values)",
+    "logistic_regression": "StandardScaler fitted on training only",
+    "hist_gradient_boosting": "no scaling"
+  },
+  "thread_limit": 4,
+  "device": "CPU",
+  "gpu_used": false,
+  "train_class_counts": {
+    "STAR_FORMING_GALAXY": 1371,
+    "AGN": 1329,
+    "VARIABLE": 1284
+  },
+  "validation_class_counts": {
+    "STAR_FORMING_GALAXY": 171,
+    "AGN": 166,
+    "VARIABLE": 161
+  },
+  "test_model_inference_calls": 0
+}

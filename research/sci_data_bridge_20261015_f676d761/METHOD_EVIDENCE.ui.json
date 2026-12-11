@@ -1,0 +1,761 @@
+{
+  "records": [
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/ingest.py",
+      "mode": "text",
+      "basis": "LINEAGE pipeline listing",
+      "stat": {
+        "size": 51938,
+        "mtime_ns": 315504000000000000,
+        "inode": 1099912462060
+      },
+      "text": "from __future__ import annotations\n\n\"\"\"Read-only local ingest for the flat EGS47 CCD coadd catalogues.\n\nThe module deliberately does not import or modify the historical ``AGN_curve``\npackage.  It reads an already, safely extracted per-CCD slim tree and\nwrites a new analysis directory containing time maps, audit tables, and one\ncompressed light-curve bundle per band.\n\"\"\"\n\nimport argparse\nimport csv\nimport hashlib\nimport json\nimport math\nimport re\nfrom dataclasses import dataclass\nfrom pathlib import Path\nfrom typing import Any, Iterable\n\nimport numpy as np\nfrom scipy.spatial import cKDTree\n\nfrom .fits_io import read_columns\n\n\nEXPECTED_BANDS = (\"g\", \"r\")\nEXPECTED_QIDS = (1, 2, 3, 4)\nSENTINEL_MAG = 90.0\nREQUIRED_COLUMNS = (\n    \"XWIN_IMAGE\",\n    \"YWIN_IMAGE\",\n    \"XWIN_WORLD\",\n    \"YWIN_WORLD\",\n    \"FLUX_AUTO\",\n    \"FLUXERR_AUTO\",\n    \"FLUX_PSF\",\n    \"FLUXERR_PSF\",\n    \"MAG_APER\",\n    \"MAGERR_APER\",\n    \"MAG_AUTO\",\n    \"MAGERR_AUTO\",\n    \"MAG_PSF\",\n    \"MAGERR_PSF\",\n    \"FLAGS\",\n    \"FLAGS_WEIGHT\",\n    \"SNR_WIN\",\n    \"FWHM_IMAGE\",\n    \"BACKGROUND\",\n    \"CLASS_STAR\",\n    \"ELONGATION\",\n    \"FLUX_RADIUS\",\n    \"ERRAWIN_IMAGE\",\n    \"ERRBWIN_IMAGE\",\n    \"ERRTHETAWIN_IMAGE\",\n    \"zero_mag_0\",\n    \"zero_mag_1\",\n    \"zero_mag_2\",\n    \"zero_mag_3\",\n    \"zero_mag_4\",\n    \"zero_mag_5\",\n    \"zero_mag_auto\",\n    \"zero_mag_psf\",\n)\n\n\n@dataclass(frozen=True)\nclass Layout:\n    root: Path\n    catalogs: dict[tuple[str, int], Path]\n    workspace: Path\n    manifest: Path | None\n    ccd: int\n    epochs: tuple[int, ...]\n\n\n@dataclass(frozen=True)\nclass MatchResult:\n    target_index: np.ndarray\n    separation_arcsec: np.ndarray\n    second_separation_arcsec: np.ndarray\n    target_second_separation_arcsec: np.ndarray\n    second_within_radius: np.ndarray\n    target_second_within_radius: np.ndarray\n    reference_side_ambiguous: np.ndarray\n    target_side_ambiguous: np.ndarray\n    ambiguous: np.ndarray\n    nearest_within_match_radius: np.ndarray\n    mutual: np.ndarray\n\n\ndef discover_layout(root: Path, ccd: int) -> Layout:\n    \"\"\"Validate the explicit CCD directory against its authoritative time groups.\"\"\"\n    if not 1 <= ccd <= 16:\n        raise ValueError(\"CCD must be in 1..16\")\n    root = root.expanduser().resolve()\n    catalog_dir = root / f\"CCD{ccd}\"\n    if not catalog_dir.is_dir():\n        raise FileNotFoundError(f\"missing catalogue directory: {catalog_dir}\")\n    candidates = [root / \"AGN-curve\" / f\"workspace_ccdid-{ccd}\",\n                  root / f\"workspace_ccdid-{ccd}\"]\n    workspaces = [p for p in candidates if p.is_dir()]\n    if len(workspaces) != 1:\n        raise ValueError(f\"expected exactly one metadata directory: {candidates}\")\n    workspace = workspaces[0]\n    for name in (\"auto_group.csv\", \"g_data.csv\", \"r_data.csv\", \"this_ccdid.csv\"):\n        if not (workspace / name).is_file():\n            raise FileNotFoundError(workspace / name)\n    groups = read_csv(workspace / \"auto_group.csv\")\n    if not groups:\n        raise ValueError(\"auto_group.csv is empty\")\n    previous_end = -math.inf\n    for i, group in enumerate(groups):\n        start, end = float(group[\"start_jd\"]), float(group[\"end_jd\"])\n        if not (math.isfinite(start) and math.isfinite(end) and start < end and start >= previous_end):\n            raise ValueError(f\"invalid, overlapping or unordered time group {i}\")\n        previous_end = end\n    epochs = tuple(range(len(groups)))\n    catalogs = {}\n    pattern = re.compile(rf\"^ccd{ccd}_([gr])_coadd_var_(\\d+)_ztf_coadd_WEIGHTED\\.cat\\.fits$\")\n    for path in catalog_dir.glob(\"*.cat.fits\"):\n        match = pattern.fullmatch(path.name)\n        if not match:\n            continue\n        key = match[1], int(match[2])\n        if key in catalogs:\n            raise ValueError(f\"duplicate catalogue index: {key}\")\n        catalogs[key] = path.resolve()\n    expected = {(band, var) for band in EXPECTED_BANDS for var in epochs}\n    if set(catalogs) != expected:\n        raise ValueError(f\"CCD{ccd} catalogue/time-group mismatch; missing={sorted(expected-set(catalogs))}, extra={sorted(set(catalogs)-expected)}\")\n    all_rows = read_csv(workspace / \"this_ccdid.csv\")\n    if not all_rows or any(int(float(row[\"ccdid\"])) != ccd for row in all_rows):\n        raise ValueError(f\"this_ccdid.csv does not describe CCD{ccd}\")\n    manifest = root / \"manifest.csv\"\n    return Layout(root, catalogs, workspace, manifest if manifest.is_file() else None, ccd, epochs)\n\n\ndef sha256(path: Path, block_size: int = 1024 * 1024) -> str:\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as handle:\n        while True:\n            block = handle.read(block_size)\n            if not block:\n                break\n            digest.update(block)\n    return digest.hexdigest()\n\n\ndef verify_manifest(layout: Layout) -> list[dict[str, Any]]:\n    \"\"\"Verify output hashes from the slim-export manifest without changing files.\"\"\"\n\n    if layout.manifest is None:\n        raise FileNotFoundError(\"no unique manifest.csv was found under the extracted root\")\n    expected: dict[tuple[str, int], str] = {}\n    with layout.manifest.open(\"r\", encoding=\"utf-8-sig\", newline=\"\") as handle:\n        for row in csv.DictReader(handle):\n            if str(row.get(\"ccd\", \"\")) != str(layout.ccd):\n                continue\n            key = (str(row[\"band\"]), int(row[\"epoch\"]))\n            if key in expected:\n                raise ValueError(f\"duplicate manifest key {key}\")\n            expected[key] = str(row[\"output_sha256\"]).lower()\n    if set(expected) != set(layout.catalogs):\n        raise ValueError(\"manifest keys do not match the discovered CCD catalogues\")\n\n    records = []\n    for key in sorted(layout.catalogs):\n        actual = sha256(layout.catalogs[key])\n        records.append(\n            {\n                \"band\": key[0],\n                \"var\": key[1],\n                \"path\": str(layout.catalogs[key]),\n                \"expected_sha256\": expected[key],\n                \"actual_sha256\": actual,\n                \"ok\": actual == expected[key],\n            }\n        )\n    failures = [row for row in records if not row[\"ok\"]]\n    if failures:\n        raise ValueError(f\"manifest checksum failure: {failures}\")\n    return records\n\n\ndef read_csv(path: Path) -> list[dict[str, str]]:\n    with path.open(\"r\", encoding=\"utf-8-sig\", newline=\"\") as handle:\n        return list(csv.DictReader(handle))\n\n\ndef median(values: Iterable[float]) -> float:\n    array = np.asarray(list(values), dtype=np.float64)\n    return float(np.median(array)) if array.size else float(\"nan\")\n\n\ndef unique_visit_median(rows: list[dict[str, str]]) -> tuple[float, int]:\n    visits: dict[str, float] = {}\n    for row in rows:\n        key, jd = str(row[\"filefracday\"]), float(row[\"obsjd\"])\n        if key in visits and not math.isclose(visits[key], jd, rel_tol=0, abs_tol=1e-7):\n            raise ValueError(f\"inconsistent obsjd for visit {key}\")\n        visits.setdefault(key, jd)\n    return median(visits.values()), len(visits)\n\n\ndef build_epoch_map(layout: Layout) -> tuple[list[dict[str, Any]], dict[tuple[str, int, int], dict[str, Any]]]:\n    \"\"\"Reproduce the exact half-open coadd grouping and add qid-specific times.\"\"\"\n\n    groups = read_csv(layout.workspace / \"auto_group.csv\")\n    if len(groups) != len(layout.epochs):\n        raise ValueError(f\"auto_group.csv changed after discovery, found {len(groups)}\")\n\n    band_rows = {\n        \"g\": read_csv(layout.workspace / \"g_data.csv\"),\n        \"r\": read_csv(layout.workspace / \"r_data.csv\"),\n    }\n    output: list[dict[str, Any]] = []\n    lookup: dict[tuple[str, int, int], dict[str, Any]] = {}\n\n    for band in EXPECTED_BANDS:\n        rows = band_rows[band]\n        expected_filter = \"z\" + band\n        if any(row.get(\"filtercode\") != expected_filter for row in rows):\n            raise ValueError(f\"{band}_data.csv contains rows outside filter {expected_filter}\")\n        if any(int(float(row[\"ccdid\"])) != layout.ccd for row in rows):\n            raise ValueError(f\"{band}_data.csv contains a row outside CCD{layout.ccd}\")\n\n        for var, group in enumerate(groups):\n            start = float(group[\"start_jd\"])\n            end = float(group[\"end_jd\"])\n            # This is intentionally identical to regroup_timebin_with_group_df.\n            selected = [row for row in rows if start <= float(row[\"obsjd\"]) < end]\n            closed = [row for row in rows if start <= float(row[\"obsjd\"]) <= end]\n            declared = int(float(group[f\"num_{band}\"]))\n\n            for qid in (0, *EXPECTED_QIDS):\n                subset = selected if qid == 0 else [\n                    row for row in selected if int(float(row[\"qid\"])) == qid\n                ]\n                visit_jd, visit_count = unique_visit_median(subset)\n                obsjd = [float(row[\"obsjd\"]) for row in subset]\n                record: dict[str, Any] = {\n                    \"band\": band,\n                    \"var\": var,\n                    \"scope\": \"global\" if qid == 0 else \"qid\",\n                    \"qid\": qid,\n                    \"start_jd\": start,\n                    \"end_jd\": end,\n                    \"declared_closed_count\": declared if qid == 0 else \"\",\n                    \"actual_halfopen_count\": len(subset),\n                    \"actual_closed_count\": len(closed) if qid == 0 else \"\",\n                    \"end_boundary_rows_excluded\": (len(closed) - len(selected)) if qid == 0 else \"\",\n                    \"unique_visits\": visit_count,\n                    \"jd_min\": min(obsjd) if obsjd else float(\"nan\"),\n                    \"jd_max\": max(obsjd) if obsjd else float(\"nan\"),\n                    \"jd_median_rows\": median(obsjd),\n                    \"jd_median_unique_visits\": visit_jd,\n                    \"center_ra_deg\": median(float(row[\"crval1\"]) for row in subset),\n                    \"center_dec_deg\": median(float(row[\"crval2\"]) for row in subset),\n                }\n                output.append(record)\n                lookup[(band, var, qid)] = record\n\n            if not selected:\n                raise ValueError(f\"no {band}-band input rows for var_{var}\")\n            if any(not math.isfinite(float(lookup[(band, var, qid)][\"jd_median_rows\"])) for qid in EXPECTED_QIDS):\n                raise ValueError(f\"one or more qids have no {band}-band input rows in var_{var}\")\n\n    return output, lookup\n\n\ndef copy_column(table: np.ndarray, name: str, dtype: Any) -> np.ndarray:\n    return np.array(table[name], dtype=dtype, copy=True)\n\n\ndef valid_photometry(inst_mag: np.ndarray, error: np.ndarray, flux: np.ndarray | None = None) -> np.ndarray:\n    mask = (\n        np.isfinite(inst_mag)\n        & (inst_mag < SENTINEL_MAG)\n        & np.isfinite(error)\n        & (error > 0)\n        & (error < SENTINEL_MAG)\n    )\n    if flux is not None:\n        mask &= np.isfinite(flux) & (flux > 0)\n    return mask\n\n\ndef load_catalog(path: Path) -> dict[str, np.ndarray]:\n    \"\"\"Load only the retained scientific columns from a flat catalogue.\"\"\"\n\n    table = read_columns(path, REQUIRED_COLUMNS)\n    names = set(table)\n    missing = sorted(set(REQUIRED_COLUMNS) - names)\n    if missing:\n        raise ValueError(f\"{path} is missing columns {missing}\")\n\n    data: dict[str, np.ndarray] = {\n        \"x\": copy_column(table, \"XWIN_IMAGE\", np.float64),\n        \"y\": copy_column(table, \"YWIN_IMAGE\", np.float64),\n        \"ra\": copy_column(table, \"XWIN_WORLD\", np.float64),\n        \"dec\": copy_column(table, \"YWIN_WORLD\", np.float64),\n        \"flux_auto\": copy_column(table, \"FLUX_AUTO\", np.float32),\n        \"fluxerr_auto\": copy_column(table, \"FLUXERR_AUTO\", np.float32),\n        \"flux_psf\": copy_column(table, \"FLUX_PSF\", np.float32),\n        \"fluxerr_psf\": copy_column(table, \"FLUXERR_PSF\", np.float32),\n        \"mag_auto_inst\": copy_column(table, \"MAG_AUTO\", np.float32),\n        \"err_auto\": copy_column(table, \"MAGERR_AUTO\", np.float32),\n        \"mag_psf_inst\": copy_column(table, \"MAG_PSF\", np.float32),\n        \"err_psf\": copy_column(table, \"MAGERR_PSF\", np.float32),\n        \"mag_aper_inst\": copy_column(table, \"MAG_APER\", np.float32),\n        \"err_aper\": copy_column(table, \"MAGERR_APER\", np.float32),\n        \"flags\": copy_column(table, \"FLAGS\", np.int16),\n        \"flags_weight\": copy_column(table, \"FLAGS_WEIGHT\", np.int16),\n        \"snr\": copy_column(table, \"SNR_WIN\", np.float32),\n        \"fwhm\": copy_column(table, \"FWHM_IMAGE\", np.float32),\n        \"background\": copy_column(table, \"BACKGROUND\", np.float32),\n        \"class_star\": copy_column(table, \"CLASS_STAR\", np.float32),\n        \"elongation\": copy_column(table, \"ELONGATION\", np.float32),\n        \"flux_radius\": copy_column(table, \"FLUX_RADIUS\", np.float32),\n        \"errawin_image\": copy_column(table, \"ERRAWIN_IMAGE\", np.float32),\n        \"errbwin_image\": copy_column(table, \"ERRBWIN_IMAGE\", np.float32),\n        \"errthetawin_image\": copy_column(table, \"ERRTHETAWIN_IMAGE\", np.float32),\n        \"zero_mag_auto\": copy_column(table, \"zero_mag_auto\", np.float32),\n        \"zero_mag_psf\": copy_column(table, \"zero_mag_psf\", np.float32),\n    }\n    data[\"zero_mag_aper\"] = np.column_stack(\n        [copy_column(table, f\"zero_mag_{index}\", np.float32) for index in range(6)]\n    )\n    if data[\"mag_aper_inst\"].ndim != 2 or data[\"mag_aper_inst\"].shape[1] != 6:\n        raise ValueError(f\"{path}: MAG_APER must have shape (rows, 6)\")\n\n    data[\"valid_coord\"] = (\n        np.isfinite(data[\"ra\"])\n        & np.isfinite(data[\"dec\"])\n        & (data[\"ra\"] >= 0)\n        & (data[\"ra\"] < 360)\n        & (data[\"dec\"] >= -90)\n        & (data[\"dec\"] <= 90)\n    )\n    data[\"valid_auto\"] = valid_photometry(\n        data[\"mag_auto_inst\"], data[\"err_auto\"], data[\"flux_auto\"]\n    ) & np.isfinite(data[\"zero_mag_auto\"])\n    data[\"valid_psf\"] = valid_photometry(\n        data[\"mag_psf_inst\"], data[\"err_psf\"], data[\"flux_psf\"]\n    ) & np.isfinite(data[\"zero_mag_psf\"])\n    data[\"valid_aper\"] = valid_photometry(\n        data[\"mag_aper_inst\"], data[\"err_aper\"]\n    ) & np.isfinite(data[\"zero_mag_aper\"])\n    flags_ok = (data[\"flags\"] == 0) & (data[\"flags_weight\"] == 0)\n    data[\"good_auto\"] = data[\"valid_auto\"] & flags_ok\n    data[\"good_psf\"] = data[\"valid_psf\"] & flags_ok\n    data[\"good_aper\"] = data[\"valid_aper\"] & flags_ok[:, np.newaxis]\n    data[\"mag_auto\"] = np.where(\n        data[\"valid_auto\"], data[\"mag_auto_inst\"] + data[\"zero_mag_auto\"], np.nan\n    ).astype(np.float32)\n    data[\"mag_psf\"] = np.where(\n        data[\"valid_psf\"], data[\"mag_psf_inst\"] + data[\"zero_mag_psf\"], np.nan\n    ).astype(np.float32)\n    data[\"mag_aper\"] = np.where(\n        data[\"valid_aper\"], data[\"mag_aper_inst\"] + data[\"zero_mag_aper\"], np.nan\n    ).astype(np.float32)\n    return data\n\n\ndef reference_mask(\n    data: dict[str, np.ndarray],\n    minimum_snr: float,\n    minimum_mag: float,\n    maximum_mag: float,\n) -> np.ndarray:\n    return (\n        data[\"valid_coord\"]\n        & data[\"good_auto\"]\n        & np.isfinite(data[\"snr\"])\n        & (data[\"snr\"] >= minimum_snr)\n        & (data[\"mag_auto\"] > minimum_mag)\n        & (data[\"mag_auto\"] < maximum_mag)\n    )\n\n\ndef robust_offset(values: np.ndarray, minimum_points: int = 10) -> tuple[float, float, int]:\n    values = np.asarray(values, dtype=np.float64)\n    values = values[np.isfinite(values)]\n    if values.size < minimum_points:\n        return float(\"nan\"), float(\"nan\"), int(values.size)\n    keep = np.ones(values.size, dtype=bool)\n    for _ in range(4):\n        current = values[keep]\n        center = np.median(current)\n        scatter = 1.4826 * np.median(np.abs(current - center))\n        if not np.isfinite(scatter) or scatter <= 0:\n            break\n        new_keep = np.abs(values - center) <= 4.0 * scatter\n        if np.array_equal(new_keep, keep):\n            break\n        keep = new_keep\n    current = values[keep]\n    center = float(np.median(current))\n    scatter = float(1.4826 * np.median(np.abs(current - center)))\n    return center, scatter, int(current.size)\n\n\ndef unit_vectors(ra: np.ndarray, dec: np.ndarray) -> np.ndarray:\n    ra_rad = np.deg2rad(np.asarray(ra, dtype=np.float64))\n    dec_rad = np.deg2rad(np.asarray(dec, dtype=np.float64))\n    cos_dec = np.cos(dec_rad)\n    return np.column_stack(\n        (cos_dec * np.cos(ra_rad), cos_dec * np.sin(ra_rad), np.sin(dec_rad))\n    )\n\n\ndef arcsec_to_chord(value: float) -> float:\n    return float(2.0 * np.sin(np.deg2rad(value / 3600.0) / 2.0))\n\n\ndef chord_to_arcsec(value: np.ndarray) -> np.ndarray:\n    value = np.asarray(value, dtype=np.float64)\n    result = np.full(value.shape, np.nan, dtype=np.float64)\n    finite = np.isfinite(value)\n    result[finite] = np.rad2deg(2.0 * np.arcsin(np.minimum(value[finite] / 2.0, 1.0))) * 3600.0\n    return result\n\n\ndef mutual_nearest_match(\n    reference_ra: np.ndarray,\n    reference_dec: np.ndarray,\n    target_ra: np.ndarray,\n    target_dec: np.ndarray,\n    match_radius_arcsec: float = 0.8,\n    second_radius_arcsec: float = 1.5,\n    ambiguity_margin_arcsec: float = 0.5,\n) -> MatchResult:\n    \"\"\"Return one-to-one mutual nearest matches plus a second-neighbour audit.\"\"\"\n\n    n_reference = len(reference_ra)\n    empty_index = np.full(n_reference, -1, dtype=np.int32)\n    empty_float = np.full(n_reference, np.nan, dtype=np.float32)\n    empty_bool = np.zeros(n_reference, dtype=bool)\n    if n_reference == 0 or len(target_ra) == 0:\n        return MatchResult(\n            empty_index,\n            empty_float,\n            empty_float.copy(),\n            empty_float.copy(),\n            empty_bool,\n            empty_bool.copy(),\n            empty_bool.copy(),\n            empty_bool.copy(),\n            empty_bool.copy(),\n            empty_bool.copy(),\n            empty_bool.copy(),\n        )\n\n    reference_xyz = unit_vectors(reference_ra, reference_dec)\n    target_xyz = unit_vectors(target_ra, target_dec)\n    target_tree = cKDTree(target_xyz)\n    reference_tree = cKDTree(reference_xyz)\n    upper = arcsec_to_chord(max(match_radius_arcsec, second_radius_arcsec))\n    k = 2 if len(target_xyz) >= 2 else 1\n    distance, candidate = target_tree.query(reference_xyz, k=k, distance_upper_bound=upper)\n    if k == 1:\n        distance = np.column_stack((distance, np.full(n_reference, np.inf)))\n        candidate = np.column_stack((candidate, np.full(n_reference, len(target_xyz))))\n\n    first_arcsec = chord_to_arcsec(distance[:, 0])\n    second_arcsec = chord_to_arcsec(distance[:, 1])\n    nearest = (candidate[:, 0] < len(target_xyz)) & (first_arcsec <= match_radius_arcsec)\n\n    reverse_k = 2 if len(reference_xyz) >= 2 else 1\n    reverse_distance, reverse_reference = reference_tree.query(\n        target_xyz, k=reverse_k, distance_upper_bound=upper\n    )\n    if reverse_k == 1:\n        reverse_distance = np.column_stack((reverse_distance, np.full(len(target_xyz), np.inf)))\n        reverse_reference = np.column_stack(\n            (reverse_reference, np.full(len(target_xyz), len(reference_xyz)))\n        )\n    mutual = np.zeros(n_reference, dtype=bool)\n    reference_positions = np.flatnonzero(nearest)\n    if reference_positions.size:\n        target_positions = candidate[reference_positions, 0]\n        mutual[reference_positions] = reverse_reference[target_positions, 0] == reference_positions\n\n    output_index = np.full(n_reference, -1, dtype=np.int32)\n    output_index[mutual] = candidate[mutual, 0].astype(np.int32)\n    separation = np.full(n_reference, np.nan, dtype=np.float32)\n    separation[mutual] = first_arcsec[mutual].astype(np.float32)\n    second = np.full(n_reference, np.nan, dtype=np.float32)\n    finite_second = np.isfinite(second_arcsec)\n    second[finite_second] = second_arcsec[finite_second].astype(np.float32)\n    second_near = finite_second & (second_arcsec <= second_radius_arcsec)\n    reference_side_ambiguous = (\n        mutual\n        & second_near\n        & ((second_arcsec - first_arcsec) <= ambiguity_margin_arcsec)\n    )\n    target_second = np.full(n_reference, np.nan, dtype=np.float32)\n    target_second_near = np.zeros(n_reference, dtype=bool)\n    target_side_ambiguous = np.zeros(n_reference, dtype=bool)\n    if mutual.any():\n        ref_positions = np.flatnonzero(mutual)\n        target_positions = candidate[ref_positions, 0]\n        reverse_first_arcsec = chord_to_arcsec(reverse_distance[target_positions, 0])\n        reverse_second_arcsec = chord_to_arcsec(reverse_distance[target_positions, 1])\n        finite_reverse_second = np.isfinite(reverse_second_arcsec)\n        target_second[ref_positions[finite_reverse_second]] = reverse_second_arcsec[\n            finite_reverse_second\n        ].astype(np.float32)\n        near = finite_reverse_second & (reverse_second_arcsec <= second_radius_arcsec)\n        target_second_near[ref_positions] = near\n        target_side_ambiguous[ref_positions] = near & (\n            (reverse_second_arcsec - reverse_first_arcsec) <= ambiguity_margin_arcsec\n        )\n    ambiguous = reference_side_ambiguous | target_side_ambiguous\n    return MatchResult(\n        output_index,\n        separation,\n        second,\n        target_second,\n        second_near,\n        target_second_near,\n        reference_side_ambiguous,\n        target_side_ambiguous,\n        ambiguous,\n        nearest,\n        mutual,\n    )\n\n\ndef catalogue_audit(\n    band: str,\n    var: int,\n    path: Path,\n    data: dict[str, np.ndarray],\n    minimum_snr: float,\n    minimum_mag: float,\n    maximum_mag: float,\n) -> dict[str, Any]:\n    high_snr_fwhm = data[\"good_auto\"] & np.isfinite(data[\"fwhm\"]) & (data[\"snr\"] > 20)\n    ref_mask = reference_mask(data, minimum_snr, minimum_mag, maximum_mag)\n    return {\n        \"band\": band,\n        \"var\": var,\n        \"path\": str(path),\n        \"rows\": len(data[\"ra\"]),\n        \"valid_coordinates\": int(data[\"valid_coord\"].sum()),\n        \"good_auto\": int(data[\"good_auto\"].sum()),\n        \"good_psf\": int(data[\"good_psf\"].sum()),\n        \"reference_eligible\": int(ref_mask.sum()),\n        \"flags0\": int((data[\"flags\"] == 0).sum()),\n        \"flags_weight0\": int((data[\"flags_weight\"] == 0).sum()),\n        \"psf_sentinel_count\": int((data[\"mag_psf_inst\"] >= SENTINEL_MAG).sum()),\n        \"class_star_ge_0p8_good_auto\": int(\n            (data[\"good_auto\"] & np.isfinite(data[\"class_star\"]) & (data[\"class_star\"] >= 0.8)).sum()\n        ),\n        \"median_fwhm_pix_snr20\": float(np.nanmedian(data[\"fwhm\"][high_snr_fwhm])),\n        \"zero_mag_auto_median\": float(np.nanmedian(data[\"zero_mag_auto\"])),\n        \"zero_mag_auto_span\": float(np.nanmax(data[\"zero_mag_auto\"]) - np.nanmin(data[\"zero_mag_auto\"])),\n        \"zero_mag_psf_median\": float(np.nanmedian(data[\"zero_mag_psf\"])),\n        \"zero_mag_psf_span\": float(np.nanmax(data[\"zero_mag_psf\"]) - np.nanmin(data[\"zero_mag_psf\"])),\n    }\n\n\ndef choose_reference(audits: list[dict[str, Any]], requested: int | None) -> int:\n    if requested is not None:\n        if requested not in {int(row[\"var\"]) for row in audits}:\n            raise ValueError(f\"reference var must be in the discovered epochs, got {requested}\")\n        return requested\n    ordered = sorted(\n        audits,\n        key=lambda row: (\n            -int(row[\"reference_eligible\"]),\n            float(row[\"median_fwhm_pix_snr20\"]),\n            int(row[\"var\"]),\n        ),\n    )\n    return int(ordered[0][\"var\"])\n\n\ndef assign_qid_times(\n    ra: np.ndarray,\n    dec: np.ndarray,\n    band: str,\n    var: int,\n    epoch_lookup: dict[tuple[str, int, int], dict[str, Any]],\n    boundary_arcsec: float,\n) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:\n    centers = np.asarray(\n        [\n            [epoch_lookup[(band, var, qid)][\"center_ra_deg\"], epoch_lookup[(band, var, qid)][\"center_dec_deg\"]]\n            for qid in EXPECTED_QIDS\n        ],\n        dtype=np.float64,\n    )\n    center_xyz = unit_vectors(centers[:, 0], centers[:, 1])\n    source_xyz = unit_vectors(ra, dec)\n    chord = np.linalg.norm(source_xyz[:, np.newaxis, :] - center_xyz[np.newaxis, :, :], axis=2)\n    order = np.argsort(chord, axis=1)\n    first = order[:, 0]\n    second = order[:, 1]\n    d1 = chord_to_arcsec(chord[np.arange(len(ra)), first])\n    d2 = chord_to_arcsec(chord[np.arange(len(ra)), second])\n    pair_sep = chord_to_arcsec(np.linalg.norm(center_xyz[first] - center_xyz[second], axis=1))\n    boundary_distance = np.divide(\n        d2**2 - d1**2,\n        2.0 * pair_sep,\n        out=np.full(len(ra), np.nan, dtype=np.float64),\n        where=pair_sep > 0,\n    )\n    qid = (first + 1).astype(np.int8)\n    jd = np.asarray(\n        [epoch_lookup[(band, var, int(value))][\"jd_median_unique_visits\"] for value in qid],\n        dtype=np.float64,\n    )\n    ambiguous = np.isfinite(boundary_distance) & (boundary_distance < boundary_arcsec)\n    return qid, jd, boundary_distance.astype(np.float32), ambiguous\n\n\ndef allocate(shape: tuple[int, ...], dtype: Any, fill: Any) -> np.ndarray:\n    result = np.empty(shape, dtype=dtype)\n    result[...] = fill\n    return result\n\n\ndef fill_matched(destination: np.ndarray, source: np.ndarray, match: np.ndarray, column: int) -> None:\n    selected = match >= 0\n    if destination.ndim == 2:\n        destination[selected, column] = source[match[selected]]\n    elif destination.ndim == 3:\n        destination[selected, column, :] = source[match[selected], :]\n    else:\n        raise ValueError(f\"unsupported output dimensionality {destination.ndim}\")\n\n\ndef ingest_band(\n    layout: Layout,\n    band: str,\n    reference_var: int,\n    epoch_lookup: dict[tuple[str, int, int], dict[str, Any]],\n    output_dir: Path,\n    match_radius_arcsec: float,\n    second_radius_arcsec: float,\n    ambiguity_margin_arcsec: float,\n    qid_boundary_arcsec: float,\n    reference_snr: float,\n    reference_mag_min: float,\n    reference_mag_max: float,\n    zeropoint_min_calibrators: int,\n    zeropoint_max_scatter: float,\n) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:\n    reference = load_catalog(layout.catalogs[(band, reference_var)])\n    ref_mask = reference_mask(reference, reference_snr, reference_mag_min, reference_mag_max)\n    ref_indices = np.flatnonzero(ref_mask).astype(np.int32)\n    ref_ra = reference[\"ra\"][ref_indices]\n    ref_dec = reference[\"dec\"][ref_indices]\n    n_sources = len(ref_indices)\n    n_epochs = len(layout.epochs)\n    if n_sources == 0:\n        raise ValueError(f\"reference catalogue {band} var_{reference_var} has no eligible sources\")\n\n    arrays: dict[str, np.ndarray] = {\n        \"matched_index\": allocate((n_sources, n_epochs), np.int32, -1),\n        \"separation_arcsec\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"second_separation_arcsec\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"target_second_separation_arcsec\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"match_ambiguous_reference_side\": allocate((n_sources, n_epochs), bool, False),\n        \"match_ambiguous_target_side\": allocate((n_sources, n_epochs), bool, False),\n        \"match_ambiguous\": allocate((n_sources, n_epochs), bool, False),\n        \"matched_ra\": allocate((n_sources, n_epochs), np.float64, np.nan),\n        \"matched_dec\": allocate((n_sources, n_epochs), np.float64, np.nan),\n        \"matched_x\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"matched_y\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"mag_auto\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"err_auto\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"flux_auto\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"fluxerr_auto\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"mag_psf\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"err_psf\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"flux_psf\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"fluxerr_psf\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"mag_aper\": allocate((n_sources, n_epochs, 6), np.float32, np.nan),\n        \"err_aper\": allocate((n_sources, n_epochs, 6), np.float32, np.nan),\n        \"valid_auto\": allocate((n_sources, n_epochs), bool, False),\n        \"valid_psf\": allocate((n_sources, n_epochs), bool, False),\n        \"valid_aper\": allocate((n_sources, n_epochs, 6), bool, False),\n        \"good_auto\": allocate((n_sources, n_epochs), bool, False),\n        \"good_psf\": allocate((n_sources, n_epochs), bool, False),\n        \"good_aper\": allocate((n_sources, n_epochs, 6), bool, False),\n        \"flags\": allocate((n_sources, n_epochs), np.int16, -1),\n        \"flags_weight\": allocate((n_sources, n_epochs), np.int16, -1),\n        \"snr\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"fwhm\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"background\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"class_star\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"elongation\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"flux_radius\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"errawin_image\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"errbwin_image\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"errthetawin_image\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"qid\": allocate((n_sources, n_epochs), np.int8, 0),\n        \"jd\": allocate((n_sources, n_epochs), np.float64, np.nan),\n        \"qid_boundary_distance_arcsec\": allocate((n_sources, n_epochs), np.float32, np.nan),\n        \"time_axis_ambiguous\": allocate((n_sources, n_epochs), bool, False),\n    }\n    epoch_zero_auto = allocate((n_epochs,), np.float32, np.nan)\n    epoch_zero_psf = allocate((n_epochs,), np.float32, np.nan)\n    epoch_zero_aper = allocate((n_epochs, 6), np.float32, np.nan)\n    match_audits: list[dict[str, Any]] = []\n\n    for column, var in enumerate(layout.epochs):\n        target = load_catalog(layout.catalogs[(band, var)])\n        valid_target_indices = np.flatnonzero(target[\"valid_coord\"])\n        matched = mutual_nearest_match(\n            ref_ra,\n            ref_dec,\n            target[\"ra\"][valid_target_indices],\n            target[\"dec\"][valid_target_indices],\n            match_radius_arcsec=match_radius_arcsec,\n            second_radius_arcsec=second_radius_arcsec,\n            ambiguity_margin_arcsec=ambiguity_margin_arcsec,\n        )\n        original_index = np.full(n_sources, -1, dtype=np.int32)\n        has_match = matched.target_index >= 0\n        original_index[has_match] = valid_target_indices[matched.target_index[has_match]]\n        arrays[\"matched_index\"][:, column] = original_index\n        arrays[\"separation_arcsec\"][:, column] = matched.separation_arcsec\n        arrays[\"second_separation_arcsec\"][:, column] = matched.second_separation_arcsec\n        arrays[\"target_second_separation_arcsec\"][:, column] = matched.target_second_separation_arcsec\n        arrays[\"match_ambiguous_reference_side\"][:, column] = matched.reference_side_ambiguous\n        arrays[\"match_ambiguous_target_side\"][:, column] = matched.target_side_ambiguous\n        arrays[\"match_ambiguous\"][:, column] = matched.ambiguous\n\n        for destination, source in (\n            (\"matched_ra\", \"ra\"),\n            (\"matched_dec\", \"dec\"),\n            (\"matched_x\", \"x\"),\n            (\"matched_y\", \"y\"),\n            (\"mag_auto\", \"mag_auto\"),\n            (\"err_auto\", \"err_auto\"),\n            (\"flux_auto\", \"flux_auto\"),\n            (\"fluxerr_auto\", \"fluxerr_auto\"),\n            (\"mag_psf\", \"mag_psf\"),\n            (\"err_psf\", \"err_psf\"),\n            (\"flux_psf\", \"flux_psf\"),\n            (\"fluxerr_psf\", \"fluxerr_psf\"),\n            (\"mag_aper\", \"mag_aper\"),\n            (\"err_aper\", \"err_aper\"),\n            (\"valid_auto\", \"valid_auto\"),\n            (\"valid_psf\", \"valid_psf\"),\n            (\"valid_aper\", \"valid_aper\"),\n            (\"good_auto\", \"good_auto\"),\n            (\"good_psf\", \"good_psf\"),\n            (\"good_aper\", \"good_aper\"),\n            (\"flags\", \"flags\"),\n            (\"flags_weight\", \"flags_weight\"),\n            (\"snr\", \"snr\"),\n            (\"fwhm\", \"fwhm\"),\n            (\"background\", \"background\"),\n            (\"class_star\", \"class_star\"),\n            (\"elongation\", \"elongation\"),\n            (\"flux_radius\", \"flux_radius\"),\n            (\"errawin_image\", \"errawin_image\"),\n            (\"errbwin_image\", \"errbwin_image\"),\n            (\"errthetawin_image\", \"errthetawin_image\"),\n        ):\n            fill_matched(arrays[destination], target[source], original_index, column)\n\n        qid, jd, boundary_distance, time_ambiguous = assign_qid_times(\n            ref_ra,\n            ref_dec,\n            band,\n            var,\n            epoch_lookup,\n            qid_boundary_arcsec,\n        )\n        arrays[\"qid\"][:, column] = qid\n        arrays[\"jd\"][:, column] = jd\n        arrays[\"qid_boundary_distance_arcsec\"][:, column] = boundary_distance\n        arrays[\"time_axis_ambiguous\"][:, column] = time_ambiguous\n        epoch_zero_auto[column] = np.nanmedian(target[\"zero_mag_auto\"])\n        epoch_zero_psf[column] = np.nanmedian(target[\"zero_mag_psf\"])\n        epoch_zero_aper[column, :] = np.nanmedian(target[\"zero_mag_aper\"], axis=0)\n\n        mutual_count = int(matched.mutual.sum())\n        separations = matched.separation_arcsec[matched.mutual]\n        match_audits.append(\n            {\n                \"band\": band,\n                \"var\": var,\n                \"reference_var\": reference_var,\n                \"reference_sources\": n_sources,\n                \"valid_target_coordinates\": len(valid_target_indices),\n                \"nearest_within_radius\": int(matched.nearest_within_match_radius.sum()),\n                \"mutual_matches\": mutual_count,\n                \"nonmutual_nearest\": int(matched.nearest_within_match_radius.sum() - mutual_count),\n                \"match_fraction\": mutual_count / n_sources,\n                \"second_within_audit_radius\": int((matched.second_within_radius & matched.mutual).sum()),\n                \"target_second_within_audit_radius\": int(\n                    (matched.target_second_within_radius & matched.mutual).sum()\n                ),\n                \"reference_side_ambiguous_matches\": int(matched.reference_side_ambiguous.sum()),\n                \"target_side_ambiguous_matches\": int(matched.target_side_ambiguous.sum()),\n                \"ambiguous_matches\": int(matched.ambiguous.sum()),\n                \"median_separation_arcsec\": float(np.nanmedian(separations)) if mutual_count else float(\"nan\"),\n                \"p95_separation_arcsec\": float(np.nanpercentile(separations, 95)) if mutual_count else float(\"nan\"),\n                \"good_auto_matches\": int(arrays[\"good_auto\"][:, column].sum()),\n                \"good_psf_matches\": int(arrays[\"good_psf\"][:, column].sum()),\n                \"time_axis_ambiguous_sources\": int(time_ambiguous.sum()),\n            }\n        )\n\n    ref_column = layout.epochs.index(reference_var)\n    auto_offsets = allocate((n_epochs,), np.float32, np.nan)\n    auto_offset_scatter = allocate((n_epochs,), np.float32, np.nan)\n    auto_offset_count = allocate((n_epochs,), np.int32, 0)\n    psf_offsets = allocate((n_epochs,), np.float32, np.nan)\n    psf_offset_scatter = allocate((n_epochs,), np.float32, np.nan)\n    psf_offset_count = allocate((n_epochs,), np.int32, 0)\n    for column in range(n_epochs):\n        for prefix in (\"auto\", \"psf\"):\n            magnitudes = arrays[f\"mag_{prefix}\"]\n            good = arrays[f\"good_{prefix}\"]\n            calibration = (\n                good[:, ref_column]\n                & good[:, column]\n                & ~arrays[\"match_ambiguous\"][:, ref_column]\n                & ~arrays[\"match_ambiguous\"][:, column]\n                & np.isfinite(arrays[\"class_star\"][:, ref_column])\n                & np.isfinite(arrays[\"class_star\"][:, column])\n                & (arrays[\"class_star\"][:, ref_column] >= 0.8)\n                & (arrays[\"class_star\"][:, column] >= 0.8)\n                & (magnitudes[:, ref_column] > 15.0)\n                & (magnitudes[:, ref_column] < 20.5)\n                & (arrays[\"snr\"][:, ref_column] > 20)\n                & (arrays[\"snr\"][:, column] > 20)\n            )\n            offset, scatter, count = robust_offset(\n                magnitudes[calibration, column] - magnitudes[calibration, ref_column]\n            )\n            if prefix == \"auto\":\n                auto_offsets[column] = offset\n                auto_offset_scatter[column] = scatter\n                auto_offset_count[column] = count\n            else:\n                psf_offsets[column] = offset\n                psf_offset_scatter[column] = scatter\n                psf_offset_count[column] = count\n        match_audits[column].update(\n            {\n                \"auto_residual_offset_mag\": float(auto_offsets[column]),\n                \"auto_offset_scatter_mag\": float(auto_offset_scatter[column]),\n                \"auto_offset_calibrators\": int(auto_offset_count[column]),\n                \"psf_residual_offset_mag\": float(psf_offsets[column]),\n                \"psf_offset_scatter_mag\": float(psf_offset_scatter[column]),\n                \"psf_offset_calibrators\": int(psf_offset_count[column]),\n            }\n        )\n\n    corrected_auto_global = arrays[\"mag_auto\"] - auto_offsets[np.newaxis, :]\n    corrected_psf_global = arrays[\"mag_psf\"] - psf_offsets[np.newaxis, :]\n\n    # The CCD is a four-quadrant mosaic.  Residual calibration is therefore\n    # estimated separately for every band x qid x epoch cell.  Calibrators\n    # must remain in the same qid as in the reference epoch; boundary objects\n    # and either direction of positional ambiguity are excluded.\n    qid_offsets_auto = allocate((n_epochs, 4), np.float32, np.nan)\n    qid_scatter_auto = allocate((n_epochs, 4), np.float32, np.nan)\n    qid_count_auto = allocate((n_epochs, 4), np.int32, 0)\n    qid_ok_auto = allocate((n_epochs, 4), bool, False)\n    qid_offsets_psf = allocate((n_epochs, 4), np.float32, np.nan)\n    qid_scatter_psf = allocate((n_epochs, 4), np.float32, np.nan)\n    qid_count_psf = allocate((n_epochs, 4), np.int32, 0)\n    qid_ok_psf = allocate((n_epochs, 4), bool, False)\n    zeropoint_audits: list[dict[str, Any]] = []\n    robust_minimum = min(10, zeropoint_min_calibrators)\n\n    for column, var in enumerate(layout.epochs):\n        for qid in EXPECTED_QIDS:\n            same_unambiguous_qid = (\n                (arrays[\"qid\"][:, ref_column] == qid)\n                & (arrays[\"qid\"][:, column] == qid)\n                & ~arrays[\"time_axis_ambiguous\"][:, ref_column]\n                & ~arrays[\"time_axis_ambiguous\"][:, column]\n                & ~arrays[\"match_ambiguous\"][:, ref_column]\n                & ~arrays[\"match_ambiguous\"][:, column]\n            )\n            base = (\n                same_unambiguous_qid\n                & np.isfinite(arrays[\"class_star\"][:, ref_column])\n                & np.isfinite(arrays[\"class_star\"][:, column])\n                & (arrays[\"class_star\"][:, ref_column] >= 0.8)\n                & (arrays[\"class_star\"][:, column] >= 0.8)\n                & (arrays[\"snr\"][:, ref_column] > 20)\n                & (arrays[\"snr\"][:, column] > 20)\n            )\n            row: dict[str, Any] = {\n                \"band\": band,\n                \"var\": var,\n                \"qid\": qid,\n                \"reference_var\": reference_var,\n                \"reference_jd\": epoch_lookup[(band, reference_var, qid)][\n                    \"jd_median_unique_visits\"\n                ],\n                \"target_jd\": epoch_lookup[(band, var, qid)][\"jd_median_unique_visits\"],\n                \"minimum_calibrators\": zeropoint_min_calibrators,\n                \"maximum_scatter_mag\": zeropoint_max_scatter,\n            }\n            for prefix in (\"auto\", \"psf\"):\n                magnitudes = arrays[f\"mag_{prefix}\"]\n                calibration = (\n                    base\n                    & arrays[f\"good_{prefix}\"][:, ref_column]\n                    & arrays[f\"good_{prefix}\"][:, column]\n                    & (magnitudes[:, ref_column] > 15.0)\n                    & (magnitudes[:, ref_column] < 20.5)\n                )\n                offset, scatter, count = robust_offset(\n                    magnitudes[calibration, column] - magnitudes[calibration, ref_column],\n                    minimum_points=robust_minimum,\n                )\n                qualified = (\n                    count >= zeropoint_min_calibrators\n                    and math.isfinite(scatter)\n                    and scatter <= zeropoint_max_scatter\n                )\n                qid_position = qid - 1\n                if prefix == \"auto\":\n                    qid_offsets_auto[column, qid_position] = offset\n                    qid_scatter_auto[column, qid_position] = scatter\n                    qid_count_auto[column, qid_position] = count\n                    qid_ok_auto[column, qid_position] = qualified\n                else:\n                    qid_offsets_psf[column, qid_position] = offset\n                    qid_scatter_psf[column, qid_position] = scatter\n                    qid_count_psf[column, qid_position] = count\n                    qid_ok_psf[column, qid_position] = qualified\n                row.update(\n                    {\n                        f\"{prefix}_offset_mag\": offset,\n                        f\"{prefix}_scatter_mag\": scatter,\n                        f\"{prefix}_calibrator_count\": count,\n                        f\"{prefix}_qualified\": qualified,\n                        f\"{prefix}_failure_reason\": (\n                            \"\"\n                            if qualified\n                            else (\n                                \"count_below_minimum\"\n                                if count < zeropoint_min_calibrators\n                                else \"scatter_above_maximum_or_nonfinite\"\n                            )\n                        ),\n                    }\n                )\n            row[\"both_qualified\"] = bool(\n                qid_ok_auto[column, qid - 1] and qid_ok_psf[column, qid - 1]\n            )\n            zeropoint_audits.append(row)\n\n    applied_offset_auto = allocate((n_sources, n_epochs), np.float32, np.nan)\n    applied_offset_psf = allocate((n_sources, n_epochs), np.float32, np.nan)\n    zeropoint_auto_ok = allocate((n_sources, n_epochs), bool, False)\n    zeropoint_psf_ok = allocate((n_sources, n_epochs), bool, False)\n    for column in range(n_epochs):\n        for qid in EXPECTED_QIDS:\n            selected = arrays[\"qid\"][:, column] == qid\n            applied_offset_auto[selected, column] = qid_offsets_auto[column, qid - 1]\n            applied_offset_psf[selected, column] = qid_offsets_psf[column, qid - 1]\n            zeropoint_auto_ok[selected, column] = qid_ok_auto[column, qid - 1]\n            zeropoint_psf_ok[selected, column] = qid_ok_psf[column, qid - 1]\n    corrected_auto_qid = arrays[\"mag_auto\"] - applied_offset_auto\n    corrected_psf_qid = arrays[\"mag_psf\"] - applied_offset_psf\n    corrected_auto_strict = np.where(zeropoint_auto_ok, corrected_auto_qid, np.nan)\n    corrected_psf_strict = np.where(zeropoint_psf_ok, corrected_psf_qid, np.nan)\n    output_path = output_dir / f\"ccd{layout.ccd}_{band}_lightcurves.npz\"\n    np.savez_compressed(\n        output_path,\n        band=np.asarray(band),\n        ccd=np.asarray(layout.ccd, dtype=np.int16),\n        vars=np.asarray(layout.epochs, dtype=np.int16),\n        reference_var=np.asarray(reference_var, dtype=np.int16),\n        source_id=np.arange(n_sources, dtype=np.int32),\n        ref_catalog_index=ref_indices,\n        ra=ref_ra,\n        dec=ref_dec,\n        # The generic corrected keys intentionally point to qid calibration.\n        # Downstream candidate selection must additionally require the matching\n        # zeropoint_*_ok mask, or use the pre-masked *_strict arrays.\n        mag_auto_corrected=corrected_auto_qid.astype(np.float32),\n        mag_psf_corrected=corrected_psf_qid.astype(np.float32),\n        mag_auto_corrected_qid=corrected_auto_qid.astype(np.float32),\n        mag_psf_corrected_qid=corrected_psf_qid.astype(np.float32),\n        mag_auto_corrected_strict=corrected_auto_strict.astype(np.float32),\n        mag_psf_corrected_strict=corrected_psf_strict.astype(np.float32),\n        mag_auto_corrected_global=corrected_auto_global.astype(np.float32),\n        mag_psf_corrected_global=corrected_psf_global.astype(np.float32),\n        applied_qid_offset_auto=applied_offset_auto,\n        applied_qid_offset_psf=applied_offset_psf,\n        zeropoint_auto_ok=zeropoint_auto_ok,\n        zeropoint_psf_ok=zeropoint_psf_ok,\n        qid_relative_offset_auto=qid_offsets_auto,\n        qid_relative_offset_psf=qid_offsets_psf,\n        qid_relative_scatter_auto=qid_scatter_auto,\n        qid_relative_scatter_psf=qid_scatter_psf,\n        qid_relative_count_auto=qid_count_auto,\n        qid_relative_count_psf=qid_count_psf,\n        qid_relative_ok_auto=qid_ok_auto,\n        qid_relative_ok_psf=qid_ok_psf,\n        relative_offset_auto=auto_offsets,\n        relative_offset_psf=psf_offsets,\n        relative_offset_auto_scatter=auto_offset_scatter,\n        relative_offset_psf_scatter=psf_offset_scatter,\n        relative_offset_auto_count=auto_offset_count,\n        relative_offset_psf_count=psf_offset_count,\n        epoch_zero_mag_auto=epoch_zero_auto,\n        epoch_zero_mag_psf=epoch_zero_psf,\n        epoch_zero_mag_aper=epoch_zero_aper,\n        **arrays,\n    )\n\n    source_rows = []\n    for source_id in range(n_sources):\n        source_rows.append(\n            {\n                \"band\": band,\n                \"source_id\": source_id,\n                \"reference_var\": reference_var,\n                \"ref_catalog_index\": int(ref_indices[source_id]),\n                \"ra\": float(ref_ra[source_id]),\n                \"dec\": float(ref_dec[source_id]),\n                \"matched_epochs\": int((arrays[\"matched_index\"][source_id] >= 0).sum()),\n                \"good_auto_epochs\": int(arrays[\"good_auto\"][source_id].sum()),\n                \"good_psf_epochs\": int(arrays[\"good_psf\"][source_id].sum()),\n                \"ambiguous_match_epochs\": int(arrays[\"match_ambiguous\"][source_id].sum()),\n                \"ambiguous_time_epochs\": int(arrays[\"time_axis_ambiguous\"][source_id].sum()),\n                \"median_match_separation_arcsec\": float(np.nanmedian(arrays[\"separation_arcsec\"][source_id])),\n            }\n        )\n    write_csv(output_dir / f\"sources_{band}.csv\", source_rows)\n\n    summary = {\n        \"band\": band,\n        \"reference_var\": reference_var,\n        \"reference_sources\": n_sources,\n        \"match_fraction_min\": min(float(row[\"match_fraction\"]) for row in match_audits),\n        \"match_fraction_max\": max(float(row[\"match_fraction\"]) for row in match_audits),\n        \"ambiguous_match_total\": int(arrays[\"match_ambiguous\"].sum()),\n        \"time_axis_ambiguous_total\": int(arrays[\"time_axis_ambiguous\"].sum()),\n        \"zeropoint_cells\": len(zeropoint_audits),\n        \"zeropoint_auto_qualified_cells\": int(qid_ok_auto.sum()),\n        \"zeropoint_psf_qualified_cells\": int(qid_ok_psf.sum()),\n        \"zeropoint_both_qualified_cells\": int((qid_ok_auto & qid_ok_psf).sum()),\n        \"npz\": str(output_path.resolve()),\n    }\n    return summary, match_audits, zeropoint_audits\n\n\ndef write_csv(path: Path, rows: list[dict[str, Any]]) -> None:\n    if not rows:\n        raise ValueError(f\"cannot write an empty CSV: {path}\")\n    fieldnames: list[str] = []\n    for row in rows:\n        for key in row:\n            if key not in fieldnames:\n                fieldnames.append(key)\n    with path.open(\"x\", encoding=\"utf-8-sig\", newline=\"\") as handle:\n        writer = csv.DictWriter(handle, fieldnames=fieldnames)\n        writer.writeheader()\n        writer.writerows(rows)\n\n\ndef run_pipeline(\n    input_root: Path,\n    output_dir: Path,\n    reference_g: int | None = None,\n    reference_r: int | None = None,\n    match_radius_arcsec: float = 0.8,\n    second_radius_arcsec: float = 1.5,\n    ambiguity_margin_arcsec: float = 0.5,\n    qid_boundary_arcsec: float = 60.0,\n    reference_snr: float = 10.0,\n    reference_mag_min: float = 14.0,\n    reference_mag_max: float = 22.5,\n    zeropoint_min_calibrators: int = 200,\n    zeropoint_max_scatter: float = 0.03,\n    verify_checksums: bool = False,\n    ccd: int = 2,\n) -> dict[str, Any]:\n    if match_radius_arcsec <= 0:\n        raise ValueError(\"match radius must be positive\")\n    if second_radius_arcsec < match_radius_arcsec:\n        raise ValueError(\"second-neighbour audit radius must be >= match radius\")\n    if zeropoint_min_calibrators < 1:\n        raise ValueError(\"zeropoint_min_calibrators must be positive\")\n    if zeropoint_max_scatter <= 0:\n        raise ValueError(\"zeropoint_max_scatter must be positive\")\n    if output_dir.exists() and any(output_dir.iterdir()):\n        raise FileExistsError(f\"refusing to overwrite non-empty output directory: {output_dir}\")\n\n    layout = discover_layout(input_root, ccd)\n    checksum_rows = verify_manifest(layout) if verify_checksums else []\n    epoch_rows, epoch_lookup = build_epoch_map(layout)\n\n    audits: list[dict[str, Any]] = []\n    for band in EXPECTED_BANDS:\n        for var in layout.epochs:\n            data = load_catalog(layout.catalogs[(band, var)])\n            audits.append(\n                catalogue_audit(\n                    band,\n                    var,\n                    layout.catalogs[(band, var)],\n                    data,\n                    reference_snr,\n                    reference_mag_min,\n                    reference_mag_max,\n                )\n            )\n    chosen = {\n        \"g\": choose_reference([row for row in audits if row[\"band\"] == \"g\"], reference_g),\n        \"r\": choose_reference([row for row in audits if row[\"band\"] == \"r\"], reference_r),\n    }\n\n    output_dir.mkdir(parents=True, exist_ok=True)\n    write_csv(output_dir / \"epoch_map.csv\", epoch_rows)\n    write_csv(output_dir / \"catalog_audit.csv\", audits)\n    if checksum_rows:\n        write_csv(output_dir / \"checksum_audit.csv\", checksum_rows)\n\n    match_rows: list[dict[str, Any]] = []\n    zeropoint_rows: list[dict[str, Any]] = []\n    band_summaries = []\n    for band in EXPECTED_BANDS:\n        summary, band_matches, band_zeropoints = ingest_band(\n            layout,\n            band,\n            chosen[band],\n            epoch_lookup,\n            output_dir,\n            match_radius_arcsec,\n            second_radius_arcsec,\n            ambiguity_margin_arcsec,\n            qid_boundary_arcsec,\n            reference_snr,\n            reference_mag_min,\n            reference_mag_max,\n            zeropoint_min_calibrators,\n            zeropoint_max_scatter,\n        )\n        band_summaries.append(summary)\n        match_rows.extend(band_matches)\n        zeropoint_rows.extend(band_zeropoints)\n    write_csv(output_dir / \"match_audit.csv\", match_rows)\n    write_csv(output_dir / \"zeropoint_audit.csv\", zeropoint_rows)\n\n    summary = {\n        \"ccd\": ccd,\n        \"epochs\": list(layout.epochs),\n        \"input_root\": str(layout.root),\n        \"output_dir\": str(output_dir.resolve()),\n        \"input_catalogues\": len(layout.catalogs),\n        \"input_files_modified\": False,\n        \"group_interval_contract\": \"start_jd <= obsjd < end_jd\",\n        \"qid_time_contract\": \"median obsjd of unique filefracday values for the nearest qid center\",\n        \"match_contract\": \"mutual nearest neighbour; one-to-one; spherical 3D unit-vector search\",\n        \"relative_calibration_contract\": (\n            \"per band x qid x epoch; same qid in reference and target; \"\n            \"FLAGS=FLAGS_WEIGHT=0, CLASS_STAR>=0.8, SNR>20, \"\n            \"15<reference mag<20.5, no bidirectional match ambiguity, \"\n            \"and no qid-boundary ambiguity\"\n        ),\n        \"zeropoint_min_calibrators\": zeropoint_min_calibrators,\n        \"zeropoint_max_scatter_mag\": zeropoint_max_scatter,\n        \"match_radius_arcsec\": match_radius_arcsec,\n        \"second_radius_arcsec\": second_radius_arcsec,\n        \"ambiguity_margin_arcsec\": ambiguity_margin_arcsec,\n        \"qid_boundary_arcsec\": qid_boundary_arcsec,\n        \"references\": chosen,\n        \"bands\": band_summaries,\n    }\n    with (output_dir / \"run_summary.json\").open(\"x\", encoding=\"utf-8\") as handle:\n        json.dump(summary, handle, ensure_ascii=False, indent=2)\n    return summary\n\n",
+      "source_bytes_read": 51938,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/calibration.py",
+      "mode": "text",
+      "basis": "LINEAGE pipeline listing",
+      "stat": {
+        "size": 46314,
+        "mtime_ns": 315504000000000000,
+        "inode": 1099912462058
+      },
+      "text": "#!/usr/bin/env python3\n\"\"\"Read-only calibration feasibility and sensitivity audit for EGS47 per-CCD.\n\nThe matched-index, qid, and ambiguity bookkeeping are read from the existing\ningest NPZ bundles.  Photometry and quality columns are independently read\nagain from the safely extracted FITS catalogues in read-only mode.  No input\nfile is created, renamed, moved, or opened in update mode.  A before/after\nSHA-256 snapshot enforces that contract.\n\nThis program evaluates calibration *feasibility*.  Passing a gate permits an\nexploratory calibration cell; it is not evidence for, and must not be called,\nan astrophysical discovery.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport csv\nimport hashlib\nimport json\nimport math\nimport re\nfrom pathlib import Path\nfrom typing import Any, Iterable, Mapping, Sequence\n\nimport numpy as np\nfrom astropy.io import fits\nfrom .ingest import discover_layout\n\n\nBANDS = (\"g\", \"r\")\nQIDS = (1, 2, 3, 4)\nCLASS_THRESHOLDS = (0.5, 0.7, 0.8)\nCOUNT_THRESHOLDS = (20, 30, 50, 100, 200)\nPHOTOMETRY = (\"auto\", \"psf\")\nSENTINEL_MAG = 90.0\nGATE_SCATTER = 0.03\nGATE_SE = 0.005\nGATE_SPLIT_HALF = 0.01\nPREFERRED_CLASS_THRESHOLD = 0.7\nPREFERRED_MIN_COUNT = 30\n\n\ndef sha256(path: Path, block_size: int = 1024 * 1024) -> str:\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as handle:\n        for block in iter(lambda: handle.read(block_size), b\"\"):\n            digest.update(block)\n    return digest.hexdigest()\n\n\ndef input_files(catalog_root: Path, ingest_dir: Path, ccd: int) -> list[Path]:\n    layout = discover_layout(catalog_root, ccd)\n    paths = list(layout.catalogs.values()) + list(layout.workspace.glob(\"*.csv\"))\n    paths += [p for p in ingest_dir.iterdir() if p.is_file()]\n    return sorted(set(paths), key=str)\n\n\ndef fingerprint(paths: Iterable[Path]) -> dict[str, dict[str, Any]]:\n    output: dict[str, dict[str, Any]] = {}\n    for path in paths:\n        stat = path.stat()\n        output[str(path)] = {\n            \"size_bytes\": int(stat.st_size),\n            \"mtime_ns\": int(stat.st_mtime_ns),\n            \"sha256\": sha256(path),\n        }\n    return output\n\n\ndef write_csv(path: Path, rows: Sequence[Mapping[str, Any]]) -> None:\n    if not rows:\n        raise ValueError(\"refusing to write empty CSV: %s\" % path)\n    fields: list[str] = []\n    for row in rows:\n        for key in row:\n            if key not in fields:\n                fields.append(key)\n    with path.open(\"x\", encoding=\"utf-8-sig\", newline=\"\") as handle:\n        writer = csv.DictWriter(handle, fieldnames=fields)\n        writer.writeheader()\n        writer.writerows(rows)\n\n\ndef _inside(child: Path, parent: Path) -> bool:\n    try:\n        child.resolve().relative_to(parent.resolve())\n        return True\n    except ValueError:\n        return False\n\n\ndef discover_catalogues(root: Path, ccd: int) -> dict[tuple[str, int], Path]:\n    return discover_layout(root, ccd).catalogs\n\n\ndef _find_table(hdul: fits.HDUList) -> fits.BinTableHDU:\n    tables = [h for h in hdul if isinstance(h, fits.BinTableHDU)]\n    if not tables:\n        raise ValueError(\"FITS file has no binary table\")\n    for hdu in tables:\n        if hdu.name.upper() in {\"LDAC_OBJECTS\", \"OBJECTS\"}:\n            return hdu\n    return tables[-1]\n\n\ndef _column(table: fits.FITS_rec, name: str, dtype: Any) -> np.ndarray:\n    lookup = {value.upper(): value for value in (table.dtype.names or ())}\n    if name.upper() not in lookup:\n        raise ValueError(\"missing FITS column %s\" % name)\n    return np.asarray(table[lookup[name.upper()]], dtype=dtype)\n\n\ndef read_catalog_photometry(path: Path) -> dict[str, np.ndarray]:\n    \"\"\"Read only the columns used by this audit; FITS mode is explicitly readonly.\"\"\"\n\n    with fits.open(path, mode=\"readonly\", memmap=True, lazy_load_hdus=False) as hdul:\n        table = _find_table(hdul).data\n        if table is None:\n            raise ValueError(\"empty binary table: %s\" % path)\n        flags = _column(table, \"FLAGS\", np.int16).copy()\n        flags_weight = _column(table, \"FLAGS_WEIGHT\", np.int16).copy()\n        snr = _column(table, \"SNR_WIN\", np.float32).copy()\n        class_star = _column(table, \"CLASS_STAR\", np.float32).copy()\n        output: dict[str, np.ndarray] = {\n            \"flags\": flags,\n            \"flags_weight\": flags_weight,\n            \"snr\": snr,\n            \"class_star\": class_star,\n        }\n        flags_ok = (flags == 0) & (flags_weight == 0)\n        for mode in PHOTOMETRY:\n            upper = mode.upper()\n            inst = _column(table, \"MAG_%s\" % upper, np.float32).copy()\n            error = _column(table, \"MAGERR_%s\" % upper, np.float32).copy()\n            flux = _column(table, \"FLUX_%s\" % upper, np.float32).copy()\n            flux_error = _column(table, \"FLUXERR_%s\" % upper, np.float32).copy()\n            zero = _column(table, \"zero_mag_%s\" % mode, np.float32).copy()\n            valid = (\n                np.isfinite(inst) & (inst < SENTINEL_MAG)\n                & np.isfinite(error) & (error > 0) & (error < SENTINEL_MAG)\n                & np.isfinite(flux) & (flux > 0)\n                & np.isfinite(flux_error) & (flux_error > 0)\n                & np.isfinite(zero)\n            )\n            output[\"mag_%s\" % mode] = np.where(valid, inst + zero, np.nan).astype(np.float32)\n            output[\"good_%s\" % mode] = valid & flags_ok\n            output[\"flux_%s\" % mode] = flux\n            output[\"fluxerr_%s\" % mode] = flux_error\n    return output\n\n\ndef map_raw_catalogues(\n    band: str,\n    epochs: np.ndarray,\n    matched_index: np.ndarray,\n    catalogues: Mapping[tuple[str, int], Path],\n    ingest: Mapping[str, np.ndarray],\n) -> tuple[dict[str, np.ndarray], list[dict[str, Any]]]:\n    \"\"\"Map raw FITS measurements through existing match indices and reconcile them.\"\"\"\n\n    n_sources, n_epochs = matched_index.shape\n    raw: dict[str, np.ndarray] = {\n        \"mag_auto\": np.full((n_sources, n_epochs), np.nan, np.float32),\n        \"mag_psf\": np.full((n_sources, n_epochs), np.nan, np.float32),\n        \"flux_auto\": np.full((n_sources, n_epochs), np.nan, np.float32),\n        \"fluxerr_auto\": np.full((n_sources, n_epochs), np.nan, np.float32),\n        \"flux_psf\": np.full((n_sources, n_epochs), np.nan, np.float32),\n        \"fluxerr_psf\": np.full((n_sources, n_epochs), np.nan, np.float32),\n        \"good_auto\": np.zeros((n_sources, n_epochs), bool),\n        \"good_psf\": np.zeros((n_sources, n_epochs), bool),\n        \"snr\": np.full((n_sources, n_epochs), np.nan, np.float32),\n        \"class_star\": np.full((n_sources, n_epochs), np.nan, np.float32),\n    }\n    reconciliation: list[dict[str, Any]] = []\n    for column, epoch_value in enumerate(epochs):\n        epoch = int(epoch_value)\n        catalogue = read_catalog_photometry(catalogues[(band, epoch)])\n        index = np.asarray(matched_index[:, column], dtype=np.int64)\n        selected = index >= 0\n        if np.any(index[selected] >= len(catalogue[\"snr\"])):\n            raise ValueError(\"matched index exceeds raw catalogue at %s var_%d\" % (band, epoch))\n        for key in raw:\n            raw[key][selected, column] = catalogue[key][index[selected]]\n            existing = np.asarray(ingest[key][:, column])\n            if raw[key].dtype == bool:\n                mismatch = selected & (raw[key][:, column] != existing)\n                maximum = 0.0\n            else:\n                lhs = np.asarray(raw[key][:, column], dtype=np.float64)\n                rhs = np.asarray(existing, dtype=np.float64)\n                mismatch = selected & ~np.isclose(lhs, rhs, rtol=0.0, atol=2e-6, equal_nan=True)\n                finite = selected & np.isfinite(lhs) & np.isfinite(rhs)\n                maximum = float(np.max(np.abs(lhs[finite] - rhs[finite]))) if finite.any() else 0.0\n            reconciliation.append({\n                \"band\": band,\n                \"epoch\": epoch,\n                \"field\": key,\n                \"matched_rows\": int(selected.sum()),\n                \"mismatch_rows\": int(mismatch.sum()),\n                \"maximum_absolute_difference\": maximum,\n                \"ok\": not bool(mismatch.any()),\n            })\n    return raw, reconciliation\n\n\ndef robust_clip(values: np.ndarray) -> np.ndarray:\n    values = np.asarray(values, dtype=np.float64)\n    values = values[np.isfinite(values)]\n    if values.size == 0:\n        return values\n    keep = np.ones(values.size, dtype=bool)\n    for _ in range(4):\n        current = values[keep]\n        center = np.median(current)\n        scatter = 1.4826 * np.median(np.abs(current - center))\n        if not np.isfinite(scatter) or scatter <= 0:\n            break\n        new_keep = np.abs(values - center) <= 4.0 * scatter\n        if np.array_equal(keep, new_keep):\n            break\n        keep = new_keep\n    return values[keep]\n\n\ndef deterministic_seed(*parts: Any, base_seed: int = 4702) -> int:\n    text = \"|\".join([str(base_seed)] + [str(value) for value in parts])\n    return int.from_bytes(hashlib.sha256(text.encode(\"utf-8\")).digest()[:8], \"little\") % (2**32)\n\n\ndef resampling_metrics(\n    values: np.ndarray,\n    *,\n    seed: int,\n    bootstrap_repeats: int = 500,\n    split_repeats: int = 250,\n    leave_repeats: int = 250,\n) -> dict[str, Any]:\n    \"\"\"Return deterministic robust offset and repeated-resampling diagnostics.\"\"\"\n\n    clipped = robust_clip(values)\n    n = int(clipped.size)\n    if n == 0:\n        return {key: (0 if key == \"calibrator_count\" else float(\"nan\")) for key in (\n            \"calibrator_count\", \"offset_mag\", \"mad_scatter_mag\", \"bootstrap_se_mag\",\n            \"bootstrap_ci_low_mag\", \"bootstrap_ci_high_mag\", \"split_half_median_abs_diff_mag\",\n            \"split_half_p95_abs_diff_mag\", \"split_half_max_abs_diff_mag\",\n            \"leave20_median_abs_shift_mag\", \"leave20_p95_abs_shift_mag\", \"leave20_max_abs_shift_mag\")}\n    offset = float(np.median(clipped))\n    scatter = float(1.4826 * np.median(np.abs(clipped - offset)))\n    rng = np.random.default_rng(seed)\n\n    bootstrap = np.empty(bootstrap_repeats, dtype=np.float64)\n    for index in range(bootstrap_repeats):\n        bootstrap[index] = np.median(clipped[rng.integers(0, n, size=n)])\n    bootstrap_se = float(np.std(bootstrap, ddof=1)) if bootstrap_repeats > 1 and n > 1 else float(\"nan\")\n    ci_low, ci_high = np.quantile(bootstrap, [0.025, 0.975]) if bootstrap_repeats else (np.nan, np.nan)\n\n    split = np.full(split_repeats, np.nan, dtype=np.float64)\n    if n >= 4:\n        half = n // 2\n        for index in range(split_repeats):\n            order = rng.permutation(n)\n            split[index] = abs(float(np.median(clipped[order[:half]])) - float(np.median(clipped[order[half:]])))\n\n    leave = np.full(leave_repeats, np.nan, dtype=np.float64)\n    if n >= 5:\n        retain = max(1, int(math.floor(0.8 * n)))\n        for index in range(leave_repeats):\n            chosen = rng.choice(n, size=retain, replace=False)\n            leave[index] = abs(float(np.median(clipped[chosen])) - offset)\n\n    def finite_stat(array: np.ndarray, function: Any) -> float:\n        finite = array[np.isfinite(array)]\n        return float(function(finite)) if finite.size else float(\"nan\")\n\n    return {\n        \"calibrator_count\": n,\n        \"offset_mag\": offset,\n        \"mad_scatter_mag\": scatter,\n        \"bootstrap_se_mag\": bootstrap_se,\n        \"bootstrap_ci_low_mag\": float(ci_low),\n        \"bootstrap_ci_high_mag\": float(ci_high),\n        \"split_half_median_abs_diff_mag\": finite_stat(split, np.median),\n        \"split_half_p95_abs_diff_mag\": finite_stat(split, lambda x: np.quantile(x, 0.95)),\n        \"split_half_max_abs_diff_mag\": finite_stat(split, np.max),\n        \"leave20_median_abs_shift_mag\": finite_stat(leave, np.median),\n        \"leave20_p95_abs_shift_mag\": finite_stat(leave, lambda x: np.quantile(x, 0.95)),\n        \"leave20_max_abs_shift_mag\": finite_stat(leave, np.max),\n    }\n\n\ndef passes_gate(row: Mapping[str, Any], minimum_count: int) -> bool:\n    values = [\n        float(row[\"mad_scatter_mag\"]),\n        float(row[\"bootstrap_se_mag\"]),\n        float(row[\"split_half_p95_abs_diff_mag\"]),\n    ]\n    return (\n        int(row[\"calibrator_count\"]) >= minimum_count\n        and all(math.isfinite(value) for value in values)\n        and values[0] <= GATE_SCATTER\n        and values[1] <= GATE_SE\n        and values[2] <= GATE_SPLIT_HALF\n    )\n\n\ndef gate_failure_reasons(row: Mapping[str, Any], minimum_count: int) -> list[str]:\n    reasons: list[str] = []\n    if int(row[\"calibrator_count\"]) < minimum_count:\n        reasons.append(\"count_below_%d\" % minimum_count)\n    scatter = float(row[\"mad_scatter_mag\"])\n    if not math.isfinite(scatter) or scatter > GATE_SCATTER:\n        reasons.append(\"mad_scatter_above_%.3f_or_nonfinite\" % GATE_SCATTER)\n    se = float(row[\"bootstrap_se_mag\"])\n    if not math.isfinite(se) or se > GATE_SE:\n        reasons.append(\"bootstrap_se_above_%.3f_or_nonfinite\" % GATE_SE)\n    split = float(row[\"split_half_p95_abs_diff_mag\"])\n    if not math.isfinite(split) or split > GATE_SPLIT_HALF:\n        reasons.append(\"split_half_p95_above_%.3f_or_nonfinite\" % GATE_SPLIT_HALF)\n    return reasons\n\n\ndef calibration_mask(\n    raw: Mapping[str, np.ndarray],\n    ingest: Mapping[str, np.ndarray],\n    ref_column: int,\n    column: int,\n    qid: int,\n    class_threshold: float,\n    mode: str,\n) -> np.ndarray:\n    \"\"\"Prespecified matched, same-qid, clean, high-S/N reference-defined sample.\"\"\"\n\n    magnitude = raw[\"mag_%s\" % mode]\n    flux = np.asarray(raw[\"flux_%s\" % mode], dtype=float)\n    flux_error = np.asarray(raw[\"fluxerr_%s\" % mode], dtype=float)\n    channel_snr = np.full(flux.shape, np.nan, dtype=float)\n    valid_channel_snr = (\n        np.isfinite(flux) & np.isfinite(flux_error) & (flux > 0) & (flux_error > 0)\n    )\n    np.divide(flux, flux_error, out=channel_snr, where=valid_channel_snr)\n    return (\n        (np.asarray(ingest[\"matched_index\"][:, ref_column]) >= 0)\n        & (np.asarray(ingest[\"matched_index\"][:, column]) >= 0)\n        & (np.asarray(ingest[\"qid\"][:, ref_column]) == qid)\n        & (np.asarray(ingest[\"qid\"][:, column]) == qid)\n        & ~np.asarray(ingest[\"time_axis_ambiguous\"][:, ref_column], dtype=bool)\n        & ~np.asarray(ingest[\"time_axis_ambiguous\"][:, column], dtype=bool)\n        & ~np.asarray(ingest[\"match_ambiguous\"][:, ref_column], dtype=bool)\n        & ~np.asarray(ingest[\"match_ambiguous\"][:, column], dtype=bool)\n        & np.asarray(raw[\"good_%s\" % mode][:, ref_column], dtype=bool)\n        & np.asarray(raw[\"good_%s\" % mode][:, column], dtype=bool)\n        & np.isfinite(raw[\"snr\"][:, ref_column])\n        & np.isfinite(raw[\"snr\"][:, column])\n        & (raw[\"snr\"][:, ref_column] > 20.0)\n        & (raw[\"snr\"][:, column] > 20.0)\n        & (channel_snr[:, ref_column] > 20.0)\n        & (channel_snr[:, column] > 20.0)\n        & np.isfinite(raw[\"class_star\"][:, ref_column])\n        & np.isfinite(raw[\"class_star\"][:, column])\n        & (raw[\"class_star\"][:, ref_column] >= class_threshold)\n        & (raw[\"class_star\"][:, column] >= class_threshold)\n        & np.isfinite(magnitude[:, ref_column])\n        & np.isfinite(magnitude[:, column])\n        & (magnitude[:, ref_column] > 15.0)\n        & (magnitude[:, ref_column] < 20.5)\n    )\n\n\ndef compute_band_metrics(\n    band: str,\n    ingest: Mapping[str, np.ndarray],\n    raw: Mapping[str, np.ndarray],\n    *,\n    base_seed: int,\n    bootstrap_repeats: int,\n    split_repeats: int,\n    leave_repeats: int,\n) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:\n    epochs = np.asarray(ingest[\"vars\"], dtype=int)\n    reference_epoch = int(np.asarray(ingest[\"reference_var\"]).item())\n    ref_column = int(np.flatnonzero(epochs == reference_epoch)[0])\n    cells: list[dict[str, Any]] = []\n    globals_: list[dict[str, Any]] = []\n    for class_threshold in CLASS_THRESHOLDS:\n        for column, epoch_value in enumerate(epochs):\n            epoch = int(epoch_value)\n            for mode in PHOTOMETRY:\n                per_qid_values: dict[int, np.ndarray] = {}\n                for qid in QIDS:\n                    mask = calibration_mask(raw, ingest, ref_column, column, qid, class_threshold, mode)\n                    delta = raw[\"mag_%s\" % mode][mask, column] - raw[\"mag_%s\" % mode][mask, ref_column]\n                    per_qid_values[qid] = np.asarray(delta, dtype=np.float64)\n                all_values = np.concatenate(list(per_qid_values.values()))\n                global_metrics = resampling_metrics(\n                    all_values,\n                    seed=deterministic_seed(band, epoch, \"global\", class_threshold, mode, base_seed=base_seed),\n                    bootstrap_repeats=bootstrap_repeats,\n                    split_repeats=split_repeats,\n                    leave_repeats=leave_repeats,\n                )\n                global_row: dict[str, Any] = {\n                    \"band\": band, \"epoch\": epoch, \"reference_epoch\": reference_epoch,\n                    \"is_reference_epoch\": epoch == reference_epoch,\n                    \"class_star_threshold\": class_threshold, \"photometry\": mode,\n                }\n                global_row.update(global_metrics)\n                globals_.append(global_row)\n                for qid, values in per_qid_values.items():\n                    metrics = resampling_metrics(\n                        values,\n                        seed=deterministic_seed(band, epoch, qid, class_threshold, mode, base_seed=base_seed),\n                        bootstrap_repeats=bootstrap_repeats,\n                        split_repeats=split_repeats,\n                        leave_repeats=leave_repeats,\n                    )\n                    row: dict[str, Any] = {\n                        \"band\": band, \"epoch\": epoch, \"qid\": qid,\n                        \"reference_epoch\": reference_epoch,\n                        \"is_reference_epoch\": epoch == reference_epoch,\n                        \"class_star_threshold\": class_threshold,\n                        \"photometry\": mode,\n                    }\n                    row.update(metrics)\n                    row[\"global_offset_mag\"] = global_metrics[\"offset_mag\"]\n                    if math.isfinite(float(metrics[\"offset_mag\"])) and math.isfinite(float(global_metrics[\"offset_mag\"])):\n                        difference = float(metrics[\"offset_mag\"]) - float(global_metrics[\"offset_mag\"])\n                    else:\n                        difference = float(\"nan\")\n                    row[\"qid_minus_global_offset_mag\"] = difference\n                    row[\"abs_qid_minus_global_offset_mag\"] = abs(difference)\n                    cells.append(row)\n    return cells, globals_\n\n\ndef class_sensitivity_rows(cell_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:\n    lookup = {(r[\"band\"], int(r[\"epoch\"]), int(r[\"qid\"]), r[\"photometry\"], float(r[\"class_star_threshold\"])): r for r in cell_rows}\n    output: list[dict[str, Any]] = []\n    identities = sorted({key[:4] for key in lookup})\n    for identity in identities:\n        rows = [lookup[identity + (threshold,)] for threshold in CLASS_THRESHOLDS]\n        offsets = [float(row[\"offset_mag\"]) for row in rows]\n        counts = [int(row[\"calibrator_count\"]) for row in rows]\n        finite = [value for value in offsets if math.isfinite(value)]\n        output.append({\n            \"band\": identity[0], \"epoch\": identity[1], \"qid\": identity[2], \"photometry\": identity[3],\n            \"is_reference_epoch\": bool(rows[0][\"is_reference_epoch\"]),\n            \"count_class_0p5\": counts[0], \"count_class_0p7\": counts[1], \"count_class_0p8\": counts[2],\n            \"offset_class_0p5_mag\": offsets[0], \"offset_class_0p7_mag\": offsets[1], \"offset_class_0p8_mag\": offsets[2],\n            \"abs_offset_0p5_minus_0p7_mag\": abs(offsets[0] - offsets[1]) if all(math.isfinite(x) for x in offsets[:2]) else float(\"nan\"),\n            \"abs_offset_0p7_minus_0p8_mag\": abs(offsets[1] - offsets[2]) if all(math.isfinite(x) for x in offsets[1:]) else float(\"nan\"),\n            \"offset_range_across_class_thresholds_mag\": max(finite) - min(finite) if finite else float(\"nan\"),\n        })\n    return output\n\n\ndef _qualified_map(\n    rows: Sequence[Mapping[str, Any]], class_threshold: float, minimum_count: int, mode: str\n) -> dict[tuple[str, int, int], bool]:\n    return {\n        (str(row[\"band\"]), int(row[\"epoch\"]), int(row[\"qid\"])): passes_gate(row, minimum_count)\n        for row in rows\n        if float(row[\"class_star_threshold\"]) == class_threshold and row[\"photometry\"] == mode\n    }\n\n\ndef source_coverage(\n    band: str,\n    ingest: Mapping[str, np.ndarray],\n    raw: Mapping[str, np.ndarray],\n    qualified: Mapping[tuple[str, int, int], bool],\n    mode: str,\n) -> dict[str, Any]:\n    epochs = np.asarray(ingest[\"vars\"], dtype=int)\n    n_sources, n_epochs = np.asarray(ingest[\"qid\"]).shape\n    channel_ok: dict[str, np.ndarray] = {}\n    for channel in PHOTOMETRY:\n        flux = np.asarray(raw[\"flux_%s\" % channel], dtype=float)\n        flux_error = np.asarray(raw[\"fluxerr_%s\" % channel], dtype=float)\n        ratio = np.full(flux.shape, np.nan, dtype=float)\n        valid = np.isfinite(flux) & np.isfinite(flux_error) & (flux > 0) & (flux_error > 0)\n        np.divide(flux, flux_error, out=ratio, where=valid)\n        channel_ok[channel] = (\n            np.asarray(raw[\"good_%s\" % channel], bool)\n            & np.isfinite(raw[\"snr\"])\n            & (np.asarray(raw[\"snr\"], dtype=float) >= 10.0)\n            & (ratio >= 10.0)\n        )\n    if mode == \"joint\":\n        good = channel_ok[\"auto\"] & channel_ok[\"psf\"]\n    else:\n        good = channel_ok[mode]\n    usable = (\n        good\n        & (np.asarray(ingest[\"matched_index\"]) >= 0)\n        & ~np.asarray(ingest[\"match_ambiguous\"], bool)\n        & ~np.asarray(ingest[\"time_axis_ambiguous\"], bool)\n        & np.isin(np.asarray(ingest[\"qid\"]), QIDS)\n    )\n    calibrated = np.zeros_like(usable)\n    for column, epoch_value in enumerate(epochs):\n        for qid in QIDS:\n            if qualified.get((band, int(epoch_value), qid), False):\n                calibrated[:, column] |= usable[:, column] & (np.asarray(ingest[\"qid\"][:, column]) == qid)\n    usable_counts = usable.sum(axis=1)\n    calibrated_counts = calibrated.sum(axis=1)\n    threshold = min(12, n_epochs)\n    eligible = usable_counts >= threshold\n    reaching = calibrated_counts >= threshold\n    return {\n        \"sources\": int(n_sources),\n        \"epoch_target\": threshold,\n        \"sources_with_raw_usable_target_epochs\": int(eligible.sum()),\n        \"sources_with_qualified_target_epochs\": int(reaching.sum()),\n        \"fraction_all_sources_with_qualified_target_epochs\": float(reaching.mean()) if n_sources else float(\"nan\"),\n        \"fraction_raw_eligible_sources_retaining_target_epochs\": float((reaching & eligible).sum() / eligible.sum()) if eligible.any() else float(\"nan\"),\n        \"median_qualified_epochs_per_source\": float(np.median(calibrated_counts)) if n_sources else float(\"nan\"),\n    }\n\n\ndef build_threshold_grid(\n    cell_rows: Sequence[Mapping[str, Any]],\n    band_data: Mapping[str, tuple[Mapping[str, np.ndarray], Mapping[str, np.ndarray]]],\n) -> list[dict[str, Any]]:\n    output: list[dict[str, Any]] = []\n    for class_threshold in CLASS_THRESHOLDS:\n        for minimum_count in COUNT_THRESHOLDS:\n            maps = {mode: _qualified_map(cell_rows, class_threshold, minimum_count, mode) for mode in PHOTOMETRY}\n            maps[\"joint\"] = {key: maps[\"auto\"].get(key, False) and maps[\"psf\"].get(key, False) for key in set(maps[\"auto\"]) | set(maps[\"psf\"])}\n            for mode in (\"auto\", \"psf\", \"joint\"):\n                for band_scope in (*BANDS, \"all\"):\n                    keys = [key for key in maps[mode] if band_scope == \"all\" or key[0] == band_scope]\n                    reference_by_band = {\n                        band: int(np.asarray(band_data[band][0][\"reference_var\"]).item()) for band in BANDS\n                    }\n                    nonref = [key for key in keys if key[1] != reference_by_band[key[0]]]\n                    passed = [key for key in keys if maps[mode][key]]\n                    passed_nonref = [key for key in nonref if maps[mode][key]]\n                    row: dict[str, Any] = {\n                        \"class_star_threshold\": class_threshold,\n                        \"minimum_calibrators\": minimum_count,\n                        \"photometry\": mode,\n                        \"band_scope\": band_scope,\n                        \"cell_total_including_reference\": len(keys),\n                        \"cell_qualified_including_reference\": len(passed),\n                        \"cell_fraction_including_reference\": len(passed) / len(keys) if keys else float(\"nan\"),\n                        \"nonreference_cell_total\": len(nonref),\n                        \"nonreference_cell_qualified\": len(passed_nonref),\n                        \"nonreference_cell_fraction\": len(passed_nonref) / len(nonref) if nonref else float(\"nan\"),\n                        \"scatter_limit_mag\": GATE_SCATTER,\n                        \"bootstrap_se_limit_mag\": GATE_SE,\n                        \"split_half_p95_limit_mag\": GATE_SPLIT_HALF,\n                    }\n                    if band_scope in BANDS:\n                        ingest, raw = band_data[band_scope]\n                        row.update(source_coverage(band_scope, ingest, raw, maps[mode], mode))\n                    output.append(row)\n    return output\n\n\ndef build_gate_decisions(cell_rows: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:\n    lookup = {\n        (str(row[\"band\"]), int(row[\"epoch\"]), int(row[\"qid\"]), float(row[\"class_star_threshold\"]), str(row[\"photometry\"])): row\n        for row in cell_rows\n    }\n    output: list[dict[str, Any]] = []\n    identities = sorted({key[:4] for key in lookup})\n    for minimum_count in COUNT_THRESHOLDS:\n        for identity in identities:\n            mode_rows = {mode: lookup[identity + (mode,)] for mode in PHOTOMETRY}\n            for mode in PHOTOMETRY:\n                row = mode_rows[mode]\n                reasons = gate_failure_reasons(row, minimum_count)\n                output.append({\n                    \"band\": identity[0], \"epoch\": identity[1], \"qid\": identity[2],\n                    \"class_star_threshold\": identity[3], \"minimum_calibrators\": minimum_count,\n                    \"photometry\": mode, \"is_reference_epoch\": bool(row[\"is_reference_epoch\"]),\n                    \"calibrator_count\": int(row[\"calibrator_count\"]),\n                    \"mad_scatter_mag\": row[\"mad_scatter_mag\"],\n                    \"bootstrap_se_mag\": row[\"bootstrap_se_mag\"],\n                    \"split_half_p95_abs_diff_mag\": row[\"split_half_p95_abs_diff_mag\"],\n                    \"qualified\": not reasons,\n                    \"failure_reasons\": \";\".join(reasons),\n                })\n            auto_reasons = gate_failure_reasons(mode_rows[\"auto\"], minimum_count)\n            psf_reasons = gate_failure_reasons(mode_rows[\"psf\"], minimum_count)\n            joint_reasons = ([\"auto:\" + reason for reason in auto_reasons]\n                             + [\"psf:\" + reason for reason in psf_reasons])\n            output.append({\n                \"band\": identity[0], \"epoch\": identity[1], \"qid\": identity[2],\n                \"class_star_threshold\": identity[3], \"minimum_calibrators\": minimum_count,\n                \"photometry\": \"joint\", \"is_reference_epoch\": bool(mode_rows[\"auto\"][\"is_reference_epoch\"]),\n                \"calibrator_count\": min(int(mode_rows[\"auto\"][\"calibrator_count\"]), int(mode_rows[\"psf\"][\"calibrator_count\"])),\n                \"mad_scatter_mag\": max(float(mode_rows[\"auto\"][\"mad_scatter_mag\"]), float(mode_rows[\"psf\"][\"mad_scatter_mag\"])),\n                \"bootstrap_se_mag\": max(float(mode_rows[\"auto\"][\"bootstrap_se_mag\"]), float(mode_rows[\"psf\"][\"bootstrap_se_mag\"])),\n                \"split_half_p95_abs_diff_mag\": max(float(mode_rows[\"auto\"][\"split_half_p95_abs_diff_mag\"]), float(mode_rows[\"psf\"][\"split_half_p95_abs_diff_mag\"])),\n                \"qualified\": not joint_reasons,\n                \"failure_reasons\": \";\".join(joint_reasons),\n            })\n    return output\n\n\ndef _quantile(values: Iterable[float], level: float) -> float:\n    array = np.asarray([value for value in values if math.isfinite(float(value))], dtype=float)\n    return float(np.quantile(array, level)) if array.size else float(\"nan\")\n\n\ndef build_summary(\n    cell_rows: Sequence[Mapping[str, Any]],\n    grid: Sequence[Mapping[str, Any]],\n    sensitivity: Sequence[Mapping[str, Any]],\n    reconciliation: Sequence[Mapping[str, Any]],\n) -> dict[str, Any]:\n    preferred = [row for row in grid if float(row[\"class_star_threshold\"]) == PREFERRED_CLASS_THRESHOLD and int(row[\"minimum_calibrators\"]) == PREFERRED_MIN_COUNT and row[\"photometry\"] == \"joint\"]\n    preferred_by_scope = {str(row[\"band_scope\"]): dict(row) for row in preferred}\n    preferred_cells = [row for row in cell_rows if float(row[\"class_star_threshold\"]) == PREFERRED_CLASS_THRESHOLD and not bool(row[\"is_reference_epoch\"]) and passes_gate(row, PREFERRED_MIN_COUNT)]\n    global_differences = [float(row[\"abs_qid_minus_global_offset_mag\"]) for row in preferred_cells]\n    threshold_differences = [float(row[\"abs_offset_0p7_minus_0p8_mag\"]) for row in sensitivity if not bool(row[\"is_reference_epoch\"])]\n    g_row = preferred_by_scope.get(\"g\", {})\n    r_row = preferred_by_scope.get(\"r\", {})\n    timeseries_supported = any(int(row.get(\"sources_with_qualified_target_epochs\", 0)) > 0 for row in (g_row, r_row))\n    any_cells = int(preferred_by_scope.get(\"all\", {}).get(\"nonreference_cell_qualified\", 0)) > 0\n    all_cells = int(preferred_by_scope.get(\"all\", {}).get(\"nonreference_cell_qualified\", 0)) == int(preferred_by_scope.get(\"all\", {}).get(\"nonreference_cell_total\", -1))\n    status = (\n        \"FULL_EXPLORATORY_GATE_AVAILABLE\" if timeseries_supported and all_cells\n        else \"PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING\" if timeseries_supported\n        else \"PARTIAL_CELL_GATE_ONLY\" if any_cells\n        else \"BLOCKED_NO_DEFENSIBLE_CELL_GATE\"\n    )\n    preferred_auto = _qualified_map(cell_rows, PREFERRED_CLASS_THRESHOLD, PREFERRED_MIN_COUNT, \"auto\")\n    preferred_psf = _qualified_map(cell_rows, PREFERRED_CLASS_THRESHOLD, PREFERRED_MIN_COUNT, \"psf\")\n    references = {str(row[\"band\"]): int(row[\"reference_epoch\"]) for row in cell_rows if bool(row[\"is_reference_epoch\"])}\n    blocked = []\n    for key in sorted(set(preferred_auto) | set(preferred_psf)):\n        if key[1] == references[key[0]]:\n            continue\n        if not (preferred_auto.get(key, False) and preferred_psf.get(key, False)):\n            blocked.append({\"band\": key[0], \"epoch\": key[1], \"qid\": key[2], \"auto_qualified\": preferred_auto.get(key, False), \"psf_qualified\": preferred_psf.get(key, False)})\n    preferred_leave20 = [float(row[\"leave20_p95_abs_shift_mag\"]) for row in preferred_cells]\n    return {\n        \"scope\": \"Per-CCD g/r calibration feasibility; no discovery claim\",\n        \"input_mode\": \"read-only with before/after SHA-256 enforcement\",\n        \"calibrator_snr_contract\": (\n            \"SNR_WIN>20 and the selected photometry channel FLUX/FLUXERR>20 \"\n            \"in both reference and target epochs\"\n        ),\n        \"class_star_thresholds\": list(CLASS_THRESHOLDS),\n        \"minimum_calibrator_thresholds\": list(COUNT_THRESHOLDS),\n        \"resampling\": {\n            \"deterministic\": True,\n            \"bootstrap_statistic\": \"standard deviation of bootstrapped medians\",\n            \"split_half_gate_statistic\": \"95th percentile absolute difference between random halves\",\n            \"leave20_statistic\": \"absolute change from full median after retaining random 80%\",\n        },\n        \"exploratory_gate\": {\n            \"class_star_threshold\": PREFERRED_CLASS_THRESHOLD,\n            \"minimum_calibrators\": PREFERRED_MIN_COUNT,\n            \"maximum_mad_scatter_mag\": GATE_SCATTER,\n            \"maximum_bootstrap_median_se_mag\": GATE_SE,\n            \"maximum_split_half_p95_abs_difference_mag\": GATE_SPLIT_HALF,\n            \"status\": status,\n            \"coverage\": preferred_by_scope,\n            \"blocked_nonreference_cells\": blocked,\n        },\n        \"sensitivity\": {\n            \"preferred_passing_cell_qid_global_abs_difference_median_mag\": _quantile(global_differences, 0.5),\n            \"preferred_passing_cell_qid_global_abs_difference_p95_mag\": _quantile(global_differences, 0.95),\n            \"class_0p7_vs_0p8_abs_offset_difference_median_mag\": _quantile(threshold_differences, 0.5),\n            \"class_0p7_vs_0p8_abs_offset_difference_p95_mag\": _quantile(threshold_differences, 0.95),\n            \"preferred_passing_cell_leave20_p95_shift_median_mag\": _quantile(preferred_leave20, 0.5),\n            \"preferred_passing_cell_leave20_p95_shift_max_mag\": max(preferred_leave20) if preferred_leave20 else float(\"nan\"),\n        },\n        \"raw_ingest_reconciliation\": {\n            \"checks\": len(reconciliation),\n            \"failed_checks\": sum(not bool(row[\"ok\"]) for row in reconciliation),\n        },\n        \"claim_ceiling\": \"Exploratory calibration feasibility only; candidates produced later must not be called discoveries.\",\n    }\n\n\ndef make_plots(\n    output_dir: Path,\n    cell_rows: Sequence[Mapping[str, Any]],\n    grid: Sequence[Mapping[str, Any]],\n) -> None:\n    import matplotlib\n    matplotlib.use(\"Agg\")\n    import matplotlib.pyplot as plt\n\n    # Joint non-reference cell coverage across the full threshold grid.\n    fig, ax = plt.subplots(figsize=(8, 4.8), constrained_layout=True)\n    image = np.full((len(CLASS_THRESHOLDS), len(COUNT_THRESHOLDS)), np.nan)\n    for i, threshold in enumerate(CLASS_THRESHOLDS):\n        for j, count in enumerate(COUNT_THRESHOLDS):\n            row = next(r for r in grid if r[\"band_scope\"] == \"all\" and r[\"photometry\"] == \"joint\" and float(r[\"class_star_threshold\"]) == threshold and int(r[\"minimum_calibrators\"]) == count)\n            image[i, j] = 100.0 * float(row[\"nonreference_cell_fraction\"])\n    shown = ax.imshow(image, aspect=\"auto\", vmin=0, vmax=100, cmap=\"viridis\")\n    ax.set_xticks(range(len(COUNT_THRESHOLDS)), COUNT_THRESHOLDS)\n    ax.set_yticks(range(len(CLASS_THRESHOLDS)), CLASS_THRESHOLDS)\n    ax.set_xlabel(\"Minimum calibrators\")\n    ax.set_ylabel(\"CLASS_STAR threshold\")\n    ax.set_title(\"Joint AUTO+PSF qualified non-reference cells (%)\")\n    for i in range(image.shape[0]):\n        for j in range(image.shape[1]):\n            ax.text(j, i, \"%.1f\" % image[i, j], ha=\"center\", va=\"center\", color=\"white\" if image[i, j] < 55 else \"black\")\n    fig.colorbar(shown, ax=ax, label=\"Qualified cells (%)\")\n    fig.savefig(output_dir / \"calibration_gate_coverage.png\", dpi=170)\n    plt.close(fig)\n\n    # Conservative qid-minus-global comparison at the preferred class cut.\n    fig, axes = plt.subplots(2, 2, figsize=(12, 7), sharex=True, sharey=True, constrained_layout=True)\n    for row_index, band in enumerate(BANDS):\n        for col_index, mode in enumerate(PHOTOMETRY):\n            ax = axes[row_index, col_index]\n            selected = [r for r in cell_rows if r[\"band\"] == band and r[\"photometry\"] == mode and float(r[\"class_star_threshold\"]) == PREFERRED_CLASS_THRESHOLD and not bool(r[\"is_reference_epoch\"])]\n            for qid in QIDS:\n                rows = sorted((r for r in selected if int(r[\"qid\"]) == qid), key=lambda r: int(r[\"epoch\"]))\n                ax.plot([int(r[\"epoch\"]) for r in rows], [float(r[\"qid_minus_global_offset_mag\"]) for r in rows], marker=\"o\", ms=3, lw=1, label=\"qid %d\" % qid)\n            ax.axhline(0, color=\"black\", lw=0.8)\n            ax.set_title(\"%s %s\" % (band, mode.upper()))\n            ax.set_ylabel(\"qid - global offset (mag)\")\n            ax.set_xlabel(\"Epoch\")\n            ax.grid(alpha=0.25)\n    axes[0, 1].legend(ncol=2, fontsize=8)\n    fig.suptitle(\"Spatial calibration structure at CLASS_STAR >= 0.7\")\n    fig.savefig(output_dir / \"qid_global_difference.png\", dpi=170)\n    plt.close(fig)\n\n    # Resampling stability versus available sample count.\n    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), constrained_layout=True)\n    colors = {0.5: \"#4c78a8\", 0.7: \"#f58518\", 0.8: \"#54a24b\"}\n    for threshold in CLASS_THRESHOLDS:\n        rows = [r for r in cell_rows if float(r[\"class_star_threshold\"]) == threshold and not bool(r[\"is_reference_epoch\"])]\n        count = np.asarray([r[\"calibrator_count\"] for r in rows], float)\n        se = np.asarray([r[\"bootstrap_se_mag\"] for r in rows], float)\n        split = np.asarray([r[\"split_half_p95_abs_diff_mag\"] for r in rows], float)\n        axes[0].scatter(count, se, s=10, alpha=0.55, label=str(threshold), color=colors[threshold])\n        axes[1].scatter(count, split, s=10, alpha=0.55, label=str(threshold), color=colors[threshold])\n    axes[0].axhline(GATE_SE, color=\"black\", ls=\"--\", lw=1)\n    axes[1].axhline(GATE_SPLIT_HALF, color=\"black\", ls=\"--\", lw=1)\n    for ax in axes:\n        ax.axvline(PREFERRED_MIN_COUNT, color=\"grey\", ls=\":\", lw=1)\n        ax.set_xlabel(\"Clipped calibrator count\")\n        ax.set_yscale(\"log\")\n        ax.grid(alpha=0.25)\n    axes[0].set_ylabel(\"Bootstrap median SE (mag)\")\n    axes[1].set_ylabel(\"Split-half p95 difference (mag)\")\n    axes[0].legend(title=\"CLASS_STAR\")\n    fig.suptitle(\"Deterministic resampling stability, non-reference cells\")\n    fig.savefig(output_dir / \"stability_diagnostics.png\", dpi=170)\n    plt.close(fig)\n\n\ndef write_findings(path: Path, summary: Mapping[str, Any]) -> None:\n    gate = summary[\"exploratory_gate\"]\n    coverage = gate[\"coverage\"]\n    all_row = coverage.get(\"all\", {})\n    lines = [\n        \"# EGS47 per-CCD 校准可行性与敏感性审计\",\n        \"\",\n        \"## 结论\",\n        \"\",\n        \"- 状态：`%s`。\" % gate[\"status\"],\n        \"- 预先指定的探索性门槛为 `CLASS_STAR >= 0.7`、每个 band×qid×epoch 至少 30 颗校准星、MAD scatter ≤0.03 mag、bootstrap 中位数 SE ≤0.005 mag、重复 split-half 差的 95 分位数 ≤0.01 mag。\",\n        \"- 参考历元会机械地产生零残差，因此覆盖率的主要数字只统计非参考历元。联合 AUTO+PSF 通过 %s/%s 个非参考 cell（%.1f%%）。\" % (\n            all_row.get(\"nonreference_cell_qualified\", 0), all_row.get(\"nonreference_cell_total\", 0),\n            100.0 * float(all_row.get(\"nonreference_cell_fraction\", float(\"nan\")))),\n        \"- 其余 cell 必须明确屏蔽，不能借用 global offset 或降低门槛后悄悄补齐。屏蔽清单：%s。\" % (\n            \", \".join(\"%s-e%d-q%d\" % (row[\"band\"], row[\"epoch\"], row[\"qid\"]) for row in gate.get(\"blocked_nonreference_cells\", [])) or \"无\"),\n        \"\",\n        \"## 每源时间覆盖\",\n        \"\",\n    ]\n    for band in BANDS:\n        row = coverage.get(band, {})\n        lines.append(\"- %s 波段：%s/%s 个参考源拥有至少 %s 个可用且校准 cell 已通过门槛的历元（%.2f%%）；原本拥有足够原始可用历元的源中保留比例 %.2f%%。\" % (\n            band, row.get(\"sources_with_qualified_target_epochs\", 0), row.get(\"sources\", 0), row.get(\"epoch_target\", 12),\n            100.0 * float(row.get(\"fraction_all_sources_with_qualified_target_epochs\", float(\"nan\"))),\n            100.0 * float(row.get(\"fraction_raw_eligible_sources_retaining_target_epochs\", float(\"nan\")))))\n    sensitivity = summary[\"sensitivity\"]\n    lines += [\n        \"\",\n        \"## 稳定性解释\",\n        \"\",\n        \"- 通过首选门槛的 cell 中，qid offset 与同历元 global offset 的绝对差：中位数 %.5f mag，95 分位数 %.5f mag。该比较用于判断是否必须保留 qid 级校准。\" % (\n            sensitivity[\"preferred_passing_cell_qid_global_abs_difference_median_mag\"], sensitivity[\"preferred_passing_cell_qid_global_abs_difference_p95_mag\"]),\n        \"- CLASS_STAR 0.7 与 0.8 的 offset 绝对差：非参考 cell 中位数 %.5f mag，95 分位数 %.5f mag。\" % (\n            sensitivity[\"class_0p7_vs_0p8_abs_offset_difference_median_mag\"], sensitivity[\"class_0p7_vs_0p8_abs_offset_difference_p95_mag\"]),\n        \"- leave-20%-out 结果已逐 cell 写入 `cell_metrics.csv`，但没有在看到数据后把它偷偷加入通过门槛；它只作为额外压力测试。\",\n        \"- 首选门槛下已通过的单方法 cell，其 leave-20%%-out p95 shift 的中位数 %.5f mag、最大值 %.5f mag。\" % (\n            sensitivity[\"preferred_passing_cell_leave20_p95_shift_median_mag\"], sensitivity[\"preferred_passing_cell_leave20_p95_shift_max_mag\"]),\n        \"\",\n        \"## 数据完整性和结论边界\",\n        \"\",\n        \"- 原 FITS 星表以 readonly 模式读取；既有 ingest 与安全解包目录均经过运行前后 SHA-256、大小和修改时间核对。\",\n        \"- 校准星在参考与目标历元都同时要求 SNR_WIN>20，以及对应 AUTO/PSF 通道的 FLUX/FLUXERR>20。\",\n        \"- 原星表重新读取值与 ingest 匹配数组的核对失败数为 %s。\" % summary[\"raw_ingest_reconciliation\"][\"failed_checks\"],\n        \"- 本审计只能支持或阻断“探索性校准”。以后筛出的对象仍是探索性候选，不能称为发现。\",\n    ]\n    path.write_text(\"\\n\".join(lines) + \"\\n\", encoding=\"utf-8\")\n\n\ndef run_audit(\n    catalog_root: Path,\n    ingest_dir: Path,\n    output_dir: Path,\n    *,\n    base_seed: int = 4702,\n    ccd: int = 2,\n    bootstrap_repeats: int = 500,\n    split_repeats: int = 250,\n    leave_repeats: int = 250,\n) -> dict[str, Any]:\n    catalog_root = catalog_root.expanduser().resolve()\n    ingest_dir = ingest_dir.expanduser().resolve()\n    output_dir = output_dir.expanduser().resolve()\n    if not catalog_root.is_dir() or not ingest_dir.is_dir():\n        raise NotADirectoryError(\"catalog root and ingest directory must already exist\")\n    if _inside(output_dir, catalog_root) or _inside(output_dir, ingest_dir):\n        raise ValueError(\"output directory must be outside both read-only input trees\")\n    if output_dir.exists():\n        raise FileExistsError(\"refusing to overwrite existing output directory: %s\" % output_dir)\n    catalogues = discover_catalogues(catalog_root, ccd)\n    tracked = input_files(catalog_root, ingest_dir, ccd)\n    before = fingerprint(tracked)\n    output_dir.mkdir(parents=True, exist_ok=False)\n\n    cell_rows: list[dict[str, Any]] = []\n    global_rows: list[dict[str, Any]] = []\n    reconciliation: list[dict[str, Any]] = []\n    band_data: dict[str, tuple[Mapping[str, np.ndarray], Mapping[str, np.ndarray]]] = {}\n    for band in BANDS:\n        npz_path = ingest_dir / f\"ccd{ccd}_{band}_lightcurves.npz\"\n        needed = (\n            \"vars\", \"reference_var\", \"matched_index\", \"qid\",\n            \"time_axis_ambiguous\", \"match_ambiguous\",\n            \"mag_auto\", \"mag_psf\", \"flux_auto\", \"fluxerr_auto\", \"flux_psf\", \"fluxerr_psf\",\n            \"good_auto\", \"good_psf\", \"snr\", \"class_star\",\n        )\n        with np.load(npz_path, allow_pickle=False) as loaded:\n            missing = sorted(set(needed) - set(loaded.files))\n            if missing:\n                raise ValueError(\"ingest bundle is missing keys %r\" % missing)\n            ingest = {key: np.array(loaded[key], copy=True) for key in needed}\n        epochs = np.asarray(ingest[\"vars\"], dtype=int)\n        if epochs.tolist() != list(discover_layout(catalog_root, ccd).epochs):\n            raise ValueError(\"ingest epochs disagree with catalogue metadata for band %s\" % band)\n        raw, checks = map_raw_catalogues(band, epochs, np.asarray(ingest[\"matched_index\"]), catalogues, ingest)\n        reconciliation.extend(checks)\n        band_cells, band_globals = compute_band_metrics(\n            band, ingest, raw, base_seed=base_seed,\n            bootstrap_repeats=bootstrap_repeats,\n            split_repeats=split_repeats,\n            leave_repeats=leave_repeats,\n        )\n        cell_rows.extend(band_cells)\n        global_rows.extend(band_globals)\n        band_data[band] = (ingest, raw)\n\n    failures = [row for row in reconciliation if not bool(row[\"ok\"])]\n    if failures:\n        raise ValueError(\"raw FITS versus ingest reconciliation failed (%d checks)\" % len(failures))\n    sensitivity = class_sensitivity_rows(cell_rows)\n    grid = build_threshold_grid(cell_rows, band_data)\n    decisions = build_gate_decisions(cell_rows)\n    summary = build_summary(cell_rows, grid, sensitivity, reconciliation)\n    summary[\"ccd\"] = ccd\n    summary[\"epochs\"] = epochs.tolist()\n\n    write_csv(output_dir / \"cell_metrics.csv\", cell_rows)\n    write_csv(output_dir / \"global_metrics.csv\", global_rows)\n    write_csv(output_dir / \"class_threshold_sensitivity.csv\", sensitivity)\n    write_csv(output_dir / \"threshold_grid.csv\", grid)\n    write_csv(output_dir / \"gate_decisions.csv\", decisions)\n    write_csv(output_dir / \"raw_ingest_reconciliation.csv\", reconciliation)\n    make_plots(output_dir, cell_rows, grid)\n    write_findings(output_dir / \"findings.md\", summary)\n\n    after = fingerprint(tracked)\n    integrity_rows: list[dict[str, Any]] = []\n    for path in tracked:\n        name = str(path)\n        same = before[name] == after[name]\n        integrity_rows.append({\n            \"path\": name,\n            \"size_before\": before[name][\"size_bytes\"], \"size_after\": after[name][\"size_bytes\"],\n            \"mtime_ns_before\": before[name][\"mtime_ns\"], \"mtime_ns_after\": after[name][\"mtime_ns\"],\n            \"sha256_before\": before[name][\"sha256\"], \"sha256_after\": after[name][\"sha256\"],\n            \"unchanged\": same,\n        })\n    write_csv(output_dir / \"input_integrity.csv\", integrity_rows)\n    if not all(bool(row[\"unchanged\"]) for row in integrity_rows):\n        raise RuntimeError(\"one or more read-only inputs changed during the audit\")\n    summary[\"input_integrity\"] = {\"tracked_files\": len(integrity_rows), \"changed_files\": 0}\n    summary[\"outputs\"] = sorted(path.name for path in output_dir.iterdir() if path.is_file()) + [\"summary.json\"]\n    with (output_dir / \"summary.json\").open(\"x\", encoding=\"utf-8\") as handle:\n        json.dump(json_safe(summary), handle, ensure_ascii=False, indent=2, allow_nan=False)\n    return summary\n\n\ndef json_safe(value: Any) -> Any:\n    \"\"\"Replace non-finite floats with JSON null while retaining numeric finite values.\"\"\"\n\n    if isinstance(value, Mapping):\n        return {str(key): json_safe(item) for key, item in value.items()}\n    if isinstance(value, (list, tuple)):\n        return [json_safe(item) for item in value]\n    if isinstance(value, (float, np.floating)):\n        return float(value) if math.isfinite(float(value)) else None\n    if isinstance(value, (np.integer,)):\n        return int(value)\n    if isinstance(value, (np.bool_,)):\n        return bool(value)\n    return value\n\n",
+      "source_bytes_read": 46314,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/pipeline/fits_io.py",
+      "mode": "text",
+      "basis": "LINEAGE pipeline listing",
+      "stat": {
+        "size": 2631,
+        "mtime_ns": 315504000000000000,
+        "inode": 1099912462059
+      },
+      "text": "\"\"\"Read physical FITS columns with bounded memory; never load VIGNET stamps.\"\"\"\nfrom pathlib import Path\nimport numpy as np\nfrom astropy.io import fits\n\n\ndef find_table(hdul):\n    tables = [h for h in hdul if isinstance(h, fits.BinTableHDU)]\n    named = [h for h in tables if h.name.upper() in {\"OBJECTS\", \"LDAC_OBJECTS\"}]\n    if len(named) == 1:\n        return named[0]\n    if not named and len(tables) == 1:\n        return tables[0]\n    raise ValueError(\"Cannot identify one unambiguous OBJECTS/LDAC_OBJECTS table\")\n\n\ndef read_columns(path: Path, required):\n    with fits.open(path, mode=\"readonly\", memmap=True) as hdul:\n        hdu = find_table(hdul)\n        missing = set(required) - set(hdu.columns.names)\n        if missing:\n            raise ValueError(f\"{path}: missing columns {sorted(missing)}\")\n        if hdu.header[\"NAXIS2\"] == 0:\n            raise ValueError(f\"{path}: empty object catalogue\")\n        # FITS_rec resolves TSCAL/TZERO; plain raw memmap would miss these.\n        return {name: np.array(hdu.data[name], copy=True) for name in required}\n\n\ndef inspect_catalog(path: Path, required):\n    with fits.open(path, mode=\"readonly\", memmap=True) as hdul:\n        hdu = find_table(hdul)\n        missing = set(required) - set(hdu.columns.names)\n        if missing or hdu.header[\"NAXIS2\"] <= 0:\n            raise ValueError(f\"{path}: missing={sorted(missing)}, rows={hdu.header['NAXIS2']}\")\n        if hdu.columns[\"MAG_APER\"].format != \"6E\" and hdu.columns[\"MAG_APER\"].format != \"6D\":\n            raise ValueError(f\"{path}: expected six aperture magnitudes\")\n        return {\"rows\": int(hdu.header[\"NAXIS2\"]), \"row_bytes\": int(hdu.header[\"NAXIS1\"]),\n                \"columns\": len(hdu.columns), \"vignet_columns\": [n for n in hdu.columns.names if n.upper().startswith(\"VIGNET\")]}\n\n\ndef slim_one(source: Path, destination: Path):\n    \"\"\"Copy all non-VIGNET columns, preserving order, values and row identity.\"\"\"\n    destination.parent.mkdir(parents=True, exist_ok=True)\n    with fits.open(source, mode=\"readonly\", memmap=True) as hdul:\n        hdu = find_table(hdul)\n        kept = [n for n in hdu.columns.names if not n.upper().startswith(\"VIGNET\")]\n        # Same column-copy construction as the historical exporter.\n        out = fits.BinTableHDU.from_columns([hdu.columns[n] for n in kept], name=hdu.name)\n        if len(out.data) != len(hdu.data):\n            raise ValueError(\"Row count changed during slim export\")\n        fits.HDUList([fits.PrimaryHDU(), out]).writeto(destination, overwrite=False, checksum=True)\n    return {\"source_bytes\": source.stat().st_size, \"output_bytes\": destination.stat().st_size}\n",
+      "source_bytes_read": 2631,
+      "unchanged_during_read": true
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve",
+      "mode": "directory",
+      "basis": "known generator root / LINEAGE workspace listing",
+      "stat": {
+        "size": 76,
+        "mtime_ns": 1773573512899029987,
+        "inode": 2199346203067
+      },
+      "entries": [
+        {
+          "name": "clean_workspace_files.py",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/clean_workspace_files.py",
+          "bytes": 2750,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18413.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18413.out",
+          "bytes": 17894406,
+          "is_file": true
+        },
+        {
+          "name": "check_workspace_files.py",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/check_workspace_files.py",
+          "bytes": 1088,
+          "is_file": true
+        },
+        {
+          "name": "radec_summary.json",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/radec_summary.json",
+          "bytes": 12559,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17223.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17223.out",
+          "bytes": 358236,
+          "is_file": true
+        },
+        {
+          "name": "src",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src",
+          "bytes": 2,
+          "is_file": false
+        },
+        {
+          "name": "slurm-18410.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18410.out",
+          "bytes": 2533312,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18281.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18281.out",
+          "bytes": 2691,
+          "is_file": true
+        },
+        {
+          "name": "README.md",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/README.md",
+          "bytes": 0,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17251.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17251.out",
+          "bytes": 20615426,
+          "is_file": true
+        },
+        {
+          "name": "chi_ztf_coadd_WEIGHTED.psf1.fits",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/chi_ztf_coadd_WEIGHTED.psf1.fits",
+          "bytes": 29407680,
+          "is_file": true
+        },
+        {
+          "name": "scamp_ref_cats",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/scamp_ref_cats",
+          "bytes": 16,
+          "is_file": false
+        },
+        {
+          "name": "workspace_ccdid-8",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-8",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "slurm-18279.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18279.out",
+          "bytes": 1493045,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18284.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18284.out",
+          "bytes": 11198835,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18407.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18407.out",
+          "bytes": 541564,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-3",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-3",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "tests",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/tests",
+          "bytes": 8,
+          "is_file": false
+        },
+        {
+          "name": "workspace_ccdid-4",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-4",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "check_ps1_coverage_from_summary.py",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/check_ps1_coverage_from_summary.py",
+          "bytes": 9059,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-11",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-11",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "workspace_ccdid-16",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-16",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "script_s82",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/script_s82",
+          "bytes": 4,
+          "is_file": false
+        },
+        {
+          "name": "slurm-17647.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17647.out",
+          "bytes": 659134,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18412.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18412.out",
+          "bytes": 221588,
+          "is_file": true
+        },
+        {
+          "name": "sex_cats",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/sex_cats",
+          "bytes": 32,
+          "is_file": false
+        },
+        {
+          "name": "workspace_ccdid-7",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-7",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "slurm-18408.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18408.out",
+          "bytes": 541836,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-2",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-2",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "default_config",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/default_config",
+          "bytes": 10,
+          "is_file": false
+        },
+        {
+          "name": "slurm-18411.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18411.out",
+          "bytes": 11106801,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17277.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17277.out",
+          "bytes": 983888,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17645.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17645.out",
+          "bytes": 665047,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-12",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-12",
+          "bytes": 16,
+          "is_file": false
+        },
+        {
+          "name": "summarize_r_coadd_radec.py",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/summarize_r_coadd_radec.py",
+          "bytes": 5968,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18282.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18282.out",
+          "bytes": 2362890,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18420.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18420.out",
+          "bytes": 378020,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17641.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17641.out",
+          "bytes": 113880,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-5",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-5",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "slurm-17642.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17642.out",
+          "bytes": 5320989,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17657.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17657.out",
+          "bytes": 493023,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-10",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-10",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "workspace_ccdid-1",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1",
+          "bytes": 16,
+          "is_file": false
+        },
+        {
+          "name": "slurm-17225.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17225.out",
+          "bytes": 519947,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17231.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17231.out",
+          "bytes": 974799,
+          "is_file": true
+        },
+        {
+          "name": "script_egs47",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/script_egs47",
+          "bytes": 5,
+          "is_file": false
+        },
+        {
+          "name": "psfex.xml",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/psfex.xml",
+          "bytes": 25730,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-9",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-9",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "slurm-17230.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17230.out",
+          "bytes": 985648,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17343.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17343.out",
+          "bytes": 3893910,
+          "is_file": true
+        },
+        {
+          "name": "proto_ztf_coadd_WEIGHTED.psf1.fits",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/proto_ztf_coadd_WEIGHTED.psf1.fits",
+          "bytes": 23040,
+          "is_file": true
+        },
+        {
+          "name": "ps1_ccdid_792.fits",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/ps1_ccdid_792.fits",
+          "bytes": 335825280,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18615.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18615.out",
+          "bytes": 193397,
+          "is_file": true
+        },
+        {
+          "name": "resi_ztf_coadd_WEIGHTED.psf1.fits",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/resi_ztf_coadd_WEIGHTED.psf1.fits",
+          "bytes": 29407680,
+          "is_file": true
+        },
+        {
+          "name": "generate_scamp_ref_cats.py",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/generate_scamp_ref_cats.py",
+          "bytes": 10359,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-14",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-14",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "sbatch_step.slurm",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/sbatch_step.slurm",
+          "bytes": 1942,
+          "is_file": true
+        },
+        {
+          "name": "setup.py",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/setup.py",
+          "bytes": 889,
+          "is_file": true
+        },
+        {
+          "name": "scamp.xml",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/scamp.xml",
+          "bytes": 24875,
+          "is_file": true
+        },
+        {
+          "name": "swarp.xml",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/swarp.xml",
+          "bytes": 189740,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18406.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18406.out",
+          "bytes": 2175102,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-13",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-13",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "slurm-18285.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18285.out",
+          "bytes": 10337374,
+          "is_file": true
+        },
+        {
+          "name": "samp_ztf_coadd_WEIGHTED.psf1.fits",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/samp_ztf_coadd_WEIGHTED.psf1.fits",
+          "bytes": 29407680,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-6",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-6",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "snap_ztf_coadd_WEIGHTED.psf1.fits",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/snap_ztf_coadd_WEIGHTED.psf1.fits",
+          "bytes": 210240,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18283.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18283.out",
+          "bytes": 8080199,
+          "is_file": true
+        },
+        {
+          "name": "slurm-18409.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-18409.out",
+          "bytes": 391968,
+          "is_file": true
+        },
+        {
+          "name": "slurm-17224.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17224.out",
+          "bytes": 453299,
+          "is_file": true
+        },
+        {
+          "name": "workspace_ccdid-15",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-15",
+          "bytes": 15,
+          "is_file": false
+        },
+        {
+          "name": "slurm-17648.out",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/slurm-17648.out",
+          "bytes": 184938,
+          "is_file": true
+        },
+        {
+          "name": "missfits.xml",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/missfits.xml",
+          "bytes": 5576,
+          "is_file": true
+        },
+        {
+          "name": "ps1_coverage_report.json",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/ps1_coverage_report.json",
+          "bytes": 6844,
+          "is_file": true
+        }
+      ]
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd",
+      "mode": "directory",
+      "basis": "known generator root / LINEAGE workspace listing",
+      "stat": {
+        "size": 21,
+        "mtime_ns": 1769351872760522812,
+        "inode": 4398242398479
+      },
+      "entries": [
+        {
+          "name": "var_20",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_20",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_18",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_18",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_17",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_17",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_3",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_3",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_5",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_5",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_4",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_4",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_2",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_7",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_7",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_11",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_11",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_19",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_8",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_8",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_13",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_13",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_16",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_16",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_9",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_9",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_1",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_1",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_6",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_6",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_0",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_14",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_14",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_15",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_15",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_10",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_10",
+          "bytes": 21,
+          "is_file": false
+        },
+        {
+          "name": "var_12",
+          "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_12",
+          "bytes": 21,
+          "is_file": false
+        }
+      ]
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "mode": "stat_pair",
+      "other_path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "historical_root_size": "475309440",
+      "historical_root_mtime_ns": "1789541447606351229",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/manifest.csv source + cached contract file 16",
+      "stat": {
+        "size": 475309440,
+        "mtime_ns": 1774422895458864788,
+        "inode": 3298737945441
+      },
+      "other_stat": {
+        "size": 475309440,
+        "mtime_ns": 1789541447606351229,
+        "inode": 1099912462359,
+        "device": 0
+      },
+      "samefile": false,
+      "source_bytes_read": 0
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "mode": "stat_pair",
+      "other_path": "REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "historical_root_size": "340557120",
+      "historical_root_mtime_ns": "1789540538890169434",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/slim_1789560088984545916_f2ecd7/manifest.csv source + cached contract file 14",
+      "stat": {
+        "size": 340557120,
+        "mtime_ns": 1774422997007448772,
+        "inode": 3298737945530
+      },
+      "other_stat": {
+        "size": 340557120,
+        "mtime_ns": 1789540538890169434,
+        "inode": 1099912461707,
+        "device": 0
+      },
+      "samefile": false,
+      "source_bytes_read": 0
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "mode": "stat_pair",
+      "other_path": "REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "historical_root_size": "507542400",
+      "historical_root_mtime_ns": "1789540530573039634",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/slim_1789560088984545916_f2ecd7/manifest.csv source + cached contract file 0",
+      "stat": {
+        "size": 507542400,
+        "mtime_ns": 1774422957907838885,
+        "inode": 3298737945498
+      },
+      "other_stat": {
+        "size": 507542400,
+        "mtime_ns": 1789540530573039634,
+        "inode": 1099912461704,
+        "device": 0
+      },
+      "samefile": false,
+      "source_bytes_read": 0
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "mode": "stat_pair",
+      "other_path": "REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "historical_root_size": "277176960",
+      "historical_root_mtime_ns": "1789541069443449465",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/slim_1789562817919983734_b9580d/manifest.csv source + cached contract file 15",
+      "stat": {
+        "size": 277176960,
+        "mtime_ns": 1774423367429226717,
+        "inode": 3298737945857
+      },
+      "other_stat": {
+        "size": 277176960,
+        "mtime_ns": 1789541069443449465,
+        "inode": 1099912462032,
+        "device": 0
+      },
+      "samefile": false,
+      "source_bytes_read": 0
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "mode": "stat_pair",
+      "other_path": "REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "historical_root_size": "434540160",
+      "historical_root_mtime_ns": "1789541028426809342",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/slim_1789562817919983734_b9580d/manifest.csv source + cached contract file 3",
+      "stat": {
+        "size": 434540160,
+        "mtime_ns": 1774423333557698379,
+        "inode": 3298737945825
+      },
+      "other_stat": {
+        "size": 434540160,
+        "mtime_ns": 1789541028426809342,
+        "inode": 1099912462013,
+        "device": 0
+      },
+      "samefile": false,
+      "source_bytes_read": 0
+    },
+    {
+      "path": "REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "mode": "stat_pair",
+      "other_path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "historical_root_size": "491512320",
+      "historical_root_mtime_ns": "1789541456083483526",
+      "basis": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/slim_1789565630291301473_2a0f5b/manifest.csv source + cached contract file 13",
+      "stat": {
+        "size": 491512320,
+        "mtime_ns": 1774424200990228840,
+        "inode": 3298737946617
+      },
+      "other_stat": {
+        "size": 491512320,
+        "mtime_ns": 1789541456083483526,
+        "inode": 1099912462373,
+        "device": 0
+      },
+      "samefile": false,
+      "source_bytes_read": 0
+    }
+  ],
+  "source_bytes_cumulative": 2045096,
+  "cpu_seconds": 0.0051442849999999984,
+  "wall_seconds": 0.11085880175232887,
+  "maxrss_KiB": 9324
+}

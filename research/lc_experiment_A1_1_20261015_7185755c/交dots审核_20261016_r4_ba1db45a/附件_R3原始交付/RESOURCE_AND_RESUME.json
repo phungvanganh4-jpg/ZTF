@@ -1,0 +1,116 @@
+{
+  "server_status": "LIVE_VERIFIED",
+  "last_server_command": "per-source count summary, max5CPU/10wall; no further server computation required",
+  "server_new_directory": "CREATED_VERIFIED",
+  "prior_reserved_cpu_seconds": 455,
+  "prior_reserved_wall_seconds": 820,
+  "unconfirmed_bootstrap_reserved_cpu_seconds": 5,
+  "unconfirmed_bootstrap_reserved_wall_seconds": 10,
+  "total_reserved_cpu_seconds": 650,
+  "total_reserved_wall_seconds": 1125,
+  "cpu_limit_seconds": 900,
+  "controlled_wall_limit_seconds": 1200,
+  "prior_source_read_bytes_upper": 2971872,
+  "prior_output_bytes": 3538772,
+  "additional_science_reads_confirmed": 1333467,
+  "H": "UNKNOWN",
+  "science_downloads_this_task": 203696,
+  "prepared_script_executed": true,
+  "old_tests_rerun": false,
+  "training": false,
+  "final_test_access": false,
+  "access_correction": "Earlier terminal redirect did not establish that current portal session was expired; current file UI and new terminal respond.",
+  "current_dependency_discovery": {
+    "numpy": true,
+    "astropy": true,
+    "matplotlib": false,
+    "PIL": false
+  },
+  "current_turn_calls": [
+    {
+      "purpose": "live read-only directory existence",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "A1_LIVE DIR_EXISTS False"
+    },
+    {
+      "purpose": "new unique directory and module specs",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "A1_DIR_CREATED"
+    },
+    {
+      "purpose": "A/B assembly plus 42 small headers",
+      "cpu_cap": 45,
+      "wall_cap": 60,
+      "result": "COMPLETE; source bytes 1333467; CPU 0.668965943; wall 4.7585157342255116; maxrss 28380KiB"
+    },
+    {
+      "purpose": "summary/provenance cache display",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "COMPLETE"
+    },
+    {
+      "purpose": "receipt cache display",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "COMPLETE"
+    },
+    {
+      "purpose": "resample root listing and file identity metadata",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "21 resample_ directories; 21 samefile=False; no runtime XML/log/txt/json in coadd dirs"
+    },
+    {
+      "purpose": "correctly named resample directories and cached provenance availability",
+      "cpu_cap": 15,
+      "wall_cap": 30,
+      "result": "COMPLETE: all21 empty; no truncation or access error"
+    },
+    {
+      "purpose": "distinguish ORIGIN from membership",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "all21 only ORIGIN; node name"
+    },
+    {
+      "purpose": "finalize evidence stop and full420 server decisions",
+      "cpu_cap": 30,
+      "wall_cap": 45,
+      "result": "COMPLETE"
+    },
+    {
+      "purpose": "gallery cached schema only",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "COMPLETE; 2MiB cache read upper reserved"
+    },
+    {
+      "purpose": "real candidate cutout gallery, <=60 unique cutouts",
+      "cpu_cap": 60,
+      "wall_cap": 80,
+      "result": "COMPLETE: 41 unique real cutouts / 60 panels; archive 203696 bytes; no local image transfer"
+    },
+    {
+      "purpose": "derive per-source gallery counts from generated metadata only",
+      "cpu_cap": 5,
+      "wall_cap": 10,
+      "result": "SERVER_COMMAND_SUBMITTED; exact per-source counts additionally verified from authorized downloaded metadata locally"
+    }
+  ],
+  "science_transfer": true,
+  "ad_hoc_cache_read_upper_bytes": 8388608,
+  "all_reads_upper_including_cache": 23621559,
+  "task_state": "STOPPED_BY_A1_1_EVIDENCE_BOUNDARY",
+  "new_directory_output_bytes_before_receipt": 2959221,
+  "gallery_repair_state": "LOCAL_REAL_CANDIDATE_IMAGES_DELIVERED",
+  "science_download_scope": "ONE_USER_APPROVED_203696_BYTE_ARCHIVE; not total historical network usage",
+  "gallery_unique_images": 41,
+  "gallery_full_scientific_confirmation": "NOT_PASSED",
+  "ai_visual_review": "COMPLETED_LOCAL_20_SOURCES_41_IMAGES_20261016",
+  "this_ai_review_new_server_commands": 0,
+  "this_ai_review_new_science_download_bytes": 0,
+  "human_identity_gate": "NOT_SATISFIED_BY_AI_REVIEW"
+}

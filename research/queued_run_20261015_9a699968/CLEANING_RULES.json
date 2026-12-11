@@ -1,0 +1,31 @@
+{
+  "CLASS_STAR": "morphology score only, never truth label",
+  "candidate_policy": "flag only; preserve candidate 99 and zero in derived; do not interpret as normal physical magnitude",
+  "confirmed_sentinels": [],
+  "disabled_features": [
+    "absolute_calibrated_magnitude",
+    "color",
+    "DRW",
+    "physical_tau",
+    "sky_crossmatch",
+    "object_features"
+  ],
+  "flags": "preserve signed integer, no magnitude/bit cut; no confirmed runtime bit semantics",
+  "negative_angle": "retain",
+  "negative_flux": "retain",
+  "numeric_validity": "finite only; not physical validity",
+  "physical_validity": "UNKNOWN",
+  "raw": "bit-exact packed numeric bytes; VIGNET excluded",
+  "reason_bits": {
+    "1": "nonfinite",
+    "16": "extreme_abs_ge_1e20",
+    "2": "magnitude_or_error_99_candidate",
+    "32": "CLASS_STAR_outside_0_1",
+    "4": "PSF_flux_zero_candidate",
+    "8": "negative_uncertainty"
+  },
+  "row_policy": "retain every measurement",
+  "training_enabled": false,
+  "version": "queued-thin-1.0",
+  "zero_mag": "retain separately, never add"
+}

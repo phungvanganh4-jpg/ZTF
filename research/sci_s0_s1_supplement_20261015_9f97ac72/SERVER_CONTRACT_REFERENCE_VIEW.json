@@ -1,0 +1,106 @@
+{
+  "scope": "LOCAL_REFERENCE_VIEW_OF_FULLY_HASH_VERIFIED_SERVER_CONTRACT",
+  "status": "PASS_CONTRACT_VERSION_ONLY",
+  "read_result": {
+    "scope": "FULL_CONTRACT_ONLY_NOT_SCIENTIFIC_FILES_REVALIDATION",
+    "source": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json",
+    "stat_before": {
+      "bytes": 688961,
+      "mtime_ns": 1792029634770018392,
+      "inode": 1099912802370,
+      "device": 0
+    },
+    "stat_after": {
+      "bytes": 688961,
+      "mtime_ns": 1792029634770018392,
+      "inode": 1099912802370,
+      "device": 0
+    },
+    "range": [
+      0,
+      688961
+    ],
+    "bytes_read": 688961,
+    "sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+    "expected_sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+    "hash_equal": true,
+    "stat_equal": true,
+    "source_bytes_predecessor": 306333,
+    "source_bytes_cumulative": 995294,
+    "source_paths_cumulative": 20,
+    "other_oversize_exceptions": [],
+    "science_rows": 0,
+    "new_fits_headers": 0,
+    "science_downloads": 0
+  },
+  "final_stat": {
+    "bytes": 688961,
+    "mtime_ns": 1792029634770018392,
+    "inode": 1099912802370,
+    "device": 0
+  },
+  "difference_from_expected_contract": "NONE_BYTE_HASH_MATCH",
+  "all_science_files_reverified": false,
+  "semantic_status": "UNLABELED; CANONICAL_ID_UNKNOWN; P_NOT_APPROVED",
+  "source_JSON_keys": [
+    "canonical_source_id",
+    "columns_by_file",
+    "coordinates",
+    "files",
+    "final_test_access",
+    "formats",
+    "labels",
+    "measurement_identity",
+    "photometry",
+    "row_numbering",
+    "rules_sha256",
+    "split_eligibility",
+    "time",
+    "version"
+  ],
+  "top_level_raw_values": {
+    "canonical_source_id": "UNKNOWN",
+    "coordinates": {
+      "EQUINOX_not_epoch": true,
+      "axes_frame": "UNKNOWN",
+      "epoch": "UNKNOWN",
+      "unit": "deg as header"
+    },
+    "final_test_access": false,
+    "formats": {
+      "derived": "row-major 48 little-endian float64",
+      "raw": "packed big-endian structured records, dtype per file",
+      "reason": "row-major 48 little-endian uint16 bitmask",
+      "valid": "row-major 48 uint8 finite flags"
+    },
+    "labels": {
+      "AGN": "UNKNOWN authoritative definition/source/version",
+      "SF": "UNKNOWN definition; absence is not SF",
+      "Var": "UNKNOWN definition; potentially overlaps AGN",
+      "conflicts": "UNKNOWN",
+      "state": "UNLABELED",
+      "trusted_label_count": "UNKNOWN"
+    },
+    "measurement_identity": "exact source path | HDU1 | zero-based original row",
+    "photometry": {
+      "AB_Vega": "UNKNOWN",
+      "aperture_assignment": "UNKNOWN",
+      "zero_point_application": "UNKNOWN"
+    },
+    "row_numbering": "zero-based original HDU1 row; implicit contiguous ordering, no drops",
+    "rules_sha256": "0e29b3fe26e8df83e4a47aad68376af3dc2f6e61d41421e8fff5da5773f4c96a",
+    "split_eligibility": false,
+    "time": {
+      "filename_window_is_not_epoch": true,
+      "membership": "UNKNOWN",
+      "timescale": "UNKNOWN"
+    },
+    "version": "queued-thin-1.0"
+  },
+  "source_version": "queued-thin-1.0",
+  "science_policy_version": "SCI-20261015-v1; separate from historical queued-thin-1.0 data contract",
+  "details_view": "server_views/CONTRACT_REVIEW_SUMMARY.ui.json",
+  "source_text_cumulative": 995294,
+  "new_original_source_paths": 0,
+  "other_oversize_files_read": false
+}

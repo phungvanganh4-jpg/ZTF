@@ -1,0 +1,465 @@
+[
+  {
+    "window_var": 0,
+    "n_controls": 31,
+    "fold_counts": [
+      10,
+      13,
+      8
+    ],
+    "CAL_STATUS": "FAIL_INSUFFICIENT_CONTROLS_OR_FOLDS",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 1,
+    "n_controls": 23,
+    "fold_counts": [
+      8,
+      5,
+      10
+    ],
+    "CAL_STATUS": "FAIL_INSUFFICIENT_CONTROLS_OR_FOLDS",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 2,
+    "n_controls": 100,
+    "fold_counts": [
+      34,
+      33,
+      33
+    ],
+    "CAL_STATUS": "REFERENCE_SCALE_ONLY",
+    "z": 0.0,
+    "SE_z": 0.0,
+    "z_estimate_diagnostic": 0.0,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 3,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "SEEING_EVIDENCE_INCOMPLETE_FINAL_EXTRACTION_TIMEOUT",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 4,
+    "n_controls": 54,
+    "fold_counts": [
+      22,
+      17,
+      15
+    ],
+    "CAL_STATUS": "FAIL_PRECISION_OR_PREDICTION",
+    "z": 0.012462338923871493,
+    "SE_z": 0.007057224858524453,
+    "z_estimate_diagnostic": 0.012462338923871493,
+    "scatter_mag": 0.03530144693510871,
+    "oof_bias_95_upper": 0.009850574735558568,
+    "group_medians": [
+      0.023652531537494793,
+      -0.0001495127964957297,
+      -0.020032299309528774
+    ],
+    "group_intervals": [
+      [
+        -0.004855563391029513,
+        0.03631957203802492
+      ],
+      [
+        -0.02794350171176061,
+        0.03114810177588332
+      ],
+      [
+        -0.04191024134663752,
+        0.0074546649544842475
+      ]
+    ],
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": 0.05258160056870395,
+    "bootstrap_draws": 1000,
+    "oof_outlier_fraction": 0.4074074074074074,
+    "inverse_flux_slope_ci": [
+      -0.03787556733078349,
+      0.05258160056870395
+    ]
+  },
+  {
+    "window_var": 5,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 6,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 7,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 8,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 9,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 10,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 11,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 12,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 13,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 14,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 15,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 16,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 17,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 18,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 19,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  },
+  {
+    "window_var": 20,
+    "n_controls": 0,
+    "fold_counts": [
+      0,
+      0,
+      0
+    ],
+    "CAL_STATUS": "NOT_RUN_PIXEL_READ_QUOTA",
+    "z": null,
+    "SE_z": null,
+    "z_estimate_diagnostic": null,
+    "scatter_mag": null,
+    "oof_bias_95_upper": null,
+    "group_medians": null,
+    "group_intervals": null,
+    "transfer_bound_95": null,
+    "TARGET_TRANSFER_STATUS": "NOT_EVALUATED",
+    "additive_response_bound_95": null,
+    "bootstrap_draws": 1000
+  }
+]

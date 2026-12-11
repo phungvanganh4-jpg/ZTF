@@ -1,0 +1,14 @@
+{
+  "stopped_utc": "2026-10-17T03:33:19.482524+00:00",
+  "all_known_downloaders_exited": true,
+  "initial_positional_queries": "completed",
+  "bulk_40oid": "interrupted earlier; up to33554432 bytes unlogged accounted separately",
+  "bulk_10oid": "gracefully stopped",
+  "single_oid": "gracefully stopped",
+  "balanced_single_oid": "gracefully stopped",
+  "summary_tap": "completed 4980 actual rows",
+  "stop_reason": "Default published-lightcurve-statistics training view exceeds1000 independent objects in each class; successful per-epoch subset preserved; repeated IRSA/proxy timeouts prevent useful rapid expansion. Freeze now for early delivery rather than waiting to the2h deadline.",
+  "full_epoch_1000_each_goal_met": false,
+  "no_training": true,
+  "no_more_acquisition_this_batch": true
+}

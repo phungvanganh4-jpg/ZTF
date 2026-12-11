@@ -1,0 +1,195 @@
+import os
+from astropy.io import fits
+
+def _SExtractor_order(
+    input_image,
+    weight_image,
+    weight_type,
+    
+    output_catalog,
+    output_catalog_type,
+
+    default_config_file,
+    params_file,
+    starnnw_file,
+
+    sex_config_dict = {},
+):
+    
+    order = f"sex {input_image} -c {default_config_file}"
+    order += f" -CATALOG_NAME {output_catalog}"
+    order += f" -CATALOG_TYPE {output_catalog_type}"
+    order += f" -PARAMETERS_NAME {params_file}"
+    order += f" -STARNNW_NAME {starnnw_file}"
+    order += f" -WEIGHT_TYPE {weight_type}"
+    order += f" -WEIGHT_IMAGE {weight_image}"
+
+    for sk in sex_config_dict.keys():
+        value = sex_config_dict[sk]
+        order += f" -{sk} {value}"
+
+    return order
+
+def sextrector_coadd_image_ztf(
+    input_name,
+    input_prefix,
+    # checkimg_coadd_prefix,
+    sex_default_config_file,
+    sex_params_file,
+    sex_starnnw_file,
+    # TODO: 目前这里使用之前实验的参数，后续需要根据实际情况调整
+    sex_backsize = 256,
+    sex_backfiltersize = 3,
+    sex_deblend_nthresh = 32,
+    sex_deblend_mincont = 0.005,
+    sex_detect_thresh = 1.5,
+    sex_analysis_thresh = 1.5,
+    sex_detect_minarea = 5,
+    sex_thresh_type = "RELATIVE",
+    sex_filter = "N",
+    sex_clean = "Y",
+    sex_phot_apertures = "2,4,6,8,10,12",
+    sex_gain_key = "GAIN",
+    sex_checkimage_type = "OBJECTS",
+
+    dry_run = False,
+    reset = False
+):
+    
+    if reset:
+        basename = input_name.replace(".fits","")
+        os.system(f"rm -rf {input_prefix}{basename}.cat")
+        sex_checkimage_name = ""
+        for chktype in sex_checkimage_type.split(","):
+            print(chktype)
+            os.system(f"rm -rf {input_prefix}{basename}.{chktype}.fits")
+    
+
+    input_fits = input_prefix + input_name
+    weight_fits = input_prefix + input_name.replace(".fits",".weight.fits")
+
+    weight_type = "MAP_WEIGHT"
+
+    output_catalog = input_prefix + input_name.replace(".fits",".psf1.cat")
+    output_catalog_type = "FITS_LDAC"
+
+    header = fits.getheader(input_fits)
+    gain = float(header[sex_gain_key])
+    pixel_scale = abs(float(header["CD2_2"])*3600)
+
+    
+    sex_checkimage_name = ""
+
+    for chktype in sex_checkimage_type.split(","):
+        sex_checkimage_name += input_prefix + input_name.replace(
+            ".fits",f".{chktype}.fits"
+        ) + ","
+
+    sex_config_dict = {
+        "DETECT_THRESH": sex_detect_thresh,
+        "DETECT_MINAREA": sex_detect_minarea,
+        "THRESH_TYPE": sex_thresh_type,
+        "ANALYSIS_THRESH": sex_analysis_thresh,
+        "BACK_SIZE": sex_backsize,
+        "BACK_FILTERSIZE": sex_backfiltersize,
+        "DEBLEND_NTHRESH": sex_deblend_nthresh,
+        "DEBLEND_MINCONT": sex_deblend_mincont,
+        "FILTER": sex_filter,
+        "CLEAN": sex_clean,
+        "PHOT_APERTURES": sex_phot_apertures,
+        "GAIN_KEY": sex_gain_key,
+        "GAIN": gain,
+        "PIXEL_SCALE": pixel_scale, 
+        "CHECKIMAGE_TYPE": sex_checkimage_type,
+        "CHECKIMAGE_NAME": sex_checkimage_name,
+
+        # "BACKPHOTO_TYPE": "LOCAL",
+    }
+
+    order = _SExtractor_order(
+        input_fits,
+        weight_fits,
+        weight_type,
+        
+        output_catalog = output_catalog ,
+        output_catalog_type = output_catalog_type,
+
+        default_config_file = sex_default_config_file,
+        params_file = sex_params_file,
+        starnnw_file = sex_starnnw_file,
+        sex_config_dict = sex_config_dict
+    )
+
+    print(order)
+    if not dry_run:
+        os.system(order)
+
+    # psfex
+
+    order = f"psfex {output_catalog} -c default_config/PSF.psfex"
+    os.system(order)
+
+
+    # sex_final
+    sex_config_dict["PSF_NAME"] = output_catalog.replace(".cat",".psf")
+    order = _SExtractor_order(
+        input_fits,
+        weight_fits,
+        weight_type,
+        
+        output_catalog = output_catalog.replace(".psf1.cat",".cat"),
+        output_catalog_type = "FITS_1.0",
+
+        default_config_file = sex_default_config_file,
+        params_file = "default_config/PSF_final.param",
+        starnnw_file = sex_starnnw_file,
+        sex_config_dict = sex_config_dict
+    )
+    os.system(order)
+
+
+    return output_catalog
+
+
+def sex_psf_ztf(
+    input_name,
+    input_prefix,
+):
+    """
+    sex \
+        ../workspace_newbin50/g_data_coadd_50/var_11/ztf_coadd_WEIGHTED.fits \
+        -c ../default_config/PSF_SEX1.sex \
+        -CATALOG_NAME ../workspace_newbin50/g_data_coadd_50/var_11/ztf_coadd_WEIGHTED.psf.first.cat \
+        -PARAMETERS_NAME ../default_config/PSF_SEX1.param
+    
+    psfex \
+        ../workspace_newbin50/g_data_coadd_50/var_11/ztf_coadd_WEIGHTED.psf.first.cat \
+        -c ../default_config/PSF.psfex
+
+    sex \
+        ../workspace_newbin50/g_data_coadd_50/var_11/ztf_coadd_WEIGHTED.fits \
+        -c ../default_config/PSF_final.sex \
+        -CATALOG_NAME ../workspace_newbin50/g_data_coadd_50/var_11/ztf_coadd_WEIGHTED.psf.cat \
+        -PARAMETERS_NAME ../default_config/PSF_final.param \
+        -PSF_NAME ../workspace_newbin50/g_data_coadd_50/var_11/ztf_coadd_WEIGHTED.psf.first.psf
+    
+    """
+
+    basename = input_name.replace(".fits","")
+
+    input_fits = input_prefix + input_name
+
+    cmd_first_sex = f"sex {input_fits} -c default_config/PSF_SEX1.sex"
+    cmd_first_sex += f" -CATALOG_NAME {input_prefix}{basename}.psf.first.cat"
+    cmd_first_sex += f" -PARAMETERS_NAME default_config/PSF_SEX1.param"
+
+    cmd_psfex = f"psfex {input_prefix}{basename}.psf.first.cat -c default_config/PSF.psfex"
+
+    cmd_final_sex = f"sex {input_fits} -c default_config/PSF_final"
+    cmd_final_sex += f" -CATALOG_NAME {input_prefix}{basename}.psf.cat"
+    cmd_final_sex += f" -PARAMETERS_NAME default_config/PSF_final.param"
+    cmd_final_sex += f" -PSF_NAME {input_prefix}{basename}.psf.first.psf"
+
+    os.system(cmd_final_sex)
+    os.system(cmd_psfex)
+    os.system(cmd_first_sex)

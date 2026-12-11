@@ -1,0 +1,23 @@
+{
+  "transfer_id": "materialize-1",
+  "file_id": "file_00000000d80c81f48b0a45684bac97f7",
+  "library_file_id": "libfile_7609adc038288191bbc7a659eceac2cc",
+  "file_name": "进一步探索(1).doc",
+  "suggested_path": "进一步探索(1).doc",
+  "current_version_number": 0,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "workspace_path": null,
+  "method": "GET",
+  "mime_type": "application/octet-stream",
+  "size_bytes": 1036288,
+  "status": "downloaded_verified",
+  "local_path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\recon_20261014\\materials\\进一步探索(1).doc",
+  "actual_size_bytes": 1036288,
+  "sha256": "79f4f2aa9ffe3939ae26721c4e773ab6c766a778684b9e0bec041a9a5c58955b",
+  "xattr_status": "Original metadata preserved in manifest; POSIX xattrs unavailable on Windows"
+}

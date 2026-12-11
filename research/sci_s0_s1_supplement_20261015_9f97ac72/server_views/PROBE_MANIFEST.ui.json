@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "path": "CONTRACT_READ_RESULT.json",
+      "bytes": 888,
+      "sha256": "f12209ca057479a4a50e343f0a4aca06a16ae43712690eb9cf10630d0753ecd0"
+    },
+    {
+      "path": "CONTRACT_REVIEW_SUMMARY.json",
+      "bytes": 168536,
+      "sha256": "1b8c6da70500896678075eba9671a7310e6c2d7ba893d42733eb715ad72eb9a0"
+    },
+    {
+      "path": "CONTRACT_POINTER_INDEX.json",
+      "bytes": 1870787,
+      "sha256": "078e5deea2bb01fdbecd96d467db25776c1ad3c3a12b394863132112bcad026b"
+    },
+    {
+      "path": "CACHED_POINTER_INDEX.json",
+      "bytes": 116956,
+      "sha256": "a8eef859dfe9961bb88227b24b73103edd36c747d3d6a865b8917588edf546ac"
+    },
+    {
+      "path": "PROBE_SUMMARY.json",
+      "bytes": 1482,
+      "sha256": "c51468bfd10b2904f0ae856e57ee0a60a85f10a52da6fa135b2a78e4204e4e3a"
+    }
+  ],
+  "excludes": [
+    "PROBE_MANIFEST.json",
+    "uploaded script and external launcher logs"
+  ]
+}

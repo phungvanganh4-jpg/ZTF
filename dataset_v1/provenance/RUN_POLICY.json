@@ -1,0 +1,46 @@
+{
+  "task": "dataset_v1_three_class_local_training_data_no_training",
+  "started_utc": "2026-10-17T02:40:53Z",
+  "stop_new_acquisition_utc": "2026-10-17T04:10:53Z",
+  "delivery_deadline_utc": "2026-10-17T04:40:53Z",
+  "training_executed": false,
+  "historical_download_H": "UNKNOWN",
+  "download_authorization_history": [
+    "Initial task retained historical cumulative 50,000,000,000-byte cap; remaining allowance unknown.",
+    "User specifically approved this batch additional compact data <=268,435,456 bytes while H remains UNKNOWN.",
+    "Latest user instruction delegates resource decisions and explicitly allows ignoring the earlier approximate 50GB cap. Historical H remains UNKNOWN; actual new transfers are still recorded."
+  ],
+  "bulk_downloader_practical_limit_bytes": 1073741824,
+  "sources": [
+    "Existing local vizier 18 catalogue packages, read only",
+    "Existing server 22 packed measurement caches at REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF, read only",
+    "Public IRSA ZTF DR24 object metadata and lightcurve photometry tables"
+  ],
+  "server_new_directory": "REDACTED_LOCAL_PATH/ztf_dataset_v1_20261017_f6b42c19",
+  "server_science_processes": 1,
+  "server_blas_openmp_threads": 1,
+  "server_process_address_space_cap_bytes": 2147483648,
+  "server_helper_cpu_cap_seconds": 600,
+  "server_helper_wall_cap_seconds": 1200,
+  "raw_image_downloads": 0,
+  "new_original_FITS_reads": 0,
+  "public_photometry_band": "r",
+  "public_photometry_MJD_range": [58849, 59945],
+  "coordinate_match_radius_arcsec": 1.0,
+  "quality_rules": [
+    "Keep source values and provenance; catalogue identities stay strings.",
+    "Only documented positive labels AGN, STAR_FORMING_GALAXY and VARIABLE enter supervised classes. Unknown/composite/ambiguous labels are excluded, not negatives.",
+    "Reject ambiguous multiple OIDs inside the same field/CCD/quadrant/filter camera segment; merge shared catalogue groups and ZTF OIDs before splitting.",
+    "Use only finite magnitude<=50, finite positive magnitude error, finite observation MJD, and catflags bit32768 unset for public-lightcurve features.",
+    "Keep invalid returned rows with exclusion reasons. No extra zero point is added to calibrated ZTF magnitudes.",
+    "Use one primary OID per object and band for features, chosen by valid epoch count; do not merge reference-dependent offsets into variability amplitudes.",
+    "At least5 distinct real times and positive span define minimally computable lightcurve features; at least20 epochs is the recommended training subset. No S18 precision thresholds are imported.",
+    "Existing coadd measurements with TIME_UNKNOWN/uncertified zero point are supplemental only, outside the default lightcurve training features.",
+    "No old538 dataset, synthetic samples, S18 recycling, training or full-image acquisition."
+  ],
+  "official_API_references": [
+    "https://irsa.ipac.caltech.edu/docs/program_interface/ztf_lightcurve_api.html",
+    "https://irsa.ipac.caltech.edu/TAP/sync",
+    "https://caltech-ipac.github.io/irsa-tutorials/ztf-lightcurves/"
+  ]
+}

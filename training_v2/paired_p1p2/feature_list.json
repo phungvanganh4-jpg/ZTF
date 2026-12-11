@@ -1,0 +1,16 @@
+{
+  "group": "paired_p1p2",
+  "features": [
+    "p1_observed",
+    "p2_observed"
+  ],
+  "classes": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "band": "r",
+  "view": "observed_flux",
+  "qualification": "p1_observed/p2_observed are descriptive, not physically certified P1/P2; no P3",
+  "ignored_columns": "All input columns outside this whitelist, including IDs/labels/catalogs/counts/period/redshift/coordinates"
+}

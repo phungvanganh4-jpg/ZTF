@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-10-14T05:57:04.832445+00:00",
+  "cap_bytes": 50000000000,
+  "unit_policy": "50 GB conservatively interpreted as decimal bytes",
+  "cumulative_server_data_download_bytes": 0,
+  "library_reference_bytes_separately_recorded": 3348589,
+  "transfers": [],
+  "preflight": [
+    "Exact cleaned-export file sizes",
+    "Cumulative previous bytes plus planned bytes <= 50,000,000,000",
+    "Uncompressed size plus temporary files/cache/training-output budget",
+    "Fresh free disk space with reserve",
+    "Excess requires selection/chunking/feature-export proposal; chunking does not reset cumulative cap"
+  ]
+}

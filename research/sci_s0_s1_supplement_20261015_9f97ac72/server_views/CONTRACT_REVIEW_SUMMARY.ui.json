@@ -1,0 +1,8765 @@
+{
+  "scope": "REFERENCE_VIEW_OF_HASH_VERIFIED_CONTRACT_NOT_NEW_SCIENCE_VERIFICATION",
+  "source": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json",
+  "source_sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+  "top_level_keys": [
+    "canonical_source_id",
+    "columns_by_file",
+    "coordinates",
+    "files",
+    "final_test_access",
+    "formats",
+    "labels",
+    "measurement_identity",
+    "photometry",
+    "row_numbering",
+    "rules_sha256",
+    "split_eligibility",
+    "time",
+    "version"
+  ],
+  "top_level_values_except_files_columns": {
+    "canonical_source_id": "UNKNOWN",
+    "coordinates": {
+      "EQUINOX_not_epoch": true,
+      "axes_frame": "UNKNOWN",
+      "epoch": "UNKNOWN",
+      "unit": "deg as header"
+    },
+    "final_test_access": false,
+    "formats": {
+      "derived": "row-major 48 little-endian float64",
+      "raw": "packed big-endian structured records, dtype per file",
+      "reason": "row-major 48 little-endian uint16 bitmask",
+      "valid": "row-major 48 uint8 finite flags"
+    },
+    "labels": {
+      "AGN": "UNKNOWN authoritative definition/source/version",
+      "SF": "UNKNOWN definition; absence is not SF",
+      "Var": "UNKNOWN definition; potentially overlaps AGN",
+      "conflicts": "UNKNOWN",
+      "state": "UNLABELED",
+      "trusted_label_count": "UNKNOWN"
+    },
+    "measurement_identity": "exact source path | HDU1 | zero-based original row",
+    "photometry": {
+      "AB_Vega": "UNKNOWN",
+      "aperture_assignment": "UNKNOWN",
+      "zero_point_application": "UNKNOWN"
+    },
+    "row_numbering": "zero-based original HDU1 row; implicit contiguous ordering, no drops",
+    "rules_sha256": "0e29b3fe26e8df83e4a47aad68376af3dc2f6e61d41421e8fff5da5773f4c96a",
+    "split_eligibility": false,
+    "time": {
+      "filename_window_is_not_epoch": true,
+      "membership": "UNKNOWN",
+      "timescale": "UNKNOWN"
+    },
+    "version": "queued-thin-1.0"
+  },
+  "file_count": 22,
+  "row_sum": 1639079,
+  "column_record_count": 1056,
+  "first_file_columns": [
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "X_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "X_IMAGE",
+      "source_column_index": 1,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "Y_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "Y_IMAGE",
+      "source_column_index": 2,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "XWIN_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "XWIN_IMAGE",
+      "source_column_index": 3,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "YWIN_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "YWIN_IMAGE",
+      "source_column_index": 4,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "X_WORLD",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "X_WORLD",
+      "source_column_index": 5,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "deg"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "Y_WORLD",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "Y_WORLD",
+      "source_column_index": 6,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "deg"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "XWIN_WORLD",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "XWIN_WORLD",
+      "source_column_index": 7,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "deg"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "YWIN_WORLD",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "YWIN_WORLD",
+      "source_column_index": 8,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "deg"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FLUX_AUTO",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FLUX_AUTO",
+      "source_column_index": 9,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "count"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FLUXERR_AUTO",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FLUXERR_AUTO",
+      "source_column_index": 10,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "count"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FLUX_PSF",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FLUX_PSF",
+      "source_column_index": 11,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "count"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FLUXERR_PSF",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FLUXERR_PSF",
+      "source_column_index": 12,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "count"
+    },
+    {
+      "array_index": 0,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_APER_0",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_APER",
+      "source_column_index": 13,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 1,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_APER_1",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_APER",
+      "source_column_index": 13,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 2,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_APER_2",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_APER",
+      "source_column_index": 13,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 3,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_APER_3",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_APER",
+      "source_column_index": 13,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 4,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_APER_4",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_APER",
+      "source_column_index": 13,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 5,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_APER_5",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_APER",
+      "source_column_index": 13,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 0,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_APER_0",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_APER",
+      "source_column_index": 14,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 1,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_APER_1",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_APER",
+      "source_column_index": 14,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 2,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_APER_2",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_APER",
+      "source_column_index": 14,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 3,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_APER_3",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_APER",
+      "source_column_index": 14,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 4,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_APER_4",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_APER",
+      "source_column_index": 14,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": 5,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_APER_5",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_APER",
+      "source_column_index": 14,
+      "tform": "6E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_AUTO",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_AUTO",
+      "source_column_index": 15,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_AUTO",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_AUTO",
+      "source_column_index": 16,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_PSF",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_PSF",
+      "source_column_index": 17,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAGERR_PSF",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAGERR_PSF",
+      "source_column_index": 18,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "MAG_BEST",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "MAG_BEST",
+      "source_column_index": 19,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "mag"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "BACKGROUND",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "BACKGROUND",
+      "source_column_index": 20,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "count"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FWHM_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FWHM_IMAGE",
+      "source_column_index": 21,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FLAGS",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FLAGS",
+      "source_column_index": 22,
+      "tform": "I",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "ELONGATION",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "ELONGATION",
+      "source_column_index": 23,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FLUX_RADIUS",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FLUX_RADIUS",
+      "source_column_index": 24,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "ERRAWIN_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "ERRAWIN_IMAGE",
+      "source_column_index": 25,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "ERRBWIN_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "ERRBWIN_IMAGE",
+      "source_column_index": 26,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "pix"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "ERRTHETAWIN_IMAGE",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "ERRTHETAWIN_IMAGE",
+      "source_column_index": 27,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "deg"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "FLAGS_WEIGHT",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "FLAGS_WEIGHT",
+      "source_column_index": 28,
+      "tform": "I",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "SNR_WIN",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "SNR_WIN",
+      "source_column_index": 29,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "CLASS_STAR",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "CLASS_STAR",
+      "source_column_index": 31,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_0",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_0",
+      "source_column_index": 32,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_1",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_1",
+      "source_column_index": 33,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_2",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_2",
+      "source_column_index": 34,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_3",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_3",
+      "source_column_index": 35,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_4",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_4",
+      "source_column_index": 36,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_5",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_5",
+      "source_column_index": 37,
+      "tform": "D",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_auto",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_auto",
+      "source_column_index": 38,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    },
+    {
+      "array_index": null,
+      "evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "file_id": 0,
+      "missing": "NONFINITE_NUMERIC; PHYSICAL_MISSING_UNKNOWN",
+      "name": "zero_mag_psf",
+      "physical_semantics": "UNKNOWN_OR_SUPPORTED_NOT_LINKED",
+      "source_column": "zero_mag_psf",
+      "source_column_index": 39,
+      "tform": "E",
+      "transformation": "raw identity; derived float64; nonfinite -> NaN only",
+      "unit": "UNKNOWN"
+    }
+  ],
+  "files": [
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 2,
+      "data_offset": 17280,
+      "file_id": 0,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "path": "REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 98817,
+      "stat": {
+        "device": 0,
+        "inode": 1099912461704,
+        "mtime_ns": 1789540530573039634,
+        "size": 507542400
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/0",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 3,
+      "data_offset": 17280,
+      "file_id": 1,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_01.json",
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 71196,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462928,
+        "mtime_ns": 1789541947121146860,
+        "size": 366249600
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/1",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 5,
+      "data_offset": 17280,
+      "file_id": 2,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_02.json",
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 55776,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462480,
+        "mtime_ns": 1789541539659787852,
+        "size": 286931520
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/2",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 6,
+      "data_offset": 17280,
+      "file_id": 3,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_03.json",
+      "path": "REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 84603,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462013,
+        "mtime_ns": 1789541028426809342,
+        "size": 434540160
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/3",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 7,
+      "data_offset": 17280,
+      "file_id": 4,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_04.json",
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 56515,
+      "stat": {
+        "device": 0,
+        "inode": 1099912461859,
+        "mtime_ns": 1789540743405361182,
+        "size": 290733120
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "0",
+      "json_pointer": "/files/4",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 8,
+      "data_offset": 17280,
+      "file_id": 5,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_05.json",
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 71476,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462685,
+        "mtime_ns": 1789541718185573998,
+        "size": 367119360
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/5",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 9,
+      "data_offset": 17280,
+      "file_id": 6,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_06.json",
+      "path": "REDACTED_LOCAL_PATH/CCD9/ccd9_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 63477,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462157,
+        "mtime_ns": 1789541247039221096,
+        "size": 326543040
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/6",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 10,
+      "data_offset": 17280,
+      "file_id": 7,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_07.json",
+      "path": "REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 105772,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462768,
+        "mtime_ns": 1789541819888161210,
+        "size": 543263040
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "0",
+      "json_pointer": "/files/7",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 11,
+      "data_offset": 17280,
+      "file_id": 8,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_08.json",
+      "path": "REDACTED_LOCAL_PATH/CCD11/ccd11_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 50502,
+      "stat": {
+        "device": 0,
+        "inode": 1099912461973,
+        "mtime_ns": 1789540950571594302,
+        "size": 259801920
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/8",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 12,
+      "data_offset": 17280,
+      "file_id": 9,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_09.json",
+      "path": "REDACTED_LOCAL_PATH/CCD12/ccd12_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 96144,
+      "stat": {
+        "device": 0,
+        "inode": 1099912461799,
+        "mtime_ns": 1789540628037560705,
+        "size": 493813440
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/9",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 13,
+      "data_offset": 17280,
+      "file_id": 10,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_10.json",
+      "path": "REDACTED_LOCAL_PATH/CCD13/ccd13_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 54733,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462627,
+        "mtime_ns": 1789541674826897325,
+        "size": 281566080
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "0",
+      "json_pointer": "/files/10",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 14,
+      "data_offset": 17280,
+      "file_id": 11,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_11.json",
+      "path": "REDACTED_LOCAL_PATH/CCD14/ccd14_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 73285,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462968,
+        "mtime_ns": 1789541988695795690,
+        "size": 376410240
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/11",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 15,
+      "data_offset": 17280,
+      "file_id": 12,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_12.json",
+      "path": "REDACTED_LOCAL_PATH/CCD15/ccd15_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 69230,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462586,
+        "mtime_ns": 1789541647667473464,
+        "size": 356137920
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/12",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 16,
+      "data_offset": 17280,
+      "file_id": 13,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_13.json",
+      "path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 95696,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462373,
+        "mtime_ns": 1789541456083483526,
+        "size": 491512320
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "0",
+      "json_pointer": "/files/13",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 2,
+      "data_offset": 17280,
+      "file_id": 14,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_14.json",
+      "path": "REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 66201,
+      "stat": {
+        "device": 0,
+        "inode": 1099912461707,
+        "mtime_ns": 1789540538890169434,
+        "size": 340557120
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/14",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 6,
+      "data_offset": 17280,
+      "file_id": 15,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_15.json",
+      "path": "REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 53880,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462032,
+        "mtime_ns": 1789541069443449465,
+        "size": 277176960
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/15",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 1,
+      "data_offset": 17280,
+      "file_id": 16,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_16.json",
+      "path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 92541,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462359,
+        "mtime_ns": 1789541447606351229,
+        "size": 475309440
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/16",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 3,
+      "data_offset": 17280,
+      "file_id": 17,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_17.json",
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 88520,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462849,
+        "mtime_ns": 1789541898741391826,
+        "size": 454656960
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/17",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 4,
+      "data_offset": 17280,
+      "file_id": 18,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_18.json",
+      "path": "REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 56320,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462262,
+        "mtime_ns": 1789541373303191623,
+        "size": 289728000
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "0",
+      "json_pointer": "/files/18",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 5,
+      "data_offset": 17280,
+      "file_id": 19,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_19.json",
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 77590,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462396,
+        "mtime_ns": 1789541472079733170,
+        "size": 398520000
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "15",
+      "json_pointer": "/files/19",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "r",
+      "band_verified": "UNKNOWN",
+      "ccd": 7,
+      "data_offset": 17280,
+      "file_id": 20,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_20.json",
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 236,
+      "row_width": 5136,
+      "rows": 104250,
+      "stat": {
+        "device": 0,
+        "inode": 1099912461906,
+        "mtime_ns": 1789540834779787208,
+        "size": 535446720
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "0",
+      "json_pointer": "/files/20",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f4"
+        ],
+        [
+          "zero_mag_psf",
+          ">f4"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    },
+    {
+      "band_hint": "g",
+      "band_verified": "UNKNOWN",
+      "ccd": 8,
+      "data_offset": 17280,
+      "file_id": 21,
+      "hint_evidence": "FILENAME_ONLY",
+      "independent_sky_domain": "UNKNOWN",
+      "original_header_evidence": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_21.json",
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "raw_row_bytes": 244,
+      "row_width": 5144,
+      "rows": 52555,
+      "stat": {
+        "device": 0,
+        "inode": 1099912462637,
+        "mtime_ns": 1789541680892991995,
+        "size": 270362880
+      },
+      "time_verified": "UNKNOWN",
+      "window_hint": "7",
+      "json_pointer": "/files/21",
+      "dtype": [
+        [
+          "X_IMAGE",
+          ">f4"
+        ],
+        [
+          "Y_IMAGE",
+          ">f4"
+        ],
+        [
+          "XWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "YWIN_IMAGE",
+          ">f8"
+        ],
+        [
+          "X_WORLD",
+          ">f8"
+        ],
+        [
+          "Y_WORLD",
+          ">f8"
+        ],
+        [
+          "XWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "YWIN_WORLD",
+          ">f8"
+        ],
+        [
+          "FLUX_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUXERR_AUTO",
+          ">f4"
+        ],
+        [
+          "FLUX_PSF",
+          ">f4"
+        ],
+        [
+          "FLUXERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_APER_0",
+          ">f4"
+        ],
+        [
+          "MAG_APER_1",
+          ">f4"
+        ],
+        [
+          "MAG_APER_2",
+          ">f4"
+        ],
+        [
+          "MAG_APER_3",
+          ">f4"
+        ],
+        [
+          "MAG_APER_4",
+          ">f4"
+        ],
+        [
+          "MAG_APER_5",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_0",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_1",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_2",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_3",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_4",
+          ">f4"
+        ],
+        [
+          "MAGERR_APER_5",
+          ">f4"
+        ],
+        [
+          "MAG_AUTO",
+          ">f4"
+        ],
+        [
+          "MAGERR_AUTO",
+          ">f4"
+        ],
+        [
+          "MAG_PSF",
+          ">f4"
+        ],
+        [
+          "MAGERR_PSF",
+          ">f4"
+        ],
+        [
+          "MAG_BEST",
+          ">f4"
+        ],
+        [
+          "BACKGROUND",
+          ">f4"
+        ],
+        [
+          "FWHM_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS",
+          ">i2"
+        ],
+        [
+          "ELONGATION",
+          ">f4"
+        ],
+        [
+          "FLUX_RADIUS",
+          ">f4"
+        ],
+        [
+          "ERRAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRBWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "ERRTHETAWIN_IMAGE",
+          ">f4"
+        ],
+        [
+          "FLAGS_WEIGHT",
+          ">i2"
+        ],
+        [
+          "SNR_WIN",
+          ">f4"
+        ],
+        [
+          "CLASS_STAR",
+          ">f4"
+        ],
+        [
+          "zero_mag_0",
+          ">f8"
+        ],
+        [
+          "zero_mag_1",
+          ">f8"
+        ],
+        [
+          "zero_mag_2",
+          ">f8"
+        ],
+        [
+          "zero_mag_3",
+          ">f8"
+        ],
+        [
+          "zero_mag_4",
+          ">f8"
+        ],
+        [
+          "zero_mag_5",
+          ">f8"
+        ],
+        [
+          "zero_mag_auto",
+          ">f8"
+        ],
+        [
+          "zero_mag_psf",
+          ">f8"
+        ]
+      ],
+      "selected_header_fields": {},
+      "all_header_keys": [
+        "BITPIX",
+        "EXTNAME",
+        "GCOUNT",
+        "NAXIS",
+        "NAXIS1",
+        "NAXIS2",
+        "PCOUNT",
+        "TDIM13",
+        "TDIM14",
+        "TDIM30",
+        "TDISP1",
+        "TDISP10",
+        "TDISP11",
+        "TDISP12",
+        "TDISP13",
+        "TDISP14",
+        "TDISP15",
+        "TDISP16",
+        "TDISP17",
+        "TDISP18",
+        "TDISP19",
+        "TDISP2",
+        "TDISP20",
+        "TDISP21",
+        "TDISP22",
+        "TDISP23",
+        "TDISP24",
+        "TDISP25",
+        "TDISP26",
+        "TDISP27",
+        "TDISP28",
+        "TDISP29",
+        "TDISP3",
+        "TDISP30",
+        "TDISP31",
+        "TDISP4",
+        "TDISP5",
+        "TDISP6",
+        "TDISP7",
+        "TDISP8",
+        "TDISP9",
+        "TFIELDS",
+        "TFORM1",
+        "TFORM10",
+        "TFORM11",
+        "TFORM12",
+        "TFORM13",
+        "TFORM14",
+        "TFORM15",
+        "TFORM16",
+        "TFORM17",
+        "TFORM18",
+        "TFORM19",
+        "TFORM2",
+        "TFORM20",
+        "TFORM21",
+        "TFORM22",
+        "TFORM23",
+        "TFORM24",
+        "TFORM25",
+        "TFORM26",
+        "TFORM27",
+        "TFORM28",
+        "TFORM29",
+        "TFORM3",
+        "TFORM30",
+        "TFORM31",
+        "TFORM32",
+        "TFORM33",
+        "TFORM34",
+        "TFORM35",
+        "TFORM36",
+        "TFORM37",
+        "TFORM38",
+        "TFORM39",
+        "TFORM4",
+        "TFORM5",
+        "TFORM6",
+        "TFORM7",
+        "TFORM8",
+        "TFORM9",
+        "TTYPE1",
+        "TTYPE10",
+        "TTYPE11",
+        "TTYPE12",
+        "TTYPE13",
+        "TTYPE14",
+        "TTYPE15",
+        "TTYPE16",
+        "TTYPE17",
+        "TTYPE18",
+        "TTYPE19",
+        "TTYPE2",
+        "TTYPE20",
+        "TTYPE21",
+        "TTYPE22",
+        "TTYPE23",
+        "TTYPE24",
+        "TTYPE25",
+        "TTYPE26",
+        "TTYPE27",
+        "TTYPE28",
+        "TTYPE29",
+        "TTYPE3",
+        "TTYPE30",
+        "TTYPE31",
+        "TTYPE32",
+        "TTYPE33",
+        "TTYPE34",
+        "TTYPE35",
+        "TTYPE36",
+        "TTYPE37",
+        "TTYPE38",
+        "TTYPE39",
+        "TTYPE4",
+        "TTYPE5",
+        "TTYPE6",
+        "TTYPE7",
+        "TTYPE8",
+        "TTYPE9",
+        "TUNIT1",
+        "TUNIT10",
+        "TUNIT11",
+        "TUNIT12",
+        "TUNIT13",
+        "TUNIT14",
+        "TUNIT15",
+        "TUNIT16",
+        "TUNIT17",
+        "TUNIT18",
+        "TUNIT19",
+        "TUNIT2",
+        "TUNIT20",
+        "TUNIT21",
+        "TUNIT24",
+        "TUNIT25",
+        "TUNIT26",
+        "TUNIT27",
+        "TUNIT3",
+        "TUNIT30",
+        "TUNIT4",
+        "TUNIT5",
+        "TUNIT6",
+        "TUNIT7",
+        "TUNIT8",
+        "TUNIT9",
+        "XTENSION"
+      ]
+    }
+  ]
+}

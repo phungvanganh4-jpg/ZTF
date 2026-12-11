@@ -1,0 +1,63 @@
+{
+  "version": "batch_0003_final",
+  "utc": "2026-10-17T06:02:34.890388+00:00",
+  "counts": [
+    {
+      "label": "AGN",
+      "independent_objects": 21550,
+      "objects_with_features_or_epochs": 21550,
+      "label_only_awaiting_snapshot": 0,
+      "only_published_statistics": 18342,
+      "objects_with_valid_epochs_any_band": 3208,
+      "objects_with_r_primary_ge5": 3139,
+      "objects_with_r_primary_ge20": 3061,
+      "r_valid_1_4": 29,
+      "r_valid_5_19": 78,
+      "g_only": 36,
+      "valid_measurements": 2013263,
+      "legacy_primary_objects": 1661,
+      "legacy_primary_with_valid_epochs": 1660
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "independent_objects": 21574,
+      "objects_with_features_or_epochs": 21574,
+      "label_only_awaiting_snapshot": 0,
+      "only_published_statistics": 19048,
+      "objects_with_valid_epochs_any_band": 2526,
+      "objects_with_r_primary_ge5": 2512,
+      "objects_with_r_primary_ge20": 2488,
+      "r_valid_1_4": 1,
+      "r_valid_5_19": 24,
+      "g_only": 13,
+      "valid_measurements": 1988653,
+      "legacy_primary_objects": 1713,
+      "legacy_primary_with_valid_epochs": 1713
+    },
+    {
+      "label": "VARIABLE",
+      "independent_objects": 19815,
+      "objects_with_features_or_epochs": 19815,
+      "label_only_awaiting_snapshot": 0,
+      "only_published_statistics": 17445,
+      "objects_with_valid_epochs_any_band": 2370,
+      "objects_with_r_primary_ge5": 2352,
+      "objects_with_r_primary_ge20": 2344,
+      "r_valid_1_4": 3,
+      "r_valid_5_19": 8,
+      "g_only": 14,
+      "valid_measurements": 1556840,
+      "legacy_primary_objects": 1606,
+      "legacy_primary_with_valid_epochs": 1606
+    }
+  ],
+  "objects": 62939,
+  "valid_timeseries_objects": 8104,
+  "actual_rows": 6033003,
+  "actual_valid_measurements": 5558756,
+  "r_ge20_objects": 7893,
+  "time_semantics": "MJD/HMJD retained separately, never renamed or concatenated blindly",
+  "formal_P_status": "P1/P2 observed descriptive values available; formal P1/P2/P3 need unverified relative-system/noise covariance qualification",
+  "old_test_is_new_test": false,
+  "training_performed": false
+}

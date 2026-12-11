@@ -1,0 +1,16 @@
+NEXT_ACTIONS.txt
+状态：终点B；已停止。无需重做已通过的22文件清洗。
+
+1. 用户/dot：审核HANDOFF_REPORT.txt、completion_proof.png和服务器manifest；先确认这版成果是“未标注测量级瘦表”，不是天体级训练集。
+2. 用户或有完整传输记录的人：提供可核查的全历史科学下载累计实际值或保守上界，包含失败/重复传输、此前会话。现有早期空账本的0不足以解除门限。预算核实后，Agent才可在已有IAB逐块下载；每块校验大小/SHA后下一块，记录实际字节，失败未知计完整请求块上界。已有10块在 REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/TRANSFER_PARTS；不要重清洗或再复制大图。
+3. 数据生成者：给出这22个根目录文件与实际生成日志/配置/曝光成员的可核实对应，以及WORLD轴/坐标系/epoch。优先提供可靠原生天体ID及生成链；否则坐标语义可靠后才设计交叉匹配半径与歧义处理。目标是解除身份门；不能用行号或CCD代替。
+4. 标签持有人：提供AGN/SF/Var的明确任务定义、是否互斥、可信目录/版本、对象匹配依据与冲突处理。无标签、CLASS_STAR、没有变化均不能当SF；605候选和历史538也不能自动当金标准或新最终测试。
+5. 用户/Agent：身份与标签门通过后，提供已验收本地开发特征和真实分组清单，另行冻结独立最终holdout，保持其特征/标签不被开发读取。TRAINING_READINESS.json当前全false，不得只改布尔值而不补证据。
+6. 本机环境负责人：若要训练，指定已有且包含numpy/scipy/sklearn/joblib的本机环境；当前两个检查过的环境均缺sklearn。本轮不安装软件。随后运行baseline.py默认前检；只有证据与依赖齐备且硬内存限制可设置时才可--run。计划8次fit，仍受24次/3折/4线程/8GiB/60分钟限额。
+
+可立即复核的本地命令（不训练、不联网）：
+  & 'D:\Arron_DOC\Desktop\Coding\大创模型\.venv\Scripts\python.exe' -B 'D:\Arron_DOC\Desktop\Coding\大创模型\research\queued_run_20261015_9a699968\baseline.py'
+预期输出BLOCKED、actual_fit_count=0、final_test_opened=false。
+
+恢复原则：verify_completed_batch.py是已生成未运行的只读复核入口，核对原stat、规则hash、版本、checkpoint范围和新输出哈希后才允许跳过已完成文件。若需再次核对服务器，先在同一IAB上传该新增脚本到本轮目录，保持所有旧文件只读；用timeout 60s/prlimit AS1GiB CPU30执行。它不会继续写.partial或删除文件。任何未验收/源stat变更均停止该项，不能直接重跑run_serial.sh覆盖已有结果。
+本轮不存在待续写的失败科学文件；后续恢复重点是账本、身份、标签和本机依赖。不要自动重复全量hash或扫描已经核验的原始目录。

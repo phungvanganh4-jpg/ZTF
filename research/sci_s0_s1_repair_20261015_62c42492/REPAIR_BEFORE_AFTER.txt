@@ -1,0 +1,21 @@
+科学政策：SCI-20261015-v1，字节级冻结清单见SCIENTIFIC_POLICY_PRESERVATION.json。
+
+1. 清单闭合
+前：按basename排除SHA256SUMS.txt，遗漏source_package内658字节清单。
+后：从原始SCI嵌套ZIP按原字节恢复；打包只排除4个精确根相对输出路径；所有内层同名文件均入包。包内PM清单、SCI清单、历史根清单及嵌套ZIP均逐项验证。最终回执ZIP_VERIFICATION.json置包外，避免自哈希循环。
+
+2. 核心P缺失与资格
+前：core_qualified=true + None可通过feature_matrix，随后通用插补可能填出P。
+后：被启用P必须是原SCI三个名字之一，不能改标为Q；仅接受有限非布尔数值，None/NaN/Inf/字符串/容器拒绝。另须读取被每项批准记录固定SHA的资格证据，绑定canonical_object_id、具体P值及其hash；按原SCI n≥10、SNR≥5、mean/median>0、真实r/成员不共享/同方法相对标定/机会与协方差等条件消费资格结论。检测目录按真实分母≥0.8；强制测光保留负流量。一个row布尔值不能代替证据。
+该工程模块不生成真实资格，也不证明证据内容的科学真实性；证据生成与审核引擎仍NOT_RUN。实际白名单保持{}，不会因合成fixture而新增批准。
+辅助None仅在该项已批准且missing_policy明确为TRAIN_FOLD_MEDIAN_WITH_INDICATOR时进入原折内预处理；不允许把P换组绕过。
+
+3. 完整阶段与fit事务
+前：构造/预处理早于fit计时，fit事务墙钟合计不等于完整阶段。
+后：stage_budget.py提供独立持久阶段账，在受控入口任何证据验证、构造或预处理之前BEGIN；第一次受控调用固定UTC+3600秒deadline，后续进程读取同一期限，操作之间的空闲也保守计入。每次操作同时检查单调时钟；时间回退、截断、未结束BEGIN、并发锁冲突和期限耗尽均关闭入口。异常也写FAILED；崩溃留下BEGIN则需人工复核，程序无reset接口。
+future_fit_adapter外层覆盖输入验证、模型构造、预处理、fit事务、预测、保存重载与异常。fit计数账仍独立累计24次，失败不返还次数；其wall字段只代表事务，禁止称完整阶段耗时。未来完整驱动须在加载/构造传入payload前就进入同一StageBudget；当前交付并非完整S6驱动。
+采用“首次开始后的连续60分钟”作为保守实现，会把操作间空闲一并计费，不扩大原60分钟预算。当前无真实阶段BEGIN；新阶段INIT是未启动预算设计，不是旧预算重置。
+真实Windows Job/强制超时终止和sklearn构造/拟合/预测/保存路径均NOT_RUN。mock时钟检查通过不能替代这些真实集成验收。
+
+4. 入口
+baseline默认与--run仍BLOCKED，--run退出2；没有调用估计器fit。真实账复制沿用旧INIT且SHA不变；模拟账24个START明确为SIMULATION_NO_FIT。

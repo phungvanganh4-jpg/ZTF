@@ -1,0 +1,34 @@
+{
+  "source_release": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final",
+  "selected_splits": [
+    "train",
+    "validation"
+  ],
+  "classifier_fit_calls": 0,
+  "preprocessor_fit_calls": 0,
+  "test_inference_calls": 0,
+  "test_features_or_labels_selected": false,
+  "source_files_modified": false,
+  "brightness_bins_fixed_before_analysis": [
+    "r<17",
+    "17<=r<18",
+    "18<=r<19",
+    "19<=r<20",
+    "r>=20"
+  ],
+  "small_strata_rule": "All counts retained; n<20 explicitly flagged, descriptive only.",
+  "files_read": [
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\splits.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final\\epochs\\primary_features_by_band.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final\\objects.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v2\\releases\\batch_0003_final\\published_features.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\all_published\\training_objects.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\all_published\\validation\\hist_gradient_boosting_predictions.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\all_published\\validation_objects.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\paired_p1p2\\training_objects.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\paired_p1p2\\validation\\hist_gradient_boosting_predictions.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\paired_p1p2\\validation_objects.csv",
+    "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\paired_published\\validation\\hist_gradient_boosting_predictions.csv"
+  ],
+  "outputs_directory": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\diagnosis_v2_trainval_20261017"
+}

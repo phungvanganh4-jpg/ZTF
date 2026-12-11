@@ -1,0 +1,273 @@
+{
+  "decision_version": "SCI-20261015-v1",
+  "artifact_type": "SCIENTIFIC_POLICY_AND_UNEXECUTED_GATES",
+  "role_boundary": {
+    "science": "scientific_lead_or_Pro",
+    "implementation": "Codex_Astra",
+    "project_management_only": "dot",
+    "label_adjudication": "qualified_evidence_reviewer"
+  },
+  "execution_performed_in_this_response": {
+    "private_server_access": false,
+    "private_science_download": false,
+    "catalog_object_matching": false,
+    "real_label_creation": false,
+    "uploaded_code_execution": false,
+    "model_fit": false
+  },
+  "report_supported_state": {
+    "measurement_rows": 1639079,
+    "input_tables": 22,
+    "ccd_identifiers": 16,
+    "canonical_object_count": null,
+    "credible_labels_added_in_round2": 0,
+    "credible_labels_total": null,
+    "actual_model_fits_in_round2": 0,
+    "unique_sky_fields": null,
+    "authoritative_server_contract_locally_verified": false,
+    "physical_feature_allowlist_approved": [],
+    "history_download_upper_bound_bytes": null,
+    "actual_final_holdout_status": "UNKNOWN"
+  },
+  "policies": {
+    "task": {
+      "primary": "AGN_REFERENCE_RETRIEVAL",
+      "binary_labels": [
+        "AGN",
+        "COMPARISON_SF_SPEC_OR_VSTAR"
+      ],
+      "reference_classes": [
+        "AGN",
+        "SF_SPEC",
+        "VSTAR"
+      ],
+      "non_training_states": [
+        "UNLABELED",
+        "AMBIGUOUS",
+        "OUT_OF_SCOPE"
+      ],
+      "first_stage_automatic_classification": false,
+      "AGN_temporal_definition": "historically_confirmed_by_label_evidence_freeze_date_not_instantaneous_activity",
+      "label_evidence_freeze_date": null
+    },
+    "label_sources": [
+      {
+        "id": "SDSS_DR16Q_v4",
+        "role": "AGN_QSO_REFERENCE",
+        "requires_actual_datamodel_enum_mapping": true
+      },
+      {
+        "id": "SDSS_MPA_JHU_DR8",
+        "role": "SF_SPEC_AND_VERIFIED_NARROW_LINE_AGN",
+        "min_four_line_snr": 3,
+        "reject_low_snr_composite_unclassifiable": true,
+        "requires_actual_datamodel_enum_mapping": true
+      },
+      {
+        "id": "GAIA_DR3_SOS",
+        "tables": [
+          "vari_rrlyrae",
+          "vari_cepheid",
+          "vari_eclipsing_binary"
+        ],
+        "role": "VSTAR_REFERENCE",
+        "requires_actual_quality_adapter": true
+      }
+    ],
+    "evidence": {
+      "training_allowed": [
+        "E2",
+        "E3"
+      ],
+      "gold_test": "E3_or_individually_blindly_verified_E2",
+      "AI_proposals_are_truth": false,
+      "unmatched_is_negative": false,
+      "SF_means": "spectroscopically_starformation_dominated_galaxy_reference"
+    },
+    "association": {
+      "native_id_first": true,
+      "coordinate_frame_epoch_gate": true,
+      "fixed_arcsecond_radius": null,
+      "candidate_chi2_df2_quantile": 0.99999,
+      "candidate_d2": 23.025850929940457,
+      "accept_chi2_df2_quantile": 0.999,
+      "accept_d2": 13.815510557964274,
+      "posterior_min": 0.99,
+      "odds_vs_each_competitor_min": 100,
+      "must_include_no_counterpart": true,
+      "probability_requires_validated_error_density_prior_models": true,
+      "unvalidated_probabilities": null,
+      "blends": "retain_relations_quarantine_single_object_training",
+      "connected_component_is_not_automatically_one_object": true
+    },
+    "feature_policy": {
+      "approved_now": [],
+      "conditional_P_allowlist": [
+        "r_relative_iqr",
+        "r_relative_mad_scaled",
+        "r_signed_normalized_excess_variance"
+      ],
+      "primary_band": "r_after_filter_verification",
+      "min_disjoint_exposure_windows": 10,
+      "min_detection_coverage_for_detection_only_subcohort": 0.8,
+      "min_mean_flux_snr": 5,
+      "relative_calibration_required": true,
+      "absolute_scale_not_required_for_scale_invariant_P": true,
+      "negative_excess_variance": "retain_signed",
+      "uncertain_sentinel": "retain_raw_mask_science",
+      "disabled_first_stage": [
+        "color",
+        "DRW",
+        "physical_tau",
+        "SF_slope",
+        "period_search",
+        "absolute_luminosity",
+        "rest_frame_timescale",
+        "legacy_fake_errors"
+      ],
+      "Q_M_S_not_P": true
+    },
+    "splits": {
+      "analysis_unit": "canonical_object",
+      "rows_per_canonical_in_fixed_view": 1,
+      "group": "leakage_group",
+      "n_development_folds": 3,
+      "seed": 20261015,
+      "min_binary_objects": {
+        "AGN": 30,
+        "COMPARISON": 30,
+        "SF_SPEC": 15,
+        "VSTAR": 15
+      },
+      "min_threeclass_per_class": 30,
+      "legacy_538_and_current_22_tables_are_fresh_test": false,
+      "CCD_is_sky_field": false,
+      "allow_explicit_development_with_no_actual_final_test": true,
+      "no_final_test_means_no_independent_or_deployment_certification": true
+    },
+    "models": {
+      "default": {
+        "name": "LogisticRegression",
+        "C": 1.0,
+        "max_iter": 500,
+        "class_weight": null,
+        "regularization_semantics": "L2_explicit_for_approved_library_version",
+        "solver": "lbfgs"
+      },
+      "challenger": {
+        "name": "HistGradientBoostingClassifier",
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "class_weight": null
+      },
+      "no_hyperparameter_search": true,
+      "no_neural_network": true,
+      "no_self_training": true,
+      "calibration_first_stage": false,
+      "promotion": {
+        "min_development_AP_gain": 0.02,
+        "paired_95pct_interval_lower_above_zero": true,
+        "max_point_recall_at_half_review_drop_by_preregistered_domain": 0.05,
+        "unstable_domain_support": "retain_default_and_report_inconclusive"
+      }
+    },
+    "resources": {
+      "stage_cumulative_fit_limit": 24,
+      "failed_started_fits_count": true,
+      "counter_resets_across_processes": false,
+      "threads": 4,
+      "memory_cap_bytes": 8589934592,
+      "stage_cumulative_wall_seconds": 3600,
+      "science_training_location": "authorized_local_only",
+      "automatic_dependency_install": false,
+      "cumulative_science_download_cap_bytes": 50000000000,
+      "unknown_history_blocks_science_download": true,
+      "whole_unlabeled_zip_download_is_default": false,
+      "manual_development_review_cap_objects": 60
+    },
+    "future_deployment_acceptance": {
+      "currently_open": false,
+      "AGN_auto_negative_risk_upper_target": 0.05,
+      "auto_AGN_PPV_lower_target": 0.95,
+      "review_fraction_upper": 0.5,
+      "confidence": "one_sided_95_percent_with_multiplicity_control_when_joint",
+      "requires_independent_representative_test": true,
+      "requires_fixed_policy_and_separate_calibration_policy_test": true
+    }
+  },
+  "actual_evidence_gates": {
+    "generation_lineage_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "coordinate_frame_epoch_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "association_error_model_validated": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "canonical_identity_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "label_adapters_and_provenance_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "class_support_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "relative_photometry_and_window_members_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "physical_features_approved": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "actual_development_assignments_frozen": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "local_payload_accepted": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "local_environment_and_limits_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "historical_download_budget_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "actual_final_holdout_assignments_exist": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    },
+    "actual_final_holdout_seal_verified": {
+      "status": "NOT_ESTABLISHED_IN_THIS_RESPONSE",
+      "evidence_ref": null,
+      "sha256": null
+    }
+  },
+  "policy_not_evidence_warning": "Adopted thresholds and catalog choices are specifications, not verified object labels, passed gates, learned parameters, or measured performance."
+}

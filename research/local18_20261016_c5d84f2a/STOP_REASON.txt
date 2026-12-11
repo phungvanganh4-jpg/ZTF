@@ -1,0 +1,23 @@
+2026-10-16，Asia/Shanghai。18号源固定21窗局部新测量：因原始曝光不可访问而停止，测量及校准未运行。
+
+当前内置浏览器已成功登录NADC，VEGA终端账号linjq；本次不是登录阻塞。
+服务器新目录：REDACTED_LOCAL_PATH/ztf_local18_20261016_c5d84f2a
+
+原始曝光入口：REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_data
+固定21窗索引：4170个路径；解析为实际文件：0。没有扫描全库。
+抽查目录项实际为符号链接，打开返回FileNotFoundError，errno 2。
+具体示例：
+REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_data/ztf_20180320304317_000792_zr_c01_o_q1_sciimg.fits
+指向：
+/data/astrodata/mirror/ZTF-images/ZTF_data/field-000792_ccdid-01_qid-1/r_band/ztf_20180320304317_000792_zr_c01_o_q1_sciimg.fits
+
+父目录核对：/data/astrodata和/data/astrodata/mirror可stat；/data/astrodata/mirror/ZTF-images及其ZTF_data子目录在当前节点均返回ENOENT。没有判断这些目录被删除，也没有改变挂载、权限或链接。
+r_data_preprocessed中抽查2份FITS首80字节可读，但没有把预处理产物替代原始曝光用于本次重建。
+这是共同原始输入缺口，未通过转测19或14绕开；没有判断任何源本身科学不可用。
+
+本轮没有生成亮度—时间图或数值CSV；没有拟造诊断点，没有训练、科学下载、哈希、旧测试或打包。
+单计算进程，地址空间上限2,000,000,000字节；本轮各次调用保守限额合计CPU150秒/墙钟230秒，未达到本轮1小时上限；历史CPU650秒/受控墙钟1125秒及读取上界23,621,559字节继续保留，H仍UNKNOWN。
+具体服务器记录：PREFLIGHT.json、INPUT_PROBE.json、INPUT_AVAILABILITY.json、INPUT_PATH_FAILURES.json、STOP_REASON.json。
+停止后的实际终端回显：服务器停止原因.jpg。
+
+一句话科学结论：缺少可访问的原始曝光，本轮局部测量未运行，尚无可供科学使用的曲线。

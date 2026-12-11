@@ -1,0 +1,34 @@
+{
+  "artifact_scope": "LOCAL_SUMMARY_VIEW_NOT_SERVER_FULL_FILE",
+  "source_container": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json",
+  "source_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632",
+  "state": "PARTIAL",
+  "status": "INTERVALS_ONLY_MEMBERSHIP_UNKNOWN",
+  "refs": [
+    13,
+    14
+  ],
+  "workspace_CCDs": [
+    1,
+    3
+  ],
+  "interval_counts": [
+    21,
+    19
+  ],
+  "columns": [
+    "start_jd",
+    "end_jd",
+    "num_g",
+    "num_r"
+  ],
+  "exposure_members": "UNKNOWN",
+  "weights": "UNKNOWN",
+  "timescale": "UNKNOWN",
+  "target_copy_link": "UNKNOWN",
+  "exposure_disjointness": "UNKNOWN",
+  "opportunity_denominator": null,
+  "valid_r_windows_per_object": null,
+  "intervals_full_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/window_membership.json",
+  "physical_time_features_enabled": false
+}

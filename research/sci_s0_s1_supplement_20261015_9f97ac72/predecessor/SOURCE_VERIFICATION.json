@@ -1,0 +1,158 @@
+{
+  "state": "VERIFIED",
+  "checks": [
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\00_给Codex的项目管理指令.txt",
+      "expected": "f6423b35b6aae6effb76aff84fb0c535c9124fc4a93a2e720f4fc570fa4ebc8d",
+      "actual": "f6423b35b6aae6effb76aff84fb0c535c9124fc4a93a2e720f4fc570fa4ebc8d",
+      "pass": true,
+      "bytes": 5032
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\PM_PACKAGE_MANIFEST.json",
+      "expected": "1f7387d9559b61e27c0c0d36720eed69a7fcbd0be7212af69d00d6975ab4bbda",
+      "actual": "1f7387d9559b61e27c0c0d36720eed69a7fcbd0be7212af69d00d6975ab4bbda",
+      "pass": true,
+      "bytes": 2148
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\00_README.md",
+      "expected": "c24ea741e03922d90dc611b7aae750c7b0de3bc151a57f9235956c66453cb78c",
+      "actual": "c24ea741e03922d90dc611b7aae750c7b0de3bc151a57f9235956c66453cb78c",
+      "pass": true,
+      "bytes": 923
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\01_科学决策与Astra实施规范.md",
+      "expected": "331ef4a87399b10eda42c549bd3e450c61ed88da1ae6b5c7d1e7193acda4d70b",
+      "actual": "331ef4a87399b10eda42c549bd3e450c61ed88da1ae6b5c7d1e7193acda4d70b",
+      "pass": true,
+      "bytes": 40288
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\02_Astra执行入口.md",
+      "expected": "e2dd3f8b4c45cb0459646cff4b1e81dbe06bcf81b6211a2e1488b2a8b3d79a20",
+      "actual": "e2dd3f8b4c45cb0459646cff4b1e81dbe06bcf81b6211a2e1488b2a8b3d79a20",
+      "pass": true,
+      "bytes": 6159
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\03_政策与证据闸门模板.json",
+      "expected": "48ffc1a78903aa7b74a45ab42856fe7942d2173854cd9cdbe0162df4f75011b3",
+      "actual": "48ffc1a78903aa7b74a45ab42856fe7942d2173854cd9cdbe0162df4f75011b3",
+      "pass": true,
+      "bytes": 9002
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\04_证据核对与待补信息.md",
+      "expected": "1559efe6b58185a09dc03ad8e006fa561481904b200431f1feb33d410533fafd",
+      "actual": "1559efe6b58185a09dc03ad8e006fa561481904b200431f1feb33d410533fafd",
+      "pass": true,
+      "bytes": 28147
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\05_READ_AUDIT.json",
+      "expected": "433f32059610666de7c2b8f402d1621c1e8643f14a81f70e772c7b21b1faf94c",
+      "actual": "433f32059610666de7c2b8f402d1621c1e8643f14a81f70e772c7b21b1faf94c",
+      "pass": true,
+      "bytes": 32585
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\06_最低验收测试清单.md",
+      "expected": "901283a43cf88a75790efd2831f12cacd617db57f6a0a9785530a7cbfd1e7fe4",
+      "actual": "901283a43cf88a75790efd2831f12cacd617db57f6a0a9785530a7cbfd1e7fe4",
+      "pass": true,
+      "bytes": 3680
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "expected": "edbb22ad549c3b17558b19f89539a4c5989ee2c879ecfda9efa04393827a8f5a",
+      "actual": "edbb22ad549c3b17558b19f89539a4c5989ee2c879ecfda9efa04393827a8f5a",
+      "pass": true,
+      "bytes": 658
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\交付验收清单.txt",
+      "expected": "ba5d35cae92799f9d90e1311cdd4f1ead0e8cc42db25184aee0b9df0b8ebeb82",
+      "actual": "ba5d35cae92799f9d90e1311cdd4f1ead0e8cc42db25184aee0b9df0b8ebeb82",
+      "pass": true,
+      "bytes": 2581
+    },
+    {
+      "manifest": "source_package\\PM_SHA256SUMS.txt",
+      "file": "source_package\\原始SCI任务包_20261015.zip",
+      "expected": "07978f4dcdfe44704e4190ba8ac05a9c0d7d0d57e90c8b6b524b9f533d2aaeed",
+      "actual": "07978f4dcdfe44704e4190ba8ac05a9c0d7d0d57e90c8b6b524b9f533d2aaeed",
+      "pass": true,
+      "bytes": 52671
+    },
+    {
+      "manifest": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\00_README.md",
+      "expected": "c24ea741e03922d90dc611b7aae750c7b0de3bc151a57f9235956c66453cb78c",
+      "actual": "c24ea741e03922d90dc611b7aae750c7b0de3bc151a57f9235956c66453cb78c",
+      "pass": true,
+      "bytes": 923
+    },
+    {
+      "manifest": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\01_科学决策与Astra实施规范.md",
+      "expected": "331ef4a87399b10eda42c549bd3e450c61ed88da1ae6b5c7d1e7193acda4d70b",
+      "actual": "331ef4a87399b10eda42c549bd3e450c61ed88da1ae6b5c7d1e7193acda4d70b",
+      "pass": true,
+      "bytes": 40288
+    },
+    {
+      "manifest": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\02_Astra执行入口.md",
+      "expected": "e2dd3f8b4c45cb0459646cff4b1e81dbe06bcf81b6211a2e1488b2a8b3d79a20",
+      "actual": "e2dd3f8b4c45cb0459646cff4b1e81dbe06bcf81b6211a2e1488b2a8b3d79a20",
+      "pass": true,
+      "bytes": 6159
+    },
+    {
+      "manifest": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\03_政策与证据闸门模板.json",
+      "expected": "48ffc1a78903aa7b74a45ab42856fe7942d2173854cd9cdbe0162df4f75011b3",
+      "actual": "48ffc1a78903aa7b74a45ab42856fe7942d2173854cd9cdbe0162df4f75011b3",
+      "pass": true,
+      "bytes": 9002
+    },
+    {
+      "manifest": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\04_证据核对与待补信息.md",
+      "expected": "1559efe6b58185a09dc03ad8e006fa561481904b200431f1feb33d410533fafd",
+      "actual": "1559efe6b58185a09dc03ad8e006fa561481904b200431f1feb33d410533fafd",
+      "pass": true,
+      "bytes": 28147
+    },
+    {
+      "manifest": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\05_READ_AUDIT.json",
+      "expected": "433f32059610666de7c2b8f402d1621c1e8643f14a81f70e772c7b21b1faf94c",
+      "actual": "433f32059610666de7c2b8f402d1621c1e8643f14a81f70e772c7b21b1faf94c",
+      "pass": true,
+      "bytes": 32585
+    },
+    {
+      "manifest": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\06_最低验收测试清单.md",
+      "expected": "901283a43cf88a75790efd2831f12cacd617db57f6a0a9785530a7cbfd1e7fe4",
+      "actual": "901283a43cf88a75790efd2831f12cacd617db57f6a0a9785530a7cbfd1e7fe4",
+      "pass": true,
+      "bytes": 3680
+    }
+  ],
+  "source_files_modified": false
+}

@@ -1,0 +1,23 @@
+{
+  "task": "Incremental dataset_v2; no training",
+  "started_utc": "2026-10-17T04:55:11.954442+00:00",
+  "source_v1": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1",
+  "preserve": [
+    "dataset_v1",
+    "training_baselines_20261017",
+    "all existing models and files"
+  ],
+  "training_performed": false,
+  "priority": "Acquire real epochs for existing4980 objects; retain185 existing epoch objects; broaden new reliable catalog identities toward10000/class",
+  "historical_download_H": "UNKNOWN",
+  "current_download_cap": "User withdrew prior approximate50GB cap and delegated reasonable resource decisions; record actual bytes",
+  "new_sky_test": "Reserve new regions not used for development, independent of any prior model error cases",
+  "old_splits": "Immutable for existing identities; old tests cannot enter training",
+  "pixel_downloads_allowed": false,
+  "science_sources": "Public ZTF tables/HATS and existing downloaded catalogues; original server readonly",
+  "source_segments": "Preserve OID/band/field/CCD/quadrant/release/flux_system/time_kind; no unhandled merging",
+  "server_use_this_batch": "None yet; all current work local/public API",
+  "no_full_hash": true,
+  "no_training_or_model_selection": true,
+  "incremental_outputs": true
+}

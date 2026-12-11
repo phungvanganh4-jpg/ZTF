@@ -1,0 +1,18 @@
+{
+  "source_validator": {
+    "pass": 18,
+    "warn": 3,
+    "fail": 0,
+    "warnings_accepted": "PNG 300dpi and 279.4mm report width are intentional report exports, not journal submission/TIFF requirements."
+  },
+  "pdf_minimum_glyph_pt": 9,
+  "pdf_glyph_floor_pt": 5,
+  "collisions": {
+    "fail": 0,
+    "warn": 0,
+    "verdict": "PASS"
+  },
+  "panel_alignment": "PASS; see SOURCE18_RESULT.alignment.json",
+  "visual_inspection": "Both final panels inspected at full figure size; all 21 window IDs present, null calibration explicitly marked, no time axis or connecting interpolation, legends clear of values/errors. Reference, failed numerical estimates and unresolved candidates are distinct.",
+  "statistics_recomputed_for_plot": false
+}

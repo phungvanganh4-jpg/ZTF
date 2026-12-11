@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "local_environment",
+    "error": "CIM access unavailable; physical RAM UNKNOWN",
+    "resolution": "Record uncertainty; no training this round"
+  },
+  {
+    "stage": "local_validation",
+    "error": "Project venv has no astropy",
+    "resolution": "No install; standard-library synthetic reader test passed"
+  },
+  {
+    "stage": "terminal_input",
+    "error": "Early fill/paste duplicated unsent input; an unexpected prefix was also observed before isolation command",
+    "resolution": "Cleared entire unsent line, repasted and visually verified before Enter; no duplicated command execution"
+  },
+  {
+    "stage": "semantic_read",
+    "error": "pipeline_provenance.json missing",
+    "resolution": "Actual inventory name provenance.json read within budget"
+  },
+  {
+    "stage": "semantic_read",
+    "error": "preflight.json truncated at 128 KiB",
+    "resolution": "Stopped file; did not page through or lift limit"
+  },
+  {
+    "stage": "accounting",
+    "error": "Auxiliary timing not completely measured",
+    "resolution": "Report partial accounting; no false full-session exact CPU/I/O claim"
+  }
+]

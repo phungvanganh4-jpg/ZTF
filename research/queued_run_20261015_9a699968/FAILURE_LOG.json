@@ -1,0 +1,17 @@
+[
+  {
+    "stage": "local synthetic verification",
+    "issue": "project .venv lacks numpy",
+    "resolution": "Used existing bundled numpy2.3.5 runtime; both schema tests passed; no install"
+  },
+  {
+    "stage": "bootstrap attempt1",
+    "issue": "CPU20 inherited by child prevented CPU120 probe setup",
+    "resolution": "One reasoned retry under authorized per-process CPU120; timeout and CPU enforcement probes passed; no science output on failed attempt"
+  },
+  {
+    "stage": "terminal finalizer wrapper",
+    "issue": "Multiline command input prevented reliable capture of finalize_batch.exit; stale tail canceled/closed",
+    "resolution": "No scientific re-run. FINALIZER_TOTAL end marker, completed manifests/ZIP CRC, independent ZIP SHA verification and no active Python worker confirmed. Exit code remains UNKNOWN."
+  }
+]

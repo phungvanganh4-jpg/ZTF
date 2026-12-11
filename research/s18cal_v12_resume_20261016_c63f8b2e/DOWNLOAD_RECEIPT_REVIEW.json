@@ -1,0 +1,34 @@
+{
+  "H": "UNKNOWN",
+  "this_review_derived_png_bytes": 359076,
+  "files": [
+    {
+      "file": "TARGET_STAMP_REVIEW_0.png",
+      "bytes": 122633,
+      "source": "authenticated IAB visible download control",
+      "authorization": "User explicitly requested download of images for parallel multimodal review"
+    },
+    {
+      "file": "TARGET_STAMP_REVIEW_1.png",
+      "bytes": 117837,
+      "source": "authenticated IAB visible download control",
+      "authorization": "User explicitly requested download of images for parallel multimodal review"
+    },
+    {
+      "file": "TARGET_STAMP_REVIEW_2.png",
+      "bytes": 118606,
+      "source": "authenticated IAB visible download control",
+      "authorization": "User explicitly requested download of images for parallel multimodal review"
+    }
+  ],
+  "raw_FITS_downloads": 0,
+  "prior_confirmed_compact_transfers_bytes": [
+    203696,
+    194900,
+    511046,
+    7661
+  ],
+  "prior_uncertain_possible_duplicate_bytes_upper": 511046,
+  "known_confirmed_compact_subset_before_review": 917303,
+  "not_a_complete_historical_download_total": true
+}

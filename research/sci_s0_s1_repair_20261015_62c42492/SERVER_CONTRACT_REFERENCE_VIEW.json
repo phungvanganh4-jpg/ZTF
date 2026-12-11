@@ -1,0 +1,23 @@
+{
+  "scope": "LOCAL_REFERENCE_VIEW_NOT_SERVER_FULL_CONTRACT",
+  "status": "BLOCKED_LOGIN_REQUIRED_NOT_READ_THIS_REPAIR",
+  "contract": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json",
+  "expected_size": 688961,
+  "expected_sha256": "293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7",
+  "actual_stat_this_repair": null,
+  "actual_full_hash_this_repair": null,
+  "actual_JSON_keys_this_repair": null,
+  "hash_comparison": "NOT_RUN",
+  "source_diff": "UNKNOWN_NOT_RECOMPUTED",
+  "reference_consistency": "PREDECESSOR_REFERENCE_CONSISTENT_ONLY",
+  "new_source_bytes_read": 0,
+  "source_bytes_cumulative": 306333,
+  "anticipated_total_if_authorized_single_read_succeeds": 995294,
+  "proof_if_hash_matches": "Contract version only, not all original scientific files",
+  "login_observation": "Existing IAB terminal reported Process exited with code 1 and signal undefined; native reconnect redirected to NADC login.",
+  "user_instruction": "instructions/1-S0-S1_定向补证与工程修复_排队指令.txt section 1: 登录失效请用户接管",
+  "prepared_script": "prepared_contract_probe.py",
+  "prepared_script_state": "AST_ONLY_NOT_RUN",
+  "contract_read_exception_used": false,
+  "other_oversize_files_read": false
+}

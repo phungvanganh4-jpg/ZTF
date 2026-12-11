@@ -1,0 +1,10 @@
+当前停止点：S0材料/新代码/合成检查已交；S1完成20路径有界尝试并冻结。S2—S6均未开始。
+
+1. dot/用户技术授权：如需完整复核，只增加一次对 REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json 的全文读取，准确688961字节，单文件上限需从131072升至至少688961。建议仍限单过程AS1GiB/CPU30s/墙钟60s，不读科学行，不下载科学载荷。累计文本若追加将为995294B，仍低于2MiB；但本轮不自动追加/重置。
+2. 证据持有人：提供root /CCD*与egs47/CCD*的复制版本映射、真实WCS/epoch/filter、曝光成员/权重/机会分母、同方法相对标定和噪声协方差的已定位小文件。不要再洗22表。
+3. SDSS文档持有人：补DR16Q_v4完整data model和MPA-JHU DR8精确字段/数字枚举；已失败链接见catalog_document_evidence.json。
+4. Astra Pro：审阅QUESTIONS_FOR_ASTRA_PRO.txt。本轮未更改类定义、关联/风险阈值、选型规则。
+5. 用户/预算持有人：给出可验证科学下载历史上界H及失败/重试账；H仍UNKNOWN，现1.259GB ZIP不下载。
+6. 环境负责人：已有环境缺sklearn；后续如批准独立环境安装需单独授权。Windows硬内存路径尚未实测，真实fit执行和序列化仍NOT_RUN。
+7. 只有身份→可靠标签→P资格→真实ID折分→本地环境各门通过、并收到后续阶段授权，才可能DEVELOPMENT_ONLY训练。真实最终测试未建立/封存状态UNKNOWN，不冒充sealed。
+完成本次交付后停止，等待用户将材料交dot/Pro审阅。

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.sqlite
+dataset_v2/releases/
+prediction-v1.csv
+prediction-v2.csv

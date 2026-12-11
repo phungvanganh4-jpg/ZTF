@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-16",
+  "prior_R3_manifest_files_checked": 116,
+  "prior_R3_manifest": "PASS",
+  "all_prior_R3_files_copied_byte_identically": true,
+  "original_science_PNG_hashes": "PASS_41",
+  "original_approved_archive_bytes": 203696,
+  "original_approved_archive_hash": "5f340bfde132ca779f79f1744bd08483691db9c4b3d70002dca5a5f07ba54823",
+  "AI_records": 20,
+  "AI_frame_records": 41,
+  "required_evidence_paths_exist": "PASS",
+  "scope": "Package integrity checks only; no repeated science, server, training or browser acceptance",
+  "final_zip_crc_and_checksum_verification": "See adjacent final delivery receipt; not preclaimed here"
+}

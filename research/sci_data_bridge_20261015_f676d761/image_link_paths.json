@@ -1,0 +1,17 @@
+[
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0",
+    "mode": "directory",
+    "basis": "METHOD r_coadd listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2",
+    "mode": "directory",
+    "basis": "METHOD r_coadd listing"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/text_evidence_07.json",
+    "mode": "text",
+    "basis": "Reuse prior read code evidence, no original source recheck"
+  }
+]

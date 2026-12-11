@@ -1,0 +1,223 @@
+{
+  "decision_version": "SCI-20261015-v1",
+  "scientific_changes": [],
+  "source_files": [
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\00_README.md",
+      "bytes": 923,
+      "sha256": "c24ea741e03922d90dc611b7aae750c7b0de3bc151a57f9235956c66453cb78c"
+    },
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\01_科学决策与Astra实施规范.md",
+      "bytes": 40288,
+      "sha256": "331ef4a87399b10eda42c549bd3e450c61ed88da1ae6b5c7d1e7193acda4d70b"
+    },
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\02_Astra执行入口.md",
+      "bytes": 6159,
+      "sha256": "e2dd3f8b4c45cb0459646cff4b1e81dbe06bcf81b6211a2e1488b2a8b3d79a20"
+    },
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\03_政策与证据闸门模板.json",
+      "bytes": 9002,
+      "sha256": "48ffc1a78903aa7b74a45ab42856fe7942d2173854cd9cdbe0162df4f75011b3"
+    },
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\04_证据核对与待补信息.md",
+      "bytes": 28147,
+      "sha256": "1559efe6b58185a09dc03ad8e006fa561481904b200431f1feb33d410533fafd"
+    },
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\05_READ_AUDIT.json",
+      "bytes": 32585,
+      "sha256": "433f32059610666de7c2b8f402d1621c1e8643f14a81f70e772c7b21b1faf94c"
+    },
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\06_最低验收测试清单.md",
+      "bytes": 3680,
+      "sha256": "901283a43cf88a75790efd2831f12cacd617db57f6a0a9785530a7cbfd1e7fe4"
+    },
+    {
+      "file": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+      "bytes": 658,
+      "sha256": "edbb22ad549c3b17558b19f89539a4c5989ee2c879ecfda9efa04393827a8f5a"
+    }
+  ],
+  "management_source": {
+    "path": "source_package/00_给Codex的项目管理指令.txt",
+    "sha256": "f6423b35b6aae6effb76aff84fb0c535c9124fc4a93a2e720f4fc570fa4ebc8d"
+  },
+  "authorized_stages": [
+    "S0",
+    "BOUNDED_S1"
+  ],
+  "real_training_authorized": false,
+  "policies": {
+    "task": {
+      "primary": "AGN_REFERENCE_RETRIEVAL",
+      "binary_labels": [
+        "AGN",
+        "COMPARISON_SF_SPEC_OR_VSTAR"
+      ],
+      "reference_classes": [
+        "AGN",
+        "SF_SPEC",
+        "VSTAR"
+      ],
+      "non_training_states": [
+        "UNLABELED",
+        "AMBIGUOUS",
+        "OUT_OF_SCOPE"
+      ],
+      "first_stage_automatic_classification": false,
+      "AGN_temporal_definition": "historically_confirmed_by_label_evidence_freeze_date_not_instantaneous_activity",
+      "label_evidence_freeze_date": null
+    },
+    "label_sources": [
+      {
+        "id": "SDSS_DR16Q_v4",
+        "role": "AGN_QSO_REFERENCE",
+        "requires_actual_datamodel_enum_mapping": true
+      },
+      {
+        "id": "SDSS_MPA_JHU_DR8",
+        "role": "SF_SPEC_AND_VERIFIED_NARROW_LINE_AGN",
+        "min_four_line_snr": 3,
+        "reject_low_snr_composite_unclassifiable": true,
+        "requires_actual_datamodel_enum_mapping": true
+      },
+      {
+        "id": "GAIA_DR3_SOS",
+        "tables": [
+          "vari_rrlyrae",
+          "vari_cepheid",
+          "vari_eclipsing_binary"
+        ],
+        "role": "VSTAR_REFERENCE",
+        "requires_actual_quality_adapter": true
+      }
+    ],
+    "evidence": {
+      "training_allowed": [
+        "E2",
+        "E3"
+      ],
+      "gold_test": "E3_or_individually_blindly_verified_E2",
+      "AI_proposals_are_truth": false,
+      "unmatched_is_negative": false,
+      "SF_means": "spectroscopically_starformation_dominated_galaxy_reference"
+    },
+    "association": {
+      "native_id_first": true,
+      "coordinate_frame_epoch_gate": true,
+      "fixed_arcsecond_radius": null,
+      "candidate_chi2_df2_quantile": 0.99999,
+      "candidate_d2": 23.025850929940457,
+      "accept_chi2_df2_quantile": 0.999,
+      "accept_d2": 13.815510557964274,
+      "posterior_min": 0.99,
+      "odds_vs_each_competitor_min": 100,
+      "must_include_no_counterpart": true,
+      "probability_requires_validated_error_density_prior_models": true,
+      "unvalidated_probabilities": null,
+      "blends": "retain_relations_quarantine_single_object_training",
+      "connected_component_is_not_automatically_one_object": true
+    },
+    "feature_policy": {
+      "approved_now": [],
+      "conditional_P_allowlist": [
+        "r_relative_iqr",
+        "r_relative_mad_scaled",
+        "r_signed_normalized_excess_variance"
+      ],
+      "primary_band": "r_after_filter_verification",
+      "min_disjoint_exposure_windows": 10,
+      "min_detection_coverage_for_detection_only_subcohort": 0.8,
+      "min_mean_flux_snr": 5,
+      "relative_calibration_required": true,
+      "absolute_scale_not_required_for_scale_invariant_P": true,
+      "negative_excess_variance": "retain_signed",
+      "uncertain_sentinel": "retain_raw_mask_science",
+      "disabled_first_stage": [
+        "color",
+        "DRW",
+        "physical_tau",
+        "SF_slope",
+        "period_search",
+        "absolute_luminosity",
+        "rest_frame_timescale",
+        "legacy_fake_errors"
+      ],
+      "Q_M_S_not_P": true
+    },
+    "splits": {
+      "analysis_unit": "canonical_object",
+      "rows_per_canonical_in_fixed_view": 1,
+      "group": "leakage_group",
+      "n_development_folds": 3,
+      "seed": 20261015,
+      "min_binary_objects": {
+        "AGN": 30,
+        "COMPARISON": 30,
+        "SF_SPEC": 15,
+        "VSTAR": 15
+      },
+      "min_threeclass_per_class": 30,
+      "legacy_538_and_current_22_tables_are_fresh_test": false,
+      "CCD_is_sky_field": false,
+      "allow_explicit_development_with_no_actual_final_test": true,
+      "no_final_test_means_no_independent_or_deployment_certification": true
+    },
+    "models": {
+      "default": {
+        "name": "LogisticRegression",
+        "C": 1.0,
+        "max_iter": 500,
+        "class_weight": null,
+        "regularization_semantics": "L2_explicit_for_approved_library_version",
+        "solver": "lbfgs"
+      },
+      "challenger": {
+        "name": "HistGradientBoostingClassifier",
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "class_weight": null
+      },
+      "no_hyperparameter_search": true,
+      "no_neural_network": true,
+      "no_self_training": true,
+      "calibration_first_stage": false,
+      "promotion": {
+        "min_development_AP_gain": 0.02,
+        "paired_95pct_interval_lower_above_zero": true,
+        "max_point_recall_at_half_review_drop_by_preregistered_domain": 0.05,
+        "unstable_domain_support": "retain_default_and_report_inconclusive"
+      }
+    },
+    "resources": {
+      "stage_cumulative_fit_limit": 24,
+      "failed_started_fits_count": true,
+      "counter_resets_across_processes": false,
+      "threads": 4,
+      "memory_cap_bytes": 8589934592,
+      "stage_cumulative_wall_seconds": 3600,
+      "science_training_location": "authorized_local_only",
+      "automatic_dependency_install": false,
+      "cumulative_science_download_cap_bytes": 50000000000,
+      "unknown_history_blocks_science_download": true,
+      "whole_unlabeled_zip_download_is_default": false,
+      "manual_development_review_cap_objects": 60
+    },
+    "future_deployment_acceptance": {
+      "currently_open": false,
+      "AGN_auto_negative_risk_upper_target": 0.05,
+      "auto_AGN_PPV_lower_target": 0.95,
+      "review_fraction_upper": 0.5,
+      "confidence": "one_sided_95_percent_with_multiplicity_control_when_joint",
+      "requires_independent_representative_test": true,
+      "requires_fixed_policy_and_separate_calibration_policy_test": true
+    }
+  }
+}

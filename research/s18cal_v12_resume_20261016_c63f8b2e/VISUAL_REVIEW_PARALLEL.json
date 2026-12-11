@@ -1,0 +1,256 @@
+{
+  "reviewer": "Two independent multimodal subagents using three downloaded real PNGs; primary agent synthesis",
+  "scope": "Local visible-feature consistency only; numerical association, morphology, flags, transfer and science gates remain separate",
+  "downloaded_png_bytes": 359076,
+  "reviewed_windows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "sources": [
+    "visual_review/reviewer_a_v12.json",
+    "visual_review/reviewer_b_v12.json"
+  ],
+  "synthesis_rule": "Concordant true supports local visible feature; any uncertainty or disagreement stays unresolved, never promoted by majority vote. var0 absence of unique catalogue correspondence independently remains null.",
+  "windows": {
+    "0": {
+      "local_feature_consistent": null,
+      "reviewer_a": false,
+      "reviewer_b": null,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "虚线圈内主要是起伏纹理，圈中下方可见不规则浅块，但没有可稳妥区分的、与可靠目标标记对应的紧致信号；本窗未绘青色候选十字。",
+      "reviewer_b_evidence": "虚线圈内偏下可见横向亮纹理，但没有清楚、独立、近圆的紧致核心；本窗没有青色十字。不能把亮纹理可靠认作目标对应。",
+      "reviewer_a_boundary": "底部大面积蓝色无图区的斜/台阶上沿紧接虚线圈下侧；这会妨碍种子附近外观解释。",
+      "reviewer_b_boundary": "底部大面积蓝色无效区的阶梯边界紧邻目标圈下缘，局部背景受边界影响的风险明显；不从显示估计有效像素比例。"
+    },
+    "1": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "青色十字附近有一团可见的集中浅色信号，较宽、边缘较缓，近似略竖长；仍能与周围更暗纹理区分。",
+      "reviewer_b_evidence": "十字附近有明确、较宽的局部亮斑，仍呈集中的单峰外观；以已知最差seeing窗理解其较宽外形，不据此判错配。",
+      "reviewer_a_boundary": "本窗画面内未见蓝色无图区或切过中央的直线边界。",
+      "reviewer_b_boundary": "本窗未显示明显蓝色无效区或截断目标的边界。"
+    },
+    "2": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "参考窗青色十字附近有清楚的紧致亮斑，核心较亮，周围渐暗；可见轮廓略呈像素化的不规则椭圆。",
+      "reviewer_b_evidence": "参考窗中十字处可见明确紧致亮峰，外围亮度向背景过渡。",
+      "reviewer_a_boundary": "中央及周围未见无图填充边界。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "3": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有较清楚的紧致亮斑，核心较集中、稍竖长；附近没有同样突出的贴身第二个峰。",
+      "reviewer_b_evidence": "十字附近有清楚、近圆的紧致亮斑，中心与周围背景可区分。",
+      "reviewer_a_boundary": "未见切入中央区域的无图边界。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "4": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有略宽、偏柔和的集中亮斑；中心仍比紧邻背景明显，外沿不十分清晰。",
+      "reviewer_b_evidence": "目标处为对比较低、轮廓稍宽的局部亮斑，仍能看到集中于十字附近的峰。",
+      "reviewer_a_boundary": "未见蓝色填充边界；背景颗粒与短纹较明显。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "5": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有很容易辨认的紧致亮斑，核心亮、略呈竖向像素块；周围较暗间隔可见。",
+      "reviewer_b_evidence": "十字处有明显紧致亮核，局部轮廓清楚。",
+      "reviewer_a_boundary": "中央与画面边缘均未见明显填充截断。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "6": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字处有清楚的集中亮斑，近圆至略竖长，外围逐渐暗下；没有明显相贴的第二个紧致峰。",
+      "reviewer_b_evidence": "十字处可见集中且较圆的亮峰，外围稍显不规则但核心清楚。",
+      "reviewer_a_boundary": "未见明显无图边界。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "7": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近可见紧致、略竖长的浅色斑，核心与周围颗粒纹理有可辨差别。",
+      "reviewer_b_evidence": "十字附近有明确集中亮斑，轮廓略显上下延展，仍能辨认单个局部核心。",
+      "reviewer_a_boundary": "未见蓝色无图区；底部纹理较强，但未切断中心。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "8": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有小而集中的亮斑，轮廓近圆或略呈方块，外围有较暗区。",
+      "reviewer_b_evidence": "十字处有清楚的小而集中的亮核，邻近背景较暗。",
+      "reviewer_a_boundary": "未见无图填充边界。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "9": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有清楚的紧致亮斑，近圆至稍竖长；附近细碎背景没有构成明显独立贴身亮峰。",
+      "reviewer_b_evidence": "十字附近存在明显近圆的集中亮斑，核心稍宽但独立可辨。",
+      "reviewer_a_boundary": "未见明显边界切入。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "10": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有清楚集中亮斑，核心较亮，局部周围可见较暗间隔；圈旁零散浅纹不足以认作混叠源。",
+      "reviewer_b_evidence": "十字处可见清楚紧致亮峰，外围有一定背景纹理。",
+      "reviewer_a_boundary": "未见无图填充边界。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "11": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有集中、略竖长的亮斑，中心亮度在本图背景中易辨；外围略宽但没有可确定双峰。",
+      "reviewer_b_evidence": "十字处有明确亮核，略呈上下延展，中心与背景可区分。",
+      "reviewer_a_boundary": "未见明显无图边界。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "12": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有清楚的较小集中亮斑，核心与邻近暗背景能区分，像素轮廓略不规则。",
+      "reviewer_b_evidence": "十字处有明显紧致亮峰，局部核心清楚。",
+      "reviewer_a_boundary": "未见明显蓝色无图区或切过中心的边界。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界。"
+    },
+    "13": {
+      "local_feature_consistent": null,
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "十字附近只有较弱的、略竖向浅色斑，轮廓不如参考窗独立；十字遮盖部分核心，难对微弱峰形作稳妥判断。",
+      "reviewer_b_evidence": "十字附近似有低对比灰色亮斑，但中心峰和边缘不够清楚，难以独立于周围起伏可靠确认紧致源。",
+      "reviewer_a_boundary": "未见无图边界；主要限制是局部弱信号与颗粒纹理。",
+      "reviewer_b_boundary": "显示中未见明显无效区边界，不能因此消除信号本身的不确定性。"
+    },
+    "14": {
+      "local_feature_consistent": null,
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "十字附近有浅色集中区，但偏弱且轮廓与周围短纹衔接，能够描述弱候选，尚不足以可靠辨认独立紧致核心。",
+      "reviewer_b_evidence": "十字附近可疑弱亮纹理存在，但峰形不稳定、受斑驳背景干扰，紧致性不能稳妥确认。",
+      "reviewer_a_boundary": "底部有蓝色无图区及倾斜/阶梯上沿，距离虚线圈较远，未直接切过圈；不能由此排除测光区域的边缘效应。",
+      "reviewer_b_boundary": "下方可见蓝色无效区及阶梯边缘，边界未直接截断目标圈；其上方背景对比明显，实际测光影响不能由本图确定。"
+    },
+    "15": {
+      "local_feature_consistent": null,
+      "reviewer_a": null,
+      "reviewer_b": true,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "十字附近有弱浅斑或小范围变亮，但独立轮廓很不清楚；邻近短纹在视觉上可与其竞争。",
+      "reviewer_b_evidence": "十字附近可见较弱但仍可辨认的集中亮峰，核心与邻近暗背景可区分。",
+      "reviewer_a_boundary": "最底边有窄蓝色无图带，离种子圈较远；中央未被可见填充区截断。",
+      "reviewer_b_boundary": "蓝色无效区仅在图窗底部形成窄带，未截断目标圈；下部背景明显斑驳，不能凭显示确认权重是否充分。"
+    },
+    "16": {
+      "local_feature_consistent": true,
+      "reviewer_a": true,
+      "reviewer_b": true,
+      "finding": "Two independent reviews support a compact local feature; this does not override numerical association.",
+      "reviewer_a_evidence": "十字附近有可辨的紧致浅色斑，中央较集中，略呈竖长/像素化轮廓；比周围碎纹更连贯。",
+      "reviewer_b_evidence": "十字处有清楚局部亮峰，稍显上下延展，紧致核心仍可辨认。",
+      "reviewer_a_boundary": "未见蓝色填充边界切入图中。",
+      "reviewer_b_boundary": "本窗未显示蓝色无效边界；下部背景纹理较强，不等于已证实权重无效。"
+    },
+    "17": {
+      "local_feature_consistent": null,
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "十字附近仅有很浅、与背景起伏相近的小块，难以可靠辨认独立紧致亮斑；不能把十字本身当作信号。",
+      "reviewer_b_evidence": "十字附近仅见很弱的小尺度亮纹理，缺乏足够清楚的完整紧致轮廓，不能可靠分开标记覆盖区域的信号与背景。",
+      "reviewer_a_boundary": "未见明显蓝色填充边界；主要问题为圈内信号可读性。",
+      "reviewer_b_boundary": "本窗未显示蓝色无效区；下方背景纹理较强，但实际权重状态未被本图直接确定。"
+    },
+    "18": {
+      "local_feature_consistent": null,
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "圈内及十字附近有浅色、较散的局部团块，核心不清楚，似有不规则横向扩展，但不足以区分源形态与背景纹理。",
+      "reviewer_b_evidence": "十字附近有低对比、略不规则的亮纹理，未见足够清楚的孤立紧致核心。",
+      "reviewer_a_boundary": "底部蓝色无图区有斜/台阶上沿，与种子圈有明显间隔，未直接切过中央。",
+      "reviewer_b_boundary": "底部明显蓝色无效区具有阶梯边缘，位于目标圈以外，未直接截断目标；无法仅凭缩略显示确定其对测光背景的影响。"
+    },
+    "19": {
+      "local_feature_consistent": null,
+      "reviewer_a": true,
+      "reviewer_b": null,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "十字附近有相对集中、近圆至稍竖长的浅色斑，虽然不很亮，仍能在周围颗粒背景中辨出局部核心。",
+      "reviewer_b_evidence": "十字附近似有弱而较集中的灰色亮斑，但局部对比有限，核心边界不足以稳定确认。",
+      "reviewer_a_boundary": "未见蓝色无图区；图中其它微弱团块没有形成可明确确认的贴身第二峰。",
+      "reviewer_b_boundary": "显示中未见明显蓝色无效区或截断目标的边界。"
+    },
+    "20": {
+      "local_feature_consistent": null,
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "finding": "Visual support unresolved: one or both reviewers are uncertain; do not certify identity from these stamps.",
+      "reviewer_a_evidence": "十字附近有弱浅色团块，局部轮廓略散且受条纹起伏干扰；可以记录候选外观，但不足以支持稳定独立核心的判断。",
+      "reviewer_b_evidence": "十字附近可见弱灰色亮纹理，但核心与周围背景起伏的对比不足，紧致信号确认不稳妥。",
+      "reviewer_a_boundary": "未见蓝色无图填充；下部纹理增强，中央本身未被直线边界截断。",
+      "reviewer_b_boundary": "显示中未见蓝色无效区；下部背景对比较强，不能由此单独判定无效权重。"
+    }
+  },
+  "concordant_support_count": 13,
+  "unresolved_windows": [
+    0,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20
+  ]
+}

@@ -1,0 +1,12 @@
+续跑阶段 A：完成。
+当前浏览器：Codex In-app Browser，IAB id2；原终端页结束后已用同一 IAB 重开终端。
+上一轮服务器 REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY 的 FINAL_SUMMARY.json 已只读核对；manifest SHA256 f4a01d4b143d5bc01b9343eb7f4dbd10e92eb20dbe8eaf24dbb7c22546cb9c67 一致。
+本次进程检查：该目录内非 shell 工作进程 []。
+复用 22 头信息、8×600 分散抽样、59 源 stat 核验；不重跑两份前1000行试点，不追加范围盘点。
+历史统计：22个文件、1,639,079行、8,423,922,240字节；将在本次dry-run再次stat/schema验证。
+上一轮失败/缺口：一个错误文本路径不存在、一个文本证据截断；标签、规范对象ID、实际天空域、时间/零点生成链未确认；完整会话CPU记录不全。
+本轮服务器 REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF；仅新目录可写。
+本地 .venv 无 numpy/sklearn；已存在的 Codex bundled Python 有 numpy2.3.5，无sklearn。没有安装软件。
+当前工程测试：两种行宽、6行合成数据测试通过，不是科学样本或训练。
+
+FINAL: 终点B；22/22文件清洗、验收、封装与10块准备完成。科学数据下载0，训练fit0。最新事实见HANDOFF_REPORT.txt / OBSERVED_SERVER_RESULTS.json / completion_proof.png。服务器已停止，无待续写失败科学文件。

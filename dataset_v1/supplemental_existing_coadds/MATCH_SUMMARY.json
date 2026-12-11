@@ -1,0 +1,200 @@
+{
+  "status": "COMPLETE",
+  "cache_root": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF",
+  "label_csv": "REDACTED_LOCAL_PATH/ztf_dataset_v1_20261017_f6b42c19/labels_for_cache.csv",
+  "label_identity_groups_input": 7905,
+  "label_rows_or_groups_rejected": 0,
+  "label_rejections": [],
+  "unique_matched_spatial_groups": 6742,
+  "independent_matched_objects_by_class": {
+    "VARIABLE": 122,
+    "AGN": 5669,
+    "STAR_FORMING_GALAXY": 951
+  },
+  "counts": {
+    "long_rows": 73880,
+    "usable_raw_numeric_method_rows": 73628,
+    "wide_rows": 9235
+  },
+  "files": [
+    {
+      "file_id": 0,
+      "source_path": "REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 500,
+      "nearest_within_1arcsec": 500,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 1,
+      "source_path": "REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 428,
+      "nearest_within_1arcsec": 428,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 2,
+      "source_path": "REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 439,
+      "nearest_within_1arcsec": 439,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 473,
+      "nearest_within_1arcsec": 473,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 4,
+      "source_path": "REDACTED_LOCAL_PATH/CCD7/ccd7_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 464,
+      "nearest_within_1arcsec": 464,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/CCD8/ccd8_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 287,
+      "nearest_within_1arcsec": 287,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 6,
+      "source_path": "REDACTED_LOCAL_PATH/CCD9/ccd9_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 407,
+      "nearest_within_1arcsec": 407,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 7,
+      "source_path": "REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 359,
+      "nearest_within_1arcsec": 359,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 8,
+      "source_path": "REDACTED_LOCAL_PATH/CCD11/ccd11_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 453,
+      "nearest_within_1arcsec": 453,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/CCD12/ccd12_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 426,
+      "nearest_within_1arcsec": 426,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/CCD13/ccd13_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 428,
+      "nearest_within_1arcsec": 428,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/CCD14/ccd14_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 424,
+      "nearest_within_1arcsec": 424,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/CCD15/ccd15_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 432,
+      "nearest_within_1arcsec": 432,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 13,
+      "source_path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 403,
+      "nearest_within_1arcsec": 403,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 14,
+      "source_path": "REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 498,
+      "nearest_within_1arcsec": 498,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 15,
+      "source_path": "REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 480,
+      "nearest_within_1arcsec": 480,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 16,
+      "source_path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 413,
+      "nearest_within_1arcsec": 413,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/CCD3/ccd3_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 427,
+      "nearest_within_1arcsec": 427,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 18,
+      "source_path": "REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 312,
+      "nearest_within_1arcsec": 312,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/CCD5/ccd5_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 438,
+      "nearest_within_1arcsec": 438,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 20,
+      "source_path": "REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 454,
+      "nearest_within_1arcsec": 454,
+      "ambiguous_multiple_detections": 0
+    },
+    {
+      "file_id": 21,
+      "source_path": "REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "matched_groups": 290,
+      "nearest_within_1arcsec": 290,
+      "ambiguous_multiple_detections": 0
+    }
+  ],
+  "failures": [],
+  "cached_raw_bytes_mapped": 392025724,
+  "resources": {
+    "cpu_seconds": 8.549828999999999,
+    "wall_seconds": 8.63905319944024,
+    "peak_rss_bytes": 97595392,
+    "original_FITS_bytes_read": 0,
+    "parallel_science_processes": 1,
+    "blas_openmp_threads": 1
+  },
+  "time_status": "TIME_UNKNOWN",
+  "zero_point_applied": false,
+  "CLASS_STAR_used_as_label": false,
+  "field_identity_policy": "spatial groups and sky coordinates; CCD is only an instrument identifier",
+  "training_scope": "Only catalog-position-linked raw measurements; no calibrated or timed light-curve certification",
+  "outputs": [
+    {
+      "path": "MATCHED_RAW.csv.gz",
+      "bytes": 4041445
+    },
+    {
+      "path": "MATCHED_MEASUREMENTS.csv.gz",
+      "bytes": 3453251
+    }
+  ]
+}

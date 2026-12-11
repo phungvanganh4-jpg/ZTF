@@ -1,0 +1,110 @@
+{
+  "actual_response_rows": 4980,
+  "actual_unique_response_oids": 4980,
+  "identical_duplicate_response_rows": 0,
+  "available_valid_summary_oids": 4980,
+  "accepted_association_rows": 4980,
+  "independent_objects": 4980,
+  "class_counts": [
+    {
+      "label": "AGN",
+      "independent_objects": 1661,
+      "published_summary_5obs_eligible": 1661,
+      "published_summary_20obs_recommended": 1661
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "independent_objects": 1713,
+      "published_summary_5obs_eligible": 1713,
+      "published_summary_20obs_recommended": 1713
+    },
+    {
+      "label": "VARIABLE",
+      "independent_objects": 1606,
+      "published_summary_5obs_eligible": 1606,
+      "published_summary_20obs_recommended": 1606
+    }
+  ],
+  "feature_columns": 24,
+  "default_feature_columns": 11,
+  "invalid_feature_cells": 64740,
+  "all_missing_features": [
+    "pub_r_weightedmeanmag",
+    "pub_r_weightedmagrms",
+    "pub_r_percentiles_05",
+    "pub_r_percentiles_10",
+    "pub_r_percentiles_25",
+    "pub_r_percentiles_75",
+    "pub_r_percentiles_90",
+    "pub_r_percentiles_95",
+    "pub_r_smallkurtosis",
+    "pub_r_stetsonj",
+    "pub_r_stetsonk",
+    "pub_r_iqr",
+    "pub_r_p95_p05"
+  ],
+  "conflicting_identity_member_rows_excluded": 0,
+  "association_identity_edges_used": 0,
+  "coordinate_pairs_1arcsec": 0,
+  "ztf_position_pairs_1arcsec": 0,
+  "split": {
+    "seed": "dataset-v1-20261017",
+    "coordinate_group_radius_arcsec": 1.0,
+    "close_coordinate_pairs": 0,
+    "independent_identity_groups": 4980,
+    "conflicting_identity_groups": 0,
+    "split_policy": "80/10/10 class-stratified identity-group assignment; test sealed; no model fit",
+    "identity_limit": "Close coordinates grouped conservatively, not asserted a confirmed astrophysical match; unresolved proper-motion/alias identities may remain."
+  },
+  "splits_counts": [
+    {
+      "label": "AGN",
+      "split": "test",
+      "n": 166
+    },
+    {
+      "label": "AGN",
+      "split": "train",
+      "n": 1329
+    },
+    {
+      "label": "AGN",
+      "split": "validation",
+      "n": 166
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "test",
+      "n": 171
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "train",
+      "n": 1371
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "split": "validation",
+      "n": 171
+    },
+    {
+      "label": "VARIABLE",
+      "split": "test",
+      "n": 161
+    },
+    {
+      "label": "VARIABLE",
+      "split": "train",
+      "n": 1284
+    },
+    {
+      "label": "VARIABLE",
+      "split": "validation",
+      "n": 161
+    }
+  ],
+  "training_performed": false,
+  "local_lightcurve_rows_fabricated": 0,
+  "core_requirement": "Valid published medianmag, positive medmagerr and nonnegative magrms; recommended published ngoodobsrel>=20",
+  "limits": "Real published summary view only; no full epoch series claimed. Invalid fields are masked individually. Test remains sealed."
+}

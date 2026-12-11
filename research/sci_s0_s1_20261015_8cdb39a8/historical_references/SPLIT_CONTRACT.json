@@ -1,0 +1,36 @@
+{
+  "status": "POLICY_FROZEN_ASSIGNMENTS_BLOCKED",
+  "seed": 20261015,
+  "folds_max": 3,
+  "models": {
+    "LogisticRegression": {
+      "C": 1,
+      "max_iter": 500
+    },
+    "HistGradientBoosting": {
+      "max_iter": 100,
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.1,
+      "early_stopping": false
+    }
+  },
+  "maximum_fits": 24,
+  "planned_fits_if_3_folds": 8,
+  "group": "verified canonical astronomical source across files CCD band epochs",
+  "ambiguous_links": "quarantine or conservative connected components; no row random split",
+  "final_test_sealed": true,
+  "final_test_access_this_run": false,
+  "actual_final_holdout_assignments": "UNKNOWN; not invented",
+  "historical_538_is_fresh_test": false,
+  "default_exclusions": [
+    "coordinates",
+    "paths",
+    "CCD",
+    "label_source",
+    "IDs",
+    "unverified calibrated/time-derived features"
+  ],
+  "preprocessing": "imputation/scaling inside each training fold",
+  "roles": "all current measurements are preparation/development evidence; not final test",
+  "readiness": false
+}

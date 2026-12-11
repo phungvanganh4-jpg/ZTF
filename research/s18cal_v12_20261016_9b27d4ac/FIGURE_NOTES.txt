@@ -1,0 +1,9 @@
+Figure contract: S18-CAL-v1.2
+Question: Which source18 image measurements and relative corrections were actually obtained under the current resource limit?
+Claim: The plotted points are measured image quantities; the dataset is not an established scientific light curve.
+Backend: existing Python/matplotlib project workflow, reused without changing languages.
+Archetype: two-panel quantitative comparison. Panel a preserves previous values and distinguishes the new common-background measurements. Panel b shows only calculated relative values and distinguishes passed numerical precision, failed precision, reference scale and missing estimates.
+Source: SOURCE18_CALIBRATED.json, matching the 21-row CSV. No interpolation or invented epochs. Every window remains on the axis, including missing rows.
+Uncertainty: SExtractor formal errors and zero-point calibration components are displayed separately. Neither is complete target uncertainty; sigma_total remains null until verified.
+Export: readable 11 x 7.8-inch diagnostic report figure, editable PDF/SVG plus PNG. No journal submission claim.
+Scientific specification: only 01_Codex最小执行方案.md. Figure styling and layout checks do not change scientific acceptance criteria.

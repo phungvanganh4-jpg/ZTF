@@ -1,0 +1,215 @@
+{
+  "group": "all_published",
+  "object_id": "obj_0000968071",
+  "input_file": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\training_v2\\all_published\\validation\\hist_gradient_boosting_predictions.csv",
+  "input_features": {
+    "pub_meanmag": 15.07499,
+    "pub_medianmag": 15.15969,
+    "pub_magrms": 0.2583226,
+    "pub_medianabsdev": 0.1586599,
+    "pub_medmagerr": 0.01861715,
+    "pub_chisq": 12.63509,
+    "pub_minmag": 14.47586,
+    "pub_maxmag": 15.45504,
+    "pub_skewness": -0.6492677,
+    "pub_vonneumannratio": 1.573346,
+    "pub_mag_range": 0.9791799999999996
+  },
+  "preprocessed_features": {
+    "pub_meanmag": 15.07499,
+    "pub_medianmag": 15.15969,
+    "pub_magrms": 0.2583226,
+    "pub_medianabsdev": 0.1586599,
+    "pub_medmagerr": 0.01861715,
+    "pub_chisq": 12.63509,
+    "pub_minmag": 14.47586,
+    "pub_maxmag": 15.45504,
+    "pub_skewness": -0.6492677,
+    "pub_vonneumannratio": 1.573346,
+    "pub_mag_range": 0.9791799999999996
+  },
+  "classes": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "rounds": 100,
+  "trees_per_round": 3,
+  "total_trees": 300,
+  "stored_leaf_scores_include_learning_rate": true,
+  "baseline_scores": {
+    "AGN": -0.004743417008735538,
+    "STAR_FORMING_GALAXY": 0.08983169914706,
+    "VARIABLE": -0.08508828213832464
+  },
+  "sum_of_leaf_scores": {
+    "AGN": -4.187236216586506,
+    "STAR_FORMING_GALAXY": -4.168523336422442,
+    "VARIABLE": 3.927076586350093
+  },
+  "final_raw_scores": {
+    "AGN": -4.191979633595241,
+    "STAR_FORMING_GALAXY": -4.078691637275383,
+    "VARIABLE": 3.8419883042117684
+  },
+  "probabilities": {
+    "AGN": 0.0003240362661165425,
+    "STAR_FORMING_GALAXY": 0.0003629058514785856,
+    "VARIABLE": 0.9993130578824048
+  },
+  "predicted_label": "VARIABLE",
+  "first_round_paths": {
+    "AGN": [
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 0,
+        "kind": "split",
+        "feature": "pub_minmag",
+        "value": 14.47586,
+        "threshold": 18.99064,
+        "comparison": "<=",
+        "next_node": 1
+      },
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 1,
+        "kind": "split",
+        "feature": "pub_vonneumannratio",
+        "value": 1.573346,
+        "threshold": 0.7665522,
+        "comparison": ">",
+        "next_node": 9
+      },
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 9,
+        "kind": "split",
+        "feature": "pub_medianabsdev",
+        "value": 0.1586599,
+        "threshold": 0.06332826999999999,
+        "comparison": ">",
+        "next_node": 19
+      },
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 19,
+        "kind": "split",
+        "feature": "pub_chisq",
+        "value": 12.63509,
+        "threshold": 1.659987,
+        "comparison": ">",
+        "next_node": 23
+      },
+      {
+        "iteration": 1,
+        "class": "AGN",
+        "node": 23,
+        "kind": "leaf",
+        "leaf_score": -0.1263642236403717
+      }
+    ],
+    "STAR_FORMING_GALAXY": [
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 0,
+        "kind": "split",
+        "feature": "pub_skewness",
+        "value": -0.6492677,
+        "threshold": -0.43118415,
+        "comparison": "<=",
+        "next_node": 1
+      },
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 1,
+        "kind": "split",
+        "feature": "pub_medianabsdev",
+        "value": 0.1586599,
+        "threshold": 0.1250267,
+        "comparison": ">",
+        "next_node": 11
+      },
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 11,
+        "kind": "split",
+        "feature": "pub_maxmag",
+        "value": 15.45504,
+        "threshold": 21.11087,
+        "comparison": "<=",
+        "next_node": 12
+      },
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 12,
+        "kind": "split",
+        "feature": "pub_chisq",
+        "value": 12.63509,
+        "threshold": 4.7486115,
+        "comparison": ">",
+        "next_node": 14
+      },
+      {
+        "iteration": 1,
+        "class": "STAR_FORMING_GALAXY",
+        "node": 14,
+        "kind": "leaf",
+        "leaf_score": -0.14431878082363514
+      }
+    ],
+    "VARIABLE": [
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 0,
+        "kind": "split",
+        "feature": "pub_chisq",
+        "value": 12.63509,
+        "threshold": 5.151508,
+        "comparison": ">",
+        "next_node": 24
+      },
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 24,
+        "kind": "split",
+        "feature": "pub_vonneumannratio",
+        "value": 1.573346,
+        "threshold": 0.3046412,
+        "comparison": ">",
+        "next_node": 26
+      },
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 26,
+        "kind": "split",
+        "feature": "pub_skewness",
+        "value": -0.6492677,
+        "threshold": -1.0877750000000002,
+        "comparison": ">",
+        "next_node": 28
+      },
+      {
+        "iteration": 1,
+        "class": "VARIABLE",
+        "node": 28,
+        "kind": "leaf",
+        "leaf_score": 0.30880187686841354
+      }
+    ]
+  },
+  "max_difference_from_saved_validation_probabilities": 8.559776151773058e-17,
+  "model_fit_calls": 0,
+  "test_inference_calls": 0,
+  "note": "Exact model traversal, not a physical variability criterion or a causal feature attribution."
+}

@@ -1,0 +1,122 @@
+{
+  "status": "PARTIAL",
+  "findings": [
+    {
+      "topic": "structure",
+      "status": "VERIFIED",
+      "evidence": [
+        "header_00..21.json: HDU1 NAXIS1/2,TFIELDS,TFORM38/39",
+        "evidence_schema_lineage.png"
+      ],
+      "inference": "22 headers: 39 columns. g width 5144; r width 5136 because zero_mag_auto/psf are E rather than D.",
+      "downstream": "Validate every TFORM; no hard-coded 5144-row reader for r."
+    },
+    {
+      "topic": "generation_chain",
+      "status": "SUPPORTED_NOT_LINKED",
+      "evidence": [
+        "text_evidence_04.json: egs47_all_ccd/README.md:5; egs47/copy_coadd_data.sh:4-5,10-13,20-22",
+        "text_evidence_04.json: egs47_all_results/CCD01,02,06,16/state.json: source_root"
+      ],
+      "inference": "Copied-source script and actual state files refer to REDACTED_LOCAL_PATH/egs47, whereas audited originals are REDACTED_LOCAL_PATH/CCD*. No authenticated copy mapping to these root files.",
+      "downstream": "Keep roots separate; code existence does not prove execution lineage."
+    },
+    {
+      "topic": "historical_result_consistency",
+      "status": "CONFLICT",
+      "evidence": [
+        "text_evidence_04.json: summary/REPORT.md:8; summary/batch_summary.json:5-9; CCD02/state.json:status"
+      ],
+      "inference": "Summary reports CCD2 NOT_SELECTED while state.json says COMPLETE; timing/version relation not reconciled.",
+      "downstream": "Do not merge historical snapshots into a single verified run; old candidates remain development evidence only."
+    },
+    {
+      "topic": "time",
+      "status": "SUPPORTED_NOT_LINKED",
+      "evidence": [
+        "text_evidence_04.json and text_evidence_07.json: workspace_ccdid-{1,3,4,5,7,8,10,16}/auto_group.csv:1..end",
+        "previous SEMANTICS: auto_group.py:165-166,224-227; coadd_main_cli.py:104,140,153-155"
+      ],
+      "inference": "8 newly checked group files contain 18-21 rows, so 16 is not a universal window count. start_jd/end_jd and counts are available; root-copy mapping, timescale, actual members and weights remain UNKNOWN.",
+      "downstream": "Save only associated intervals with association status; no epoch, midpoint, time-scale or cadence features."
+    },
+    {
+      "topic": "coadd",
+      "status": "SUPPORTED_NOT_LINKED",
+      "evidence": [
+        "text_evidence_07.json: batch_workspace_coadd.py:103; swarp.conf:24"
+      ],
+      "inference": "Batch code requests WEIGHTED; default is MEDIAN. Actual command/config for each target is not linked.",
+      "downstream": "Retain both observations; never select a default as actual behavior."
+    },
+    {
+      "topic": "photometric_zero_point",
+      "status": "SUPPORTED_NOT_LINKED",
+      "evidence": [
+        "text_evidence_07.json: zero_mag.py:46-48,173,181,190; PSF_final.sex:68"
+      ],
+      "inference": "Code computes median(reference minus original), appends zero_mag, default MAG_ZEROPOINT=0. Application state, reference realization, AB/Vega, color term UNKNOWN.",
+      "downstream": "No zero-point arithmetic; absolute and color features disabled."
+    },
+    {
+      "topic": "apertures",
+      "status": "SUPPORTED_NOT_LINKED",
+      "evidence": [
+        "text_evidence_07.json: PSF_final.sex:57; current headers MAG_APER/MAGERR_APER TFORM/TDIM"
+      ],
+      "inference": "Default specifies diameters 2,4,6,8,10,12 pixels, but target runtime linkage is absent.",
+      "downstream": "Keep indices 0..5; no guessed radii."
+    },
+    {
+      "topic": "coordinates",
+      "status": "UNKNOWN",
+      "evidence": [
+        "header_00..21.json: X_WORLD/Y_WORLD TUNIT deg; sample_*.json numerical ranges",
+        "previous SEMANTICS: associated .head RADESYS/CTYPE/EQUINOX"
+      ],
+      "inference": "Current tables supply deg, but WORLD suffix alone does not certify RA/Dec axes/frame. Prior sidecars are not linked; epoch/proper motion unknown.",
+      "downstream": "Coverage records world-axis numeric ranges, not verified sky domains. Disable crossmatch; EQUINOX is not an observation epoch."
+    },
+    {
+      "topic": "quality_conventions",
+      "status": "SUPPORTED_NOT_LINKED",
+      "evidence": [
+        "sample_*.json; rules sources: official SExtractor Param/Flagging/Weighting sections"
+      ],
+      "inference": "99 and bitmask semantics have official support; runtime version still UNKNOWN. 8 positional samples confirm PSF zero pairs and MAG=99; no population estimate.",
+      "downstream": "Keep raw; sentinel excluded from numeric view; bitwise annotate; no global PSF deletion; negative flux and angular negatives retained."
+    },
+    {
+      "topic": "labels",
+      "status": "UNKNOWN",
+      "evidence": [
+        "text_evidence_04.json: summary/batch_summary.json:10-14",
+        "text_evidence_07.json: README_服务器运行说明.md:20,159,166,181"
+      ],
+      "inference": "605 historical candidate measurement rows are explicitly unconfirmed and not cross-CCD deduplicated. Guide disclaims complete cross-checks/classification/image confirmation. No reliable AGN/SF/Var truth mapping inspected; SF undefined and mutual exclusivity not established.",
+      "downstream": "UNLABELED; no supervised training, negative-by-nonmatch label, or model/CLASS_STAR truth."
+    },
+    {
+      "topic": "object_identity",
+      "status": "UNKNOWN",
+      "evidence": [
+        "headers lack a verified catalog/source ID; previous SEMANTICS; current root-path provenance"
+      ],
+      "inference": "measurement_id can identify a measurement only. No verified canonical source mapping.",
+      "downstream": "Quarantine identity uncertainty; no random row splits."
+    },
+    {
+      "topic": "outside_scope_source_strings",
+      "status": "VERIFIED",
+      "evidence": [
+        "text_evidence_07.json: batch_workspace_coadd.py:15,79; swarp.conf:108"
+      ],
+      "inference": "Read-only source contains historical paths outside REDACTED_LOCAL_PATH/ They were not opened or followed.",
+      "downstream": "Do not traverse these paths in a continuation."
+    }
+  ],
+  "labels": "UNLABELED",
+  "training_ready": false,
+  "server_evidence_base": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY",
+  "scope": "bounded inspected files only; absence is not a whole-server claim"
+}

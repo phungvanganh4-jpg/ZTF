@@ -1,0 +1,1184 @@
+from __future__ import annotations
+
+"""Read-only local ingest for the flat EGS47 CCD coadd catalogues.
+
+The module deliberately does not import or modify the historical ``AGN_curve``
+package.  It reads an already, safely extracted per-CCD slim tree and
+writes a new analysis directory containing time maps, audit tables, and one
+compressed light-curve bundle per band.
+"""
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+from .fits_io import read_columns
+
+
+EXPECTED_BANDS = ("g", "r")
+EXPECTED_QIDS = (1, 2, 3, 4)
+SENTINEL_MAG = 90.0
+REQUIRED_COLUMNS = (
+    "XWIN_IMAGE",
+    "YWIN_IMAGE",
+    "XWIN_WORLD",
+    "YWIN_WORLD",
+    "FLUX_AUTO",
+    "FLUXERR_AUTO",
+    "FLUX_PSF",
+    "FLUXERR_PSF",
+    "MAG_APER",
+    "MAGERR_APER",
+    "MAG_AUTO",
+    "MAGERR_AUTO",
+    "MAG_PSF",
+    "MAGERR_PSF",
+    "FLAGS",
+    "FLAGS_WEIGHT",
+    "SNR_WIN",
+    "FWHM_IMAGE",
+    "BACKGROUND",
+    "CLASS_STAR",
+    "ELONGATION",
+    "FLUX_RADIUS",
+    "ERRAWIN_IMAGE",
+    "ERRBWIN_IMAGE",
+    "ERRTHETAWIN_IMAGE",
+    "zero_mag_0",
+    "zero_mag_1",
+    "zero_mag_2",
+    "zero_mag_3",
+    "zero_mag_4",
+    "zero_mag_5",
+    "zero_mag_auto",
+    "zero_mag_psf",
+)
+
+
+@dataclass(frozen=True)
+class Layout:
+    root: Path
+    catalogs: dict[tuple[str, int], Path]
+    workspace: Path
+    manifest: Path | None
+    ccd: int
+    epochs: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class MatchResult:
+    target_index: np.ndarray
+    separation_arcsec: np.ndarray
+    second_separation_arcsec: np.ndarray
+    target_second_separation_arcsec: np.ndarray
+    second_within_radius: np.ndarray
+    target_second_within_radius: np.ndarray
+    reference_side_ambiguous: np.ndarray
+    target_side_ambiguous: np.ndarray
+    ambiguous: np.ndarray
+    nearest_within_match_radius: np.ndarray
+    mutual: np.ndarray
+
+
+def discover_layout(root: Path, ccd: int) -> Layout:
+    """Validate the explicit CCD directory against its authoritative time groups."""
+    if not 1 <= ccd <= 16:
+        raise ValueError("CCD must be in 1..16")
+    root = root.expanduser().resolve()
+    catalog_dir = root / f"CCD{ccd}"
+    if not catalog_dir.is_dir():
+        raise FileNotFoundError(f"missing catalogue directory: {catalog_dir}")
+    candidates = [root / "AGN-curve" / f"workspace_ccdid-{ccd}",
+                  root / f"workspace_ccdid-{ccd}"]
+    workspaces = [p for p in candidates if p.is_dir()]
+    if len(workspaces) != 1:
+        raise ValueError(f"expected exactly one metadata directory: {candidates}")
+    workspace = workspaces[0]
+    for name in ("auto_group.csv", "g_data.csv", "r_data.csv", "this_ccdid.csv"):
+        if not (workspace / name).is_file():
+            raise FileNotFoundError(workspace / name)
+    groups = read_csv(workspace / "auto_group.csv")
+    if not groups:
+        raise ValueError("auto_group.csv is empty")
+    previous_end = -math.inf
+    for i, group in enumerate(groups):
+        start, end = float(group["start_jd"]), float(group["end_jd"])
+        if not (math.isfinite(start) and math.isfinite(end) and start < end and start >= previous_end):
+            raise ValueError(f"invalid, overlapping or unordered time group {i}")
+        previous_end = end
+    epochs = tuple(range(len(groups)))
+    catalogs = {}
+    pattern = re.compile(rf"^ccd{ccd}_([gr])_coadd_var_(\d+)_ztf_coadd_WEIGHTED\.cat\.fits$")
+    for path in catalog_dir.glob("*.cat.fits"):
+        match = pattern.fullmatch(path.name)
+        if not match:
+            continue
+        key = match[1], int(match[2])
+        if key in catalogs:
+            raise ValueError(f"duplicate catalogue index: {key}")
+        catalogs[key] = path.resolve()
+    expected = {(band, var) for band in EXPECTED_BANDS for var in epochs}
+    if set(catalogs) != expected:
+        raise ValueError(f"CCD{ccd} catalogue/time-group mismatch; missing={sorted(expected-set(catalogs))}, extra={sorted(set(catalogs)-expected)}")
+    all_rows = read_csv(workspace / "this_ccdid.csv")
+    if not all_rows or any(int(float(row["ccdid"])) != ccd for row in all_rows):
+        raise ValueError(f"this_ccdid.csv does not describe CCD{ccd}")
+    manifest = root / "manifest.csv"
+    return Layout(root, catalogs, workspace, manifest if manifest.is_file() else None, ccd, epochs)
+
+
+def sha256(path: Path, block_size: int = 1024 * 1024) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        while True:
+            block = handle.read(block_size)
+            if not block:
+                break
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_manifest(layout: Layout) -> list[dict[str, Any]]:
+    """Verify output hashes from the slim-export manifest without changing files."""
+
+    if layout.manifest is None:
+        raise FileNotFoundError("no unique manifest.csv was found under the extracted root")
+    expected: dict[tuple[str, int], str] = {}
+    with layout.manifest.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if str(row.get("ccd", "")) != str(layout.ccd):
+                continue
+            key = (str(row["band"]), int(row["epoch"]))
+            if key in expected:
+                raise ValueError(f"duplicate manifest key {key}")
+            expected[key] = str(row["output_sha256"]).lower()
+    if set(expected) != set(layout.catalogs):
+        raise ValueError("manifest keys do not match the discovered CCD catalogues")
+
+    records = []
+    for key in sorted(layout.catalogs):
+        actual = sha256(layout.catalogs[key])
+        records.append(
+            {
+                "band": key[0],
+                "var": key[1],
+                "path": str(layout.catalogs[key]),
+                "expected_sha256": expected[key],
+                "actual_sha256": actual,
+                "ok": actual == expected[key],
+            }
+        )
+    failures = [row for row in records if not row["ok"]]
+    if failures:
+        raise ValueError(f"manifest checksum failure: {failures}")
+    return records
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def median(values: Iterable[float]) -> float:
+    array = np.asarray(list(values), dtype=np.float64)
+    return float(np.median(array)) if array.size else float("nan")
+
+
+def unique_visit_median(rows: list[dict[str, str]]) -> tuple[float, int]:
+    visits: dict[str, float] = {}
+    for row in rows:
+        key, jd = str(row["filefracday"]), float(row["obsjd"])
+        if key in visits and not math.isclose(visits[key], jd, rel_tol=0, abs_tol=1e-7):
+            raise ValueError(f"inconsistent obsjd for visit {key}")
+        visits.setdefault(key, jd)
+    return median(visits.values()), len(visits)
+
+
+def build_epoch_map(layout: Layout) -> tuple[list[dict[str, Any]], dict[tuple[str, int, int], dict[str, Any]]]:
+    """Reproduce the exact half-open coadd grouping and add qid-specific times."""
+
+    groups = read_csv(layout.workspace / "auto_group.csv")
+    if len(groups) != len(layout.epochs):
+        raise ValueError(f"auto_group.csv changed after discovery, found {len(groups)}")
+
+    band_rows = {
+        "g": read_csv(layout.workspace / "g_data.csv"),
+        "r": read_csv(layout.workspace / "r_data.csv"),
+    }
+    output: list[dict[str, Any]] = []
+    lookup: dict[tuple[str, int, int], dict[str, Any]] = {}
+
+    for band in EXPECTED_BANDS:
+        rows = band_rows[band]
+        expected_filter = "z" + band
+        if any(row.get("filtercode") != expected_filter for row in rows):
+            raise ValueError(f"{band}_data.csv contains rows outside filter {expected_filter}")
+        if any(int(float(row["ccdid"])) != layout.ccd for row in rows):
+            raise ValueError(f"{band}_data.csv contains a row outside CCD{layout.ccd}")
+
+        for var, group in enumerate(groups):
+            start = float(group["start_jd"])
+            end = float(group["end_jd"])
+            # This is intentionally identical to regroup_timebin_with_group_df.
+            selected = [row for row in rows if start <= float(row["obsjd"]) < end]
+            closed = [row for row in rows if start <= float(row["obsjd"]) <= end]
+            declared = int(float(group[f"num_{band}"]))
+
+            for qid in (0, *EXPECTED_QIDS):
+                subset = selected if qid == 0 else [
+                    row for row in selected if int(float(row["qid"])) == qid
+                ]
+                visit_jd, visit_count = unique_visit_median(subset)
+                obsjd = [float(row["obsjd"]) for row in subset]
+                record: dict[str, Any] = {
+                    "band": band,
+                    "var": var,
+                    "scope": "global" if qid == 0 else "qid",
+                    "qid": qid,
+                    "start_jd": start,
+                    "end_jd": end,
+                    "declared_closed_count": declared if qid == 0 else "",
+                    "actual_halfopen_count": len(subset),
+                    "actual_closed_count": len(closed) if qid == 0 else "",
+                    "end_boundary_rows_excluded": (len(closed) - len(selected)) if qid == 0 else "",
+                    "unique_visits": visit_count,
+                    "jd_min": min(obsjd) if obsjd else float("nan"),
+                    "jd_max": max(obsjd) if obsjd else float("nan"),
+                    "jd_median_rows": median(obsjd),
+                    "jd_median_unique_visits": visit_jd,
+                    "center_ra_deg": median(float(row["crval1"]) for row in subset),
+                    "center_dec_deg": median(float(row["crval2"]) for row in subset),
+                }
+                output.append(record)
+                lookup[(band, var, qid)] = record
+
+            if not selected:
+                raise ValueError(f"no {band}-band input rows for var_{var}")
+            if any(not math.isfinite(float(lookup[(band, var, qid)]["jd_median_rows"])) for qid in EXPECTED_QIDS):
+                raise ValueError(f"one or more qids have no {band}-band input rows in var_{var}")
+
+    return output, lookup
+
+
+def copy_column(table: np.ndarray, name: str, dtype: Any) -> np.ndarray:
+    return np.array(table[name], dtype=dtype, copy=True)
+
+
+def valid_photometry(inst_mag: np.ndarray, error: np.ndarray, flux: np.ndarray | None = None) -> np.ndarray:
+    mask = (
+        np.isfinite(inst_mag)
+        & (inst_mag < SENTINEL_MAG)
+        & np.isfinite(error)
+        & (error > 0)
+        & (error < SENTINEL_MAG)
+    )
+    if flux is not None:
+        mask &= np.isfinite(flux) & (flux > 0)
+    return mask
+
+
+def load_catalog(path: Path) -> dict[str, np.ndarray]:
+    """Load only the retained scientific columns from a flat catalogue."""
+
+    table = read_columns(path, REQUIRED_COLUMNS)
+    names = set(table)
+    missing = sorted(set(REQUIRED_COLUMNS) - names)
+    if missing:
+        raise ValueError(f"{path} is missing columns {missing}")
+
+    data: dict[str, np.ndarray] = {
+        "x": copy_column(table, "XWIN_IMAGE", np.float64),
+        "y": copy_column(table, "YWIN_IMAGE", np.float64),
+        "ra": copy_column(table, "XWIN_WORLD", np.float64),
+        "dec": copy_column(table, "YWIN_WORLD", np.float64),
+        "flux_auto": copy_column(table, "FLUX_AUTO", np.float32),
+        "fluxerr_auto": copy_column(table, "FLUXERR_AUTO", np.float32),
+        "flux_psf": copy_column(table, "FLUX_PSF", np.float32),
+        "fluxerr_psf": copy_column(table, "FLUXERR_PSF", np.float32),
+        "mag_auto_inst": copy_column(table, "MAG_AUTO", np.float32),
+        "err_auto": copy_column(table, "MAGERR_AUTO", np.float32),
+        "mag_psf_inst": copy_column(table, "MAG_PSF", np.float32),
+        "err_psf": copy_column(table, "MAGERR_PSF", np.float32),
+        "mag_aper_inst": copy_column(table, "MAG_APER", np.float32),
+        "err_aper": copy_column(table, "MAGERR_APER", np.float32),
+        "flags": copy_column(table, "FLAGS", np.int16),
+        "flags_weight": copy_column(table, "FLAGS_WEIGHT", np.int16),
+        "snr": copy_column(table, "SNR_WIN", np.float32),
+        "fwhm": copy_column(table, "FWHM_IMAGE", np.float32),
+        "background": copy_column(table, "BACKGROUND", np.float32),
+        "class_star": copy_column(table, "CLASS_STAR", np.float32),
+        "elongation": copy_column(table, "ELONGATION", np.float32),
+        "flux_radius": copy_column(table, "FLUX_RADIUS", np.float32),
+        "errawin_image": copy_column(table, "ERRAWIN_IMAGE", np.float32),
+        "errbwin_image": copy_column(table, "ERRBWIN_IMAGE", np.float32),
+        "errthetawin_image": copy_column(table, "ERRTHETAWIN_IMAGE", np.float32),
+        "zero_mag_auto": copy_column(table, "zero_mag_auto", np.float32),
+        "zero_mag_psf": copy_column(table, "zero_mag_psf", np.float32),
+    }
+    data["zero_mag_aper"] = np.column_stack(
+        [copy_column(table, f"zero_mag_{index}", np.float32) for index in range(6)]
+    )
+    if data["mag_aper_inst"].ndim != 2 or data["mag_aper_inst"].shape[1] != 6:
+        raise ValueError(f"{path}: MAG_APER must have shape (rows, 6)")
+
+    data["valid_coord"] = (
+        np.isfinite(data["ra"])
+        & np.isfinite(data["dec"])
+        & (data["ra"] >= 0)
+        & (data["ra"] < 360)
+        & (data["dec"] >= -90)
+        & (data["dec"] <= 90)
+    )
+    data["valid_auto"] = valid_photometry(
+        data["mag_auto_inst"], data["err_auto"], data["flux_auto"]
+    ) & np.isfinite(data["zero_mag_auto"])
+    data["valid_psf"] = valid_photometry(
+        data["mag_psf_inst"], data["err_psf"], data["flux_psf"]
+    ) & np.isfinite(data["zero_mag_psf"])
+    data["valid_aper"] = valid_photometry(
+        data["mag_aper_inst"], data["err_aper"]
+    ) & np.isfinite(data["zero_mag_aper"])
+    flags_ok = (data["flags"] == 0) & (data["flags_weight"] == 0)
+    data["good_auto"] = data["valid_auto"] & flags_ok
+    data["good_psf"] = data["valid_psf"] & flags_ok
+    data["good_aper"] = data["valid_aper"] & flags_ok[:, np.newaxis]
+    data["mag_auto"] = np.where(
+        data["valid_auto"], data["mag_auto_inst"] + data["zero_mag_auto"], np.nan
+    ).astype(np.float32)
+    data["mag_psf"] = np.where(
+        data["valid_psf"], data["mag_psf_inst"] + data["zero_mag_psf"], np.nan
+    ).astype(np.float32)
+    data["mag_aper"] = np.where(
+        data["valid_aper"], data["mag_aper_inst"] + data["zero_mag_aper"], np.nan
+    ).astype(np.float32)
+    return data
+
+
+def reference_mask(
+    data: dict[str, np.ndarray],
+    minimum_snr: float,
+    minimum_mag: float,
+    maximum_mag: float,
+) -> np.ndarray:
+    return (
+        data["valid_coord"]
+        & data["good_auto"]
+        & np.isfinite(data["snr"])
+        & (data["snr"] >= minimum_snr)
+        & (data["mag_auto"] > minimum_mag)
+        & (data["mag_auto"] < maximum_mag)
+    )
+
+
+def robust_offset(values: np.ndarray, minimum_points: int = 10) -> tuple[float, float, int]:
+    values = np.asarray(values, dtype=np.float64)
+    values = values[np.isfinite(values)]
+    if values.size < minimum_points:
+        return float("nan"), float("nan"), int(values.size)
+    keep = np.ones(values.size, dtype=bool)
+    for _ in range(4):
+        current = values[keep]
+        center = np.median(current)
+        scatter = 1.4826 * np.median(np.abs(current - center))
+        if not np.isfinite(scatter) or scatter <= 0:
+            break
+        new_keep = np.abs(values - center) <= 4.0 * scatter
+        if np.array_equal(new_keep, keep):
+            break
+        keep = new_keep
+    current = values[keep]
+    center = float(np.median(current))
+    scatter = float(1.4826 * np.median(np.abs(current - center)))
+    return center, scatter, int(current.size)
+
+
+def unit_vectors(ra: np.ndarray, dec: np.ndarray) -> np.ndarray:
+    ra_rad = np.deg2rad(np.asarray(ra, dtype=np.float64))
+    dec_rad = np.deg2rad(np.asarray(dec, dtype=np.float64))
+    cos_dec = np.cos(dec_rad)
+    return np.column_stack(
+        (cos_dec * np.cos(ra_rad), cos_dec * np.sin(ra_rad), np.sin(dec_rad))
+    )
+
+
+def arcsec_to_chord(value: float) -> float:
+    return float(2.0 * np.sin(np.deg2rad(value / 3600.0) / 2.0))
+
+
+def chord_to_arcsec(value: np.ndarray) -> np.ndarray:
+    value = np.asarray(value, dtype=np.float64)
+    result = np.full(value.shape, np.nan, dtype=np.float64)
+    finite = np.isfinite(value)
+    result[finite] = np.rad2deg(2.0 * np.arcsin(np.minimum(value[finite] / 2.0, 1.0))) * 3600.0
+    return result
+
+
+def mutual_nearest_match(
+    reference_ra: np.ndarray,
+    reference_dec: np.ndarray,
+    target_ra: np.ndarray,
+    target_dec: np.ndarray,
+    match_radius_arcsec: float = 0.8,
+    second_radius_arcsec: float = 1.5,
+    ambiguity_margin_arcsec: float = 0.5,
+) -> MatchResult:
+    """Return one-to-one mutual nearest matches plus a second-neighbour audit."""
+
+    n_reference = len(reference_ra)
+    empty_index = np.full(n_reference, -1, dtype=np.int32)
+    empty_float = np.full(n_reference, np.nan, dtype=np.float32)
+    empty_bool = np.zeros(n_reference, dtype=bool)
+    if n_reference == 0 or len(target_ra) == 0:
+        return MatchResult(
+            empty_index,
+            empty_float,
+            empty_float.copy(),
+            empty_float.copy(),
+            empty_bool,
+            empty_bool.copy(),
+            empty_bool.copy(),
+            empty_bool.copy(),
+            empty_bool.copy(),
+            empty_bool.copy(),
+            empty_bool.copy(),
+        )
+
+    reference_xyz = unit_vectors(reference_ra, reference_dec)
+    target_xyz = unit_vectors(target_ra, target_dec)
+    target_tree = cKDTree(target_xyz)
+    reference_tree = cKDTree(reference_xyz)
+    upper = arcsec_to_chord(max(match_radius_arcsec, second_radius_arcsec))
+    k = 2 if len(target_xyz) >= 2 else 1
+    distance, candidate = target_tree.query(reference_xyz, k=k, distance_upper_bound=upper)
+    if k == 1:
+        distance = np.column_stack((distance, np.full(n_reference, np.inf)))
+        candidate = np.column_stack((candidate, np.full(n_reference, len(target_xyz))))
+
+    first_arcsec = chord_to_arcsec(distance[:, 0])
+    second_arcsec = chord_to_arcsec(distance[:, 1])
+    nearest = (candidate[:, 0] < len(target_xyz)) & (first_arcsec <= match_radius_arcsec)
+
+    reverse_k = 2 if len(reference_xyz) >= 2 else 1
+    reverse_distance, reverse_reference = reference_tree.query(
+        target_xyz, k=reverse_k, distance_upper_bound=upper
+    )
+    if reverse_k == 1:
+        reverse_distance = np.column_stack((reverse_distance, np.full(len(target_xyz), np.inf)))
+        reverse_reference = np.column_stack(
+            (reverse_reference, np.full(len(target_xyz), len(reference_xyz)))
+        )
+    mutual = np.zeros(n_reference, dtype=bool)
+    reference_positions = np.flatnonzero(nearest)
+    if reference_positions.size:
+        target_positions = candidate[reference_positions, 0]
+        mutual[reference_positions] = reverse_reference[target_positions, 0] == reference_positions
+
+    output_index = np.full(n_reference, -1, dtype=np.int32)
+    output_index[mutual] = candidate[mutual, 0].astype(np.int32)
+    separation = np.full(n_reference, np.nan, dtype=np.float32)
+    separation[mutual] = first_arcsec[mutual].astype(np.float32)
+    second = np.full(n_reference, np.nan, dtype=np.float32)
+    finite_second = np.isfinite(second_arcsec)
+    second[finite_second] = second_arcsec[finite_second].astype(np.float32)
+    second_near = finite_second & (second_arcsec <= second_radius_arcsec)
+    reference_side_ambiguous = (
+        mutual
+        & second_near
+        & ((second_arcsec - first_arcsec) <= ambiguity_margin_arcsec)
+    )
+    target_second = np.full(n_reference, np.nan, dtype=np.float32)
+    target_second_near = np.zeros(n_reference, dtype=bool)
+    target_side_ambiguous = np.zeros(n_reference, dtype=bool)
+    if mutual.any():
+        ref_positions = np.flatnonzero(mutual)
+        target_positions = candidate[ref_positions, 0]
+        reverse_first_arcsec = chord_to_arcsec(reverse_distance[target_positions, 0])
+        reverse_second_arcsec = chord_to_arcsec(reverse_distance[target_positions, 1])
+        finite_reverse_second = np.isfinite(reverse_second_arcsec)
+        target_second[ref_positions[finite_reverse_second]] = reverse_second_arcsec[
+            finite_reverse_second
+        ].astype(np.float32)
+        near = finite_reverse_second & (reverse_second_arcsec <= second_radius_arcsec)
+        target_second_near[ref_positions] = near
+        target_side_ambiguous[ref_positions] = near & (
+            (reverse_second_arcsec - reverse_first_arcsec) <= ambiguity_margin_arcsec
+        )
+    ambiguous = reference_side_ambiguous | target_side_ambiguous
+    return MatchResult(
+        output_index,
+        separation,
+        second,
+        target_second,
+        second_near,
+        target_second_near,
+        reference_side_ambiguous,
+        target_side_ambiguous,
+        ambiguous,
+        nearest,
+        mutual,
+    )
+
+
+def catalogue_audit(
+    band: str,
+    var: int,
+    path: Path,
+    data: dict[str, np.ndarray],
+    minimum_snr: float,
+    minimum_mag: float,
+    maximum_mag: float,
+) -> dict[str, Any]:
+    high_snr_fwhm = data["good_auto"] & np.isfinite(data["fwhm"]) & (data["snr"] > 20)
+    ref_mask = reference_mask(data, minimum_snr, minimum_mag, maximum_mag)
+    return {
+        "band": band,
+        "var": var,
+        "path": str(path),
+        "rows": len(data["ra"]),
+        "valid_coordinates": int(data["valid_coord"].sum()),
+        "good_auto": int(data["good_auto"].sum()),
+        "good_psf": int(data["good_psf"].sum()),
+        "reference_eligible": int(ref_mask.sum()),
+        "flags0": int((data["flags"] == 0).sum()),
+        "flags_weight0": int((data["flags_weight"] == 0).sum()),
+        "psf_sentinel_count": int((data["mag_psf_inst"] >= SENTINEL_MAG).sum()),
+        "class_star_ge_0p8_good_auto": int(
+            (data["good_auto"] & np.isfinite(data["class_star"]) & (data["class_star"] >= 0.8)).sum()
+        ),
+        "median_fwhm_pix_snr20": float(np.nanmedian(data["fwhm"][high_snr_fwhm])),
+        "zero_mag_auto_median": float(np.nanmedian(data["zero_mag_auto"])),
+        "zero_mag_auto_span": float(np.nanmax(data["zero_mag_auto"]) - np.nanmin(data["zero_mag_auto"])),
+        "zero_mag_psf_median": float(np.nanmedian(data["zero_mag_psf"])),
+        "zero_mag_psf_span": float(np.nanmax(data["zero_mag_psf"]) - np.nanmin(data["zero_mag_psf"])),
+    }
+
+
+def choose_reference(audits: list[dict[str, Any]], requested: int | None) -> int:
+    if requested is not None:
+        if requested not in {int(row["var"]) for row in audits}:
+            raise ValueError(f"reference var must be in the discovered epochs, got {requested}")
+        return requested
+    ordered = sorted(
+        audits,
+        key=lambda row: (
+            -int(row["reference_eligible"]),
+            float(row["median_fwhm_pix_snr20"]),
+            int(row["var"]),
+        ),
+    )
+    return int(ordered[0]["var"])
+
+
+def assign_qid_times(
+    ra: np.ndarray,
+    dec: np.ndarray,
+    band: str,
+    var: int,
+    epoch_lookup: dict[tuple[str, int, int], dict[str, Any]],
+    boundary_arcsec: float,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    centers = np.asarray(
+        [
+            [epoch_lookup[(band, var, qid)]["center_ra_deg"], epoch_lookup[(band, var, qid)]["center_dec_deg"]]
+            for qid in EXPECTED_QIDS
+        ],
+        dtype=np.float64,
+    )
+    center_xyz = unit_vectors(centers[:, 0], centers[:, 1])
+    source_xyz = unit_vectors(ra, dec)
+    chord = np.linalg.norm(source_xyz[:, np.newaxis, :] - center_xyz[np.newaxis, :, :], axis=2)
+    order = np.argsort(chord, axis=1)
+    first = order[:, 0]
+    second = order[:, 1]
+    d1 = chord_to_arcsec(chord[np.arange(len(ra)), first])
+    d2 = chord_to_arcsec(chord[np.arange(len(ra)), second])
+    pair_sep = chord_to_arcsec(np.linalg.norm(center_xyz[first] - center_xyz[second], axis=1))
+    boundary_distance = np.divide(
+        d2**2 - d1**2,
+        2.0 * pair_sep,
+        out=np.full(len(ra), np.nan, dtype=np.float64),
+        where=pair_sep > 0,
+    )
+    qid = (first + 1).astype(np.int8)
+    jd = np.asarray(
+        [epoch_lookup[(band, var, int(value))]["jd_median_unique_visits"] for value in qid],
+        dtype=np.float64,
+    )
+    ambiguous = np.isfinite(boundary_distance) & (boundary_distance < boundary_arcsec)
+    return qid, jd, boundary_distance.astype(np.float32), ambiguous
+
+
+def allocate(shape: tuple[int, ...], dtype: Any, fill: Any) -> np.ndarray:
+    result = np.empty(shape, dtype=dtype)
+    result[...] = fill
+    return result
+
+
+def fill_matched(destination: np.ndarray, source: np.ndarray, match: np.ndarray, column: int) -> None:
+    selected = match >= 0
+    if destination.ndim == 2:
+        destination[selected, column] = source[match[selected]]
+    elif destination.ndim == 3:
+        destination[selected, column, :] = source[match[selected], :]
+    else:
+        raise ValueError(f"unsupported output dimensionality {destination.ndim}")
+
+
+def ingest_band(
+    layout: Layout,
+    band: str,
+    reference_var: int,
+    epoch_lookup: dict[tuple[str, int, int], dict[str, Any]],
+    output_dir: Path,
+    match_radius_arcsec: float,
+    second_radius_arcsec: float,
+    ambiguity_margin_arcsec: float,
+    qid_boundary_arcsec: float,
+    reference_snr: float,
+    reference_mag_min: float,
+    reference_mag_max: float,
+    zeropoint_min_calibrators: int,
+    zeropoint_max_scatter: float,
+) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+    reference = load_catalog(layout.catalogs[(band, reference_var)])
+    ref_mask = reference_mask(reference, reference_snr, reference_mag_min, reference_mag_max)
+    ref_indices = np.flatnonzero(ref_mask).astype(np.int32)
+    ref_ra = reference["ra"][ref_indices]
+    ref_dec = reference["dec"][ref_indices]
+    n_sources = len(ref_indices)
+    n_epochs = len(layout.epochs)
+    if n_sources == 0:
+        raise ValueError(f"reference catalogue {band} var_{reference_var} has no eligible sources")
+
+    arrays: dict[str, np.ndarray] = {
+        "matched_index": allocate((n_sources, n_epochs), np.int32, -1),
+        "separation_arcsec": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "second_separation_arcsec": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "target_second_separation_arcsec": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "match_ambiguous_reference_side": allocate((n_sources, n_epochs), bool, False),
+        "match_ambiguous_target_side": allocate((n_sources, n_epochs), bool, False),
+        "match_ambiguous": allocate((n_sources, n_epochs), bool, False),
+        "matched_ra": allocate((n_sources, n_epochs), np.float64, np.nan),
+        "matched_dec": allocate((n_sources, n_epochs), np.float64, np.nan),
+        "matched_x": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "matched_y": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "mag_auto": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "err_auto": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "flux_auto": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "fluxerr_auto": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "mag_psf": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "err_psf": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "flux_psf": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "fluxerr_psf": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "mag_aper": allocate((n_sources, n_epochs, 6), np.float32, np.nan),
+        "err_aper": allocate((n_sources, n_epochs, 6), np.float32, np.nan),
+        "valid_auto": allocate((n_sources, n_epochs), bool, False),
+        "valid_psf": allocate((n_sources, n_epochs), bool, False),
+        "valid_aper": allocate((n_sources, n_epochs, 6), bool, False),
+        "good_auto": allocate((n_sources, n_epochs), bool, False),
+        "good_psf": allocate((n_sources, n_epochs), bool, False),
+        "good_aper": allocate((n_sources, n_epochs, 6), bool, False),
+        "flags": allocate((n_sources, n_epochs), np.int16, -1),
+        "flags_weight": allocate((n_sources, n_epochs), np.int16, -1),
+        "snr": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "fwhm": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "background": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "class_star": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "elongation": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "flux_radius": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "errawin_image": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "errbwin_image": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "errthetawin_image": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "qid": allocate((n_sources, n_epochs), np.int8, 0),
+        "jd": allocate((n_sources, n_epochs), np.float64, np.nan),
+        "qid_boundary_distance_arcsec": allocate((n_sources, n_epochs), np.float32, np.nan),
+        "time_axis_ambiguous": allocate((n_sources, n_epochs), bool, False),
+    }
+    epoch_zero_auto = allocate((n_epochs,), np.float32, np.nan)
+    epoch_zero_psf = allocate((n_epochs,), np.float32, np.nan)
+    epoch_zero_aper = allocate((n_epochs, 6), np.float32, np.nan)
+    match_audits: list[dict[str, Any]] = []
+
+    for column, var in enumerate(layout.epochs):
+        target = load_catalog(layout.catalogs[(band, var)])
+        valid_target_indices = np.flatnonzero(target["valid_coord"])
+        matched = mutual_nearest_match(
+            ref_ra,
+            ref_dec,
+            target["ra"][valid_target_indices],
+            target["dec"][valid_target_indices],
+            match_radius_arcsec=match_radius_arcsec,
+            second_radius_arcsec=second_radius_arcsec,
+            ambiguity_margin_arcsec=ambiguity_margin_arcsec,
+        )
+        original_index = np.full(n_sources, -1, dtype=np.int32)
+        has_match = matched.target_index >= 0
+        original_index[has_match] = valid_target_indices[matched.target_index[has_match]]
+        arrays["matched_index"][:, column] = original_index
+        arrays["separation_arcsec"][:, column] = matched.separation_arcsec
+        arrays["second_separation_arcsec"][:, column] = matched.second_separation_arcsec
+        arrays["target_second_separation_arcsec"][:, column] = matched.target_second_separation_arcsec
+        arrays["match_ambiguous_reference_side"][:, column] = matched.reference_side_ambiguous
+        arrays["match_ambiguous_target_side"][:, column] = matched.target_side_ambiguous
+        arrays["match_ambiguous"][:, column] = matched.ambiguous
+
+        for destination, source in (
+            ("matched_ra", "ra"),
+            ("matched_dec", "dec"),
+            ("matched_x", "x"),
+            ("matched_y", "y"),
+            ("mag_auto", "mag_auto"),
+            ("err_auto", "err_auto"),
+            ("flux_auto", "flux_auto"),
+            ("fluxerr_auto", "fluxerr_auto"),
+            ("mag_psf", "mag_psf"),
+            ("err_psf", "err_psf"),
+            ("flux_psf", "flux_psf"),
+            ("fluxerr_psf", "fluxerr_psf"),
+            ("mag_aper", "mag_aper"),
+            ("err_aper", "err_aper"),
+            ("valid_auto", "valid_auto"),
+            ("valid_psf", "valid_psf"),
+            ("valid_aper", "valid_aper"),
+            ("good_auto", "good_auto"),
+            ("good_psf", "good_psf"),
+            ("good_aper", "good_aper"),
+            ("flags", "flags"),
+            ("flags_weight", "flags_weight"),
+            ("snr", "snr"),
+            ("fwhm", "fwhm"),
+            ("background", "background"),
+            ("class_star", "class_star"),
+            ("elongation", "elongation"),
+            ("flux_radius", "flux_radius"),
+            ("errawin_image", "errawin_image"),
+            ("errbwin_image", "errbwin_image"),
+            ("errthetawin_image", "errthetawin_image"),
+        ):
+            fill_matched(arrays[destination], target[source], original_index, column)
+
+        qid, jd, boundary_distance, time_ambiguous = assign_qid_times(
+            ref_ra,
+            ref_dec,
+            band,
+            var,
+            epoch_lookup,
+            qid_boundary_arcsec,
+        )
+        arrays["qid"][:, column] = qid
+        arrays["jd"][:, column] = jd
+        arrays["qid_boundary_distance_arcsec"][:, column] = boundary_distance
+        arrays["time_axis_ambiguous"][:, column] = time_ambiguous
+        epoch_zero_auto[column] = np.nanmedian(target["zero_mag_auto"])
+        epoch_zero_psf[column] = np.nanmedian(target["zero_mag_psf"])
+        epoch_zero_aper[column, :] = np.nanmedian(target["zero_mag_aper"], axis=0)
+
+        mutual_count = int(matched.mutual.sum())
+        separations = matched.separation_arcsec[matched.mutual]
+        match_audits.append(
+            {
+                "band": band,
+                "var": var,
+                "reference_var": reference_var,
+                "reference_sources": n_sources,
+                "valid_target_coordinates": len(valid_target_indices),
+                "nearest_within_radius": int(matched.nearest_within_match_radius.sum()),
+                "mutual_matches": mutual_count,
+                "nonmutual_nearest": int(matched.nearest_within_match_radius.sum() - mutual_count),
+                "match_fraction": mutual_count / n_sources,
+                "second_within_audit_radius": int((matched.second_within_radius & matched.mutual).sum()),
+                "target_second_within_audit_radius": int(
+                    (matched.target_second_within_radius & matched.mutual).sum()
+                ),
+                "reference_side_ambiguous_matches": int(matched.reference_side_ambiguous.sum()),
+                "target_side_ambiguous_matches": int(matched.target_side_ambiguous.sum()),
+                "ambiguous_matches": int(matched.ambiguous.sum()),
+                "median_separation_arcsec": float(np.nanmedian(separations)) if mutual_count else float("nan"),
+                "p95_separation_arcsec": float(np.nanpercentile(separations, 95)) if mutual_count else float("nan"),
+                "good_auto_matches": int(arrays["good_auto"][:, column].sum()),
+                "good_psf_matches": int(arrays["good_psf"][:, column].sum()),
+                "time_axis_ambiguous_sources": int(time_ambiguous.sum()),
+            }
+        )
+
+    ref_column = layout.epochs.index(reference_var)
+    auto_offsets = allocate((n_epochs,), np.float32, np.nan)
+    auto_offset_scatter = allocate((n_epochs,), np.float32, np.nan)
+    auto_offset_count = allocate((n_epochs,), np.int32, 0)
+    psf_offsets = allocate((n_epochs,), np.float32, np.nan)
+    psf_offset_scatter = allocate((n_epochs,), np.float32, np.nan)
+    psf_offset_count = allocate((n_epochs,), np.int32, 0)
+    for column in range(n_epochs):
+        for prefix in ("auto", "psf"):
+            magnitudes = arrays[f"mag_{prefix}"]
+            good = arrays[f"good_{prefix}"]
+            calibration = (
+                good[:, ref_column]
+                & good[:, column]
+                & ~arrays["match_ambiguous"][:, ref_column]
+                & ~arrays["match_ambiguous"][:, column]
+                & np.isfinite(arrays["class_star"][:, ref_column])
+                & np.isfinite(arrays["class_star"][:, column])
+                & (arrays["class_star"][:, ref_column] >= 0.8)
+                & (arrays["class_star"][:, column] >= 0.8)
+                & (magnitudes[:, ref_column] > 15.0)
+                & (magnitudes[:, ref_column] < 20.5)
+                & (arrays["snr"][:, ref_column] > 20)
+                & (arrays["snr"][:, column] > 20)
+            )
+            offset, scatter, count = robust_offset(
+                magnitudes[calibration, column] - magnitudes[calibration, ref_column]
+            )
+            if prefix == "auto":
+                auto_offsets[column] = offset
+                auto_offset_scatter[column] = scatter
+                auto_offset_count[column] = count
+            else:
+                psf_offsets[column] = offset
+                psf_offset_scatter[column] = scatter
+                psf_offset_count[column] = count
+        match_audits[column].update(
+            {
+                "auto_residual_offset_mag": float(auto_offsets[column]),
+                "auto_offset_scatter_mag": float(auto_offset_scatter[column]),
+                "auto_offset_calibrators": int(auto_offset_count[column]),
+                "psf_residual_offset_mag": float(psf_offsets[column]),
+                "psf_offset_scatter_mag": float(psf_offset_scatter[column]),
+                "psf_offset_calibrators": int(psf_offset_count[column]),
+            }
+        )
+
+    corrected_auto_global = arrays["mag_auto"] - auto_offsets[np.newaxis, :]
+    corrected_psf_global = arrays["mag_psf"] - psf_offsets[np.newaxis, :]
+
+    # The CCD is a four-quadrant mosaic.  Residual calibration is therefore
+    # estimated separately for every band x qid x epoch cell.  Calibrators
+    # must remain in the same qid as in the reference epoch; boundary objects
+    # and either direction of positional ambiguity are excluded.
+    qid_offsets_auto = allocate((n_epochs, 4), np.float32, np.nan)
+    qid_scatter_auto = allocate((n_epochs, 4), np.float32, np.nan)
+    qid_count_auto = allocate((n_epochs, 4), np.int32, 0)
+    qid_ok_auto = allocate((n_epochs, 4), bool, False)
+    qid_offsets_psf = allocate((n_epochs, 4), np.float32, np.nan)
+    qid_scatter_psf = allocate((n_epochs, 4), np.float32, np.nan)
+    qid_count_psf = allocate((n_epochs, 4), np.int32, 0)
+    qid_ok_psf = allocate((n_epochs, 4), bool, False)
+    zeropoint_audits: list[dict[str, Any]] = []
+    robust_minimum = min(10, zeropoint_min_calibrators)
+
+    for column, var in enumerate(layout.epochs):
+        for qid in EXPECTED_QIDS:
+            same_unambiguous_qid = (
+                (arrays["qid"][:, ref_column] == qid)
+                & (arrays["qid"][:, column] == qid)
+                & ~arrays["time_axis_ambiguous"][:, ref_column]
+                & ~arrays["time_axis_ambiguous"][:, column]
+                & ~arrays["match_ambiguous"][:, ref_column]
+                & ~arrays["match_ambiguous"][:, column]
+            )
+            base = (
+                same_unambiguous_qid
+                & np.isfinite(arrays["class_star"][:, ref_column])
+                & np.isfinite(arrays["class_star"][:, column])
+                & (arrays["class_star"][:, ref_column] >= 0.8)
+                & (arrays["class_star"][:, column] >= 0.8)
+                & (arrays["snr"][:, ref_column] > 20)
+                & (arrays["snr"][:, column] > 20)
+            )
+            row: dict[str, Any] = {
+                "band": band,
+                "var": var,
+                "qid": qid,
+                "reference_var": reference_var,
+                "reference_jd": epoch_lookup[(band, reference_var, qid)][
+                    "jd_median_unique_visits"
+                ],
+                "target_jd": epoch_lookup[(band, var, qid)]["jd_median_unique_visits"],
+                "minimum_calibrators": zeropoint_min_calibrators,
+                "maximum_scatter_mag": zeropoint_max_scatter,
+            }
+            for prefix in ("auto", "psf"):
+                magnitudes = arrays[f"mag_{prefix}"]
+                calibration = (
+                    base
+                    & arrays[f"good_{prefix}"][:, ref_column]
+                    & arrays[f"good_{prefix}"][:, column]
+                    & (magnitudes[:, ref_column] > 15.0)
+                    & (magnitudes[:, ref_column] < 20.5)
+                )
+                offset, scatter, count = robust_offset(
+                    magnitudes[calibration, column] - magnitudes[calibration, ref_column],
+                    minimum_points=robust_minimum,
+                )
+                qualified = (
+                    count >= zeropoint_min_calibrators
+                    and math.isfinite(scatter)
+                    and scatter <= zeropoint_max_scatter
+                )
+                qid_position = qid - 1
+                if prefix == "auto":
+                    qid_offsets_auto[column, qid_position] = offset
+                    qid_scatter_auto[column, qid_position] = scatter
+                    qid_count_auto[column, qid_position] = count
+                    qid_ok_auto[column, qid_position] = qualified
+                else:
+                    qid_offsets_psf[column, qid_position] = offset
+                    qid_scatter_psf[column, qid_position] = scatter
+                    qid_count_psf[column, qid_position] = count
+                    qid_ok_psf[column, qid_position] = qualified
+                row.update(
+                    {
+                        f"{prefix}_offset_mag": offset,
+                        f"{prefix}_scatter_mag": scatter,
+                        f"{prefix}_calibrator_count": count,
+                        f"{prefix}_qualified": qualified,
+                        f"{prefix}_failure_reason": (
+                            ""
+                            if qualified
+                            else (
+                                "count_below_minimum"
+                                if count < zeropoint_min_calibrators
+                                else "scatter_above_maximum_or_nonfinite"
+                            )
+                        ),
+                    }
+                )
+            row["both_qualified"] = bool(
+                qid_ok_auto[column, qid - 1] and qid_ok_psf[column, qid - 1]
+            )
+            zeropoint_audits.append(row)
+
+    applied_offset_auto = allocate((n_sources, n_epochs), np.float32, np.nan)
+    applied_offset_psf = allocate((n_sources, n_epochs), np.float32, np.nan)
+    zeropoint_auto_ok = allocate((n_sources, n_epochs), bool, False)
+    zeropoint_psf_ok = allocate((n_sources, n_epochs), bool, False)
+    for column in range(n_epochs):
+        for qid in EXPECTED_QIDS:
+            selected = arrays["qid"][:, column] == qid
+            applied_offset_auto[selected, column] = qid_offsets_auto[column, qid - 1]
+            applied_offset_psf[selected, column] = qid_offsets_psf[column, qid - 1]
+            zeropoint_auto_ok[selected, column] = qid_ok_auto[column, qid - 1]
+            zeropoint_psf_ok[selected, column] = qid_ok_psf[column, qid - 1]
+    corrected_auto_qid = arrays["mag_auto"] - applied_offset_auto
+    corrected_psf_qid = arrays["mag_psf"] - applied_offset_psf
+    corrected_auto_strict = np.where(zeropoint_auto_ok, corrected_auto_qid, np.nan)
+    corrected_psf_strict = np.where(zeropoint_psf_ok, corrected_psf_qid, np.nan)
+    output_path = output_dir / f"ccd{layout.ccd}_{band}_lightcurves.npz"
+    np.savez_compressed(
+        output_path,
+        band=np.asarray(band),
+        ccd=np.asarray(layout.ccd, dtype=np.int16),
+        vars=np.asarray(layout.epochs, dtype=np.int16),
+        reference_var=np.asarray(reference_var, dtype=np.int16),
+        source_id=np.arange(n_sources, dtype=np.int32),
+        ref_catalog_index=ref_indices,
+        ra=ref_ra,
+        dec=ref_dec,
+        # The generic corrected keys intentionally point to qid calibration.
+        # Downstream candidate selection must additionally require the matching
+        # zeropoint_*_ok mask, or use the pre-masked *_strict arrays.
+        mag_auto_corrected=corrected_auto_qid.astype(np.float32),
+        mag_psf_corrected=corrected_psf_qid.astype(np.float32),
+        mag_auto_corrected_qid=corrected_auto_qid.astype(np.float32),
+        mag_psf_corrected_qid=corrected_psf_qid.astype(np.float32),
+        mag_auto_corrected_strict=corrected_auto_strict.astype(np.float32),
+        mag_psf_corrected_strict=corrected_psf_strict.astype(np.float32),
+        mag_auto_corrected_global=corrected_auto_global.astype(np.float32),
+        mag_psf_corrected_global=corrected_psf_global.astype(np.float32),
+        applied_qid_offset_auto=applied_offset_auto,
+        applied_qid_offset_psf=applied_offset_psf,
+        zeropoint_auto_ok=zeropoint_auto_ok,
+        zeropoint_psf_ok=zeropoint_psf_ok,
+        qid_relative_offset_auto=qid_offsets_auto,
+        qid_relative_offset_psf=qid_offsets_psf,
+        qid_relative_scatter_auto=qid_scatter_auto,
+        qid_relative_scatter_psf=qid_scatter_psf,
+        qid_relative_count_auto=qid_count_auto,
+        qid_relative_count_psf=qid_count_psf,
+        qid_relative_ok_auto=qid_ok_auto,
+        qid_relative_ok_psf=qid_ok_psf,
+        relative_offset_auto=auto_offsets,
+        relative_offset_psf=psf_offsets,
+        relative_offset_auto_scatter=auto_offset_scatter,
+        relative_offset_psf_scatter=psf_offset_scatter,
+        relative_offset_auto_count=auto_offset_count,
+        relative_offset_psf_count=psf_offset_count,
+        epoch_zero_mag_auto=epoch_zero_auto,
+        epoch_zero_mag_psf=epoch_zero_psf,
+        epoch_zero_mag_aper=epoch_zero_aper,
+        **arrays,
+    )
+
+    source_rows = []
+    for source_id in range(n_sources):
+        source_rows.append(
+            {
+                "band": band,
+                "source_id": source_id,
+                "reference_var": reference_var,
+                "ref_catalog_index": int(ref_indices[source_id]),
+                "ra": float(ref_ra[source_id]),
+                "dec": float(ref_dec[source_id]),
+                "matched_epochs": int((arrays["matched_index"][source_id] >= 0).sum()),
+                "good_auto_epochs": int(arrays["good_auto"][source_id].sum()),
+                "good_psf_epochs": int(arrays["good_psf"][source_id].sum()),
+                "ambiguous_match_epochs": int(arrays["match_ambiguous"][source_id].sum()),
+                "ambiguous_time_epochs": int(arrays["time_axis_ambiguous"][source_id].sum()),
+                "median_match_separation_arcsec": float(np.nanmedian(arrays["separation_arcsec"][source_id])),
+            }
+        )
+    write_csv(output_dir / f"sources_{band}.csv", source_rows)
+
+    summary = {
+        "band": band,
+        "reference_var": reference_var,
+        "reference_sources": n_sources,
+        "match_fraction_min": min(float(row["match_fraction"]) for row in match_audits),
+        "match_fraction_max": max(float(row["match_fraction"]) for row in match_audits),
+        "ambiguous_match_total": int(arrays["match_ambiguous"].sum()),
+        "time_axis_ambiguous_total": int(arrays["time_axis_ambiguous"].sum()),
+        "zeropoint_cells": len(zeropoint_audits),
+        "zeropoint_auto_qualified_cells": int(qid_ok_auto.sum()),
+        "zeropoint_psf_qualified_cells": int(qid_ok_psf.sum()),
+        "zeropoint_both_qualified_cells": int((qid_ok_auto & qid_ok_psf).sum()),
+        "npz": str(output_path.resolve()),
+    }
+    return summary, match_audits, zeropoint_audits
+
+
+def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+    if not rows:
+        raise ValueError(f"cannot write an empty CSV: {path}")
+    fieldnames: list[str] = []
+    for row in rows:
+        for key in row:
+            if key not in fieldnames:
+                fieldnames.append(key)
+    with path.open("x", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def run_pipeline(
+    input_root: Path,
+    output_dir: Path,
+    reference_g: int | None = None,
+    reference_r: int | None = None,
+    match_radius_arcsec: float = 0.8,
+    second_radius_arcsec: float = 1.5,
+    ambiguity_margin_arcsec: float = 0.5,
+    qid_boundary_arcsec: float = 60.0,
+    reference_snr: float = 10.0,
+    reference_mag_min: float = 14.0,
+    reference_mag_max: float = 22.5,
+    zeropoint_min_calibrators: int = 200,
+    zeropoint_max_scatter: float = 0.03,
+    verify_checksums: bool = False,
+    ccd: int = 2,
+) -> dict[str, Any]:
+    if match_radius_arcsec <= 0:
+        raise ValueError("match radius must be positive")
+    if second_radius_arcsec < match_radius_arcsec:
+        raise ValueError("second-neighbour audit radius must be >= match radius")
+    if zeropoint_min_calibrators < 1:
+        raise ValueError("zeropoint_min_calibrators must be positive")
+    if zeropoint_max_scatter <= 0:
+        raise ValueError("zeropoint_max_scatter must be positive")
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise FileExistsError(f"refusing to overwrite non-empty output directory: {output_dir}")
+
+    layout = discover_layout(input_root, ccd)
+    checksum_rows = verify_manifest(layout) if verify_checksums else []
+    epoch_rows, epoch_lookup = build_epoch_map(layout)
+
+    audits: list[dict[str, Any]] = []
+    for band in EXPECTED_BANDS:
+        for var in layout.epochs:
+            data = load_catalog(layout.catalogs[(band, var)])
+            audits.append(
+                catalogue_audit(
+                    band,
+                    var,
+                    layout.catalogs[(band, var)],
+                    data,
+                    reference_snr,
+                    reference_mag_min,
+                    reference_mag_max,
+                )
+            )
+    chosen = {
+        "g": choose_reference([row for row in audits if row["band"] == "g"], reference_g),
+        "r": choose_reference([row for row in audits if row["band"] == "r"], reference_r),
+    }
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_csv(output_dir / "epoch_map.csv", epoch_rows)
+    write_csv(output_dir / "catalog_audit.csv", audits)
+    if checksum_rows:
+        write_csv(output_dir / "checksum_audit.csv", checksum_rows)
+
+    match_rows: list[dict[str, Any]] = []
+    zeropoint_rows: list[dict[str, Any]] = []
+    band_summaries = []
+    for band in EXPECTED_BANDS:
+        summary, band_matches, band_zeropoints = ingest_band(
+            layout,
+            band,
+            chosen[band],
+            epoch_lookup,
+            output_dir,
+            match_radius_arcsec,
+            second_radius_arcsec,
+            ambiguity_margin_arcsec,
+            qid_boundary_arcsec,
+            reference_snr,
+            reference_mag_min,
+            reference_mag_max,
+            zeropoint_min_calibrators,
+            zeropoint_max_scatter,
+        )
+        band_summaries.append(summary)
+        match_rows.extend(band_matches)
+        zeropoint_rows.extend(band_zeropoints)
+    write_csv(output_dir / "match_audit.csv", match_rows)
+    write_csv(output_dir / "zeropoint_audit.csv", zeropoint_rows)
+
+    summary = {
+        "ccd": ccd,
+        "epochs": list(layout.epochs),
+        "input_root": str(layout.root),
+        "output_dir": str(output_dir.resolve()),
+        "input_catalogues": len(layout.catalogs),
+        "input_files_modified": False,
+        "group_interval_contract": "start_jd <= obsjd < end_jd",
+        "qid_time_contract": "median obsjd of unique filefracday values for the nearest qid center",
+        "match_contract": "mutual nearest neighbour; one-to-one; spherical 3D unit-vector search",
+        "relative_calibration_contract": (
+            "per band x qid x epoch; same qid in reference and target; "
+            "FLAGS=FLAGS_WEIGHT=0, CLASS_STAR>=0.8, SNR>20, "
+            "15<reference mag<20.5, no bidirectional match ambiguity, "
+            "and no qid-boundary ambiguity"
+        ),
+        "zeropoint_min_calibrators": zeropoint_min_calibrators,
+        "zeropoint_max_scatter_mag": zeropoint_max_scatter,
+        "match_radius_arcsec": match_radius_arcsec,
+        "second_radius_arcsec": second_radius_arcsec,
+        "ambiguity_margin_arcsec": ambiguity_margin_arcsec,
+        "qid_boundary_arcsec": qid_boundary_arcsec,
+        "references": chosen,
+        "bands": band_summaries,
+    }
+    with (output_dir / "run_summary.json").open("x", encoding="utf-8") as handle:
+        json.dump(summary, handle, ensure_ascii=False, indent=2)
+    return summary
+

@@ -1,0 +1,30 @@
+{
+  "primary_view": "PUBLISHED_LIGHTCURVE_SUMMARY_TABULAR_CLASSIFICATION",
+  "independent_primary_objects": 4980,
+  "primary_class_counts": {
+    "AGN": 1661,
+    "STAR_FORMING_GALAXY": 1713,
+    "VARIABLE": 1606
+  },
+  "default_feature_count": 11,
+  "actual_epoch_subset_objects": 185,
+  "actual_epoch_rows": 63807,
+  "valid_epoch_magnitude_rows": 60021,
+  "actual_epoch_at_least20_by_class": {
+    "AGN": 62,
+    "STAR_FORMING_GALAXY": 62,
+    "VARIABLE": 54
+  },
+  "full_epoch_1000_each": false,
+  "tabular_1000_each": true,
+  "training_performed": false,
+  "default_loader": "load_dataset.py",
+  "measurement_time_scope_mjd": [
+    58849,
+    59945
+  ],
+  "summary_time_scope": "Full IRSA DR24 release; distinct from local epoch range",
+  "all_views_split_authority": "all_view_splits.csv",
+  "test_sealed": true,
+  "no_synthetic_measurements": true
+}

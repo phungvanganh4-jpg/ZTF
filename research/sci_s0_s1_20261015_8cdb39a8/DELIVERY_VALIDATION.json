@@ -1,0 +1,23 @@
+{
+  "python_syntax": {
+    "baseline_v2.py": true,
+    "build_handoff.py": true,
+    "finalize_s1.py": true,
+    "finalize_s1_repair.py": true,
+    "future_fit_adapter.py": true,
+    "prepare_s0.py": true,
+    "s1_readonly.py": true,
+    "sci_core.py": true,
+    "test_s0.py": true
+  },
+  "json_parse_count": 36,
+  "fit_plan_sum": 24,
+  "actual_ledger_lines": 1,
+  "read_sum": 306333,
+  "footprint_rows": 22,
+  "measurement_rows": 1639079,
+  "approved_features": {},
+  "scientific_policy_unchanged": true,
+  "old_references_unchanged": true,
+  "resource_calls": 17
+}

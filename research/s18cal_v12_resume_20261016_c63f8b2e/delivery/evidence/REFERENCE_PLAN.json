@@ -1,0 +1,18 @@
+{
+  "scale": 2049,
+  "levels": [
+    {
+      "scale": 1025,
+      "seeing": "SEEING_UNRESOLVED",
+      "pool": 0
+    },
+    {
+      "scale": 2049,
+      "seeing": "SEEING_MEASURED",
+      "pool": 285
+    }
+  ],
+  "stop_reason": "",
+  "source_id": 18,
+  "reference": 2
+}

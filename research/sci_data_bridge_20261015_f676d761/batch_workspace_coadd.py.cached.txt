@@ -1,0 +1,149 @@
+import os
+import subprocess
+
+
+
+def main_group():
+    source_list = [
+              "CHQ01","CHQ02","CHQ03","CHQ04",
+              "CHQ05","CHQ07","CHQ06","CHQ08",
+              "CHQ09","CHQ10","CHQ11"
+            ]
+    
+
+    workspace_dir_list = [
+        f"/data1/jiaqi/S82_ztf/AGN-curve/workspace_{source}" for source in source_list
+    ]
+
+    main_csv_list = [
+        f"/data1/jiaqi/S82_ztf/ztf_csv/{source}_ztf.csv" for source in source_list
+    ]
+
+    min_group_size_g_list = [15,15,15,32,32,32,20,25,25,40,40]
+    min_group_size_r_list = [15,15,15,28,28,28,20,25,25,40,40]
+
+    number_of_bins_list = [170,170,170,170,170,170,160,170,170,170,170]
+    window_size_list = [8,8,8,8,8,8,8,8,8,8,8]
+    zero_threshold_list = [6,6,6,6,6,6,6,6,6,6,6]
+    neighborhood_size_list = [20,20,20,20,20,20,15,20,20,20,20]
+
+    sub_processes = []
+    for (
+        source,
+        workspace_dir,main_csv,min_g,min_r,
+        number_of_bins,window_size,zero_threshold,neighborhood_size
+    ) in zip(
+        source_list,
+        workspace_dir_list,
+        main_csv_list,
+        min_group_size_g_list,
+        min_group_size_r_list,
+        number_of_bins_list,
+        window_size_list,
+        zero_threshold_list,
+        neighborhood_size_list,
+    ):
+        if not (source in ["CHQ04","CHQ05","CHQ07"]):
+            continue
+        
+        cmdline = [
+            "python","-m","AGN_curve.coadd_main_cli",
+            "--mode","auto_group",
+            "--csv_file",main_csv,
+            "--input_prefix",workspace_dir,
+            "--min_group_size_g",str(min_g),
+            "--min_group_size_r",str(min_r),
+            "--number_of_bins",str(number_of_bins),
+            "--window_size",str(window_size),
+            "--zero_threshold",str(zero_threshold),
+            "--neighborhood_size",str(neighborhood_size),
+        ]
+
+        print(" ".join(cmdline))
+        # submit subprocess asynchronously
+        p = subprocess.Popen(cmdline)
+        sub_processes.append(p)
+    
+    for p in sub_processes:
+        p.wait()
+
+def main_process(mode='preprocessing'):
+    source_list = [
+              "CHQ01","CHQ02","CHQ03","CHQ04",
+              "CHQ05","CHQ07","CHQ06","CHQ08",
+              "CHQ09","CHQ10","CHQ11"
+            ]
+    
+
+    workspace_dir_list = [
+        f"/data1/jiaqi/S82_ztf/AGN-curve/workspace_{source}" for source in source_list
+    ]
+
+    subprocesses = []
+    for source, workspace_dir in zip(
+        source_list,
+        workspace_dir_list
+    ):
+        if not (source in ["CHQ04","CHQ05","CHQ07"]):
+            continue
+
+        group_csv_file = f"{workspace_dir}/auto_group.csv"
+        for band in ['g','r']:
+            csv_file = f"{workspace_dir}/{band}_data.csv"
+            input_prefix = f"{workspace_dir}/{band}_data/"
+            cmdline = [
+                "python","-m","AGN_curve.coadd_main_cli",
+                "--mode",mode,
+                "--csv_file",csv_file,
+                "--group_csv_file",group_csv_file,
+                "--input_prefix",input_prefix,
+                "--output_weight_suffix",".weight.fits",
+                "--output_before_coadd_prefix",f"{workspace_dir}/{band}_data_preprocessed/",
+                "--resample_prefix",f"{workspace_dir}/{band}_resample/",
+                "--combine_type", "WEIGHTED",
+                "--output_coadd_prefix",f"{workspace_dir}/{band}_coadd/",
+                "--scamp_ref_catalog", "GAIA-EDR3_0209+0055_r91.cat",
+                "--zero_mag_ref_catalog", "ps1_ref_cat.fits",
+                "--zero_mag_column", "gmag" if band=='g' else "rmag",
+                "--checkimg_before_coadd_prefix",f"{workspace_dir}/{band}_checkimg_preprocessed/",
+                "--sex_checkimage_type", "OBJECTS,APERTURES",
+                "--bkg_bw","256",
+                "--bkg_bh","256",
+                "--bkg_fw","3",
+                "--bkg_fh","3",
+                "--bkg_addiatonal_threshold","10"
+            ]
+
+            print(" ".join(cmdline))
+            # submit subprocess asynchronously
+            p = subprocess.Popen(cmdline)
+            subprocesses.append(p)
+
+    for p in subprocesses:
+        p.wait()
+    
+def main_coadd():
+    pass
+
+
+if __name__ == "__main__":
+    #main_group()
+    #main_process(mode='preprocessing')
+    #main_process(mode='coadd')
+    #main_process(mode='scamp')
+    #main_process(mode='catalog')
+    main_process(mode='zero_mag')
+
+"""
+swarp workspace_CHQ01/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ02/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ03/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ04/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ05/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ06/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ07/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ08/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ09/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ10/r_coadd/var_0/ztf_coadd_WEIGHTED.fits \
+      workspace_CHQ11/r_coadd/var_0/ztf_coadd_WEIGHTED.fits
+"""

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0/ztf_coadd_WEIGHTED.cat",
+    "mode": "ldac_header",
+    "basis": "IMAGE_LINK exact catalog + cached coadd_main_cli Catalog output image-to-catalog and zero_mag.py .cat->.cat.fits"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.cat",
+    "mode": "ldac_header",
+    "basis": "IMAGE_LINK exact catalog + cached coadd_main_cli Catalog output image-to-catalog and zero_mag.py .cat->.cat.fits"
+  }
+]

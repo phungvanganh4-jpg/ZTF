@@ -1,0 +1,10 @@
+{
+  "target_rows": 21,
+  "control_rows": 2520,
+  "frozen_selection_equal": true,
+  "covariance_failed_rows_NaN": true,
+  "reported_passes_meet_thresholds": true,
+  "flux_formula_checked": true,
+  "time_and_total_error_unfabricated": true,
+  "check_scope": "New continuation outputs only; old audits and hashes not rerun"
+}

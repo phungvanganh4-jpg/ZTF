@@ -1,0 +1,4510 @@
+{
+  "dataset_version": "LC-PILOT-A1.1-CCD1-r-original233-7185755c",
+  "source_description": "固定20源/21窗/原233条的候选图像诊断预览。图像与旧星表版本绑定、真实时间支持、物理身份均未认证。",
+  "source_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "display_order": [
+    18,
+    19,
+    14,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17
+  ],
+  "real_image_count": 41,
+  "completion": "LOCAL_REAL_DIAGNOSTIC_IMAGES_AVAILABLE_SCI_UNCERTIFIED",
+  "objects": [
+    {
+      "source_id": 18,
+      "reference_var": 2,
+      "matched_epochs": 20,
+      "cards": [
+        {
+          "source_id": 18,
+          "var": 2,
+          "image": "assets/source_18_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 140,
+          "reference_row_zero_based": 140,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            858.6473141713986,
+            282.6309856786147
+          ],
+          "bounds_zero_based_exclusive": [
+            827,
+            892,
+            251,
+            316
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.11771411648263,
+            51.06927109844103
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.574800701141358,
+            5.858333263397229
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "19437212247f747540e407536dc5100b77c438c537bc78c3529de1078aeeb616",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5389,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 18,
+          "var": 1,
+          "image": "assets/source_18_var_01.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 36,
+          "reference_row_zero_based": 140,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_1/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            852.712180785104,
+            245.6118729120717
+          ],
+          "bounds_zero_based_exclusive": [
+            821,
+            886,
+            214,
+            279
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.11759845949197,
+            51.06937877367335
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.46292007446289,
+            8.82464439392091
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "e1769d3b8b0574b515c95e3aad28ff7e0c0a1f362edc9eb389db13095acc4de2",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5187,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 18,
+          "var": 20,
+          "image": "assets/source_18_var_20.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 25,
+          "reference_row_zero_based": 140,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_20/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            972.8973570897247,
+            257.11482460062416
+          ],
+          "bounds_zero_based_exclusive": [
+            941,
+            1006,
+            225,
+            290
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.11750470320496,
+            51.06930624640378
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -22.716274185180666,
+            19.597814407348636
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "2b56a2b0f59b10fd6ce2ce4942638e1823b9086682fb67a0b821a204918b04ae",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4867,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 19,
+      "reference_var": 2,
+      "matched_epochs": 18,
+      "cards": [
+        {
+          "source_id": 19,
+          "var": 2,
+          "image": "assets/source_19_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 144,
+          "reference_row_zero_based": 144,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1126.3885339878834,
+            287.92342013877396
+          ],
+          "bounds_zero_based_exclusive": [
+            1094,
+            1159,
+            256,
+            321
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.9979764559296,
+            51.071885603738245
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.879555416107177,
+            8.592156524658215
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "2dbb2846e01e76c8b4e5624b43c33a95e6e988aede3f5de387923a779ac2e585",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5375,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 19,
+          "var": 1,
+          "image": "assets/source_19_var_01.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 38,
+          "reference_row_zero_based": 144,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_1/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1119.8413475653115,
+            250.34378485979823
+          ],
+          "bounds_zero_based_exclusive": [
+            1088,
+            1153,
+            218,
+            283
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.99813121437555,
+            51.07183574474035
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.830963592529297,
+            10.71500972747804
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "1a7c85101c17c8a2a7015fe85ae863de06561f955730a17013057b5baede5497",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4573,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 19,
+          "var": 19,
+          "image": "assets/source_19_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 151,
+          "reference_row_zero_based": 144,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1250.4338701240413,
+            277.9359999931471
+          ],
+          "bounds_zero_based_exclusive": [
+            1218,
+            1283,
+            246,
+            311
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.9980076332065,
+            51.07186437486575
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.016694641113281,
+            13.864934120178233
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "83b420064e154bf67e6dca047916a20d49d36a68454ac95f6db691f83baadda3",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5206,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 14,
+      "reference_var": 2,
+      "matched_epochs": 17,
+      "cards": [
+        {
+          "source_id": 14,
+          "var": 2,
+          "image": "assets/source_14_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 113,
+          "reference_row_zero_based": 113,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1045.1230504610744,
+            268.75010485717803
+          ],
+          "bounds_zero_based_exclusive": [
+            1013,
+            1078,
+            237,
+            302
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.03420469748377,
+            51.06616719495432
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -7.613851814270019,
+            32.23302009582564
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "71a956af7040d6b80bf5c33505a1ab93ff0a888ac8c46f693e37fe7180ea88be",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5213,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 14,
+          "var": 1,
+          "image": "assets/source_14_var_01.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 16,
+          "reference_row_zero_based": 113,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_1/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1038.8430420411387,
+            231.46229941027832
+          ],
+          "bounds_zero_based_exclusive": [
+            1007,
+            1072,
+            199,
+            264
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.03424143642872,
+            51.06619960366241
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.514875946044922,
+            29.219618835449303
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "6cb7954b38c34d6ce82c1a3ad55149b02ab10c1873e2bc4d7268925efe668698",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3530,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 14,
+          "var": 20,
+          "image": "assets/source_14_var_20.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 12,
+          "reference_row_zero_based": 113,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_20/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1158.8164599829825,
+            243.28439920492428
+          ],
+          "bounds_zero_based_exclusive": [
+            1127,
+            1192,
+            211,
+            276
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.03423661489654,
+            51.06618347309419
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -23.91031799316406,
+            37.89750091552779
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "cc4bca50ab194bd29fabb86efc49cfe45b0d3b7fc83b58e2e38e402f3bf3cc98",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4031,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 0,
+      "reference_var": 2,
+      "matched_epochs": 11,
+      "cards": [
+        {
+          "source_id": 0,
+          "var": 2,
+          "image": "assets/source_00_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 7,
+          "reference_row_zero_based": 7,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            760.3568244906551,
+            212.2469826796587
+          ],
+          "bounds_zero_based_exclusive": [
+            728,
+            793,
+            180,
+            245
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.16115819428634,
+            51.049043960019496
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.983004341125488,
+            106.57874572754025
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "3a9f8338a328fc3c63bb2f968f9f1b1d0f4af2113b72614794685a046fe58c4d",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3369,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 0,
+          "var": 2,
+          "image": "assets/source_00_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 7,
+          "reference_row_zero_based": 7,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            760.3568244906551,
+            212.2469826796587
+          ],
+          "bounds_zero_based_exclusive": [
+            728,
+            793,
+            180,
+            245
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.16115819428634,
+            51.049043960019496
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.983004341125488,
+            106.57874572754025
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "3a9f8338a328fc3c63bb2f968f9f1b1d0f4af2113b72614794685a046fe58c4d",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3369,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 0,
+          "var": 13,
+          "image": "assets/source_00_var_13.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 6,
+          "reference_row_zero_based": 7,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_13/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            850.8883117738383,
+            201.07511681197457
+          ],
+          "bounds_zero_based_exclusive": [
+            819,
+            884,
+            169,
+            234
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.1611483998456,
+            51.04907482789841
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -19.37832313537598,
+            88.92006561279304
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "94cc8b7df04d7cea372edda70a8f773d4aedce7478cec92962d71007da0ff73c",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 2947,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 1,
+      "reference_var": 2,
+      "matched_epochs": 11,
+      "cards": [
+        {
+          "source_id": 1,
+          "var": 2,
+          "image": "assets/source_01_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 9,
+          "reference_row_zero_based": 9,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            850.2174747127597,
+            219.09638789292285
+          ],
+          "bounds_zero_based_exclusive": [
+            818,
+            883,
+            187,
+            252
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.1210288553052,
+            51.0513757616184
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.25373321533203,
+            43.033425292969355
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "02152144b4e13bee05fe51a7a96b1f9934d626387e9cb93a18e76f5ca5255308",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3576,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 1,
+          "var": 2,
+          "image": "assets/source_01_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 9,
+          "reference_row_zero_based": 9,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            850.2174747127597,
+            219.09638789292285
+          ],
+          "bounds_zero_based_exclusive": [
+            818,
+            883,
+            187,
+            252
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.1210288553052,
+            51.0513757616184
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.25373321533203,
+            43.033425292969355
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "02152144b4e13bee05fe51a7a96b1f9934d626387e9cb93a18e76f5ca5255308",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3576,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 1,
+          "var": 13,
+          "image": "assets/source_01_var_13.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 1,
+          "reference_row_zero_based": 9,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_13/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            940.3737423540188,
+            207.21252357941012
+          ],
+          "bounds_zero_based_exclusive": [
+            908,
+            973,
+            175,
+            240
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.1211725487478,
+            51.051199346478164
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -17.82221008300781,
+            47.224586181640795
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "fc7a2fce9fc4cdaa3e59983ad12bf5e612238c06334ca392fff59537f53355b9",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3025,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 2,
+      "reference_var": 2,
+      "matched_epochs": 10,
+      "cards": [
+        {
+          "source_id": 2,
+          "var": 2,
+          "image": "assets/source_02_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 12,
+          "reference_row_zero_based": 12,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            908.3935882813607,
+            218.18480589664614
+          ],
+          "bounds_zero_based_exclusive": [
+            876,
+            941,
+            186,
+            251
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.0950090110145,
+            51.05137546622587
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.450284538269043,
+            30.78217102050795
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "b5073f0d0a2f744a6e28991e0f83856009f435f14b612160a13d3e7f0bf1b368",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3211,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 2,
+          "var": 2,
+          "image": "assets/source_02_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 12,
+          "reference_row_zero_based": 12,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            908.3935882813607,
+            218.18480589664614
+          ],
+          "bounds_zero_based_exclusive": [
+            876,
+            941,
+            186,
+            251
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.0950090110145,
+            51.05137546622587
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.450284538269043,
+            30.78217102050795
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "b5073f0d0a2f744a6e28991e0f83856009f435f14b612160a13d3e7f0bf1b368",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3211,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 2,
+          "var": 12,
+          "image": "assets/source_02_var_12.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 161,
+          "reference_row_zero_based": 12,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_12/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            982.8661005351205,
+            312.6843810309315
+          ],
+          "bounds_zero_based_exclusive": [
+            951,
+            1016,
+            281,
+            346
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.09498421386004,
+            51.051371565136726
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -3.4207220745086673,
+            23.116255035400506
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "56264e1fab5fe7b2fbf9347c04fd6d33d82d27af8c16ba0d2d9b95039f0e5d04",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5276,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 3,
+      "reference_var": 2,
+      "matched_epochs": 11,
+      "cards": [
+        {
+          "source_id": 3,
+          "var": 2,
+          "image": "assets/source_03_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 17,
+          "reference_row_zero_based": 17,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            746.5450469077114,
+            209.60032740567885
+          ],
+          "bounds_zero_based_exclusive": [
+            715,
+            780,
+            178,
+            243
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.1673138598483,
+            51.0482363532282
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.617142791748046,
+            81.98913391113295
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "4e381424419e0c2a3052e7589749ce736037e1f7548132b70a7619a8bb69649e",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3350,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 3,
+          "var": 2,
+          "image": "assets/source_03_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 17,
+          "reference_row_zero_based": 17,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            746.5450469077114,
+            209.60032740567885
+          ],
+          "bounds_zero_based_exclusive": [
+            715,
+            780,
+            178,
+            243
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.1673138598483,
+            51.0482363532282
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.617142791748046,
+            81.98913391113295
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "4e381424419e0c2a3052e7589749ce736037e1f7548132b70a7619a8bb69649e",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3350,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 3,
+          "var": 13,
+          "image": "assets/source_03_var_13.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 5,
+          "reference_row_zero_based": 17,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_13/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            837.0433605857929,
+            198.39240001466078
+          ],
+          "bounds_zero_based_exclusive": [
+            805,
+            870,
+            166,
+            231
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.16732023927432,
+            51.0482576843594
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -18.67801025390625,
+            84.9872332763672
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "3aa7bd382b70c9033cda974291e07dbec5c31c0aff8ca4dd134c597467bc7f4b",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 2815,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 4,
+      "reference_var": 2,
+      "matched_epochs": 12,
+      "cards": [
+        {
+          "source_id": 4,
+          "var": 2,
+          "image": "assets/source_04_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 18,
+          "reference_row_zero_based": 18,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            792.4326884010266,
+            224.97864472487754
+          ],
+          "bounds_zero_based_exclusive": [
+            760,
+            825,
+            193,
+            258
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.14690996400617,
+            51.05276916261412
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.968279228210449,
+            39.74862213134786
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "9ca7cf89ea0a14fad53c2b2b9f4974cf19e96dcc67c9631f6113f109bc723f0b",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4366,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 4,
+          "var": 2,
+          "image": "assets/source_04_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 18,
+          "reference_row_zero_based": 18,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            792.4326884010266,
+            224.97864472487754
+          ],
+          "bounds_zero_based_exclusive": [
+            760,
+            825,
+            193,
+            258
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.14690996400617,
+            51.05276916261412
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -8.968279228210449,
+            39.74862213134786
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "9ca7cf89ea0a14fad53c2b2b9f4974cf19e96dcc67c9631f6113f109bc723f0b",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4366,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 4,
+          "var": 19,
+          "image": "assets/source_04_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 22,
+          "reference_row_zero_based": 18,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            916.8299833169372,
+            215.0471731064922
+          ],
+          "bounds_zero_based_exclusive": [
+            885,
+            950,
+            183,
+            248
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.14681922059077,
+            51.05282281324582
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -13.173278427124023,
+            22.730197601318388
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "2dc9e4467dee72b9a68d4c99faca7df716a448bd883db0464e67063a850fb195",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3370,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 5,
+      "reference_var": 2,
+      "matched_epochs": 12,
+      "cards": [
+        {
+          "source_id": 5,
+          "var": 2,
+          "image": "assets/source_05_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 25,
+          "reference_row_zero_based": 25,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            925.4421382008313,
+            232.29462672987484
+          ],
+          "bounds_zero_based_exclusive": [
+            893,
+            958,
+            200,
+            265
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.087484043204,
+            51.055415294508144
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.899662742614746,
+            21.698122940063485
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "c62c70b63103adfc774c6d9f7c3064aff79c1a5dab0dd06375b0d0a3e1c763dc",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4184,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 5,
+          "var": 2,
+          "image": "assets/source_05_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 25,
+          "reference_row_zero_based": 25,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            925.4421382008313,
+            232.29462672987484
+          ],
+          "bounds_zero_based_exclusive": [
+            893,
+            958,
+            200,
+            265
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.087484043204,
+            51.055415294508144
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.899662742614746,
+            21.698122940063485
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "c62c70b63103adfc774c6d9f7c3064aff79c1a5dab0dd06375b0d0a3e1c763dc",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4184,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 5,
+          "var": 19,
+          "image": "assets/source_05_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 19,
+          "reference_row_zero_based": 25,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1049.5615962555335,
+            222.3804498534878
+          ],
+          "bounds_zero_based_exclusive": [
+            1018,
+            1083,
+            190,
+            255
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.0875086587942,
+            51.05544917626697
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -12.819932556152343,
+            19.249792709350615
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "e2779e1915dcf2ddb31af1d84345fc2c1f03150256fd58d95880d7758087f104",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3201,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 6,
+      "reference_var": 2,
+      "matched_epochs": 11,
+      "cards": [
+        {
+          "source_id": 6,
+          "var": 2,
+          "image": "assets/source_06_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 41,
+          "reference_row_zero_based": 41,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1235.0699853724323,
+            243.89007519128427
+          ],
+          "bounds_zero_based_exclusive": [
+            1203,
+            1268,
+            212,
+            277
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.94908481917437,
+            51.05993078683918
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.26878059387207,
+            18.49174240112306
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "ce8b83d0559b2673e1d2cbd4ffbeadcc291d3ac28477958de7a340635a8b0c7a",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3511,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 6,
+          "var": 2,
+          "image": "assets/source_06_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 41,
+          "reference_row_zero_based": 41,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1235.0699853724323,
+            243.89007519128427
+          ],
+          "bounds_zero_based_exclusive": [
+            1203,
+            1268,
+            212,
+            277
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.94908481917437,
+            51.05993078683918
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.26878059387207,
+            18.49174240112306
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "ce8b83d0559b2673e1d2cbd4ffbeadcc291d3ac28477958de7a340635a8b0c7a",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3511,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 6,
+          "var": 13,
+          "image": "assets/source_06_var_13.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 23,
+          "reference_row_zero_based": 41,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_13/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1325.7252460788845,
+            232.69449934539762
+          ],
+          "bounds_zero_based_exclusive": [
+            1294,
+            1359,
+            201,
+            266
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.94897144982986,
+            51.05992634466844
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -20.960765533447265,
+            30.273731536865256
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "8e4736883212f6e1815d6f6af90b0ef7be3daf2841e6ab6f9611bbd11afef612",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 2870,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 7,
+      "reference_var": 2,
+      "matched_epochs": 13,
+      "cards": [
+        {
+          "source_id": 7,
+          "var": 2,
+          "image": "assets/source_07_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 44,
+          "reference_row_zero_based": 44,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            873.8425799673328,
+            239.35878218903645
+          ],
+          "bounds_zero_based_exclusive": [
+            842,
+            907,
+            207,
+            272
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.11060905793192,
+            51.05717560557423
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.849967422485351,
+            33.9446976470951
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "5a1cd3e5182a91eaef1394d216c2dea880f1c86f641703ebec8b1b312c471933",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4883,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 7,
+          "var": 2,
+          "image": "assets/source_07_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 44,
+          "reference_row_zero_based": 44,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            873.8425799673328,
+            239.35878218903645
+          ],
+          "bounds_zero_based_exclusive": [
+            842,
+            907,
+            207,
+            272
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.11060905793192,
+            51.05717560557423
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.849967422485351,
+            33.9446976470951
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "5a1cd3e5182a91eaef1394d216c2dea880f1c86f641703ebec8b1b312c471933",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4883,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 7,
+          "var": 19,
+          "image": "assets/source_07_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 67,
+          "reference_row_zero_based": 44,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            998.0219674613722,
+            229.28500516563236
+          ],
+          "bounds_zero_based_exclusive": [
+            966,
+            1031,
+            197,
+            262
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.11060635933583,
+            51.05717419862354
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -13.8556791305542,
+            39.15552520751977
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "75dca7379be1d32184a1555fe1ae783074b9cddd67e83cd3eab47a480d3e0193",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3931,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 8,
+      "reference_var": 2,
+      "matched_epochs": 1,
+      "cards": [
+        {
+          "source_id": 8,
+          "var": 2,
+          "image": "assets/source_08_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 45,
+          "reference_row_zero_based": 45,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            707.5266091802146,
+            245.51466180088073
+          ],
+          "bounds_zero_based_exclusive": [
+            676,
+            741,
+            214,
+            279
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.18503086266114,
+            51.05814886439444
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.794761943817139,
+            18.282393875122143
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "defd21cb31f3bd8e546f7a675ff62ad9147b258fc9af809e13ead03aee1aa629",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5334,
+          "parent_stat_unchanged": true,
+          "role": "参考候选（唯一历史匹配窗）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 8,
+          "var": 2,
+          "image": "assets/source_08_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 45,
+          "reference_row_zero_based": 45,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            707.5266091802146,
+            245.51466180088073
+          ],
+          "bounds_zero_based_exclusive": [
+            676,
+            741,
+            214,
+            279
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.18503086266114,
+            51.05814886439444
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.794761943817139,
+            18.282393875122143
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "defd21cb31f3bd8e546f7a675ff62ad9147b258fc9af809e13ead03aee1aa629",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5334,
+          "parent_stat_unchanged": true,
+          "role": "无其他历史匹配：共用参考图",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 8,
+          "var": 2,
+          "image": "assets/source_08_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 45,
+          "reference_row_zero_based": 45,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            707.5266091802146,
+            245.51466180088073
+          ],
+          "bounds_zero_based_exclusive": [
+            676,
+            741,
+            214,
+            279
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.18503086266114,
+            51.05814886439444
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.794761943817139,
+            18.282393875122143
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "defd21cb31f3bd8e546f7a675ff62ad9147b258fc9af809e13ead03aee1aa629",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5334,
+          "parent_stat_unchanged": true,
+          "role": "无其他历史匹配：共用参考图",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 9,
+      "reference_var": 2,
+      "matched_epochs": 1,
+      "cards": [
+        {
+          "source_id": 9,
+          "var": 2,
+          "image": "assets/source_09_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 66,
+          "reference_row_zero_based": 66,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            716.8493247221563,
+            252.47638946116376
+          ],
+          "bounds_zero_based_exclusive": [
+            685,
+            750,
+            220,
+            285
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.18091430244087,
+            51.06014925639767
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.605924243927002,
+            18.950648040771558
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "9c5b1f561af83f1cc6062607cd8f8c5b699a94e0b24da7a36eefc28dc1bc6ac7",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5320,
+          "parent_stat_unchanged": true,
+          "role": "参考候选（唯一历史匹配窗）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 9,
+          "var": 2,
+          "image": "assets/source_09_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 66,
+          "reference_row_zero_based": 66,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            716.8493247221563,
+            252.47638946116376
+          ],
+          "bounds_zero_based_exclusive": [
+            685,
+            750,
+            220,
+            285
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.18091430244087,
+            51.06014925639767
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.605924243927002,
+            18.950648040771558
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "9c5b1f561af83f1cc6062607cd8f8c5b699a94e0b24da7a36eefc28dc1bc6ac7",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5320,
+          "parent_stat_unchanged": true,
+          "role": "无其他历史匹配：共用参考图",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 9,
+          "var": 2,
+          "image": "assets/source_09_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 66,
+          "reference_row_zero_based": 66,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            716.8493247221563,
+            252.47638946116376
+          ],
+          "bounds_zero_based_exclusive": [
+            685,
+            750,
+            220,
+            285
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            219.18091430244087,
+            51.06014925639767
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -5.605924243927002,
+            18.950648040771558
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "9c5b1f561af83f1cc6062607cd8f8c5b699a94e0b24da7a36eefc28dc1bc6ac7",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5320,
+          "parent_stat_unchanged": true,
+          "role": "无其他历史匹配：共用参考图",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 10,
+      "reference_var": 2,
+      "matched_epochs": 11,
+      "cards": [
+        {
+          "source_id": 10,
+          "var": 2,
+          "image": "assets/source_10_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 72,
+          "reference_row_zero_based": 72,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1408.4245483168083,
+            255.91324418451813
+          ],
+          "bounds_zero_based_exclusive": [
+            1376,
+            1441,
+            224,
+            289
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.8716148985973,
+            51.063942382915535
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.842442512512207,
+            14.42295055389406
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "7d23aa302b2375bc2608ba798a373bee8c949804dc06ac9b7c08fbb41c90d81c",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3527,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 10,
+          "var": 2,
+          "image": "assets/source_10_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 72,
+          "reference_row_zero_based": 72,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1408.4245483168083,
+            255.91324418451813
+          ],
+          "bounds_zero_based_exclusive": [
+            1376,
+            1441,
+            224,
+            289
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.8716148985973,
+            51.063942382915535
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.842442512512207,
+            14.42295055389406
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "7d23aa302b2375bc2608ba798a373bee8c949804dc06ac9b7c08fbb41c90d81c",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3527,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 10,
+          "var": 13,
+          "image": "assets/source_10_var_13.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 37,
+          "reference_row_zero_based": 72,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_13/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1498.7634279398148,
+            244.41525285030775
+          ],
+          "bounds_zero_based_exclusive": [
+            1467,
+            1532,
+            212,
+            277
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.87162413009202,
+            51.06384123289219
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -19.32176628112793,
+            26.218837585449265
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "b215dc237ea31ca7b6b4ea43c657df093c23e3712262c27c0b1722c60fc8e4f1",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 2841,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 11,
+      "reference_var": 2,
+      "matched_epochs": 10,
+      "cards": [
+        {
+          "source_id": 11,
+          "var": 2,
+          "image": "assets/source_11_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 75,
+          "reference_row_zero_based": 75,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1363.7457354801568,
+            255.8733774824509
+          ],
+          "bounds_zero_based_exclusive": [
+            1332,
+            1397,
+            224,
+            289
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.8916003735465,
+            51.06377319469232
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.86289337158203,
+            14.727779006958038
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "4d7da6166f913123e751e0fef7ac5517e97ca6b09b56a6fd9f4906ada0b992cd",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3758,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 11,
+          "var": 2,
+          "image": "assets/source_11_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 75,
+          "reference_row_zero_based": 75,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1363.7457354801568,
+            255.8733774824509
+          ],
+          "bounds_zero_based_exclusive": [
+            1332,
+            1397,
+            224,
+            289
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.8916003735465,
+            51.06377319469232
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.86289337158203,
+            14.727779006958038
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "4d7da6166f913123e751e0fef7ac5517e97ca6b09b56a6fd9f4906ada0b992cd",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3758,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 11,
+          "var": 12,
+          "image": "assets/source_11_var_12.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 287,
+          "reference_row_zero_based": 75,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_12/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1438.157960179893,
+            350.5553190979472
+          ],
+          "bounds_zero_based_exclusive": [
+            1406,
+            1471,
+            319,
+            384
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.89158022769578,
+            51.063774894697154
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -3.143180799484253,
+            7.17755422592168
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "13f84cdcc435faa014b826da813c8941266bca7f0c7941a6530ff9ebd5dc62ba",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5394,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 12,
+      "reference_var": 2,
+      "matched_epochs": 13,
+      "cards": [
+        {
+          "source_id": 12,
+          "var": 2,
+          "image": "assets/source_12_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 81,
+          "reference_row_zero_based": 81,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1129.8784992999872,
+            259.6000813865544
+          ],
+          "bounds_zero_based_exclusive": [
+            1098,
+            1163,
+            228,
+            293
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.99623354025434,
+            51.06393818122318
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.102483749389648,
+            15.65933609008789
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "cf5bbc0d67ddf8f5c363bb505ae1c6a456418d86358d50e2cbbccb131116a5c4",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5155,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 12,
+          "var": 2,
+          "image": "assets/source_12_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 81,
+          "reference_row_zero_based": 81,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1129.8784992999872,
+            259.6000813865544
+          ],
+          "bounds_zero_based_exclusive": [
+            1098,
+            1163,
+            228,
+            293
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.99623354025434,
+            51.06393818122318
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.102483749389648,
+            15.65933609008789
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "cf5bbc0d67ddf8f5c363bb505ae1c6a456418d86358d50e2cbbccb131116a5c4",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 5155,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 12,
+          "var": 19,
+          "image": "assets/source_12_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 69,
+          "reference_row_zero_based": 81,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1254.3793707749355,
+            249.2488765697226
+          ],
+          "bounds_zero_based_exclusive": [
+            1222,
+            1287,
+            217,
+            282
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.99606679232946,
+            51.063815120466785
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -12.389566764831542,
+            17.906108474731447
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "b82e6f0d8a8129a8337a9a734475b5a44e1ed5da8dee93d3696121db9580d9fe",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4153,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 13,
+      "reference_var": 2,
+      "matched_epochs": 13,
+      "cards": [
+        {
+          "source_id": 13,
+          "var": 2,
+          "image": "assets/source_13_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 82,
+          "reference_row_zero_based": 82,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1149.0205275338194,
+            259.5514093796828
+          ],
+          "bounds_zero_based_exclusive": [
+            1117,
+            1182,
+            228,
+            293
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.98767103479025,
+            51.064000246282845
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.128492126464844,
+            92.9394943237309
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "2c248907ec112ba3933d9aafec532be99ec5a36aea7baedfe091769a16f48359",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4861,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 13,
+          "var": 2,
+          "image": "assets/source_13_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 82,
+          "reference_row_zero_based": 82,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1149.0205275338194,
+            259.5514093796828
+          ],
+          "bounds_zero_based_exclusive": [
+            1117,
+            1182,
+            228,
+            293
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.98767103479025,
+            51.064000246282845
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.128492126464844,
+            92.9394943237309
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "2c248907ec112ba3933d9aafec532be99ec5a36aea7baedfe091769a16f48359",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4861,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 13,
+          "var": 19,
+          "image": "assets/source_13_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 71,
+          "reference_row_zero_based": 82,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1273.559218944536,
+            249.7449994705703
+          ],
+          "bounds_zero_based_exclusive": [
+            1242,
+            1307,
+            218,
+            283
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.98748979098113,
+            51.064027076182576
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -12.880965423583985,
+            104.45922027587991
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "35deac4d056b1829b9fe6e6b072923cde0750cd7bb35b08cbc54eeb58ab736c5",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4009,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 15,
+      "reference_var": 2,
+      "matched_epochs": 13,
+      "cards": [
+        {
+          "source_id": 15,
+          "var": 2,
+          "image": "assets/source_15_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 117,
+          "reference_row_zero_based": 117,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1481.809395060266,
+            277.4002420161328
+          ],
+          "bounds_zero_based_exclusive": [
+            1450,
+            1515,
+            245,
+            310
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.8389048565498,
+            51.07023445446964
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.324630966186524,
+            18.873131332397577
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "e717e90ab61f9b3d594f46c9c3e73c700e9dcf9672069e2cb2c1376235596696",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4755,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 15,
+          "var": 2,
+          "image": "assets/source_15_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 117,
+          "reference_row_zero_based": 117,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1481.809395060266,
+            277.4002420161328
+          ],
+          "bounds_zero_based_exclusive": [
+            1450,
+            1515,
+            245,
+            310
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.8389048565498,
+            51.07023445446964
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.324630966186524,
+            18.873131332397577
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "e717e90ab61f9b3d594f46c9c3e73c700e9dcf9672069e2cb2c1376235596696",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4755,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 15,
+          "var": 19,
+          "image": "assets/source_15_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 114,
+          "reference_row_zero_based": 117,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1605.7388717368185,
+            267.61308582858237
+          ],
+          "bounds_zero_based_exclusive": [
+            1574,
+            1639,
+            236,
+            301
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.8389757417843,
+            51.070206192359954
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -12.89031524658203,
+            25.73417236328131
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "2f5b46f411a0ff09d5bb5f2ac60b3d374aaaa38112fe360aaf71cf48e2a30a87",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3788,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 16,
+      "reference_var": 2,
+      "matched_epochs": 12,
+      "cards": [
+        {
+          "source_id": 16,
+          "var": 2,
+          "image": "assets/source_16_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 134,
+          "reference_row_zero_based": 134,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1719.2794512527123,
+            283.9908422591998
+          ],
+          "bounds_zero_based_exclusive": [
+            1687,
+            1752,
+            252,
+            317
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.73269161484475,
+            51.072840035255474
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.24518829345703,
+            13.366067352294925
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "f9619e39d90dfd7ccfef6bcb9b4a687d42ddc9384d13b2fe6d4890d6409513f0",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3990,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 16,
+          "var": 2,
+          "image": "assets/source_16_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 134,
+          "reference_row_zero_based": 134,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1719.2794512527123,
+            283.9908422591998
+          ],
+          "bounds_zero_based_exclusive": [
+            1687,
+            1752,
+            252,
+            317
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.73269161484475,
+            51.072840035255474
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -10.24518829345703,
+            13.366067352294925
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "f9619e39d90dfd7ccfef6bcb9b4a687d42ddc9384d13b2fe6d4890d6409513f0",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3990,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 16,
+          "var": 19,
+          "image": "assets/source_16_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 137,
+          "reference_row_zero_based": 134,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1843.4182408541014,
+            274.4034420236585
+          ],
+          "bounds_zero_based_exclusive": [
+            1811,
+            1876,
+            242,
+            307
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.73265769476998,
+            51.07282694657375
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -13.166373519897462,
+            18.364029159545915
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "fdf8bc8de54e73ef410e24ee88abf06d7436d65f76f2082f7c9e3916b16f305a",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3023,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    },
+    {
+      "source_id": 17,
+      "reference_var": 2,
+      "matched_epochs": 13,
+      "cards": [
+        {
+          "source_id": 17,
+          "var": 2,
+          "image": "assets/source_17_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 139,
+          "reference_row_zero_based": 139,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1673.7528625880093,
+            288.3470655675469
+          ],
+          "bounds_zero_based_exclusive": [
+            1642,
+            1707,
+            256,
+            321
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.75308305032016,
+            51.07392770538776
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.674058723449708,
+            15.536624794006368
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "f5e5ae4465f4becad0dbfffa9b6574fbf69cfc2db58a2b5b557eec6e6333b2e5",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4581,
+          "parent_stat_unchanged": true,
+          "role": "参考候选",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 17,
+          "var": 2,
+          "image": "assets/source_17_var_02.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 139,
+          "reference_row_zero_based": 139,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1673.7528625880093,
+            288.3470655675469
+          ],
+          "bounds_zero_based_exclusive": [
+            1642,
+            1707,
+            256,
+            321
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.75308305032016,
+            51.07392770538776
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -9.674058723449708,
+            15.536624794006368
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "f5e5ae4465f4becad0dbfffa9b6574fbf69cfc2db58a2b5b557eec6e6333b2e5",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 4581,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引起点候选（非已证实最早）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        },
+        {
+          "source_id": 17,
+          "var": 19,
+          "image": "assets/source_17_var_19.png",
+          "reason": null,
+          "image_status": "REAL_PIXELS_CANDIDATE_ASSOCIATION_UNCERTIFIED",
+          "catalog_parent": "REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "cached_catalog": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits",
+          "catalog_hdu": 1,
+          "original_row_zero_based": 154,
+          "reference_row_zero_based": 139,
+          "image_parent": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_19/ztf_coadd_WEIGHTED.fits",
+          "image_hdu": 0,
+          "catalog_image_version_binding": "NOT_ESTABLISHED",
+          "time_support": null,
+          "time_order": "NOT_VERIFIED",
+          "time_basis": "仅沿用历史匹配的var索引，不能作为已证实的最早/最晚时间。",
+          "alignment": "未对齐",
+          "marker": null,
+          "proper_motion": null,
+          "position_basis": "原匹配行XWIN_WORLD/YWIN_WORLD数值投影到候选图像WCS；原星表与当前图像版本关系未证实，仅作位置附近诊断，不画目标标记。",
+          "band": "r（目录标签；不作实际输入证明）",
+          "science_state": "UNCERTIFIED",
+          "human_observation": "未查看",
+          "cutout_center_zero_based": [
+            1797.8647932759295,
+            279.01661867507164
+          ],
+          "bounds_zero_based_exclusive": [
+            1766,
+            1831,
+            247,
+            312
+          ],
+          "size_pixels": [
+            65,
+            65
+          ],
+          "world_values_from_original_row": [
+            218.75306298877632,
+            51.073994886463744
+          ],
+          "candidate_image_native_frame": "ICRS",
+          "coordinate_frame_binding": "NOT_CERTIFIED; numerical projection only",
+          "display_stretch": "per-cutout p1/p99.5 asinh(10*x); display only, not photometry",
+          "display_bounds": [
+            -14.086265525817872,
+            17.852460174560548
+          ],
+          "finite_pixels": 4225,
+          "image_sha256": "352333f17c88a8ff0ace7fa58791025516d3143eb1f4a924c4f3ff4628e4633b",
+          "display_orientation": "FITS x increases right; FITS y increases up; no sky-alignment claim",
+          "png_bytes": 3578,
+          "parent_stat_unchanged": true,
+          "role": "匹配索引终点候选（非已证实最晚）",
+          "pixel_scale": null,
+          "pixel_scale_status": "未作局部尺度验证，不绘制标尺",
+          "proper_motion_status": "UNKNOWN，不按零自行传播"
+        }
+      ],
+      "science_state": "UNCERTIFIED: 候选图像仅供诊断；旧产品绑定/实际时间/物理身份未确认",
+      "physical_identity": "NOT_EVALUATED",
+      "external_counterpart": "NOT_CHECKED",
+      "label": "UNKNOWN"
+    }
+  ],
+  "notice": "AI已查看全部20源、41张独立小图，你无需逐项填写。下方给出每个源的AI外观描述；目标身份、时间与科学资格仍未确认，AI结果不会写成人工记录。",
+  "gallery_revision": "20261016-r3-ai-visual-review",
+  "ai_review": {
+    "summary": {
+      "sources_reviewed": 20,
+      "unique_original_images_reviewed": 41,
+      "subagents": 2,
+      "agent_review_mode": "two disjoint groups of 10 sources; not two independent reviews of all sources",
+      "parent_sources_spotchecked": [
+        18,
+        19,
+        14,
+        8,
+        9,
+        1,
+        11
+      ],
+      "central_patch_frame_counts": {
+        "visible_compact_patch": 24,
+        "weak_patch": 12,
+        "uncertain": 3,
+        "not_discernible": 2
+      },
+      "readability_source_counts": {
+        "usable_for_limited_visual_description": 13,
+        "uncertain": 4,
+        "poor": 3
+      },
+      "flat_boundary_frames": 29,
+      "flat_boundary_source_ids": [
+        19,
+        14,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17
+      ],
+      "boundary_near_central_patch_frames": 14,
+      "new_human_judgments": 0,
+      "new_identity_acceptances": 0,
+      "science_status": "UNCHANGED",
+      "new_science_download_bytes": 0,
+      "H": "UNKNOWN"
+    },
+    "by_source": {
+      "18": {
+        "source_id": 18,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "裁切中央附近有一处小而紧致的白色亮斑，暗背景映射仍可辨；形状略不规则。",
+            "background": "颗粒与细碎短条纹遍布画面，未见与另两列一样强的下半部突变。",
+            "nearby_structure": "中央周围有许多微小亮纹，无法由8位图排除邻近结构；未看出明确可分开的近邻双峰。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 1,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有较清楚的小亮斑，近似略竖长或方块状。",
+            "background": "下方约三分之一的黑白纹理增强，暗背景和弱源映射把不少弯曲纹理推亮。",
+            "nearby_structure": "中央亮斑周围可分出若干背景亮纹，但不能把这些都认作邻近天体。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 20,
+            "central_feature": "weak_patch",
+            "description": "原显示中央亮斑不突出；弱源映射中央附近有很弱的小亮块，暗背景映射不清楚。",
+            "background": "上半部较平滑，下半部纹理及亮暗波动明显增强；边界附近的环境变化比中央弱候选更醒目。",
+            "nearby_structure": "中央下方及右下有多处亮纹，与背景纹理难分。",
+            "visual_confidence": "low",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "var 2、1 中央都有可见小亮斑；var 20 中央仅弱候选，背景分布也明显不同。未配准且坐标关联未认证，不能由此判定同源、消失、错配或变光。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "优先核验 var 20 的像素有效覆盖/权重与坐标投影；保留 var 2、1 的中央候选描述，但不要据显示亮度差作科学判断。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "19": {
+        "source_id": 19,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有一处小白斑，弱源映射更易看见。",
+            "background": "全图颗粒与短线纹理明显，底部略粗；暗背景显示中央较弱。",
+            "nearby_structure": "底部中间偏右及右下边缘各有更大亮团，上方偏左也有一亮团；均离中央候选有可见间隔。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 1,
+            "central_feature": "weak_patch",
+            "description": "中央附近有浅色小团，但与附近弯曲条纹的界限不稳定，不能稳妥描出单个紧致轮廓。",
+            "background": "下半部纹理强；最底部约一小条带呈均匀平坦色，上缘略倾斜/台阶状。",
+            "nearby_structure": "中央附近多个亮块由纹理相连，不能据此认证天体混叠。",
+            "visual_confidence": "low",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 19,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有一处略竖长的小亮斑，弱源映射中较明确。",
+            "background": "下半部背景颗粒较强；没有 var 1 那样明显的底部整条平坦区。",
+            "nearby_structure": "下部中间和右下边缘的亮团较醒目；中央斑旁有零散亮纹。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "var 2、19 可描述中央小斑与较远下方亮团；var 1 中央外观受强纹理和下边界影响。整体外观相似之处不构成配准或身份验证。",
+        "overall_readability": "uncertain",
+        "engineering_followup": "核验 var 1 底边均匀区是覆盖、填充值还是显示处理造成；随后检查中心坐标链与有效像素掩膜。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "14": {
+        "source_id": 14,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有清楚的小紧致亮斑；它正上方约一个明显间隔处还有更大、更亮的斑。",
+            "background": "背景有纹理，但原显示能分辨两处亮斑；下方未见大块平坦截区。",
+            "nearby_structure": "上下两斑在原显示中有暗间隙，不能据此保证无更近或更暗的混叠。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 1,
+            "central_feature": "visible_compact_patch",
+            "description": "中央小斑与上方较大斑均清楚，暗背景映射使它们更白、更方块化。",
+            "background": "下部约三分之一为均匀平坦色区，上沿倾斜/台阶；有效纹理区在增强显示下大片饱和。",
+            "nearby_structure": "上下两亮斑仍可分出；其它细碎亮点与纹理不易区分。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          },
+          {
+            "var": 20,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近小斑可见，上方更大亮斑也可见。",
+            "background": "顶部较平滑，中部纹理较粗，底部约四分之一为均匀区；增强显示使纹理过亮。",
+            "nearby_structure": "中央小斑与上方大斑有可见间隔，但靠近下部边界，不能据图认证隔离性。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "三列都出现中央小斑及其上方较大亮斑的类似排列；这是外观描述，未对齐和版本绑定未确认，不能升级为同一对象或变光结论。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "可优先用这一组做坐标投影与覆盖掩膜核验的可读性例子；明确两斑何者对应目标前，不要标注目标或接受身份。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "0": {
+        "source_id": 0,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近略右有一小亮斑，轮廓较紧致；左下稍远处有更大亮团。",
+            "background": "下部约三分之一呈均匀色，边界斜/台阶状；中央候选在边界上方但较近。",
+            "nearby_structure": "左下的大亮团与中央小斑之间原显示可见暗间隔；左上还有弥散亮团，右边缘有截断亮点。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          },
+          {
+            "var": 13,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有白色小亮斑，左侧偏下的大亮团也可见，但两者接近均匀区上沿。",
+            "background": "近下半部为平坦色；增强显示时边界附近大范围过亮，细节比原显示更难辨。",
+            "nearby_structure": "左邻更大的亮团和右边缘亮点明显；增强映射可令亮区看似相接，不能据此判混叠。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          }
+        ],
+        "cross_frame_description": "两列可描述近中央小斑和左下较大亮团的类似排列；var 13 裁边更接近亮斑。不能从两图亮度、形状或相对位置作身份或变光认证。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "检查两图下方平坦区及中央/邻近亮团周围的有效权重；先用原显示检查，避免增强映射造成连成一片的假印象。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "1": {
+        "source_id": 1,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "weak_patch",
+            "description": "中央附近有弱小亮斑，原显示不突出，暗背景/弱源映射中较容易见到。",
+            "background": "下部约三分之一均匀平坦，纹理区在下边界附近更粗。",
+            "nearby_structure": "右上角有一大亮斑；中央附近许多细小亮纹，无法稳定分出潜在近邻。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          },
+          {
+            "var": 13,
+            "central_feature": "uncertain",
+            "description": "中央位置靠近平坦区上缘，只能见到零散亮纹/浅斑，不能独立辨出可靠紧致轮廓。",
+            "background": "近下半部均匀平坦；剩余纹理在增强映射下大量黑白饱和。",
+            "nearby_structure": "右上大亮斑清楚，中央附近结构却与噪声样纹理难分。",
+            "visual_confidence": "low",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "uncertain"
+          }
+        ],
+        "cross_frame_description": "两列右上都有明显亮团；中央弱斑在 var 2 可描述，var 13 不足以确定。不能据此解释为源变暗、消失或错配。",
+        "overall_readability": "poor",
+        "engineering_followup": "优先确认中央投影是否落入有效图像区及边缘距离，检查覆盖/权重；暂不要求用户或AI作同源判断。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "2": {
+        "source_id": 2,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有清楚紧致亮斑，但紧贴下方均匀区的上缘。",
+            "background": "近下半部为平坦色，上缘倾斜/台阶；增强显示使上部纹理显著过亮。",
+            "nearby_structure": "中央右上有较大亮斑，左上边缘也有被裁切的亮团，中央和右上亮团有可见间隔。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          },
+          {
+            "var": 12,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近亮斑清楚、近圆或略方，暗背景中仍能分出；右上亮斑也清楚。",
+            "background": "纹理贯穿画面，未见第一列那样的整块底部平坦区。",
+            "nearby_structure": "右上亮团旁还有更弱小亮点，左侧边缘和下方另有亮团；不能由此认证中央无混叠。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "两列出现中央与右上亮斑的相近布局；var 2 中央更靠近平坦边界，var 12 更易描述轮廓。没有配准/身份结论。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "优先核对 var 2 中央候选是否受边缘/权重截断；var 12 可作工程核验时更清楚的外观参照。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "3": {
+        "source_id": 3,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有较大的紧致亮团，右侧略上方另有较小亮团，两者原显示有间隔。",
+            "background": "下部约三分之一以上为平坦区，上缘倾斜；暗背景/弱源显示使两团扩展、部分细节饱和。",
+            "nearby_structure": "右侧亮团近于中央亮团，上方偏左另有较宽亮斑；不能认证这些是否属于同一/多个天体。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          },
+          {
+            "var": 13,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近亮团可见，但其下缘贴近均匀区边界；右侧小亮斑也可见。",
+            "background": "近下半部为平坦色，增强映射下有效区大片黑白饱和，边缘形状不可靠。",
+            "nearby_structure": "右侧小斑与中央白区原显示仍有间隙，增强显示可能看似相连。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          }
+        ],
+        "cross_frame_description": "两列中央和右侧小斑布局大致相似，但边界位置不同且未配准；只能记录外观，不能决定混叠、同源或变化。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "检查中央及右侧亮团是否靠近有效覆盖边缘；避免用已饱和的增强图做分离/混叠判断。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "4": {
+        "source_id": 4,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有清楚的小亮斑，稍呈横向不规则形。",
+            "background": "底部约五分之一为均匀色区，上缘倾斜；全图细碎纹理明显。",
+            "nearby_structure": "右侧有较宽、较弱亮团，左下边缘与右下边界附近还有亮团，中央小斑与右侧团有明显间隔。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 19,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近亮斑可见，紧靠下方平坦区上缘；右侧较宽亮团也可见。",
+            "background": "下方约四成呈均匀区；增强显示使上方纹理产生大量白色连线。",
+            "nearby_structure": "右侧团与中央斑在原显示能区分，增强后难以保证周围连接纹理是真实结构。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          }
+        ],
+        "cross_frame_description": "两列中央小斑与右侧较宽团的外观布局有相似之处；var 19 靠边更近，不能据此做科学匹配或光变判断。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "核验 var 19 中央和右侧团的有效像素支持及掩膜；保留原显示与增强显示的差异，不把连线当混叠证据。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "5": {
+        "source_id": 5,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有小而紧致的亮斑，暗背景映射中仍能看出。",
+            "background": "底部约五分之一为平坦区，纹理从上到下略有变化。",
+            "nearby_structure": "左下方、靠近平坦区边界有另一较大亮斑；中央右侧有零散弱亮纹。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 19,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近白斑可见，但下方接近平坦区上缘；局部轮廓受纹理干扰。",
+            "background": "下部约四成均匀平坦，剩余部分在增强显示下粗大黑白纹理突出。",
+            "nearby_structure": "中央邻近亮线在增强图中相连，无法判断是源结构或显示后的背景；左下邻斑所在区域更靠边。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          }
+        ],
+        "cross_frame_description": "中央附近两列均有亮斑，但背景和覆盖外观不同；这并未建立同源或真实变化。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "核验 var 19 中央附近覆盖与边缘效应；不要以增强图连片白纹作邻近源混叠判定。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "6": {
+        "source_id": 6,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有可辨的小亮斑，略横向不规则；原显示较清楚。",
+            "background": "下部约三分之一以上为平坦区，边界倾斜；中央斑在上缘附近。",
+            "nearby_structure": "左上角有明显亮斑；中央附近碎亮点与纹理混杂，没有足够依据判断近邻。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          },
+          {
+            "var": 13,
+            "central_feature": "weak_patch",
+            "description": "中央附近只看到贴近均匀区上缘的弱浅斑或亮纹，轮廓不独立，增强后更易与背景连在一起。",
+            "background": "近下半部为均匀平坦色；增强显示把剩余区域大量推为黑白块。",
+            "nearby_structure": "左上亮斑仍醒目；中央周围连片纹理不能用于认证混叠或单源。",
+            "visual_confidence": "low",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          }
+        ],
+        "cross_frame_description": "两列左上都有可辨亮斑，中央在 var 2 较清楚、var 13 仅弱候选；不能解释为错配、消失或光变。",
+        "overall_readability": "uncertain",
+        "engineering_followup": "先验证 var 13 裁切中心及边界处的有效覆盖/填充值，再决定是否存在可用于身份核验的中央像素支持。",
+        "identity_verified": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_a"
+      },
+      "7": {
+        "source_id": 7,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "裁切中央附近有明显紧致白亮斑，外形略不对称，三种显示均可辨。",
+            "background": "颗粒背景从上到下变得更显眼；底边有一条向右略抬高的平坦灰/暗区域，符合缺数据或裁切填充的外观，但原因未核实。",
+            "nearby_structure": "中央上方约一小段距离另有较弱小亮斑，左下还有一处清晰亮斑。它们可分辨为不同位置的亮结构；不据此认证孤立或排除混叠。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 19,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有明显紧致亮斑，在暗背景和弱源映射中边缘更不规则、稍有分支。",
+            "background": "底部平坦区域比var2宽，斜边以上是粗颗粒及成网状的显示纹理。",
+            "nearby_structure": "中央上方仍见较弱亮斑，左下位置靠近底部边界；增强后细碎结构较多，不能把所有连接当真实相连源。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "两帧中央都有显眼亮斑，中央上方的小亮结构也呈相似布局；底部有效图像范围不同，纹理差异较大。没有配准或位置认证，不能据此判为同一对象、变光或错配。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "先核查底部平坦区域对应的有效像素/权重掩膜；保留中央及上方邻近亮斑的布局供后续位置验证。亮斑形态清楚不等于目标已绑定。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "8": {
+        "source_id": 8,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "not_discernible",
+            "description": "裁切中央附近主要是颗粒纹理；没有可稳认的集中亮核。中央稍偏右下可见微小起伏，但不足以认成独立源。",
+            "background": "整幅有明显粒状/细线纹理，弱源映射同时强化背景。未见与其他源相同的大块底部平坦区。",
+            "nearby_structure": "右上约四分之三宽、四分之一高处有清楚亮斑；右边缘下半部另有被画面截断的亮结构。这些显眼结构都不在裁切中央。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "uncertain"
+          }
+        ],
+        "cross_frame_description": "只有var2一张独立图。三行只是同一图的三种显示，不能作跨历元或跨图确认。",
+        "overall_readability": "uncertain",
+        "engineering_followup": "优先检查裁切中心与待查对象坐标的绑定；不要自动把右上显眼亮斑当目标。现有显示不能证明中央源不存在。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "9": {
+        "source_id": 9,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "not_discernible",
+            "description": "裁切中央附近没有足够独立、紧致的亮核；小尺度明暗起伏与背景纹理难分。",
+            "background": "背景颗粒及细长纹理明显，增强后形成网状。没有可目视确认的大块底部平坦区。",
+            "nearby_structure": "右上偏中有明显紧致亮斑，右下另有亮斑并伴随向下的细长亮纹；这两处均偏离中央。无法据小图确认细长纹是真实结构还是显示/成像效应。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "uncertain"
+          }
+        ],
+        "cross_frame_description": "只有var2一张独立图；不能将同列三个拉伸版本当三个历元。",
+        "overall_readability": "uncertain",
+        "engineering_followup": "先核实对象坐标与裁切中心，尤其不要用右上或右下显眼亮斑替代未认证目标；单图保持不可跨历元判读。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "10": {
+        "source_id": 10,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "weak_patch",
+            "description": "中央附近略偏下有一处小而不规则的亮斑，在暗背景/弱源映射中更显眼，原显示中的轮廓较弱。",
+            "background": "下方约三分之一为平坦填充样区域，斜向边界离中央不远；有效区背景颗粒较重。",
+            "nearby_structure": "中央附近还有零散小亮颗粒，难以判定是否独立邻源，不能排除纹理影响。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          },
+          {
+            "var": 13,
+            "central_feature": "uncertain",
+            "description": "中央附近、紧贴平坦区上缘可见亮起伏，但在黑白粗纹理中没有可稳认的独立亮核。",
+            "background": "底部平坦区域接近下半幅；边界向右抬高。暗背景与弱源映射把有效区大量像素推成粗白纹，背景抑制不足。",
+            "nearby_structure": "靠边亮斑与周围白色纹理相连，不能将这种显示连接认作混叠，也无法可靠区分邻点。",
+            "visual_confidence": "low",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          }
+        ],
+        "cross_frame_description": "var2中央有弱候选，var13中央靠近边界且难辨；这只是可读性差异，不能推断源消失、变光或错配。",
+        "overall_readability": "poor",
+        "engineering_followup": "优先恢复有效像素/权重掩膜与原始浮点局部数据，再在有效区估计显示范围。当前8位PNG的再拉伸不能可靠分离边界噪声与弱斑。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "11": {
+        "source_id": 11,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有可辨的小型紧致亮斑，暗背景显示中仍明显，边缘略不规则。",
+            "background": "底部约三分之一为平坦区域，上缘略斜；有效部分有颗粒和细线纹理。",
+            "nearby_structure": "左侧有数个较弱亮结构，中央周围细碎亮颗粒较多；不能仅据此认证是否孤立。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 12,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有清楚紧致亮斑，三种显示中都可辨，亮核轮廓较var2更突出。",
+            "background": "整幅仍有细线/网状纹理，但未见var2那样的大块底部平坦区；暗背景显示使中央及左侧亮斑较易分辨。",
+            "nearby_structure": "左边缘内侧从上部到中部有数个清楚亮斑，其中一个与中央大致同高；中央与这些亮斑之间有可见间隔，但不能认证无混叠。",
+            "visual_confidence": "high",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "uncertain"
+          }
+        ],
+        "cross_frame_description": "两帧中央均可辨紧致亮斑，左侧亦有亮结构；可用范围、背景和显示突出程度不同，不能解释成实际亮度变化。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "可优先作为后续坐标和图像绑定核对样本；先解释var2底部缺失与var12完整覆盖差异，再谈配准或身份。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "12": {
+        "source_id": 12,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "weak_patch",
+            "description": "中央附近有一个小而较弱的紧致亮斑，暗背景与弱源显示可见，尺寸和轮廓受像素颗粒影响。",
+            "background": "下部颗粒更明显，整幅细线纹理不少；底边附近有被截断的明亮部分，未见大块平坦填充。",
+            "nearby_structure": "中央右侧约四分之一图宽处有更清楚的亮斑；左下另有亮斑，中央上方靠上边也有小亮点。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "uncertain"
+          },
+          {
+            "var": 19,
+            "central_feature": "weak_patch",
+            "description": "中央附近有可见弱亮斑，但与粗颗粒/线状纹理的区分不如var2稳定。",
+            "background": "底部约五分之一至四分之一为平坦区域，上缘倾斜；增强显示形成强网状白纹。",
+            "nearby_structure": "中央右侧仍有较清楚亮斑；中央与右侧亮斑之间有细碎亮纹，不能确认真实连接或混叠。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "两帧都能描述中央弱斑及其右侧更显眼亮斑的布局，var19的边界和背景更影响判读；未经配准不作同源结论。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "后续核验中央弱斑与右侧邻近亮斑的坐标关系，同时排查var19底部无效区及背景显示范围。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "13": {
+        "source_id": 13,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "weak_patch",
+            "description": "中央附近有较弱小亮斑，暗背景显示下仍可见，但明显弱于右上亮结构，形态略有拉长感。",
+            "background": "有效图像有粒状/细线纹理，底边中央另见被截断的亮结构；未见大块底部平坦区。",
+            "nearby_structure": "右上有很亮的宽亮斑，其左侧紧邻较小亮隆起，右下紧邻另一亮斑。增强显示中这些部分可相接，适合标为需核查的拥挤区域，不能认证物理混叠。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": false,
+            "boundary_proximity_to_central_patch": "uncertain"
+          },
+          {
+            "var": 19,
+            "central_feature": "weak_patch",
+            "description": "中央附近仍有小弱斑，但强化后与粗纹理混在一起，独立轮廓不稳定。",
+            "background": "底部约五分之一至四分之一为平坦区域；上方背景线状与颗粒纹理明显。",
+            "nearby_structure": "右上同样有非常显眼的宽亮结构及其右下邻近亮斑；弱源映射将相邻部分连成大白块，不能将拉伸后的连接当科学证据。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "两帧中央弱斑与右上亮结构呈相似大体布局，但亮结构尺寸受拉伸和背景影响；无配准、未认证坐标，不判同源。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "优先核查右上拥挤亮结构与中央弱斑是否相互影响；需原始局部像素、有效掩膜和位置绑定后才可评价混叠。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "15": {
+        "source_id": 15,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "weak_patch",
+            "description": "中央附近有小型弱亮斑，暗背景显示中较紧致，原显示仍有轻微亮核。",
+            "background": "底边有窄条平坦区、上缘略斜；下部颗粒纹理较强。",
+            "nearby_structure": "右上有一个明显亮斑，左侧与中央大致同高有较弱亮斑，右边缘上部还有亮结构。中央没有与邻点形成明确连续大亮块，但不能排除混叠。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 19,
+            "central_feature": "weak_patch",
+            "description": "中央附近只有较小弱亮起伏，在暗背景显示中可找出，弱源显示会与白色纹理混杂。",
+            "background": "底部平坦区域明显增宽，约下部三成；有效区网状纹理较粗。",
+            "nearby_structure": "右上显眼亮斑仍清楚，左侧较弱亮结构附近背景纹理较重，无法可靠判断是否连在一起。",
+            "visual_confidence": "low",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "两帧均能描述右上显眼亮斑和中央较弱候选的布局，中央在var19中更难分辨；不能据此判真实变光。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "后续先处理var19有效边界及显示纹理问题；中央候选的身份仍需坐标与父图对应关系验证。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "16": {
+        "source_id": 16,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有较清楚的紧致亮斑，外形略呈斜向/三角状，暗背景和弱源显示都能分辨。",
+            "background": "底部约四分之一为平坦区域，上缘略斜；有效区颗粒明显。",
+            "nearby_structure": "周围有零散亮纹和小颗粒，没有足够清晰的近邻大亮核供稳定判别，不能据此认定孤立。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 19,
+            "central_feature": "uncertain",
+            "description": "中央附近存在亮起伏，但几乎紧贴底部平坦区上缘；在增强后粗白网纹中无法稳认紧致亮核。",
+            "background": "平坦区域接近下半幅，有效边界略斜；暗背景/弱源映射使有效区大范围黑白化，影响弱源判读。",
+            "nearby_structure": "中央周围亮纹互相连接，可能受显示和边界影响，无法判断是否真实邻源相连。",
+            "visual_confidence": "low",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "near"
+          }
+        ],
+        "cross_frame_description": "var2中央亮斑可辨，var19靠边且纹理过强；没有依据把这解释成目标改变或匹配失败。",
+        "overall_readability": "poor",
+        "engineering_followup": "优先核验var19有效像素范围与裁切中心，必要时在获授权后从原始局部浮点数据重新制图。当前PNG不足以做可靠跨图判断。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      },
+      "17": {
+        "source_id": 17,
+        "frames": [
+          {
+            "var": 2,
+            "central_feature": "visible_compact_patch",
+            "description": "中央附近有小而可辨的紧致亮斑，暗背景显示能与大部分背景分开，仍受颗粒影响。",
+            "background": "底部有较窄平坦带，斜边上方颗粒增强；全图细纹理较多。",
+            "nearby_structure": "左侧中上部有清楚亮斑，左上边缘另有被截断的亮结构；中央与左侧显眼亮斑之间可见间隔，但不认证孤立。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          },
+          {
+            "var": 19,
+            "central_feature": "weak_patch",
+            "description": "中央附近有一小块弱亮斑，暗背景显示较容易找出，弱源映射中与周围白纹混杂。",
+            "background": "底部平坦带较var2更宽，约下部三成；增强显示出现粗网状纹理。",
+            "nearby_structure": "左侧中上部显眼亮斑仍清楚，中央附近有零散小亮纹，不能确认拥挤或物理连接。",
+            "visual_confidence": "medium",
+            "flat_boundary_visible": true,
+            "boundary_proximity_to_central_patch": "not_near"
+          }
+        ],
+        "cross_frame_description": "两帧可描述中央小亮斑及左侧较亮斑的大体布局；背景、有效范围和可读性不同，不构成同源或变光证据。",
+        "overall_readability": "usable_for_limited_visual_description",
+        "engineering_followup": "后续按坐标链核对中央与左侧亮斑，先解释两帧底部有效范围差异；无需让用户凭现在的显示强认目标。",
+        "identity_verified": false,
+        "human_observation_written": false,
+        "scientific_status": "UNCHANGED_NOT_ASSESSED_BY_VISUAL_REVIEW",
+        "reviewer": "visual_review_b"
+      }
+    }
+  }
+}

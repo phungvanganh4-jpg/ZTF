@@ -1,0 +1,241 @@
+{
+  "label_codes": {
+    "AGN": 0,
+    "STAR_FORMING_GALAXY": 1,
+    "VARIABLE": 2
+  },
+  "source_inventory": [
+    {
+      "source_file": "vizier/dr16q_qso1_catalog/dr16q_qso1.tsv",
+      "bytes": 55643170,
+      "input_rows": 749749,
+      "selected_label_records": 749749,
+      "raw_label_counts": {
+        "1": 749749
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part1_of8/mpajhu_dr8_labels_part1_of8.csv",
+      "bytes": 26621771,
+      "input_rows": 182569,
+      "selected_label_records": 36394,
+      "raw_label_counts": {
+        "3": 8578,
+        "-1": 92807,
+        "2": 29952,
+        "1": 33589,
+        "5": 13010,
+        "4": 4633
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part2_of8/mpajhu_dr8_labels_part2_of8.csv",
+      "bytes": 26481685,
+      "input_rows": 182569,
+      "selected_label_records": 34848,
+      "raw_label_counts": {
+        "-1": 96979,
+        "1": 32628,
+        "2": 30779,
+        "5": 10704,
+        "3": 7527,
+        "4": 3952
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part3_of8/mpajhu_dr8_labels_part3_of8.csv",
+      "bytes": 26872232,
+      "input_rows": 182569,
+      "selected_label_records": 32882,
+      "raw_label_counts": {
+        "2": 34265,
+        "-1": 98946,
+        "5": 9433,
+        "1": 31098,
+        "4": 2962,
+        "3": 5865
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part4_of8/mpajhu_dr8_labels_part4_of8.csv",
+      "bytes": 26648929,
+      "input_rows": 182569,
+      "selected_label_records": 32413,
+      "raw_label_counts": {
+        "3": 6757,
+        "-1": 98113,
+        "4": 3385,
+        "5": 10332,
+        "2": 33587,
+        "1": 30395
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part5_of8/mpajhu_dr8_labels_part5_of8.csv",
+      "bytes": 26726909,
+      "input_rows": 182569,
+      "selected_label_records": 31036,
+      "raw_label_counts": {
+        "-1": 101068,
+        "4": 4029,
+        "3": 7511,
+        "2": 30297,
+        "1": 28393,
+        "5": 11271
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part6_of8/mpajhu_dr8_labels_part6_of8.csv",
+      "bytes": 26870371,
+      "input_rows": 182569,
+      "selected_label_records": 26853,
+      "raw_label_counts": {
+        "-1": 111588,
+        "2": 27036,
+        "5": 9407,
+        "1": 24772,
+        "3": 6448,
+        "4": 3318
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part7_of8/mpajhu_dr8_labels_part7_of8.csv",
+      "bytes": 27066846,
+      "input_rows": 182569,
+      "selected_label_records": 19696,
+      "raw_label_counts": {
+        "3": 4823,
+        "-1": 128382,
+        "2": 21691,
+        "1": 18089,
+        "4": 2510,
+        "5": 7074
+      }
+    },
+    {
+      "source_file": "vizier/mpajhu_dr8_labels_part8_of8/mpajhu_dr8_labels_part8_of8.csv",
+      "bytes": 27060791,
+      "input_rows": 182565,
+      "selected_label_records": 17687,
+      "raw_label_counts": {
+        "1": 16248,
+        "2": 22044,
+        "-1": 131229,
+        "5": 6305,
+        "4": 2247,
+        "3": 4492
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_rrlyrae/gaia_dr3_rrlyrae.csv",
+      "bytes": 30128340,
+      "input_rows": 271779,
+      "selected_label_records": 271779,
+      "raw_label_counts": {
+        "RRc": 94422,
+        "RRab": 175350,
+        "RRd": 2007
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_1_of_8/gaia_dr3_eclipsing_binaries_part_1_of_8.csv",
+      "bytes": 30531599,
+      "input_rows": 273060,
+      "selected_label_records": 273060,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273060
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_2_of_8/gaia_dr3_eclipsing_binaries_part_2_of_8.csv",
+      "bytes": 30389082,
+      "input_rows": 273060,
+      "selected_label_records": 273060,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273060
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_3_of_8/gaia_dr3_eclipsing_binaries_part_3_of_8.csv",
+      "bytes": 30578724,
+      "input_rows": 273060,
+      "selected_label_records": 273060,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273060
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_4_of_8/gaia_dr3_eclipsing_binaries_part_4_of_8.csv",
+      "bytes": 30436659,
+      "input_rows": 273060,
+      "selected_label_records": 273060,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273060
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_5_of_8/gaia_dr3_eclipsing_binaries_part_5_of_8.csv",
+      "bytes": 30419202,
+      "input_rows": 273060,
+      "selected_label_records": 273060,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273060
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_6_of_8/gaia_dr3_eclipsing_binaries_part_6_of_8.csv",
+      "bytes": 30560210,
+      "input_rows": 273060,
+      "selected_label_records": 273060,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273060
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_7_of_8/gaia_dr3_eclipsing_binaries_part_7_of_8.csv",
+      "bytes": 30582190,
+      "input_rows": 273060,
+      "selected_label_records": 273060,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273060
+      }
+    },
+    {
+      "source_file": "vizier/gaia_dr3_eclipsing_binaries_part_8_of_8/gaia_dr3_eclipsing_binaries_part_8_of_8.csv",
+      "bytes": 30556351,
+      "input_rows": 273057,
+      "selected_label_records": 273057,
+      "raw_label_counts": {
+        "ECLIPSING_BINARY": 273057
+      }
+    }
+  ],
+  "excluded_record_counts": {
+    "MPAJHU_unreliable_or_not_strict_BPT1_BPT4": 1228739
+  },
+  "candidate_counts_before_measurement_matching": {
+    "AGN": {
+      "catalog_object_ids": 771890,
+      "independent_spatial_groups": 771827
+    },
+    "STAR_FORMING_GALAXY": {
+      "catalog_object_ids": 195872,
+      "independent_spatial_groups": 195736
+    },
+    "VARIABLE": {
+      "catalog_object_ids": 2456172,
+      "independent_spatial_groups": 2456086
+    }
+  },
+  "one_arcsec_neighbor_pairs": 414,
+  "label_conflict_object_rows": 215,
+  "elapsed_seconds": 84.40240430831909,
+  "rules": {
+    "AGN": "DR16Q QSO=1 or MPAJHU reliable=1,bptclass=4",
+    "STAR_FORMING_GALAXY": "MPAJHU reliable=1,bptclass=1 only; low-SNR/composite/unknown never negative",
+    "VARIABLE": "published Gaia RR Lyrae class or eclipsing-binary membership; Rank retained, not class probability",
+    "identity": "exact Gaia ID/SDSS bestObjID/DR16Q designation; any <=1 arcsec linked candidates share group; cross-class linked groups excluded",
+    "raw_values": "IDs retained text; source_data_row is 1-based data row (header is physical line1); raw_json preserves source strings",
+    "measurement_leakage": "Do not use label-defining BPT line ratios, QSO flag, variable class/period/frequency as three-class input features. Catalogue labels alone are not training samples."
+  }
+}

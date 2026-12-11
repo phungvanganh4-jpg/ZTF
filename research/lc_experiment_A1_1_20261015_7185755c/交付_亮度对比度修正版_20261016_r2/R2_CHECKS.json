@@ -1,0 +1,19 @@
+{
+  "original_png_hashes_unchanged": 41,
+  "embedded_original_pixels_exact": 41,
+  "crop_geometry_consistent": 41,
+  "monotonic_default_lut": 41,
+  "original_view_round_trip": 41,
+  "javascript_syntax": "PASS",
+  "mapping_behavior": "PASS: 41 assets, monotonic curves, exact original mode, slider/preset/reset callbacks, three-panel repaint, old judgment preserved on note edits",
+  "actual_browser_interaction": "NOT_RUN_FILE_PROTOCOL_POLICY",
+  "server_raw_pixel_recheck": "NOT_RUN_CURRENT_IAB_LOGIN_PAGE",
+  "science_download_new_bytes": 0,
+  "H": "UNKNOWN",
+  "original_human_observations_preserved": true,
+  "new_identity_judgments_enabled": false,
+  "science_state": "UNCHANGED",
+  "training": false,
+  "final_test_access": false,
+  "preview_visual_review": "Source18 old/new real-pixel display comparison viewed; no identity acceptance"
+}

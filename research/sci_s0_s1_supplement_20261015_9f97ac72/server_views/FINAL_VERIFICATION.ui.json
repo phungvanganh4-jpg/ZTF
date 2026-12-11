@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "manifest_entries": 11,
+  "manifest_sha256": "9e9f757e253f1b42c38150c75d5631a86ddcc61776d394d8ef0c2081d757a5bd",
+  "all_hashes_equal": true,
+  "contract_final_stat_equal": true,
+  "contract_final_stat": {
+    "bytes": 688961,
+    "mtime_ns": 1792029634770018392,
+    "inode": 1099912802370,
+    "device": 0
+  },
+  "CPU_charge_cumulative": 275,
+  "controlled_wall_upper_cumulative": 310,
+  "controlled_calls_this_supplement": 4,
+  "source_text_cumulative": 995294,
+  "free_bytes": 470101002289152,
+  "old_plus_new_before_receipt": 2911164,
+  "verification_cpu_seconds": 0.008877188000000008,
+  "verification_wall_seconds": 0.009164096787571907,
+  "verification_maxrss_KiB": 10840,
+  "fits": 0,
+  "science_downloads": 0,
+  "H": "UNKNOWN"
+}

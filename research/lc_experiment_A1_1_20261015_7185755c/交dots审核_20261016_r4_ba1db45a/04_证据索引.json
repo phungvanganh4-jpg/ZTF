@@ -1,0 +1,181 @@
+{
+  "date": "2026-10-16",
+  "path_base": "this package root",
+  "local_records": [
+    {
+      "id": "E01",
+      "claim": "本轮科学停止状态、233条计数与20源资格",
+      "package_relative_paths": [
+        "附件_R3原始交付/科学审计与证据/RESULT_SERVER_SUMMARY.ui.json",
+        "附件_R3原始交付/科学审计与证据/OBJECT_QUALIFICATION.json",
+        "附件_R3原始交付/科学审计与证据/PER_SOURCE_COUNTS.csv"
+      ],
+      "evidence_type": "LOCAL_STATUS_AND_COUNTS; complete raw science payload remains server-only"
+    },
+    {
+      "id": "E02",
+      "claim": "唯一科学规则正文及本轮入口",
+      "package_relative_paths": [
+        "附件_R3原始交付/科学审计与证据/任务包原文/01_本轮统一入口_先读.txt",
+        "附件_R3原始交付/科学审计与证据/任务包原文/02_本轮确认画廊要求.txt",
+        "附件_R3原始交付/科学审计与证据/任务包原文/科学规范_A1.1_原版/01_统一科学决策与Codex执行规范.md"
+      ],
+      "evidence_type": "LOCAL_ORIGINAL_TASK_TEXT"
+    },
+    {
+      "id": "E03",
+      "claim": "本地420格位引用视图",
+      "package_relative_paths": [
+        "附件_R3原始交付/科学审计与证据/WINDOW_MEASUREMENT_DECISIONS_LOCAL_VIEW.json"
+      ],
+      "evidence_type": "REFERENCE_VIEW_NOT_FULL_ORIGINAL_FLUX"
+    },
+    {
+      "id": "E04",
+      "claim": "未运行校准、未生成曲线",
+      "package_relative_paths": [
+        "附件_R3原始交付/科学审计与证据/CELL_CALIBRATION.json",
+        "附件_R3原始交付/科学审计与证据/CALIBRATION_DEPENDENCE.json",
+        "补充材料/LIGHTCURVES/未生成说明.txt"
+      ],
+      "evidence_type": "NOT_RUN; no numerical experiment fabricated"
+    },
+    {
+      "id": "E05",
+      "claim": "真实小图与来源、原图哈希",
+      "package_relative_paths": [
+        "附件_R3原始交付/离线确认画廊/GALLERY_METADATA_SERVER_ONLY.json",
+        "附件_R3原始交付/离线确认画廊/CHECKSUMS.json",
+        "附件_R3原始交付/离线确认画廊/assets",
+        "补充材料/ZTF_A1.1_real_candidate_gallery_8f21.zip"
+      ],
+      "evidence_type": "LOCAL: SERVER_ONLY in metadata filename is historical provenance; image metadata was included in approved download"
+    },
+    {
+      "id": "E06",
+      "claim": "离线画廊及显示修复与AI绑定验证",
+      "package_relative_paths": [
+        "附件_R3原始交付/离线确认画廊/index.html",
+        "附件_R3原始交付/R2_CHECKS.json",
+        "附件_R3原始交付/AI_REVIEW_CHECKS.json",
+        "附件_R3原始交付/显示修复脚本"
+      ],
+      "evidence_type": "EXISTING_CHECKS; actual automated browser interaction NOT_RUN"
+    },
+    {
+      "id": "E07",
+      "claim": "AI逐源/逐图结论与真实输入拼图",
+      "package_relative_paths": [
+        "附件_R3原始交付/AI目视检查汇报.txt",
+        "附件_R3原始交付/AI逐源汇总.csv",
+        "附件_R3原始交付/AI目视检查/AI_VISUAL_REVIEW.json",
+        "附件_R3原始交付/AI目视检查/reviewer_a.json",
+        "附件_R3原始交付/AI目视检查/reviewer_b.json",
+        "附件_R3原始交付/AI目视检查/parent_spotcheck.json",
+        "附件_R3原始交付/AI目视检查/MONTAGE_INDEX.json",
+        "附件_R3原始交付/AI目视检查/montages"
+      ],
+      "evidence_type": "AI_VISUAL_DESCRIPTION; not human or scientific identity acceptance"
+    },
+    {
+      "id": "E08",
+      "claim": "下载授权范围与累计资源账",
+      "package_relative_paths": [
+        "附件_R3原始交付/DOWNLOAD_LEDGER.json",
+        "附件_R3原始交付/RESOURCE_AND_RESUME.json"
+      ],
+      "evidence_type": "H_UNKNOWN; resource accounting retained, live access not rechecked"
+    },
+    {
+      "id": "E09",
+      "claim": "本地复用来源与未执行的下一版本请求",
+      "package_relative_paths": [
+        "补充材料/复用数量与来源/来源说明.txt",
+        "补充材料/复用数量与来源/sources_r_first20_reused.csv",
+        "附件_R3原始交付/科学审计与证据/NEW_VERSION_REQUEST.txt"
+      ],
+      "evidence_type": "REUSED_EVIDENCE_AND_UNEXECUTED_PROPOSAL"
+    },
+    {
+      "id": "E10",
+      "claim": "本轮用户查看反馈",
+      "package_relative_paths": [
+        "03_用户查看反馈.json"
+      ],
+      "evidence_type": "DIRECT_USER_MESSAGE; no inferred per-source decisions"
+    },
+    {
+      "id": "E11",
+      "claim": "旧版历史审计、服务器证据索引与执行脚本",
+      "package_relative_paths": [
+        "附件_R3原始交付/科学审计与证据/历史审计报告_补图前.txt",
+        "附件_R3原始交付/科学审计与证据/EVIDENCE_INDEX.json",
+        "附件_R3原始交付/科学审计与证据/SERVER_ARTIFACTS.json",
+        "附件_R3原始交付/科学审计与证据/prepare_server_A_B.py",
+        "附件_R3原始交付/科学审计与证据/close_support_evidence.py",
+        "附件_R3原始交付/科学审计与证据/finalize_evidence_stop.py",
+        "附件_R3原始交付/科学审计与证据/make_diagnostic_gallery_8f21.py"
+      ],
+      "evidence_type": "HISTORICAL_SNAPSHOTS; server evidence not independently re-executed in packaging"
+    }
+  ],
+  "server_only_artifact_references": [
+    {
+      "name": "ASSEMBLY_ORIGINAL_233_SERVER_ONLY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/ASSEMBLY_ORIGINAL_233_SERVER_ONLY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "WINDOW_MEASUREMENT_DECISIONS_SERVER_ONLY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/WINDOW_MEASUREMENT_DECISIONS_SERVER_ONLY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "OBJECT_QUALIFICATION.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/OBJECT_QUALIFICATION.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "CELL_CALIBRATION.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/CELL_CALIBRATION.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "CALIBRATION_DEPENDENCE.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/CALIBRATION_DEPENDENCE.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "PARENT_PRODUCT_EVIDENCE_SERVER_ONLY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/PARENT_PRODUCT_EVIDENCE_SERVER_ONLY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "RESAMPLE_AND_SUPPORT_CHECK.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/RESAMPLE_AND_SUPPORT_CHECK.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "B_SUPPORT_SUMMARY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/B_SUPPORT_SUMMARY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "STAGE_A_B_RECEIPT.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/STAGE_A_B_RECEIPT.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "RESULT_SERVER_SUMMARY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/RESULT_SERVER_SUMMARY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "LIGHTCURVES/NOT_GENERATED.txt",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/LIGHTCURVES/NOT_GENERATED.txt",
+      "status": "SERVER_ONLY"
+    }
+  ],
+  "server_reference_note": "Copied from prior audited artifact index; no current server recheck or download. Some local status/reference versions share names; they do not replace complete server originals.",
+  "historical_path_note": "Original scripts and reviewer records retain historical absolute paths. Use package-relative mappings here and 07_材料清单.json; scripts are evidence, not automatically rerunnable from the package."
+}

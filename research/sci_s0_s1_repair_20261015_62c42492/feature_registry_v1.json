@@ -1,0 +1,55 @@
+{
+  "version": "SCI-20261015-v1",
+  "approved": {},
+  "conditional": {
+    "r_relative_iqr": {
+      "formula": "(Q75(F)-Q25(F))/median(F)",
+      "group": "P",
+      "unit": "dimensionless",
+      "status": "DISABLED_PENDING_EVIDENCE",
+      "evidence_sha256": null,
+      "code_sha256": null,
+      "approver": null,
+      "test_ref": null,
+      "input_range": "verified r, same photometry method and relative scale; >=10 exposure-disjoint windows; mean/median>0; mean flux SNR>=5",
+      "mask": "verified covariance; detection-only coverage>=0.8 with actual opportunity denominator"
+    },
+    "r_relative_mad_scaled": {
+      "formula": "1.4826*median(abs(F-median(F)))/median(F)",
+      "group": "P",
+      "unit": "dimensionless",
+      "status": "DISABLED_PENDING_EVIDENCE",
+      "evidence_sha256": null,
+      "code_sha256": null,
+      "approver": null,
+      "test_ref": null,
+      "input_range": "verified r, same photometry method and relative scale; >=10 exposure-disjoint windows; mean/median>0; mean flux SNR>=5",
+      "mask": "verified covariance; detection-only coverage>=0.8 with actual opportunity denominator"
+    },
+    "r_signed_normalized_excess_variance": {
+      "formula": "(sample_variance(F)-trace((I-11T/n)*C_noise)/(n-1))/mean(F)^2",
+      "group": "P",
+      "unit": "dimensionless",
+      "status": "DISABLED_PENDING_EVIDENCE",
+      "evidence_sha256": null,
+      "code_sha256": null,
+      "approver": null,
+      "test_ref": null,
+      "input_range": "verified r, same photometry method and relative scale; >=10 exposure-disjoint windows; mean/median>0; mean flux SNR>=5",
+      "mask": "verified covariance; detection-only coverage>=0.8 with actual opportunity denominator"
+    }
+  },
+  "absolute_scale": "Unknown constant scale alone does not block relative P once relative calibration is verified",
+  "signed_excess_variance": "negative retained",
+  "Q_M_S": "separate diagnostic groups; no approved members",
+  "disabled": [
+    "color",
+    "DRW",
+    "physical_tau",
+    "SF_slope",
+    "period_search",
+    "absolute_luminosity",
+    "rest_frame_timescale",
+    "legacy_fake_errors"
+  ]
+}

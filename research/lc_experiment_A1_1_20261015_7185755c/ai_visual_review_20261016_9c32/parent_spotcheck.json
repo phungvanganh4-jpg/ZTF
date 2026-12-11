@@ -1,0 +1,80 @@
+{
+  "reviewer": "parent_multimodal_spotcheck",
+  "images_actually_viewed": [
+    "research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_18__cols_var_02_01_20__rows_original_dark_faint.png",
+    "research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_19__cols_var_02_01_19__rows_original_dark_faint.png",
+    "research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_14__cols_var_02_01_20__rows_original_dark_faint.png",
+    "research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_08__cols_var_02__rows_original_dark_faint.png",
+    "research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_09__cols_var_02__rows_original_dark_faint.png",
+    "research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_01__cols_var_02_13__rows_original_dark_faint.png",
+    "research\\lc_experiment_A1_1_20261015_7185755c\\ai_visual_review_20261016_9c32\\montages\\source_11__cols_var_02_12__rows_original_dark_faint.png"
+  ],
+  "records": [
+    {
+      "source_id": 18,
+      "checked_vars": [
+        2,
+        1,
+        20
+      ],
+      "observation": "三列中央附近均有亮斑候选，var2/1较容易看见；var20较弱，下半部纹理/噪声更强。只支持外观描述。",
+      "identity_verified": false
+    },
+    {
+      "source_id": 19,
+      "checked_vars": [
+        2,
+        1,
+        19
+      ],
+      "observation": "var2和19中央附近有弱紧致亮斑，var1受到强纹理干扰；var1底部有明显平坦色带/边界。边界性质需原图及权重证据确认。",
+      "identity_verified": false
+    },
+    {
+      "source_id": 14,
+      "checked_vars": [
+        2,
+        1,
+        20
+      ],
+      "observation": "三列可见近似上下分布的两个亮斑，中央附近较小，上方较亮；var1/20下部大面积平坦区域，噪声结构明显。不能据此认定真实混叠或同源。",
+      "identity_verified": false
+    },
+    {
+      "source_id": 8,
+      "checked_vars": [
+        2
+      ],
+      "observation": "中央未见稳认的紧致亮斑；显眼亮斑在图右上，右缘下方还有亮斑。只有一张独立图，不能将偏心亮斑自动认作目标。",
+      "identity_verified": false
+    },
+    {
+      "source_id": 9,
+      "checked_vars": [
+        2
+      ],
+      "observation": "显眼亮斑位于图右上、右下；中央只见背景纹理，没有可稳认目标。只有一张独立图。",
+      "identity_verified": false
+    },
+    {
+      "source_id": 1,
+      "checked_vars": [
+        2,
+        13
+      ],
+      "observation": "var2中央附近有弱亮斑候选；var13中央靠近下部平坦区域边界，较难独立辨认。两图右上有亮斑，但不能直接代替中央目标。暗背景/弱源显示在有效纹理区域出现过强的黑白截断。",
+      "identity_verified": false
+    },
+    {
+      "source_id": 11,
+      "checked_vars": [
+        2,
+        12
+      ],
+      "observation": "两列中央附近均有清楚紧致亮斑；var2下部有明显平坦区域/斜边界，var12背景相对更完整且左侧有邻近亮斑。仅描述外观，不判同源。",
+      "identity_verified": false
+    }
+  ],
+  "human_observation_changed": false,
+  "science_state_changed": false
+}

@@ -1,0 +1,57 @@
+{
+  "version": "dataset_v2_flux_v1",
+  "definition_source": "research/sci_s0_s1_20261015_8cdb39a8/source_package/ZTF_next_stage_decisions_20261015/01_科学决策与Astra实施规范.md",
+  "definition_section": "4.2; lines 170-184",
+  "no_training": true,
+  "flux_unit": "ZTF_native_mag22.5_flux_unit",
+  "magnitude_system": "native ZTF, epoch zero points already applied",
+  "conversion": "F=10**[-0.4*(m-22.5)]; sigma_F=(ln(10)/2.5)*F*sigma_m",
+  "unit_explanation": "1 native flux unit equals m=22.5 in the same native ZTF band; not Jy/nanomaggies/AB flux",
+  "reference_magnitude_is_unit_choice_not_added_zeropoint": true,
+  "p1_observed": "[Q75(F)-Q25(F)]/median(F), linear quantile interpolation",
+  "p2_observed": "1.4826*median(abs(F-median(F)))/median(F)",
+  "p3": "[sample_var(F)-tr(H C_noise)/(n-1)]/mean(F)^2; signed; requires verified covariance",
+  "approved_features": [
+    "p1",
+    "p2",
+    "p3"
+  ],
+  "descriptive_features": [
+    "p1_observed",
+    "p2_observed"
+  ],
+  "disabled_by_default": [
+    "p1",
+    "p2",
+    "p3",
+    "flux_jy"
+  ],
+  "disabled_reasons": {
+    "p1_p2": "Observed values exist but true observing-opportunity denominator, correlated/systematic uncertainty and mean-SNR eligibility are not certified",
+    "p3": "No verified noise covariance; catalog magerr does not establish full uncertainty",
+    "flux_jy": "Native ZTF is not individually transformed onto PS1 AB system using verified source color"
+  },
+  "segments_never_mixed": [
+    "object_id",
+    "ztf_oid",
+    "band",
+    "source_segment",
+    "flux_kind",
+    "flux_system",
+    "flux_unit",
+    "time_kind"
+  ],
+  "quality_rule": "finite mag<=50, finite positive magerr, real known time, known band, catflags integer with bit32768 unset; preserve other flags and previous masks",
+  "psf_flux_scope": "Total-image PSF-fit detection flux; not difference flux or integrated extended-galaxy flux",
+  "negative_raw_flux": "Preserved separately if supplied; no clipping, no invented forced flux from magnitude detections",
+  "times": "HATS HMJD unchanged; API HJD may become HMJD=HJD-2400000.5; original MJD/HJD retained; no assumed UTC/TDB",
+  "reported_errors": "First-order sigma and asymmetric mapped +/-magerr limits; not claimed complete systematic covariance",
+  "mean_snr_reported_marginal_bound": "mean(F)/mean(sigma) is a lower bound for ANY PSD covariance with these exact marginal errors; does not bound omitted systematic errors",
+  "old_11_summary": "Preserve separately as published control; not epoch values and not P group",
+  "official_sources": [
+    "https://irsa.ipac.caltech.edu/data/ZTF/docs/releases/dr24/ztf_release_notes_dr24.pdf",
+    "https://www.ipac.caltech.edu/doi/10.26131/IRSA598",
+    "https://caltech-ipac.github.io/irsa-tutorials/ztf-lightcurves/",
+    "https://irsa.ipac.caltech.edu/docs/program_interface/ztf_lightcurve_api.html"
+  ]
+}

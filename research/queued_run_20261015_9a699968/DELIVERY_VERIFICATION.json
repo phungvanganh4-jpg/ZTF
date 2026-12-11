@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "local_payload_files": 39,
+  "local_payload_bytes": 927232,
+  "zip_bytes": 643972,
+  "zip_sha256": "331900e109ffebfe202e8cd093ae5e291e314368587aa01e616939a98e57b77a",
+  "manifest_sha256": "b0670aeb852471e7df24e6a5f651f18d59719fdbfc525b0e63f125b0959e68f5",
+  "server_science_data_in_local_zip": false,
+  "full_manifest_scope_disclosed": true,
+  "checked_at": "2026-10-15T10:19:13.289285+08:00"
+}

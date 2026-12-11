@@ -1,0 +1,61 @@
+{
+  "base": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/",
+  "science_payload_transferred": false,
+  "files": [
+    {
+      "name": "ASSEMBLY_ORIGINAL_233_SERVER_ONLY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/ASSEMBLY_ORIGINAL_233_SERVER_ONLY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "WINDOW_MEASUREMENT_DECISIONS_SERVER_ONLY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/WINDOW_MEASUREMENT_DECISIONS_SERVER_ONLY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "OBJECT_QUALIFICATION.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/OBJECT_QUALIFICATION.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "CELL_CALIBRATION.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/CELL_CALIBRATION.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "CALIBRATION_DEPENDENCE.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/CALIBRATION_DEPENDENCE.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "PARENT_PRODUCT_EVIDENCE_SERVER_ONLY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/PARENT_PRODUCT_EVIDENCE_SERVER_ONLY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "RESAMPLE_AND_SUPPORT_CHECK.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/RESAMPLE_AND_SUPPORT_CHECK.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "B_SUPPORT_SUMMARY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/B_SUPPORT_SUMMARY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "STAGE_A_B_RECEIPT.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/STAGE_A_B_RECEIPT.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "RESULT_SERVER_SUMMARY.json",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/RESULT_SERVER_SUMMARY.json",
+      "status": "SERVER_ONLY"
+    },
+    {
+      "name": "LIGHTCURVES/NOT_GENERATED.txt",
+      "path": "REDACTED_LOCAL_PATH/ztf_lc_A1_1_20261015_7185755c/LIGHTCURVES/NOT_GENERATED.txt",
+      "status": "SERVER_ONLY"
+    }
+  ]
+}

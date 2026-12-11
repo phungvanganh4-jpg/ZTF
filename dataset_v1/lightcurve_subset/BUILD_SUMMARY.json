@@ -1,0 +1,97 @@
+{
+  "objects": 185,
+  "measurement_rows": 63807,
+  "valid_magnitude_rows": 60021,
+  "valid_flux_rows": 0,
+  "exact_duplicate_rows_excluded": 0,
+  "minimum_unique_epochs_per_band": 5,
+  "static_feature_objects": 0,
+  "lightcurve_ready_objects": 182,
+  "lightcurve_20epoch_recommended_objects": 178,
+  "eligible_lightcurve_supervised_objects": 182,
+  "split": {
+    "authority": "../splits.csv and ../all_view_splits.csv",
+    "policy": "All185 local objects inherit the frozen4980-object primary-view split. No separate re-randomization.",
+    "actual_counts": [
+      {
+        "label": "AGN",
+        "split": "test",
+        "n": 6
+      },
+      {
+        "label": "AGN",
+        "split": "train",
+        "n": 50
+      },
+      {
+        "label": "AGN",
+        "split": "validation",
+        "n": 8
+      },
+      {
+        "label": "STAR_FORMING_GALAXY",
+        "split": "test",
+        "n": 1
+      },
+      {
+        "label": "STAR_FORMING_GALAXY",
+        "split": "train",
+        "n": 53
+      },
+      {
+        "label": "STAR_FORMING_GALAXY",
+        "split": "validation",
+        "n": 8
+      },
+      {
+        "label": "VARIABLE",
+        "split": "test",
+        "n": 3
+      },
+      {
+        "label": "VARIABLE",
+        "split": "train",
+        "n": 52
+      },
+      {
+        "label": "VARIABLE",
+        "split": "validation",
+        "n": 4
+      }
+    ],
+    "same_identity_cross_split": 0
+  },
+  "class_counts": [
+    {
+      "label": "AGN",
+      "objects": 64,
+      "independent_identity_groups": 64,
+      "with_valid_magnitudes": 64,
+      "lightcurve_minimum_ready": 63,
+      "lightcurve_20epoch_recommended": 62,
+      "eligible_lightcurve_supervised": 63,
+      "independent_eligible_lightcurve_objects": 63
+    },
+    {
+      "label": "STAR_FORMING_GALAXY",
+      "objects": 62,
+      "independent_identity_groups": 62,
+      "with_valid_magnitudes": 62,
+      "lightcurve_minimum_ready": 62,
+      "lightcurve_20epoch_recommended": 62,
+      "eligible_lightcurve_supervised": 62,
+      "independent_eligible_lightcurve_objects": 62
+    },
+    {
+      "label": "VARIABLE",
+      "objects": 59,
+      "independent_identity_groups": 59,
+      "with_valid_magnitudes": 59,
+      "lightcurve_minimum_ready": 57,
+      "lightcurve_20epoch_recommended": 54,
+      "eligible_lightcurve_supervised": 57,
+      "independent_eligible_lightcurve_objects": 57
+    }
+  ],
+  "model_training_performed": false
+}

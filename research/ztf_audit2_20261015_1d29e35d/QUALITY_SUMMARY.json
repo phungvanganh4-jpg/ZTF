@@ -1,0 +1,292 @@
+{
+  "scope": "Local summary of actually displayed fields; full per-column/per-window diagnostics remain on server. Not population prevalence.",
+  "files": [
+    {
+      "header_index": 16,
+      "path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          46170,
+          46370
+        ],
+        [
+          92341,
+          92541
+        ]
+      ],
+      "FLUX_PSF_zero": 201,
+      "MAG_PSF_eq99": 201,
+      "FLUX_AUTO_negative": 1,
+      "conservative_range_bytes": 3100672,
+      "X_WORLD_range": [
+        216.54854526059665,
+        219.4949990227707
+      ],
+      "Y_WORLD_range": [
+        51.05641102504621,
+        52.92116568125326
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_16.json"
+    },
+    {
+      "header_index": 1,
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          35498,
+          35698
+        ],
+        [
+          70996,
+          71196
+        ]
+      ],
+      "FLUX_PSF_zero": 221,
+      "MAG_PSF_eq99": 221,
+      "FLUX_AUTO_negative": 4,
+      "conservative_range_bytes": 3110528,
+      "X_WORLD_range": [
+        210.46007651093805,
+        213.33039453900005
+      ],
+      "Y_WORLD_range": [
+        51.16548257746521,
+        52.95800699963616
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_01.json"
+    },
+    {
+      "header_index": 18,
+      "path": "REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          28060,
+          28260
+        ],
+        [
+          56120,
+          56320
+        ]
+      ],
+      "FLUX_PSF_zero": 247,
+      "MAG_PSF_eq99": 247,
+      "FLUX_AUTO_negative": 3,
+      "conservative_range_bytes": 3110400,
+      "X_WORLD_range": [
+        207.42609322421382,
+        210.2875097734639
+      ],
+      "Y_WORLD_range": [
+        51.07007061239527,
+        52.92806906140124
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_18.json"
+    },
+    {
+      "header_index": 2,
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          27788,
+          27988
+        ],
+        [
+          55576,
+          55776
+        ]
+      ],
+      "FLUX_PSF_zero": 86,
+      "MAG_PSF_eq99": 86,
+      "FLUX_AUTO_negative": 1,
+      "conservative_range_bytes": 3115584,
+      "X_WORLD_range": [
+        216.70909363021286,
+        219.75390761373703
+      ],
+      "Y_WORLD_range": [
+        52.94370461429738,
+        54.81474963410363
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_02.json"
+    },
+    {
+      "header_index": 20,
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          52025,
+          52225
+        ],
+        [
+          104050,
+          104250
+        ]
+      ],
+      "FLUX_PSF_zero": 159,
+      "MAG_PSF_eq99": 159,
+      "FLUX_AUTO_negative": 0,
+      "conservative_range_bytes": 3104768,
+      "X_WORLD_range": [
+        210.3858673605214,
+        213.30613406071265
+      ],
+      "Y_WORLD_range": [
+        53.1013781603834,
+        54.890166295375806
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_20.json"
+    },
+    {
+      "header_index": 21,
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          26177,
+          26377
+        ],
+        [
+          52355,
+          52555
+        ]
+      ],
+      "FLUX_PSF_zero": 244,
+      "MAG_PSF_eq99": 244,
+      "FLUX_AUTO_negative": 6,
+      "conservative_range_bytes": 3117056,
+      "X_WORLD_range": [
+        207.09528103784817,
+        210.1542552441708
+      ],
+      "Y_WORLD_range": [
+        52.9034608558106,
+        54.80890355304445
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_21.json"
+    },
+    {
+      "header_index": 7,
+      "path": "REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          52786,
+          52986
+        ],
+        [
+          105572,
+          105772
+        ]
+      ],
+      "FLUX_PSF_zero": 167,
+      "MAG_PSF_eq99": 167,
+      "FLUX_AUTO_negative": 0,
+      "conservative_range_bytes": 3107136,
+      "X_WORLD_range": [
+        213.51195488509046,
+        216.66784868035478
+      ],
+      "Y_WORLD_range": [
+        55.00592297484434,
+        56.803417200245306
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_07.json"
+    },
+    {
+      "header_index": 13,
+      "path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "n": 600,
+      "windows": [
+        [
+          0,
+          200
+        ],
+        [
+          47748,
+          47948
+        ],
+        [
+          95496,
+          95696
+        ]
+      ],
+      "FLUX_PSF_zero": 135,
+      "MAG_PSF_eq99": 135,
+      "FLUX_AUTO_negative": 0,
+      "conservative_range_bytes": 3105280,
+      "X_WORLD_range": [
+        206.58324033172477,
+        209.80307424134045
+      ],
+      "Y_WORLD_range": [
+        56.79525391680436,
+        58.653624589728395
+      ],
+      "coordinates_frame": "UNKNOWN",
+      "coordinate_unit": "deg",
+      "verified_sky_footprint": "UNKNOWN",
+      "evidence": "evidence_samples.png; server/sample_13.json"
+    }
+  ],
+  "total_rows": 4800,
+  "not_displayed_fields": "NOT_COPIED_LOCAL; see server QUALITY_SUMMARY.json",
+  "unsampled_files": 14,
+  "raw_values_modified": false,
+  "global_deletions": 0,
+  "annotations": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/sample_quality_annotations.csv",
+  "raw_csv_status": "SERVER_ONLY"
+}

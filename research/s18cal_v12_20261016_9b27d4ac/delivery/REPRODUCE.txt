@@ -1,0 +1,8 @@
+本包记录的是本轮实际结果，科学规范仅01_Codex最小执行方案.md。
+服务器本轮唯一目录：REDACTED_LOCAL_PATH/ztf_s18cal_v12_20261016_9b27d4ac
+原始产品路径、裁剪边界、完整调用参数见evidence和脚本；原文件只读。
+不要直接重跑cal_finish.py：本轮固定分组与1000次bootstrap已经完成，写入采用新文件保护。续跑应先获得所需局部像素读取额度，只处理缺失窗口并复用完成状态。
+本地重绘现有数值（不重新测量/标定）：python scripts/plot_result.py 解压目录
+绘图依赖：Python、NumPy、matplotlib；绘图布局辅助文件已随包提供。
+SOURCE18_CALIBRATED.json/CSV中的candidate_*质量字段由evidence/CANDIDATE_DETAILS.json按var连接并加前缀；统计值与通过门槛未重算。
+H仍UNKNOWN，当前传输回执见DOWNLOAD_RECEIPT.json。

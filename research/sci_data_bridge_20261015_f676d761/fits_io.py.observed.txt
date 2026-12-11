@@ -1,0 +1,52 @@
+"""Read physical FITS columns with bounded memory; never load VIGNET stamps."""
+from pathlib import Path
+import numpy as np
+from astropy.io import fits
+
+
+def find_table(hdul):
+    tables = [h for h in hdul if isinstance(h, fits.BinTableHDU)]
+    named = [h for h in tables if h.name.upper() in {"OBJECTS", "LDAC_OBJECTS"}]
+    if len(named) == 1:
+        return named[0]
+    if not named and len(tables) == 1:
+        return tables[0]
+    raise ValueError("Cannot identify one unambiguous OBJECTS/LDAC_OBJECTS table")
+
+
+def read_columns(path: Path, required):
+    with fits.open(path, mode="readonly", memmap=True) as hdul:
+        hdu = find_table(hdul)
+        missing = set(required) - set(hdu.columns.names)
+        if missing:
+            raise ValueError(f"{path}: missing columns {sorted(missing)}")
+        if hdu.header["NAXIS2"] == 0:
+            raise ValueError(f"{path}: empty object catalogue")
+        # FITS_rec resolves TSCAL/TZERO; plain raw memmap would miss these.
+        return {name: np.array(hdu.data[name], copy=True) for name in required}
+
+
+def inspect_catalog(path: Path, required):
+    with fits.open(path, mode="readonly", memmap=True) as hdul:
+        hdu = find_table(hdul)
+        missing = set(required) - set(hdu.columns.names)
+        if missing or hdu.header["NAXIS2"] <= 0:
+            raise ValueError(f"{path}: missing={sorted(missing)}, rows={hdu.header['NAXIS2']}")
+        if hdu.columns["MAG_APER"].format != "6E" and hdu.columns["MAG_APER"].format != "6D":
+            raise ValueError(f"{path}: expected six aperture magnitudes")
+        return {"rows": int(hdu.header["NAXIS2"]), "row_bytes": int(hdu.header["NAXIS1"]),
+                "columns": len(hdu.columns), "vignet_columns": [n for n in hdu.columns.names if n.upper().startswith("VIGNET")]}
+
+
+def slim_one(source: Path, destination: Path):
+    """Copy all non-VIGNET columns, preserving order, values and row identity."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with fits.open(source, mode="readonly", memmap=True) as hdul:
+        hdu = find_table(hdul)
+        kept = [n for n in hdu.columns.names if not n.upper().startswith("VIGNET")]
+        # Same column-copy construction as the historical exporter.
+        out = fits.BinTableHDU.from_columns([hdu.columns[n] for n in kept], name=hdu.name)
+        if len(out.data) != len(hdu.data):
+            raise ValueError("Row count changed during slim export")
+        fits.HDUList([fits.PrimaryHDU(), out]).writeto(destination, overwrite=False, checksum=True)
+    return {"source_bytes": source.stat().st_size, "output_bytes": destination.stat().st_size}

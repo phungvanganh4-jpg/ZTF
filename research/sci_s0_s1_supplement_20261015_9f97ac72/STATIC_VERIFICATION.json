@@ -1,0 +1,27 @@
+{
+  "scope": "AST checks of supplemental scripts; previously tested code unchanged",
+  "files": [
+    {
+      "path": "prepared_contract_probe.py",
+      "sha256": "7320842228cd9dadcb439a477859157ce1c5a529741a6777893d992744ae104f",
+      "parse": "PASS"
+    },
+    {
+      "path": "finalize_supplement.py",
+      "sha256": "7547789f407ec1ab8a0b1231e6e70eddfaa4cec5706cbb862d7948e16b815778",
+      "parse": "PASS"
+    },
+    {
+      "path": "update_supplement_reports.py",
+      "sha256": "33d3fc4413965118c373a94ac0661bacf0d91b40e0478e4ce8e04ff61161fec6",
+      "parse": "PASS"
+    },
+    {
+      "path": "package_handoff.py",
+      "sha256": "a0c6a9e89667112bad839ba6535c97204f79cc5e7482f38c5759c80a8aa56f9d",
+      "parse": "PASS"
+    }
+  ],
+  "server_script_execution": "Both scripts completed; FINAL_VERIFICATION PASS",
+  "real_model_and_Windows_hard_limit": "NOT_RUN"
+}

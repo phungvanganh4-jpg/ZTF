@@ -1,0 +1,164 @@
+{
+  "features": [
+    "pub_r_meanmag",
+    "pub_r_medianmag",
+    "pub_r_magrms",
+    "pub_r_medianabsdev",
+    "pub_r_medmagerr",
+    "pub_r_chisq",
+    "pub_r_minmag",
+    "pub_r_maxmag",
+    "pub_r_skewness",
+    "pub_r_vonneumannratio",
+    "pub_r_mag_range"
+  ],
+  "classes": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "view": "IRSA_DR24_PUBLISHED_R_LIGHTCURVE_SUMMARY",
+  "definitions": [
+    {
+      "feature": "pub_r_meanmag",
+      "source_column": "meanmag",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Mean magnitude over nobs detections",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_medianmag",
+      "source_column": "medianmag",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Median magnitude over nobs detections",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_magrms",
+      "source_column": "magrms",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Root Mean Squared deviation over nobs magnitudes",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_medianabsdev",
+      "source_column": "medianabsdev",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Median absolute deviation in magnitudes over nobs detections",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_medmagerr",
+      "source_column": "medmagerr",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Median of magerr values over nobs detections",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_chisq",
+      "source_column": "chisq",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Chi-square metric using nobs detections",
+      "unit": "as published statistic",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_minmag",
+      "source_column": "minmag",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Minimum magnitude over nobs detections",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_maxmag",
+      "source_column": "maxmag",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Maximum magnitude over nobs detections",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_skewness",
+      "source_column": "skewness",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Skew (third moment) in lightcurve magnitudes over nobs",
+      "unit": "as published statistic",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_vonneumannratio",
+      "source_column": "vonneumannratio",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Von Neumann Ratio statistic over nobs; measure of epoch-to-epoch variability",
+      "unit": "as published statistic",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "published_lightcurve_summary",
+      "recomputed_locally": false
+    },
+    {
+      "feature": "pub_r_mag_range",
+      "source_table": "ztf_objects_dr24",
+      "definition": "Published maxmag minus minmag",
+      "unit": "mag",
+      "default_training_feature": true,
+      "label_derived": false,
+      "measurement_kind": "difference_of_published_summary_values",
+      "recomputed_from_epochs": false
+    }
+  ],
+  "never_predictors": [
+    "object_id",
+    "label",
+    "label_source",
+    "catalog",
+    "subclass",
+    "ra_deg",
+    "dec_deg",
+    "ztf_oid",
+    "field",
+    "ccdid",
+    "qid",
+    "split",
+    "identity_group_id",
+    "catalog_period",
+    "nobs",
+    "nobsrel",
+    "ngoodobsrel"
+  ],
+  "other_columns_ignored": true,
+  "source_schema": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\features_schema.json"
+}

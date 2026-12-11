@@ -1,0 +1,1007 @@
+{
+  "cache_root": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF",
+  "input_original_FITS_read": false,
+  "coordinate_axis_assumption": "X_WORLD=RA,Y_WORLD=DEC; header units and unique external matches must be checked",
+  "ccd_is_independent_field": false,
+  "files": [
+    {
+      "file_id": 0,
+      "path": "REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 98817,
+      "ccd": 2,
+      "band_hint": "r",
+      "window_hint": "7",
+      "packed_raw_bytes": 23320812,
+      "coordinate_rows": 98817,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 213.51239625151968,
+      "ra_max": 216.40987979191837,
+      "dec_min": 51.151694646254555,
+      "dec_max": 52.9523221108073,
+      "ra_median": 214.89018564115887,
+      "dec_median": 52.074959021052614,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 216.274912792201,
+          "y_world": 51.151694646254555
+        },
+        {
+          "original_row": 24704,
+          "x_world": 214.19786352727607,
+          "y_world": 51.61719276588675
+        },
+        {
+          "original_row": 49408,
+          "x_world": 215.60556886168882,
+          "y_world": 52.07692769612856
+        },
+        {
+          "original_row": 74112,
+          "x_world": 215.25371352707865,
+          "y_world": 52.50827233117271
+        },
+        {
+          "original_row": 98816,
+          "x_world": 215.40125716939127,
+          "y_world": 52.90452874320789
+        }
+      ]
+    },
+    {
+      "file_id": 1,
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 71196,
+      "ccd": 3,
+      "band_hint": "g",
+      "window_hint": "15",
+      "packed_raw_bytes": 17371824,
+      "coordinate_rows": 71196,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 210.45835892607613,
+      "ra_max": 213.37324315958617,
+      "dec_min": 51.16548257746521,
+      "dec_max": 52.958154004467495,
+      "ra_median": 211.95761441327932,
+      "dec_median": 52.088568969294116,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 210.66249974725952,
+          "y_world": 51.16560525138413
+        },
+        {
+          "original_row": 17798,
+          "x_world": 211.8069618814677,
+          "y_world": 51.649047672338966
+        },
+        {
+          "original_row": 35597,
+          "x_world": 211.84890337538718,
+          "y_world": 52.09076734126929
+        },
+        {
+          "original_row": 53396,
+          "x_world": 212.93180169780027,
+          "y_world": 52.514266673817794
+        },
+        {
+          "original_row": 71195,
+          "x_world": 210.5221691846894,
+          "y_world": 52.87157752184207
+        }
+      ]
+    },
+    {
+      "file_id": 2,
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 55776,
+      "ccd": 5,
+      "band_hint": "g",
+      "window_hint": "7",
+      "packed_raw_bytes": 13609344,
+      "coordinate_rows": 55776,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 216.62120064186487,
+      "ra_max": 219.7726022160639,
+      "dec_min": 52.94370461429738,
+      "dec_max": 54.81501955022602,
+      "ra_median": 218.20259873896293,
+      "dec_median": 53.84688734716862,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 219.48141618299667,
+          "y_world": 52.94370461429738
+        },
+        {
+          "original_row": 13943,
+          "x_world": 218.61045465115075,
+          "y_world": 53.39281448353125
+        },
+        {
+          "original_row": 27887,
+          "x_world": 217.4913887483176,
+          "y_world": 53.84255833112638
+        },
+        {
+          "original_row": 41831,
+          "x_world": 219.01921587420085,
+          "y_world": 54.31903891107833
+        },
+        {
+          "original_row": 55775,
+          "x_world": 219.66480565800984,
+          "y_world": 54.70154614335505
+        }
+      ]
+    },
+    {
+      "file_id": 3,
+      "path": "REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 84603,
+      "ccd": 6,
+      "band_hint": "r",
+      "window_hint": "15",
+      "packed_raw_bytes": 19966308,
+      "coordinate_rows": 84603,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 213.54123768621744,
+      "ra_max": 216.58566352102793,
+      "dec_min": 53.073075082122216,
+      "dec_max": 54.876627127499944,
+      "ra_median": 214.81725603060244,
+      "dec_median": 53.95785642977312,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 216.38242486586068,
+          "y_world": 53.073075082122216
+        },
+        {
+          "original_row": 21150,
+          "x_world": 213.75351418604126,
+          "y_world": 53.5222783602119
+        },
+        {
+          "original_row": 42301,
+          "x_world": 214.5884750349643,
+          "y_world": 53.95849577512026
+        },
+        {
+          "original_row": 63451,
+          "x_world": 213.93633211615133,
+          "y_world": 54.413117892046685
+        },
+        {
+          "original_row": 84602,
+          "x_world": 214.46491591768148,
+          "y_world": 54.83743987371786
+        }
+      ]
+    },
+    {
+      "file_id": 4,
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 56515,
+      "ccd": 7,
+      "band_hint": "g",
+      "window_hint": "0",
+      "packed_raw_bytes": 13789660,
+      "coordinate_rows": 56515,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 210.29282047493248,
+      "ra_max": 213.32632045345545,
+      "dec_min": 53.09172075453921,
+      "dec_max": 54.886768453400826,
+      "ra_median": 211.85281120537348,
+      "dec_median": 54.00835580659372,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 210.4586782039272,
+          "y_world": 53.09172075453921
+        },
+        {
+          "original_row": 14128,
+          "x_world": 212.18536986232024,
+          "y_world": 53.56928511579462
+        },
+        {
+          "original_row": 28257,
+          "x_world": 213.09228736306366,
+          "y_world": 54.00566191248783
+        },
+        {
+          "original_row": 42385,
+          "x_world": 212.25957560026953,
+          "y_world": 54.43474175455472
+        },
+        {
+          "original_row": 56514,
+          "x_world": 212.93061193570705,
+          "y_world": 54.885889917563176
+        }
+      ]
+    },
+    {
+      "file_id": 5,
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 71476,
+      "ccd": 8,
+      "band_hint": "r",
+      "window_hint": "7",
+      "packed_raw_bytes": 16868336,
+      "coordinate_rows": 71476,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 207.09732045448843,
+      "ra_max": 210.24951552008463,
+      "dec_min": 52.902082853473715,
+      "dec_max": 54.81595306697807,
+      "ra_median": 208.710208056901,
+      "dec_median": 53.81528760208861,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 207.39966714415436,
+          "y_world": 52.902082853473715
+        },
+        {
+          "original_row": 17868,
+          "x_world": 209.69038774789706,
+          "y_world": 53.39077607242988
+        },
+        {
+          "original_row": 35737,
+          "x_world": 209.65886945687092,
+          "y_world": 53.81577855973441
+        },
+        {
+          "original_row": 53606,
+          "x_world": 207.43024182947443,
+          "y_world": 54.302279109321844
+        },
+        {
+          "original_row": 71475,
+          "x_world": 209.35589802724337,
+          "y_world": 54.77375110397205
+        }
+      ]
+    },
+    {
+      "file_id": 6,
+      "path": "REDACTED_LOCAL_PATH/CCD9/ccd9_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 63477,
+      "ccd": 9,
+      "band_hint": "g",
+      "window_hint": "15",
+      "packed_raw_bytes": 15488388,
+      "coordinate_rows": 63477,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 216.8021076481452,
+      "ra_max": 220.1169136001372,
+      "dec_min": 54.86356702997073,
+      "dec_max": 56.739311789914495,
+      "ra_median": 218.30689844378264,
+      "dec_median": 55.798036811745106,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 219.78430936589317,
+          "y_world": 54.86356702997073
+        },
+        {
+          "original_row": 15869,
+          "x_world": 217.74303751403377,
+          "y_world": 55.362403715618925
+        },
+        {
+          "original_row": 31738,
+          "x_world": 218.10348574524897,
+          "y_world": 55.798036811745106
+        },
+        {
+          "original_row": 47607,
+          "x_world": 217.66571420210607,
+          "y_world": 56.23484795433653
+        },
+        {
+          "original_row": 63476,
+          "x_world": 217.7134487447308,
+          "y_world": 56.679181098581154
+        }
+      ]
+    },
+    {
+      "file_id": 7,
+      "path": "REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 105772,
+      "ccd": 10,
+      "band_hint": "r",
+      "window_hint": "0",
+      "packed_raw_bytes": 24962192,
+      "coordinate_rows": 105772,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 213.50707400881663,
+      "ra_max": 216.6845200145217,
+      "dec_min": 55.00592297484434,
+      "dec_max": 56.804349504273034,
+      "ra_median": 215.07534517552477,
+      "dec_median": 55.89834423812374,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 216.49245835801133,
+          "y_world": 55.00592297484434
+        },
+        {
+          "original_row": 26442,
+          "x_world": 214.9982080303745,
+          "y_world": 55.469381240843326
+        },
+        {
+          "original_row": 52885,
+          "x_world": 215.5451321026665,
+          "y_world": 55.89990308047281
+        },
+        {
+          "original_row": 79328,
+          "x_world": 214.2583485711347,
+          "y_world": 56.34092560296355
+        },
+        {
+          "original_row": 105771,
+          "x_world": 215.37564322022675,
+          "y_world": 56.73482156584004
+        }
+      ]
+    },
+    {
+      "file_id": 8,
+      "path": "REDACTED_LOCAL_PATH/CCD11/ccd11_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 50502,
+      "ccd": 11,
+      "band_hint": "g",
+      "window_hint": "7",
+      "packed_raw_bytes": 12322488,
+      "coordinate_rows": 50502,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 210.1729208166787,
+      "ra_max": 213.35728868826462,
+      "dec_min": 54.97297797251441,
+      "dec_max": 56.760228993319465,
+      "ra_median": 211.73724116387336,
+      "dec_median": 55.86604409917735,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 210.35070152931382,
+          "y_world": 54.97297797251441
+        },
+        {
+          "original_row": 12625,
+          "x_world": 212.80813934212287,
+          "y_world": 55.41564359917646
+        },
+        {
+          "original_row": 25250,
+          "x_world": 212.35554663106913,
+          "y_world": 55.868764219416875
+        },
+        {
+          "original_row": 37875,
+          "x_world": 211.87444783633416,
+          "y_world": 56.32005912862668
+        },
+        {
+          "original_row": 50501,
+          "x_world": 211.01940774196726,
+          "y_world": 56.65248952203883
+        }
+      ]
+    },
+    {
+      "file_id": 9,
+      "path": "REDACTED_LOCAL_PATH/CCD12/ccd12_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 96144,
+      "ccd": 12,
+      "band_hint": "r",
+      "window_hint": "15",
+      "packed_raw_bytes": 22689984,
+      "coordinate_rows": 96144,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 206.8147256120122,
+      "ra_max": 210.12948004936914,
+      "dec_min": 54.88746865154602,
+      "dec_max": 56.758770710310806,
+      "ra_median": 208.55791475655283,
+      "dec_median": 55.80943054648626,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 207.10166285148355,
+          "y_world": 54.88746865154602
+        },
+        {
+          "original_row": 24035,
+          "x_world": 210.0964867537247,
+          "y_world": 55.37695685788734
+        },
+        {
+          "original_row": 48071,
+          "x_world": 207.02730580959314,
+          "y_world": 55.80557178388318
+        },
+        {
+          "original_row": 72107,
+          "x_world": 209.70802807476073,
+          "y_world": 56.236017441727014
+        },
+        {
+          "original_row": 96143,
+          "x_world": 208.13384923652333,
+          "y_world": 56.684358522543704
+        }
+      ]
+    },
+    {
+      "file_id": 10,
+      "path": "REDACTED_LOCAL_PATH/CCD13/ccd13_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 54733,
+      "ccd": 13,
+      "band_hint": "g",
+      "window_hint": "0",
+      "packed_raw_bytes": 13354852,
+      "coordinate_rows": 54733,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 216.93073367060134,
+      "ra_max": 220.43529336919119,
+      "dec_min": 56.772633077434946,
+      "dec_max": 58.661535916156666,
+      "ra_median": 218.63363169134618,
+      "dec_median": 57.72018867301068,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 220.08965709448603,
+          "y_world": 56.772633077434946
+        },
+        {
+          "original_row": 13683,
+          "x_world": 217.65721386971182,
+          "y_world": 57.28118138282008
+        },
+        {
+          "original_row": 27366,
+          "x_world": 217.79834658975025,
+          "y_world": 57.72210327993463
+        },
+        {
+          "original_row": 41049,
+          "x_world": 219.13230373208458,
+          "y_world": 58.19250239663163
+        },
+        {
+          "original_row": 54732,
+          "x_world": 217.86621300161718,
+          "y_world": 58.56760784205783
+        }
+      ]
+    },
+    {
+      "file_id": 11,
+      "path": "REDACTED_LOCAL_PATH/CCD14/ccd14_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 73285,
+      "ccd": 14,
+      "band_hint": "r",
+      "window_hint": "7",
+      "packed_raw_bytes": 17295260,
+      "coordinate_rows": 73285,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 213.55181079986082,
+      "ra_max": 216.90828977026746,
+      "dec_min": 56.83203014250174,
+      "dec_max": 58.680086384199335,
+      "ra_median": 215.17900422460963,
+      "dec_median": 57.81353560869741,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 216.70133673528989,
+          "y_world": 56.83203014250174
+        },
+        {
+          "original_row": 18321,
+          "x_world": 214.90413646468235,
+          "y_world": 57.365475657403685
+        },
+        {
+          "original_row": 36642,
+          "x_world": 216.81140353250777,
+          "y_world": 57.808730250410704
+        },
+        {
+          "original_row": 54963,
+          "x_world": 215.4147867665162,
+          "y_world": 58.24089497400692
+        },
+        {
+          "original_row": 73284,
+          "x_world": 216.23493893338488,
+          "y_world": 58.607935258681515
+        }
+      ]
+    },
+    {
+      "file_id": 12,
+      "path": "REDACTED_LOCAL_PATH/CCD15/ccd15_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 69230,
+      "ccd": 15,
+      "band_hint": "g",
+      "window_hint": "15",
+      "packed_raw_bytes": 16892120,
+      "coordinate_rows": 69230,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 210.0193280739062,
+      "ra_max": 213.38106693189434,
+      "dec_min": 56.91458483384701,
+      "dec_max": 58.71072557527343,
+      "ra_median": 211.7439775310313,
+      "dec_median": 57.845825619106506,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 210.4134159072552,
+          "y_world": 56.91458483384701
+        },
+        {
+          "original_row": 17307,
+          "x_world": 210.28830472029944,
+          "y_world": 57.39723948809628
+        },
+        {
+          "original_row": 34614,
+          "x_world": 212.69465840654343,
+          "y_world": 57.84664737774389
+        },
+        {
+          "original_row": 51921,
+          "x_world": 212.78079649544387,
+          "y_world": 58.294791256505626
+        },
+        {
+          "original_row": 69229,
+          "x_world": 213.20702762042504,
+          "y_world": 58.650722614061586
+        }
+      ]
+    },
+    {
+      "file_id": 13,
+      "path": "REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 95696,
+      "ccd": 16,
+      "band_hint": "r",
+      "window_hint": "0",
+      "packed_raw_bytes": 22584256,
+      "coordinate_rows": 95696,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 206.4249368024185,
+      "ra_max": 209.9056417639492,
+      "dec_min": 56.79525391680436,
+      "dec_max": 58.66915523793352,
+      "ra_median": 208.24929153226958,
+      "dec_median": 57.6800044260645,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 206.7617317942339,
+          "y_world": 56.79525391680436
+        },
+        {
+          "original_row": 23923,
+          "x_world": 208.33601340652294,
+          "y_world": 57.25069663062775
+        },
+        {
+          "original_row": 47847,
+          "x_world": 209.12742693448754,
+          "y_world": 57.68139198483389
+        },
+        {
+          "original_row": 71771,
+          "x_world": 206.63815372316935,
+          "y_world": 58.13068702925186
+        },
+        {
+          "original_row": 95695,
+          "x_world": 209.36961683277292,
+          "y_world": 58.61634513157645
+        }
+      ]
+    },
+    {
+      "file_id": 14,
+      "path": "REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 66201,
+      "ccd": 2,
+      "band_hint": "g",
+      "window_hint": "7",
+      "packed_raw_bytes": 16153044,
+      "coordinate_rows": 66201,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 213.50940860830212,
+      "ra_max": 216.41215696008058,
+      "dec_min": 51.155892552726066,
+      "dec_max": 52.95300161386463,
+      "ra_median": 214.86328661374384,
+      "dec_median": 52.09073694269634,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 216.14785265550435,
+          "y_world": 51.15607711598712
+        },
+        {
+          "original_row": 16550,
+          "x_world": 216.06037836627397,
+          "y_world": 51.62662598050341
+        },
+        {
+          "original_row": 33100,
+          "x_world": 215.79364739933055,
+          "y_world": 52.09137954190626
+        },
+        {
+          "original_row": 49650,
+          "x_world": 215.6402560665708,
+          "y_world": 52.52533057888672
+        },
+        {
+          "original_row": 66200,
+          "x_world": 215.3284579024906,
+          "y_world": 52.907463157786125
+        }
+      ]
+    },
+    {
+      "file_id": 15,
+      "path": "REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 53880,
+      "ccd": 6,
+      "band_hint": "g",
+      "window_hint": "15",
+      "packed_raw_bytes": 13146720,
+      "coordinate_rows": 53880,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 213.54230885627447,
+      "ra_max": 216.58927265551412,
+      "dec_min": 53.08077764562389,
+      "dec_max": 54.87716534890668,
+      "ra_median": 214.95562724098284,
+      "dec_median": 53.969573156315505,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 216.21778435701967,
+          "y_world": 53.08198695380672
+        },
+        {
+          "original_row": 13469,
+          "x_world": 215.0959102552543,
+          "y_world": 53.53423141660054
+        },
+        {
+          "original_row": 26939,
+          "x_world": 214.8089673844668,
+          "y_world": 53.97348512356626
+        },
+        {
+          "original_row": 40409,
+          "x_world": 214.19656443448557,
+          "y_world": 54.42799982315671
+        },
+        {
+          "original_row": 53879,
+          "x_world": 216.3155022216598,
+          "y_world": 54.84034289936621
+        }
+      ]
+    },
+    {
+      "file_id": 16,
+      "path": "REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 92541,
+      "ccd": 1,
+      "band_hint": "r",
+      "window_hint": "15",
+      "packed_raw_bytes": 21839676,
+      "coordinate_rows": 92541,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 216.48675252221432,
+      "ra_max": 219.4967077571721,
+      "dec_min": 51.05641102504621,
+      "dec_max": 52.92788181879149,
+      "ra_median": 217.94469071546362,
+      "dec_median": 51.99715939770262,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 219.2330290063601,
+          "y_world": 51.05641102504621
+        },
+        {
+          "original_row": 23135,
+          "x_world": 219.01035798568816,
+          "y_world": 51.54661710679737
+        },
+        {
+          "original_row": 46270,
+          "x_world": 216.87748844058248,
+          "y_world": 51.995740684634605
+        },
+        {
+          "original_row": 69405,
+          "x_world": 219.02836218382103,
+          "y_world": 52.42378102832224
+        },
+        {
+          "original_row": 92540,
+          "x_world": 216.7142093039638,
+          "y_world": 52.90152059190489
+        }
+      ]
+    },
+    {
+      "file_id": 17,
+      "path": "REDACTED_LOCAL_PATH/CCD3/ccd3_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 88520,
+      "ccd": 3,
+      "band_hint": "r",
+      "window_hint": "7",
+      "packed_raw_bytes": 20890720,
+      "coordinate_rows": 88520,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 210.44945082249615,
+      "ra_max": 213.33988362744947,
+      "dec_min": 51.10775593901287,
+      "dec_max": 52.940984494981016,
+      "ra_median": 211.9340531262327,
+      "dec_median": 52.081058445412566,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 210.58096534165475,
+          "y_world": 51.10775593901287
+        },
+        {
+          "original_row": 22129,
+          "x_world": 210.583243923032,
+          "y_world": 51.61453077483305
+        },
+        {
+          "original_row": 44259,
+          "x_world": 212.58652283942104,
+          "y_world": 52.08327013723735
+        },
+        {
+          "original_row": 66389,
+          "x_world": 211.0937215298502,
+          "y_world": 52.51250233700359
+        },
+        {
+          "original_row": 88519,
+          "x_world": 212.6430760092048,
+          "y_world": 52.89223985314078
+        }
+      ]
+    },
+    {
+      "file_id": 18,
+      "path": "REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 56320,
+      "ccd": 4,
+      "band_hint": "g",
+      "window_hint": "0",
+      "packed_raw_bytes": 13742080,
+      "coordinate_rows": 56320,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 207.3557579729646,
+      "ra_max": 210.3536038112311,
+      "dec_min": 51.07007061239527,
+      "dec_max": 52.93385804336237,
+      "ra_median": 208.9057152368179,
+      "dec_median": 52.05419149424202,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 207.61500437369534,
+          "y_world": 51.07007061239527
+        },
+        {
+          "original_row": 14079,
+          "x_world": 208.34089644236767,
+          "y_world": 51.573634434309454
+        },
+        {
+          "original_row": 28159,
+          "x_world": 207.50791898373035,
+          "y_world": 52.05018835784163
+        },
+        {
+          "original_row": 42239,
+          "x_world": 210.0993205094351,
+          "y_world": 52.448180398306846
+        },
+        {
+          "original_row": 56319,
+          "x_world": 210.20039129917558,
+          "y_world": 52.87935693671518
+        }
+      ]
+    },
+    {
+      "file_id": 19,
+      "path": "REDACTED_LOCAL_PATH/CCD5/ccd5_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 77590,
+      "ccd": 5,
+      "band_hint": "r",
+      "window_hint": "15",
+      "packed_raw_bytes": 18311240,
+      "coordinate_rows": 77590,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 216.64480665949904,
+      "ra_max": 219.7858304680623,
+      "dec_min": 52.96308288377778,
+      "dec_max": 54.83623283426729,
+      "ra_median": 218.2044850111791,
+      "dec_median": 53.879001827220605,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 219.51305675095878,
+          "y_world": 52.96308288377778
+        },
+        {
+          "original_row": 19397,
+          "x_world": 217.56364323064042,
+          "y_world": 53.45676385211558
+        },
+        {
+          "original_row": 38794,
+          "x_world": 218.44163784252686,
+          "y_world": 53.882378949665124
+        },
+        {
+          "original_row": 58191,
+          "x_world": 216.8081632758698,
+          "y_world": 54.307749722220734
+        },
+        {
+          "original_row": 77589,
+          "x_world": 218.3252878787306,
+          "y_world": 54.773786256967746
+        }
+      ]
+    },
+    {
+      "file_id": 20,
+      "path": "REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 104250,
+      "ccd": 7,
+      "band_hint": "r",
+      "window_hint": "0",
+      "packed_raw_bytes": 24603000,
+      "coordinate_rows": 104250,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 210.2891622809772,
+      "ra_max": 213.30992637741537,
+      "dec_min": 53.1013781603834,
+      "dec_max": 54.8908243516612,
+      "ra_median": 211.8862824871846,
+      "dec_median": 54.02517286843964,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 210.4462606583795,
+          "y_world": 53.1013781603834
+        },
+        {
+          "original_row": 26062,
+          "x_world": 212.93572391607037,
+          "y_world": 53.58831826810935
+        },
+        {
+          "original_row": 52124,
+          "x_world": 211.20603435106258,
+          "y_world": 54.02692158427423
+        },
+        {
+          "original_row": 78186,
+          "x_world": 210.90025501634946,
+          "y_world": 54.457107663972764
+        },
+        {
+          "original_row": 104249,
+          "x_world": 212.6687472469755,
+          "y_world": 54.88902606873016
+        }
+      ]
+    },
+    {
+      "file_id": 21,
+      "path": "REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits",
+      "rows": 52555,
+      "ccd": 8,
+      "band_hint": "g",
+      "window_hint": "7",
+      "packed_raw_bytes": 12823420,
+      "coordinate_rows": 52555,
+      "X_WORLD_unit": "deg",
+      "Y_WORLD_unit": "deg",
+      "ra_min": 207.0951861462982,
+      "ra_max": 210.25350397174785,
+      "dec_min": 52.9034608558106,
+      "dec_max": 54.81405871072597,
+      "ra_median": 208.74529599599876,
+      "dec_median": 53.85877569166511,
+      "samples": [
+        {
+          "original_row": 0,
+          "x_world": 207.37559043307675,
+          "y_world": 52.9034608558106
+        },
+        {
+          "original_row": 13138,
+          "x_world": 208.085433173154,
+          "y_world": 53.41693144463632
+        },
+        {
+          "original_row": 26277,
+          "x_world": 209.11708801574375,
+          "y_world": 53.86193392777765
+        },
+        {
+          "original_row": 39415,
+          "x_world": 209.77468434230354,
+          "y_world": 54.31646112195814
+        },
+        {
+          "original_row": 52554,
+          "x_world": 209.39603145659123,
+          "y_world": 54.67785259240153
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "resources": {
+    "cpu_seconds": 0.810496,
+    "wall_seconds": 6.219610409811139,
+    "peak_rss_bytes": 58961920,
+    "original_FITS_bytes_read": 0,
+    "parallel_science_processes": 1,
+    "blas_openmp_threads": 1
+  }
+}

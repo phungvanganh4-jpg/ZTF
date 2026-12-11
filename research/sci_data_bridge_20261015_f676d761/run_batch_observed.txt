@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Portable public entry point; all scientific inputs remain read-only."""
+import os
+import sys
+
+if not (3, 10) <= sys.version_info < (3, 13):
+    raise SystemExit("This pinned release requires Python 3.10, 3.11 or 3.12; use setup_env.sh.")
+os.environ.setdefault("MPLBACKEND", "Agg")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+from pipeline.batch import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

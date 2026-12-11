@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-16",
+  "zip": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ZTF_A1.1_本轮报告与材料_交dots审核_20261016_R4.zip",
+  "output_directory": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\交dots审核_20261016_r4_ba1db45a",
+  "bytes": 1516844,
+  "sha256": "9f56effe451482ae8c35a57e1330b1828c58729dc08a1572ffe55333cff86098",
+  "entries": 134,
+  "zip_crc": "PASS",
+  "all_manifest_entries": "PASS",
+  "prior_original_pngs_preserved": 41,
+  "new_science_download_bytes": 0,
+  "H": "UNKNOWN",
+  "status": "PACKAGED_FOR_DOTS_NOT_SENT",
+  "current": "DOTS-A1.1-20261016-R4"
+}

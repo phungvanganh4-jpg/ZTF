@@ -1,0 +1,13 @@
+{
+  "base_scientific_policy": "SCI-20261015-v1",
+  "override_authority": "User direct instruction on 2026-10-15",
+  "rule": "raw magnitude > 50",
+  "comparison": "strict_greater_than; exactly 50 is not excluded by this rule",
+  "scope": ["AUTO", "PSF", "each APER index independently", "any other explicitly identified magnitude method independently"],
+  "effect": "Exclude only corresponding method/aperture measurement from scientific use; retain raw magnitude, flux, errors, source path, row and other methods",
+  "not_magnitude_columns": ["MAGERR_*", "zero_mag_*", "FLAGS", "CLASS_STAR"],
+  "nonfinite_missing": "Retain existing invalid/missing mask; not treated as a valid magnitude",
+  "original_files": "READ_ONLY",
+  "other_scientific_rules": "UNCHANGED",
+  "feature_activation": "NONE; magnitude pass is not identity/time/calibration qualification"
+}

@@ -1,0 +1,8 @@
+No model was trained. Features contain only actual measurements; absent values remain NaN.
+MAG > 50, nonfinite values, nonpositive/missing magnitude errors, supplied invalid quality, CATFLAGS bit32768, and exact duplicates are excluded per method/value. Negative finite fluxes remain real values.
+No automatic zero point is added, no numeric FLAGS ordering is used, and CLASS_STAR is not a class label.
+Per band: median; unscaled MAD; IQR=q75-q25; sample standard deviation; p95-p05 (n>=5); inverse-variance weighted mean; reduced chi-square around weighted constant; signed sample variance minus mean(error^2); von Neumann eta; OLS descriptive slope per day. Time statistics use only real finite MJD, with duplicate epochs median-collapsed.
+g-r is difference of band medians and is explicitly noncontemporaneous. Missing uncertainty never becomes zero. Flux measurements with multiple source/unit/scale identifiers in a band are not pooled.
+Each object/band uses only the OID (or segment) with most valid magnitude points; ties use string ID order. Other OIDs remain in long table. No mixing across field/reference zero points. primary_sequences.csv records the choices.
+Lightcurve minimum-ready means at least the configured number of distinct real epochs in one known band, positive time span; it is a data sufficiency marker, not a precise-photometry or class truth certification.
+Train/validation/test are assigned once to identity groups. Closely separated objects are conservatively assigned to one split. Unknown/conflicting labels are excluded, not negative classes. Split IDs, class labels, coordinates, catalogue source, and observing counts/cadence are not default predictor columns. Keep test sealed; learn all imputation/scaling on train only.

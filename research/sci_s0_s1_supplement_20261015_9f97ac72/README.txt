@@ -1,0 +1,6 @@
+这是服务器恢复后的最终更新包，先读HANDOFF_REPORT.txt、CONTRACT_FINDINGS.txt和NEXT_ACTIONS.txt。
+本次补证与无fit修复范围已完成；科学条件未齐备，不能训练。旧登录阻塞截图LOGIN_REQUIRED.png为历史状态，当前完成证据是SUPPLEMENT_FINAL_VERIFICATION.png。
+no_fit_tests是上一版已跑结果，本轮按代码hash确认沿用，未重新执行。persistent_stage_ledger为未启动的旧INIT参考，不能复制或重置后获得新预算。
+server_views里的.ui.json是门户只读预览复制文本。CRLF/LF归一化后的hash与服务器生成报告一致，见UI_VIEW_VERIFICATION.json；这些报告本身仍为原合同/缓存的摘要引用视图。服务器manifest引用的是远端文件，不要求把完整科学数据或原始合同打进本地包。
+build_reports.py是此前登录阻塞版的生成源码，保留供溯源，不要直接重新运行覆盖新报告。本次更新用update_supplement_reports.py；package_handoff.py只在材料冻结后构建最终包。ZIP_VERIFICATION.json置包外避免自哈希。
+source_package为冻结科学依据；predecessor为最初S0/S1历史材料。旧根目录及旧ZIP均保持原样，本包为唯一新增目录版本。

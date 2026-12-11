@@ -1,0 +1,4 @@
+label,objects,independent_identity_groups,with_valid_magnitudes,lightcurve_minimum_ready,lightcurve_20epoch_recommended,eligible_lightcurve_supervised,independent_eligible_lightcurve_objects
+AGN,64,64,64,63,62,63,63
+STAR_FORMING_GALAXY,62,62,62,62,62,62,62
+VARIABLE,59,59,59,57,54,57,57

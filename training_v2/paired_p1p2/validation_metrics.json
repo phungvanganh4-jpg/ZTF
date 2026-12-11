@@ -1,0 +1,189 @@
+{
+  "majority": {
+    "n_objects": 563,
+    "macro_f1": 0.18111254851228978,
+    "balanced_accuracy": 0.3333333333333333,
+    "accuracy": 0.37300177619893427,
+    "class_order": [
+      "AGN",
+      "STAR_FORMING_GALAXY",
+      "VARIABLE"
+    ],
+    "classification_report": {
+      "AGN": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 185.0
+      },
+      "STAR_FORMING_GALAXY": {
+        "precision": 0.37300177619893427,
+        "recall": 1.0,
+        "f1-score": 0.5433376455368694,
+        "support": 210.0
+      },
+      "VARIABLE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 168.0
+      },
+      "accuracy": 0.37300177619893427,
+      "macro avg": {
+        "precision": 0.12433392539964476,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.18111254851228978,
+        "support": 563.0
+      },
+      "weighted avg": {
+        "precision": 0.13913032504755984,
+        "recall": 0.37300177619893427,
+        "f1-score": 0.20266590686099922,
+        "support": 563.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        185,
+        0
+      ],
+      [
+        0,
+        210,
+        0
+      ],
+      [
+        0,
+        168,
+        0
+      ]
+    ]
+  },
+  "logistic_regression": {
+    "n_objects": 563,
+    "macro_f1": 0.5997260150711643,
+    "balanced_accuracy": 0.5969969969969969,
+    "accuracy": 0.6092362344582594,
+    "class_order": [
+      "AGN",
+      "STAR_FORMING_GALAXY",
+      "VARIABLE"
+    ],
+    "classification_report": {
+      "AGN": {
+        "precision": 0.48743718592964824,
+        "recall": 0.5243243243243243,
+        "f1-score": 0.5052083333333334,
+        "support": 185.0
+      },
+      "STAR_FORMING_GALAXY": {
+        "precision": 0.640926640926641,
+        "recall": 0.7904761904761904,
+        "f1-score": 0.7078891257995735,
+        "support": 210.0
+      },
+      "VARIABLE": {
+        "precision": 0.7619047619047619,
+        "recall": 0.47619047619047616,
+        "f1-score": 0.5860805860805861,
+        "support": 168.0
+      },
+      "accuracy": 0.6092362344582594,
+      "macro avg": {
+        "precision": 0.630089529587017,
+        "recall": 0.5969969969969969,
+        "f1-score": 0.5997260150711643,
+        "support": 563.0
+      },
+      "weighted avg": {
+        "precision": 0.6265905399495196,
+        "recall": 0.6092362344582594,
+        "f1-score": 0.604941024060596,
+        "support": 563.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        97,
+        71,
+        17
+      ],
+      [
+        36,
+        166,
+        8
+      ],
+      [
+        66,
+        22,
+        80
+      ]
+    ],
+    "fit_seconds": 0.00888069998472929,
+    "warnings": []
+  },
+  "hist_gradient_boosting": {
+    "n_objects": 563,
+    "macro_f1": 0.604116458993794,
+    "balanced_accuracy": 0.6063599313599314,
+    "accuracy": 0.6181172291296625,
+    "class_order": [
+      "AGN",
+      "STAR_FORMING_GALAXY",
+      "VARIABLE"
+    ],
+    "classification_report": {
+      "AGN": {
+        "precision": 0.554140127388535,
+        "recall": 0.4702702702702703,
+        "f1-score": 0.5087719298245614,
+        "support": 185.0
+      },
+      "STAR_FORMING_GALAXY": {
+        "precision": 0.63003663003663,
+        "recall": 0.819047619047619,
+        "f1-score": 0.7122153209109731,
+        "support": 210.0
+      },
+      "VARIABLE": {
+        "precision": 0.6691729323308271,
+        "recall": 0.5297619047619048,
+        "f1-score": 0.5913621262458472,
+        "support": 168.0
+      },
+      "accuracy": 0.6181172291296625,
+      "macro avg": {
+        "precision": 0.6177832299186641,
+        "recall": 0.6063599313599314,
+        "f1-score": 0.604116458993794,
+        "support": 563.0
+      },
+      "weighted avg": {
+        "precision": 0.616775610135258,
+        "recall": 0.6181172291296625,
+        "f1-score": 0.6093017080251342,
+        "support": 563.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        87,
+        70,
+        28
+      ],
+      [
+        22,
+        172,
+        16
+      ],
+      [
+        48,
+        31,
+        89
+      ]
+    ],
+    "fit_seconds": 0.14895050000632182,
+    "warnings": []
+  }
+}

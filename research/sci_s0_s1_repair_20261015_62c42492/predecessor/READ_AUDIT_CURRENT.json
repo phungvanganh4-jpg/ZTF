@@ -1,0 +1,28 @@
+{
+  "fully_read": [
+    "00_给Codex的项目管理指令.txt",
+    "01_科学决策与Astra实施规范.md",
+    "02_Astra执行入口.md",
+    "03_政策与证据闸门模板.json",
+    "04_证据核对与待补信息.md",
+    "06_最低验收测试清单.md",
+    "交付验收清单.txt"
+  ],
+  "not_claimed_fully_read": [
+    "05_READ_AUDIT.json",
+    "nested original ZIP contents"
+  ],
+  "prior_used": [
+    "baseline.py",
+    "DATA_CONTRACT.json structured reference fields",
+    "prior reports and logs in evidence appendix"
+  ],
+  "read_repair": "01 initial output truncated; missing lines163-242 read separately; 04 read in two chunks; prior large local contract output truncated and not claimed full human review",
+  "server_new_reads": 17,
+  "private_science_rows_read": 0,
+  "server_new_source_paths_attempted": 20,
+  "server_source_bytes_read": 306333,
+  "server_full_contract_read": false,
+  "public_document_status": "catalog_document_evidence.json",
+  "server_limits_enforced": "S1_READ_LEDGER.json"
+}

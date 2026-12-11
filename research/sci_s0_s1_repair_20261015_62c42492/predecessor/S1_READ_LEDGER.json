@@ -1,0 +1,287 @@
+{
+  "scope": "LOCAL_SUMMARY_OF_OBSERVED_SERVER_OUTPUT_NOT_DOWNLOADED_FULL_EVIDENCE",
+  "server_evidence_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632",
+  "paths_attempted": 20,
+  "files_read": 17,
+  "source_bytes_read": 306333,
+  "read_records": [
+    {
+      "id": 0,
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json",
+      "stat_size": 688961,
+      "bytes_read": 0,
+      "range": null,
+      "status": "OVER_SINGLE_FILE_LIMIT_NOT_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/0",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 1,
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/PACKAGE_MANIFEST.json",
+      "stat_size": 57079,
+      "bytes_read": 57079,
+      "range": [
+        0,
+        57079
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/1",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 2,
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DRY_RUN.json",
+      "stat_size": 2362,
+      "bytes_read": 2362,
+      "range": [
+        0,
+        2362
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/2",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 3,
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "stat_size": 2687,
+      "bytes_read": 2687,
+      "range": [
+        0,
+        2687
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/3",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 4,
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/CLEANING_RULES.json",
+      "stat_size": 1059,
+      "bytes_read": 1059,
+      "range": [
+        0,
+        1059
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/4",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 5,
+      "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "stat_size": 6225,
+      "bytes_read": 6225,
+      "range": [
+        0,
+        6225
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/5",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 6,
+      "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/text_evidence_04.json",
+      "stat_size": 932871,
+      "bytes_read": 0,
+      "range": null,
+      "status": "OVER_SINGLE_FILE_LIMIT_NOT_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/6",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 7,
+      "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/text_evidence_07.json",
+      "stat_size": 148429,
+      "bytes_read": 0,
+      "range": null,
+      "status": "OVER_SINGLE_FILE_LIMIT_NOT_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/7",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 8,
+      "path": "REDACTED_LOCAL_PATH/egs47/copy_coadd_data.sh",
+      "stat_size": 1454,
+      "bytes_read": 1454,
+      "range": [
+        0,
+        1454
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/8",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 9,
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "stat_size": 49554,
+      "bytes_read": 49554,
+      "range": [
+        0,
+        49554
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/9",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 10,
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "stat_size": 42505,
+      "bytes_read": 42505,
+      "range": [
+        0,
+        42505
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/10",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 11,
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "stat_size": 39719,
+      "bytes_read": 39719,
+      "range": [
+        0,
+        39719
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/11",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 12,
+      "path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "stat_size": 44581,
+      "bytes_read": 44581,
+      "range": [
+        0,
+        44581
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/12",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 13,
+      "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/auto_group.csv",
+      "stat_size": 865,
+      "bytes_read": 865,
+      "range": [
+        0,
+        865
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/13",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 14,
+      "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-3/auto_group.csv",
+      "stat_size": 775,
+      "bytes_read": 775,
+      "range": [
+        0,
+        775
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/14",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 15,
+      "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "stat_size": 18924,
+      "bytes_read": 18924,
+      "range": [
+        0,
+        18924
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/15",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 16,
+      "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_01.json",
+      "stat_size": 18925,
+      "bytes_read": 18925,
+      "range": [
+        0,
+        18925
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/16",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 17,
+      "path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "stat_size": 14576,
+      "bytes_read": 14576,
+      "range": [
+        0,
+        14576
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/17",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 18,
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SERVER_FINAL_SUMMARY.json",
+      "stat_size": 2488,
+      "bytes_read": 2488,
+      "range": [
+        0,
+        2488
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/18",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    },
+    {
+      "id": 19,
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "stat_size": 2555,
+      "bytes_read": 2555,
+      "range": [
+        0,
+        2555
+      ],
+      "status": "COMPLETE_READ",
+      "stat_before_after_final_equal": true,
+      "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/19",
+      "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+    }
+  ],
+  "single_file_cap": 131072,
+  "total_text_cap": 2097152,
+  "max_source_files": 20,
+  "science_rows": 0,
+  "new_FITS_headers": 0,
+  "overlimit_file_prefixes_read": false,
+  "new_source_reading_stopped": true
+}

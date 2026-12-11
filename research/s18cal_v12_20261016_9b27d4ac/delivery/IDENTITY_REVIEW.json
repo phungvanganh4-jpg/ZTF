@@ -1,0 +1,20 @@
+{
+  "reviewer": "Codex multimodal inspection of actual portal PNG",
+  "reviewed_windows": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "finding": {
+    "0": "No detection at seed; boundary and invalid-weight area visible; keep null",
+    "1": "Isolated compact feature at unique candidate, including broader PSF",
+    "2": "Reference compact feature at unique candidate",
+    "3": "Compact feature at unique candidate; pilot AUTO only",
+    "4": "Compact feature at unique candidate"
+  },
+  "scope": "Only local association; no object class or external catalog identity certified",
+  "criteria": "Unique WCS candidate plus supported local-control registration and visible isolated feature; var0 stays null",
+  "figure": "TARGET_STAMP_REVIEW.png"
+}

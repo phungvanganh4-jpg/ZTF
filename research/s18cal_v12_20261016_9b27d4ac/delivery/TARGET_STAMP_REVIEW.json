@@ -1,0 +1,122 @@
+[
+  {
+    "var": 0,
+    "raw_image": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_0/ztf_coadd_WEIGHTED.fits",
+    "cached_crop": "REDACTED_LOCAL_PATH/ztf_s18cal_v12_20261016_9b27d4ac/inputs/v00_s2049.fits",
+    "crop_bounds_in_cached_image": [
+      190,
+      239,
+      816,
+      865
+    ],
+    "seed_pixel": [
+      839.8262682165364,
+      213.92872501180545
+    ],
+    "nearest_separation_arcsec": 21.168538776699823,
+    "second_separation_arcsec": 33.136976113996184,
+    "unique_seed_candidate": false,
+    "number": 7,
+    "stretch": "asinh((I-median)/(2*1.4826MAD)), display [-1,3]; no smoothing; invalid weight pixels blue",
+    "background": -0.5608423054218292,
+    "rms": 2.336420176541805,
+    "seeing_status": "SEEING_MEASURED",
+    "seeing_arcsec": 3.0299830727176746
+  },
+  {
+    "var": 1,
+    "raw_image": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_1/ztf_coadd_WEIGHTED.fits",
+    "cached_crop": "REDACTED_LOCAL_PATH/ztf_s18cal_v12_20261016_9b27d4ac/inputs/v01_s2049.fits",
+    "crop_bounds_in_cached_image": [
+      221,
+      270,
+      828,
+      877
+    ],
+    "seed_pixel": [
+      852.4475492076785,
+      245.23297870878378
+    ],
+    "nearest_separation_arcsec": 0.4676786531906755,
+    "second_separation_arcsec": 32.419933819130996,
+    "unique_seed_candidate": true,
+    "number": 39,
+    "stretch": "asinh((I-median)/(2*1.4826MAD)), display [-1,3]; no smoothing; invalid weight pixels blue",
+    "background": -0.546112060546875,
+    "rms": 2.377323308730125,
+    "seeing_status": "SEEING_MEASURED",
+    "seeing_arcsec": 3.4156545470791038
+  },
+  {
+    "var": 2,
+    "raw_image": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_2/ztf_coadd_WEIGHTED.fits",
+    "cached_crop": "REDACTED_LOCAL_PATH/ztf_s18cal_v12_20261016_9b27d4ac/inputs/v02_s2049.fits",
+    "crop_bounds_in_cached_image": [
+      259,
+      308,
+      835,
+      884
+    ],
+    "seed_pixel": [
+      858.6473141713986,
+      282.6309856786147
+    ],
+    "nearest_separation_arcsec": 0.0782287579799268,
+    "second_separation_arcsec": 25.208154231655765,
+    "unique_seed_candidate": true,
+    "number": 117,
+    "stretch": "asinh((I-median)/(2*1.4826MAD)), display [-1,3]; no smoothing; invalid weight pixels blue",
+    "background": -0.6130785942077637,
+    "rms": 2.133255867290497,
+    "seeing_status": "SEEING_MEASURED",
+    "seeing_arcsec": 2.7198406820291523
+  },
+  {
+    "var": 3,
+    "raw_image": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_3/ztf_coadd_WEIGHTED.fits",
+    "cached_crop": "REDACTED_LOCAL_PATH/ztf_s18cal_v12_20261016_9b27d4ac/inputs/v03_s2049.fits",
+    "crop_bounds_in_cached_image": [
+      435,
+      484,
+      837,
+      886
+    ],
+    "seed_pixel": [
+      861.3270697481357,
+      458.9333151359915
+    ],
+    "nearest_separation_arcsec": 0.19166967571232593,
+    "second_separation_arcsec": 25.579180138603917,
+    "unique_seed_candidate": true,
+    "number": 348,
+    "stretch": "asinh((I-median)/(2*1.4826MAD)), display [-1,3]; no smoothing; invalid weight pixels blue",
+    "background": -0.8480878472328186,
+    "rms": 2.0010142805099487,
+    "seeing_status": "SEEING_EVIDENCE_INCOMPLETE_FINAL_EXTRACTION_TIMEOUT",
+    "seeing_arcsec": 2.3759640950493126
+  },
+  {
+    "var": 4,
+    "raw_image": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_coadd/var_4/ztf_coadd_WEIGHTED.fits",
+    "cached_crop": "REDACTED_LOCAL_PATH/ztf_s18cal_v12_20261016_9b27d4ac/inputs/v04_s2049.fits",
+    "crop_bounds_in_cached_image": [
+      234,
+      283,
+      830,
+      879
+    ],
+    "seed_pixel": [
+      854.200950751152,
+      257.65217092620287
+    ],
+    "nearest_separation_arcsec": 0.36463828876986737,
+    "second_separation_arcsec": 33.332388326972136,
+    "unique_seed_candidate": true,
+    "number": 50,
+    "stretch": "asinh((I-median)/(2*1.4826MAD)), display [-1,3]; no smoothing; invalid weight pixels blue",
+    "background": -0.6875513792037964,
+    "rms": 1.9344187643051147,
+    "seeing_status": "SEEING_MEASURED",
+    "seeing_arcsec": 2.2777548343301275
+  }
+]

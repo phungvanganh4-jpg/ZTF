@@ -1,0 +1,188 @@
+{
+  "status": "EVIDENCE_STOP_OLD233_NOT_CERTIFIABLE_WITHIN_BOUNDED_SCOPE",
+  "access_status": "IAB_FILE_AND_TERMINAL_LIVE",
+  "fixed_sources": 20,
+  "slots": 420,
+  "original_measurements": 233,
+  "count_FAIL_sources": [
+    8,
+    9
+  ],
+  "evidence_UNCERTIFIED_sources": [
+    18,
+    19,
+    14,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17
+  ],
+  "decisive_prerequisite_evaluated_denominator": 20,
+  "full_numerical_experiment_evaluated_denominator": 0,
+  "N_L1_AUTO": null,
+  "N_P12_AUTO": null,
+  "N_L1_PSF": null,
+  "N_P12_PSF": null,
+  "currently_certified_AUTO_from_completed_evidence_gate": 0,
+  "currently_certified_PSF_from_completed_evidence_gate": 0,
+  "numerical_calibration": "NOT_RUN",
+  "calibrator_extraction_records": 0,
+  "p3_status": "DISABLED",
+  "p3": null,
+  "Fvar_status": "DISABLED",
+  "Fvar": null,
+  "new_real_cutouts": 0,
+  "new_image_pixels_read": 0,
+  "H": "UNKNOWN",
+  "science_transfer": false,
+  "training": false,
+  "final_test_access": false,
+  "old_checks_rerun": false,
+  "original_files_written": false,
+  "per_source_mag_counts": [
+    {
+      "source_id": 18,
+      "matches": 20,
+      "AUTO": 20,
+      "PSF": 17
+    },
+    {
+      "source_id": 19,
+      "matches": 18,
+      "AUTO": 18,
+      "PSF": 17
+    },
+    {
+      "source_id": 14,
+      "matches": 17,
+      "AUTO": 17,
+      "PSF": 17
+    },
+    {
+      "source_id": 0,
+      "matches": 11,
+      "AUTO": 11,
+      "PSF": 11
+    },
+    {
+      "source_id": 1,
+      "matches": 11,
+      "AUTO": 11,
+      "PSF": 10
+    },
+    {
+      "source_id": 2,
+      "matches": 10,
+      "AUTO": 10,
+      "PSF": 10
+    },
+    {
+      "source_id": 3,
+      "matches": 11,
+      "AUTO": 11,
+      "PSF": 11
+    },
+    {
+      "source_id": 4,
+      "matches": 12,
+      "AUTO": 12,
+      "PSF": 12
+    },
+    {
+      "source_id": 5,
+      "matches": 12,
+      "AUTO": 12,
+      "PSF": 12
+    },
+    {
+      "source_id": 6,
+      "matches": 11,
+      "AUTO": 11,
+      "PSF": 11
+    },
+    {
+      "source_id": 7,
+      "matches": 13,
+      "AUTO": 13,
+      "PSF": 13
+    },
+    {
+      "source_id": 8,
+      "matches": 1,
+      "AUTO": 1,
+      "PSF": 1
+    },
+    {
+      "source_id": 9,
+      "matches": 1,
+      "AUTO": 1,
+      "PSF": 1
+    },
+    {
+      "source_id": 10,
+      "matches": 11,
+      "AUTO": 11,
+      "PSF": 11
+    },
+    {
+      "source_id": 11,
+      "matches": 10,
+      "AUTO": 10,
+      "PSF": 10
+    },
+    {
+      "source_id": 12,
+      "matches": 13,
+      "AUTO": 13,
+      "PSF": 13
+    },
+    {
+      "source_id": 13,
+      "matches": 13,
+      "AUTO": 13,
+      "PSF": 13
+    },
+    {
+      "source_id": 15,
+      "matches": 13,
+      "AUTO": 13,
+      "PSF": 13
+    },
+    {
+      "source_id": 16,
+      "matches": 12,
+      "AUTO": 12,
+      "PSF": 12
+    },
+    {
+      "source_id": 17,
+      "matches": 13,
+      "AUTO": 13,
+      "PSF": 11
+    }
+  ],
+  "body_clause": "LC-PILOT-A1.1 sections 6B and 7; finite old-version evidence denial, not numerical failure or zero physically usable population",
+  "possible_next_request": "Separately authorized reproducible local 21-window instance for source18, fallback19/14 only if identity requires; do not automatically rebuild.",
+  "read_bytes_upper_including_reserved_ad_hoc_cache": 14184375,
+  "ad_hoc_cache_reserved_bytes": 8388608,
+  "this_finalizer_cache_bytes": 994117,
+  "reserved_cpu_upper_seconds": 580,
+  "reserved_controlled_wall_upper_seconds": 1025,
+  "CPU_limit_seconds": 900,
+  "controlled_wall_limit_seconds": 1200,
+  "cpu_seconds": 0.09281700000000001,
+  "wall_seconds": 0.1247975118458271,
+  "maxrss_KiB": 18788,
+  "new_directory_output_bytes_before_receipt": 2959221
+}

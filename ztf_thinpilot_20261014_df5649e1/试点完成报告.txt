@@ -1,0 +1,78 @@
+ZTF 清洗前语义核验与瘦表试点完成报告
+完成日期：2026-10-15（北京时间；目录日期沿用本轮任务的 20261014）
+
+状态：两份各 1000 行的工程试点完成，已停止。没有扩大处理、校准、交叉匹配、筛选或训练。
+指定原星表始终以只读模式访问；两份输入的大小、纳秒修改时间、inode 和 device 在试点前、试点后及收尾时一致。未进行巨大原始文件内容哈希，因此这是文件状态一致性证据，不声称逐字节哈希证明。
+服务器写入仅发生在本轮新建目录；未修改已有星表、脚本、配置、权限或服务，未安装软件。
+
+服务器交付目录：
+REDACTED_LOCAL_PATH/ztf_thinpilot_20261014_7kXFFpYm
+门户：
+REDACTED_PRIVATE_PORTAL_URL
+
+试点结果：
+CCD2：原表 56166 行，仅取原行号 0..999；读取/输出 1000/1000，跳过 0。
+      ccd2_thin.csv：1,022,431 字节；耗时 0.875560 秒；峰值 RSS 47,368 KiB（46.26 MiB）。
+CCD6：原表 53956 行，仅取原行号 0..999；读取/输出 1000/1000，跳过 0。
+      ccd6_thin.csv：1,032,777 字节；耗时 0.954159 秒；峰值 RSS 47,384 KiB（46.27 MiB）。
+两次均退出码 0。头结构及 39 列定义与历史报告相符；全部输出字段通过流式 CSV 数值回读核对。
+
+输入文件与最终状态：
+REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits
+  大小 288,936,000 字节；mtime_ns=1789540597446083282。
+REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits
+  大小 277,568,640 字节；mtime_ns=1789541071366479476。
+
+实现和资源：
+每文件单进程/单线程，串行；每块 64 行。硬限地址空间 1,073,741,824 字节、CPU 60 秒、墙钟 60 秒，进程内验证资源限额生效。
+Python 3.6.8、Astropy 4.1、NumPy 1.19.5；readonly + memmap；关闭字节码；临时文件、配置和缓存均位于本轮目录。
+VIGNET 数据从未索引或复制；未复制整条结构化记录、未做整表 Table/DataFrame 转换。
+MAG_APER、MAGERR_APER 展开索引 0..5，共保留 48 个数值列，加 5 个来源/状态列，共 53 列。
+record_id 标识“文件 + HDU + 原始行号”的测量记录，不代表跨文件唯一的天体。
+两次 /proc/self/io 的 read_bytes 增量均为 0；受缓存和文件系统统计影响，不能解释为没有物理读取，也不能据此宣称 I/O 加速。完整计数见各自 _run.json。
+
+质量检查（仅本次前 1000 行；不能代表全表）：
+两份 48 个数值列的 NaN/Inf 计数均为 0。语义缺失规则仍未知，不能将“没有 NaN”解读为没有缺失测量。
+CCD2：FLUX_AUTO 负值 11；FLUX_PSF=0 和 FLUXERR_PSF=0 各 447；MAG_PSF=99、MAGERR_PSF=99 各 447；SNR_WIN 绝对值 >=1e20 共 2。
+CCD6：FLUX_AUTO 负值 2；FLUX_PSF=0 和 FLUXERR_PSF=0 各 364；MAG_PSF=99、MAGERR_PSF=99 各 364；SNR_WIN 绝对值 >=1e20 共 3。
+MAG_APER 各索引的 99 计数：CCD2 [15,13,27,69,146,221]；CCD6 [1,0,9,46,114,193]。
+MAGERR_APER 对应各索引的 99 计数相同。MAG_AUTO 和 MAGERR_AUTO 的 99 计数分别为 CCD2 11、CCD6 2。
+上述数字是逐字段计数，不是合并后的异常行数；候选哨兵全部原样保留，没有替换或删行。
+按列名包含 ERR 汇总的诊断还包含 ERRTHETAWIN_IMAGE 的负值/零值计数；该列单位为 deg，不能把负角度直接判定为负误差异常。
+FLAGS 原值频数：CCD2 {0:711,1:141,2:55,3:93}；CCD6 {0:811,1:72,2:35,3:80,17:2}。
+FLAGS_WEIGHT 原值频数：CCD2 {0:985,2:15}；CCD6 {0:989,2:11}。
+16 位的置位次数及每个字段的计数、范围、零值/负值/非有限值/候选哨兵见 _quality.json；位含义未核实，没有按 flags 阈值筛选。
+
+语义核验结果与剩余未知项：
+1. 找到 workspace_ccdid-2/auto_group.csv 和 workspace_ccdid-6/auto_group.csv，各 16 个窗口；生成代码使用 obsjd 并枚举 var_{idx}。这支持预期的零起始编号方式，但未证实两份指定根目录星表的完整生成与复制链。
+   原始首行：CCD2 [2458198.8699769,2458234.8053935,240,571]；CCD6 [2458198.8699769,2458233.8031019,241,606]。
+   字段为 start_jd,end_jd,num_g,num_r；未据此构造物理时间。时标、时间约定、精确曝光成员和实际合并曝光数量仍待证实。
+2. 批处理源码传入 g/r 和 WEIGHTED；默认 swarp.conf 为 MEDIAN。保留“默认配置与运行参数不同”的证据，实际执行版本、命令和滤光片响应仍未知。
+3. 找到零点公式 median(参考星等 - 原测量星等) 以及附加 zero_mag 字段的代码；未证实这些目标副本是否后续已经应用零点、实际参考星表版本、星等系统或颜色项，因此未加零点。
+4. 默认提取配置的 PHOT_APERTURES 为 2,4,6,8,10,12，并注明像素直径；尚未证明该配置对两份目标星表实际生效，因此只保留数组索引，不给它们指定孔径半径。
+5. 相关 .head 文本含 RADESYS=ICRS、EQUINOX=2000 和 RA/DEC TPV；尚未证实与目标表坐标的完整关联，坐标历元与自行处理未知。EQUINOX 未当作观测历元。
+6. 未在有界检查范围内找到可靠的 AGN/SF/变源真值标签、跨文件 canonical source_id。CLASS_STAR 仅保留为原测量量。
+7. 候选哨兵/缺失值规则、flags 位定义仍未知。
+8. 门户节点名 vegalogin01，系统 hostname 为 admin1；系统地址包含门户目标 10.2.100.40。这一名称差异已记录。
+完整证据路径、行号和影响见 SEMANTICS.json；inventory_*.json 与 evidence_*.json/txt 保留有界读取及截断标志。既有脚本只读，没有执行。
+
+交付清单：
+SEMANTICS.json；ccd2/ccd6_thin.csv；各自 _dictionary.json、_header.json、_quality.json、_run.json、_start.json、_stdout.log、_exit.txt；SUMMARY.json/txt；ROW_ANOMALY_LEDGER.json；DOWNLOAD_LEDGER.json；COMMANDS.txt；本轮脚本和阶段 A 证据；manifest.json、manifest.sha256。
+manifest 收录 63 个小文件，合计 2,563,878 字节；加 manifest 及其哈希文件，共 65 个文件、2,573,646 字节。目录自身占用和文件系统分配开销不包含在字节总和中。
+manifest 中所有条目的字节数与 SHA-256 重新核对通过；manifest.sha256 验证通过。
+manifest.json 自身与其哈希文件不列入 manifest，避免循环引用。没有哈希原始 FITS。
+
+SHA-256：
+ccd2_thin.csv  fa4c64c67a8e1fecd5fc3efaf3bb8283b74c0126709a3ba0b7f0fab85f5f835f
+ccd6_thin.csv  deb34b928812ca42155eda43a643853096b7953b8cea947544ec094cd50bf0b1
+manifest.json c30c382417fb73d19910374d845b9a65752101bd5104726a27db38f0b36dc9ce
+
+下载台账：
+本轮服务器数据文件下载为 0 字节，产物保留服务器。历史累计下载量仍 UNKNOWN，未把本轮 0 当作全局 0；50,000,000,000 字节总上限保持不变。浏览器展示/终端流量未计量，不等同于文件下载字节。上传的是本轮自编脚本与语义记录。没有下载整星表或星图。
+本地只保存自编脚本、语义记录、此报告和终端截图；服务器完整 CSV、字典及原始证据未下载。本地不需要解压服务器数据。
+
+停止点：
+工程抽取和保真校验已通过；科学语义仍为 SEMANTICS_PENDING、标签为 UNLABELED。现阶段不可据此直接训练，也不能把该非随机前缀样本用于估计整表质量。
+后续若授权扩大处理，应先确认生成/复制链、标定状态、时间/坐标与标签规则，并重新评估全量资源及下载总账。本轮没有启动任何扩大处理或训练任务。
+
+本地 completion-proof.jpg 为终端成功结果与 manifest 校验的截图。

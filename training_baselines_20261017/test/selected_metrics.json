@@ -1,0 +1,61 @@
+{
+  "n_objects": 498,
+  "macro_f1": 0.923969493076857,
+  "balanced_accuracy": 0.9237097312281343,
+  "accuracy": 0.9236947791164659,
+  "class_order": [
+    "AGN",
+    "STAR_FORMING_GALAXY",
+    "VARIABLE"
+  ],
+  "classification_report": {
+    "AGN": {
+      "precision": 0.9503105590062112,
+      "recall": 0.9216867469879518,
+      "f1-score": 0.9357798165137615,
+      "support": 166.0
+    },
+    "STAR_FORMING_GALAXY": {
+      "precision": 0.8977272727272727,
+      "recall": 0.9239766081871345,
+      "f1-score": 0.9106628242074928,
+      "support": 171.0
+    },
+    "VARIABLE": {
+      "precision": 0.9254658385093167,
+      "recall": 0.9254658385093167,
+      "f1-score": 0.9254658385093167,
+      "support": 161.0
+    },
+    "accuracy": 0.9236947791164659,
+    "macro avg": {
+      "precision": 0.9245012234142669,
+      "recall": 0.9237097312281343,
+      "f1-score": 0.923969493076857,
+      "support": 498.0
+    },
+    "weighted avg": {
+      "precision": 0.9242227237578207,
+      "recall": 0.9236947791164659,
+      "f1-score": 0.9238208684352724,
+      "support": 498.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      153,
+      12,
+      1
+    ],
+    [
+      2,
+      158,
+      11
+    ],
+    [
+      6,
+      6,
+      149
+    ]
+  ]
+}

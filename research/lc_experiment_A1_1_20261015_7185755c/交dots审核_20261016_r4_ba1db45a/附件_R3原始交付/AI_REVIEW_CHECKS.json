@@ -1,0 +1,19 @@
+{
+  "reviewed_sources": 20,
+  "unique_original_pngs_reviewed": 41,
+  "agent_montages_confirmed": 20,
+  "source_and_frame_coverage": "PASS",
+  "parent_spotchecked_sources": 7,
+  "old_science_fields_unchanged": true,
+  "human_observation_fields_not_written": true,
+  "new_download_bytes": 0,
+  "server_commands": 0,
+  "javascript_syntax": "PASS",
+  "actual_browser_interaction": "NOT_RUN_FILE_PROTOCOL_POLICY",
+  "review_scope": "AI description only; no training or scientific acceptance",
+  "ai_panel_source_binding": "PASS_20_OF_20",
+  "original_object_metadata_exactly_unchanged": true,
+  "embedded_image_pixels_exactly_unchanged": true,
+  "original_png_hashes": "PASS_41",
+  "network_resources": "NONE_STATIC_CHECK"
+}

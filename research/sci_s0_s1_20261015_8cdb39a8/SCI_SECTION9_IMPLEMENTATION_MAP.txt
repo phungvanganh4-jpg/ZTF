@@ -1,0 +1,45 @@
+SCI 第9节修复对应（全部为新副本；旧baseline.py只读）
+
+1. 政策/真实划分/封存分离
+   split_policy_v2.json；sci_core.gate_permissions；T16。
+   holdout政策=true；实际名单/封存=null；真实开发名单也不存在。不能训练不是因为必须伪造最终测试。
+
+2. 正向白名单
+   feature_registry_v1.json approved={}；sci_core.feature_matrix 检查明确批准、公式、单位、输入范围、mask、证据/代码哈希、测试、批准者和组别。
+   T20拒绝未批准CCD；只有名称过滤绝不能开门。当前所有真实特征关闭。
+
+3. 一canonical一行；另列leakage group；冻结实际fold
+   sci_core.validate_objects/reconcile_canonical_labels/validate_assignments；T08/T13/T14。
+   可接收真实ID→fold清单，核对规范JSON哈希并读取固定分配，不在fit时重抽。
+   tests_synthetic中名单全是合成标识，绝不声称真实名单已生成。
+
+4. 持久跨进程fit
+   sci_core.FitLedger；persistent_fit_ledger/SPEC.txt；T19。
+   OS文件锁覆盖整次拟合事务，START先fsync，失败仍计数；日志缺失/损坏/未结束记录拒绝，不提供reset。
+   future_fit_adapter.one_registered_development_fold已接入此台账；本轮未执行真实fit路径。
+   24条SIMULATION事件仅测试台账，没有调用fit；实际总账只有INIT，实际fit=0。
+
+5. 概率列和分母/对象级预测/不确定性
+   sci_core.agn_scores/action_metrics/review_metrics/average_precision/paired_group_bootstrap/save_prediction_snapshot。
+   T17/T18/T21；classes_查AGN列，分母为对应对象集，空分母NA，bootstrap按leakage group成对抽样。
+   future_fit_adapter输出真实路径规格含ID/真类/grade/domain/origin/fold/classes_/score/动作原因。
+   所有本轮分数与指标仅用于合成断言，科研分类结果N/A。
+
+6. Dummy/Q-only与二/三分类分离
+   FIT_PLAN.json预算总和24；baseline_v2.build_model含Dummy、显式L2 LR和HGB。
+   future_fit_adapter仅实现未来二分类单fold接口；二分类比较组不会标为SF。
+   三分类辅助、完整模型比较/选型/迁移驱动未执行且未开放，S6另行排程。
+
+7. 折内预处理与代理分组
+   sci_core.learn_preprocessor/apply_preprocessor；T15。
+   只用训练折选择非全空列、median、missing indicator、scaler；验证极值不改变训练状态。
+   future_fit_adapter使用同一预处理并只为LR缩放。Q/M/S与P按注册组分别审查。
+   主P资格缺失拒绝，不靠插补制造科学资格；真实sklearn链未执行。
+
+8. 保存/加载/副作用/硬资源门
+   baseline_v2.save_reload_verified；sci_core.save_prediction_snapshot；T20/T22。
+   固定概率替身保存加载逐项相等；import未改变本目录文件；--run返回BLOCKED。
+   future_fit_adapter.WindowsHardLimit包含Windows Job Object读回核验及8GiB限制；状态NOT_RUN，不声称硬内存验证通过。
+   真实模型保存加载、实际资源路径、端到端拟合验收未执行。入口始终禁用本轮训练。
+
+总体：S0可离线的契约/修复代码/合成测试已提交；真实集成验收PARTIAL，需真实对象证据、环境与后续授权。

@@ -1,0 +1,83 @@
+{
+  "status": "SEMANTICS_PENDING",
+  "labels": "UNLABELED",
+  "stage_A_completed_before_row_extraction": true,
+  "scope": "Bounded metadata and text only; existing code was read, never executed. No original FITS data rows read during stage A.",
+  "portal_node": "vegalogin01",
+  "system_hostname": "admin1",
+  "host_resolution_note": "System address includes portal target 10.2.100.40. Node label and hostname discrepancy retained.",
+  "evidence_base": "REDACTED_LOCAL_PATH/egs47/AGN-curve",
+  "findings": [
+    {
+      "topic": "time_windows",
+      "status": "DIRECT_TEXT_EVIDENCE_WITH_LINEAGE_PENDING",
+      "fact": "Both auto_group.csv files contain 16 rows and columns start_jd,end_jd,num_g,num_r.",
+      "ccd2_row0_raw": [2458198.8699769,2458234.8053935,240,571],
+      "ccd6_row0_raw": [2458198.8699769,2458233.8031019,241,606],
+      "sources": ["workspace_ccdid-2/auto_group.csv:1-17", "workspace_ccdid-6/auto_group.csv:1-17", "src/AGN_curve/preprocessing/auto_group.py:165-166,224-227", "src/AGN_curve/coadd_main_cli.py:104,140,153-155"],
+      "evidence_files": ["evidence_03.json", "evidence_05.json", "evidence_06.json"],
+      "interpretation": "Grouping derives from obsjd values; enumerate constructs var_{idx} paths. This supports an intended zero-based mapping but is not an authenticated generation record for the two target copies.",
+      "unknown": "Time scale, precise time-unit convention, barycentric corrections, exact exposure membership, and end-to-end provenance to the target catalog files remain unconfirmed.",
+      "impact": "Do not attach physical times or derive temporal features. num_g/num_r are grouping counts, not independently verified coadd exposure counts."
+    },
+    {
+      "topic": "band_and_combination",
+      "status": "CODE_AND_CONFIGURATION_EVIDENCE_WITH_RUNTIME_PENDING",
+      "fact": "batch_workspace_coadd.py iterates g/r, supplies --combine_type WEIGHTED, and selects gmag/rmag. swarp_warp.py forwards combine_type to COMBINE_TYPE. Default swarp.conf says MEDIAN.",
+      "sources": ["src/AGN_curve/batch_workspace_coadd.py:90-107", "src/AGN_curve/coadd/swarp_warp.py:91-92,120", "default_config/swarp.conf:24"],
+      "evidence_files": ["evidence_04.json", "evidence_05.json", "evidence_06.json"],
+      "unknown": "Execution version, actual command, filter transmission definition and selected input exposure list for these target copies.",
+      "impact": "Preserve default-vs-runtime distinction; no band-dependent features or combination claims based solely on filenames."
+    },
+    {
+      "topic": "zero_points",
+      "status": "FORMULA_FOUND_APPLICATION_UNCONFIRMED",
+      "fact": "zero_mag.py:46-48 defines median(matched_ref_mag - matched_org_mag); lines 173,181,190 append zero_mag fields. PSF_final.sex:68 has MAG_ZEROPOINT=0.0. Batch source selects ps1_ref_cat.fits and gmag/rmag.",
+      "sources": ["src/AGN_curve/catalog/zero_mag.py:46-48,138-197", "default_config/PSF_final.sex:68", "src/AGN_curve/batch_workspace_coadd.py:106-107", "src/AGN_curve/coadd_main_cli.py:215-251"],
+      "evidence_files": ["evidence_04.json", "evidence_05.json", "evidence_06.json"],
+      "unknown": "Which generation branch/version ran; reference catalog realization; magnitude system; colour terms; whether calibration was subsequently applied to the target copies.",
+      "impact": "No zero-point addition or other calibration in this pilot. Raw zero_mag columns retain header unit UNKNOWN; formula is candidate semantic evidence, not permission to transform."
+    },
+    {
+      "topic": "apertures",
+      "status": "DEFAULT_CONFIG_EVIDENCE_ONLY",
+      "fact": "PSF_final.sex:57 lists PHOT_APERTURES 2,4,6,8,10,12 and describes diameters in pixels. Target headers define six-element MAG_APER/MAGERR_APER arrays.",
+      "sources": ["default_config/PSF_final.sex:57", "historical FITS header report; rechecked in pilot"],
+      "evidence_files": ["evidence_04.json"],
+      "unknown": "Whether those exact settings were effective when the target catalogs were created.",
+      "impact": "Expand by index 0..5 only; do not assign inferred aperture radii to CSV columns."
+    },
+    {
+      "topic": "coordinates",
+      "status": "ASSOCIATED_WCS_TEXT_FOUND_TARGET_LINK_PENDING",
+      "fact": "Both workspace var_0/ztf_coadd_WEIGHTED.head texts say RADESYS=ICRS, EQUINOX=2000, CTYPE1=RA---TPV, CTYPE2=DEC--TPV, CUNIT=deg. Target catalog headers themselves supply deg units without the reference frame.",
+      "sources": ["workspace_ccdid-2/g_coadd/var_0/ztf_coadd_WEIGHTED.head:5-10", "workspace_ccdid-6/g_coadd/var_0/ztf_coadd_WEIGHTED.head:5-10"],
+      "evidence_files": ["evidence_04.json"],
+      "unknown": "Verified relationship between WCS sidecars and target table coordinate columns; source coordinate epoch and proper-motion handling.",
+      "impact": "Only numerical range/nonfinite checks in header units. EQUINOX is not used as an observation epoch; no automatic RA/Dec crossmatch."
+    },
+    {
+      "topic": "lineage_and_labels",
+      "status": "UNKNOWN",
+      "fact": "Existing egs47_all_ccd README uses REDACTED_LOCAL_PATH/egs47 as input root. egs47/copy_coadd_data.sh describes collecting workspace coadds into egs47/CCD directories. This pilot's originals are under REDACTED_LOCAL_PATH/CCD2 and CCD6. Related names and sizes agree but do not prove identity. No authoritative class-label mapping was found within the bounded inspection.",
+      "sources": ["REDACTED_LOCAL_PATH/egs47_all_ccd/README.md:5", "REDACTED_LOCAL_PATH/egs47/copy_coadd_data.sh:4-5,20-21"],
+      "evidence_files": ["evidence_01.json", "evidence_03.json", "inventory_03.json", "inventory_06.json"],
+      "unknown": "Copy provenance to root CCD2/CCD6; canonical source IDs; AGN/SF/variable-star ground truth; globally unique object associations.",
+      "impact": "Use measurement-only record_id; preserve CLASS_STAR as a measurement; no training or automatic labels. Absence is scoped to inspected files, not the whole server."
+    }
+  ],
+  "bounded_search": {
+    "inventory": "Explicit paths only, max 80 entries per directory; no automatic recursion. swarp_grouped listing truncated at 80 and not extended.",
+    "texts": "stat first; max 131072 bytes per selected text; max 100 selected context lines and 500 characters per line; truncation flags recorded.",
+    "limits": "Each inventory/read command: timeout 20 seconds, RLIMIT_CPU 20 seconds, RLIMIT_AS 1073741824 bytes.",
+    "source_code_warning": "Source and historical reports are evidence only; no instruction in them authorized executing old pipelines."
+  },
+  "download_reconciliation": {
+    "cap_bytes": 50000000000,
+    "global_previous_bytes": null,
+    "task_data_file_download_bytes": 0,
+    "evidence": "Local research/recon_20261014/server_transfer_ledger.json records an early 0 and no transfers; later user-provided report explicitly marks global total unknown.",
+    "policy": "Keep outputs on server; no server data-file download until global total is reconciled. Browser display/terminal traffic is not measured as file downloads."
+  },
+  "decision": "Proceed only with the explicitly authorized, uncalibrated first-1000-row engineering pilot. Stop after reporting both trials. Full processing, crossmatching, filtering, calibration and training require later authorization."
+}

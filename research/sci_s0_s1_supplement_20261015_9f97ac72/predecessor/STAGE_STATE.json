@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-10-15T15:06:42.626796+08:00",
+  "S0": "PARTIAL",
+  "S0_offline_preparation_completed": true,
+  "S0_real_environment_model_integration": "NOT_RUN",
+  "S1": "PARTIAL",
+  "S1_bounded_execution_completed": true,
+  "S2": "NOT_STARTED",
+  "S3": "NOT_STARTED",
+  "S4": "NOT_STARTED",
+  "S5": "NOT_STARTED",
+  "S6": "NOT_STARTED",
+  "real_training": "NOT_RUN",
+  "actual_fit_calls": 0,
+  "science_download_bytes_this_task": 0,
+  "stop": "Authorized S0/S1 handoff; no further processing after final delivery"
+}

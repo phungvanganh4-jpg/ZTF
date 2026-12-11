@@ -1,0 +1,690 @@
+{
+  "status": "NORMALIZED_REAL_PUBLIC_ZTF_ONLY",
+  "matched_request_records": 185,
+  "matched_records_by_log": {
+    "requests.jsonl": 58,
+    "bulk_objects.jsonl": 127
+  },
+  "association_exclusion_file": "dataset_v1\\work\\labels\\association_exclusions.csv",
+  "association_exclusion_targets": 3,
+  "association_identity_edges_used": 0,
+  "incomplete_jsonl_records_ignored": 0,
+  "source_response_files": [
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1001506.csv.gz",
+      "rows": 218,
+      "accepted_oid_rows": 218,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\100372.csv.gz",
+      "rows": 456,
+      "accepted_oid_rows": 456,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1058838.csv.gz",
+      "rows": 41,
+      "accepted_oid_rows": 41,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1081642.csv.gz",
+      "rows": 221,
+      "accepted_oid_rows": 221,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1086200.csv.gz",
+      "rows": 344,
+      "accepted_oid_rows": 344,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1134773.csv.gz",
+      "rows": 337,
+      "accepted_oid_rows": 337,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1153778.csv.gz",
+      "rows": 248,
+      "accepted_oid_rows": 248,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1211999.csv.gz",
+      "rows": 150,
+      "accepted_oid_rows": 150,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1216383.csv.gz",
+      "rows": 573,
+      "accepted_oid_rows": 573,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1231783.csv.gz",
+      "rows": 236,
+      "accepted_oid_rows": 236,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\1237885.csv.gz",
+      "rows": 502,
+      "accepted_oid_rows": 502,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\139804.csv.gz",
+      "rows": 250,
+      "accepted_oid_rows": 250,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\141411.csv.gz",
+      "rows": 240,
+      "accepted_oid_rows": 240,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\148544.csv.gz",
+      "rows": 417,
+      "accepted_oid_rows": 417,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\161759.csv.gz",
+      "rows": 396,
+      "accepted_oid_rows": 396,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\219456.csv.gz",
+      "rows": 223,
+      "accepted_oid_rows": 221,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\273815.csv.gz",
+      "rows": 262,
+      "accepted_oid_rows": 262,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\38160.csv.gz",
+      "rows": 3,
+      "accepted_oid_rows": 3,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\390600.csv.gz",
+      "rows": 228,
+      "accepted_oid_rows": 228,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\499195.csv.gz",
+      "rows": 197,
+      "accepted_oid_rows": 197,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\538218.csv.gz",
+      "rows": 348,
+      "accepted_oid_rows": 348,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\608185.csv.gz",
+      "rows": 622,
+      "accepted_oid_rows": 622,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\610056.csv.gz",
+      "rows": 421,
+      "accepted_oid_rows": 421,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\624963.csv.gz",
+      "rows": 643,
+      "accepted_oid_rows": 643,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\651045.csv.gz",
+      "rows": 317,
+      "accepted_oid_rows": 317,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\662494.csv.gz",
+      "rows": 552,
+      "accepted_oid_rows": 552,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\664575.csv.gz",
+      "rows": 138,
+      "accepted_oid_rows": 138,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\688527.csv.gz",
+      "rows": 137,
+      "accepted_oid_rows": 137,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\749572.csv.gz",
+      "rows": 197,
+      "accepted_oid_rows": 197,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\755481.csv.gz",
+      "rows": 226,
+      "accepted_oid_rows": 226,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\766795.csv.gz",
+      "rows": 285,
+      "accepted_oid_rows": 285,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\771900.csv.gz",
+      "rows": 273,
+      "accepted_oid_rows": 273,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\780055.csv.gz",
+      "rows": 646,
+      "accepted_oid_rows": 646,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\784264.csv.gz",
+      "rows": 425,
+      "accepted_oid_rows": 425,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\789165.csv.gz",
+      "rows": 256,
+      "accepted_oid_rows": 256,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\790596.csv.gz",
+      "rows": 230,
+      "accepted_oid_rows": 230,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\791889.csv.gz",
+      "rows": 45,
+      "accepted_oid_rows": 45,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\796201.csv.gz",
+      "rows": 78,
+      "accepted_oid_rows": 78,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\871414.csv.gz",
+      "rows": 211,
+      "accepted_oid_rows": 211,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\874821.csv.gz",
+      "rows": 578,
+      "accepted_oid_rows": 578,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\886231.csv.gz",
+      "rows": 441,
+      "accepted_oid_rows": 441,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\892475.csv.gz",
+      "rows": 336,
+      "accepted_oid_rows": 336,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\899316.csv.gz",
+      "rows": 369,
+      "accepted_oid_rows": 369,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\932018.csv.gz",
+      "rows": 374,
+      "accepted_oid_rows": 374,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\941070.csv.gz",
+      "rows": 432,
+      "accepted_oid_rows": 432,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\945892.csv.gz",
+      "rows": 511,
+      "accepted_oid_rows": 511,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\949839.csv.gz",
+      "rows": 512,
+      "accepted_oid_rows": 512,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\950304.csv.gz",
+      "rows": 353,
+      "accepted_oid_rows": 353,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\969900.csv.gz",
+      "rows": 221,
+      "accepted_oid_rows": 221,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\970316.csv.gz",
+      "rows": 466,
+      "accepted_oid_rows": 466,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\970639.csv.gz",
+      "rows": 617,
+      "accepted_oid_rows": 617,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\970842.csv.gz",
+      "rows": 542,
+      "accepted_oid_rows": 542,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\971395.csv.gz",
+      "rows": 332,
+      "accepted_oid_rows": 332,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\988683.csv.gz",
+      "rows": 108,
+      "accepted_oid_rows": 108,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\992129.csv.gz",
+      "rows": 440,
+      "accepted_oid_rows": 440,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\992632.csv.gz",
+      "rows": 5,
+      "accepted_oid_rows": 5,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\992717.csv.gz",
+      "rows": 821,
+      "accepted_oid_rows": 821,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\993748.csv.gz",
+      "rows": 107,
+      "accepted_oid_rows": 107,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_0000.csv.gz",
+      "rows": 7004,
+      "accepted_oid_rows": 7004,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_0001.csv.gz",
+      "rows": 8716,
+      "accepted_oid_rows": 8716,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2000.csv.gz",
+      "rows": 854,
+      "accepted_oid_rows": 854,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2001.csv.gz",
+      "rows": 860,
+      "accepted_oid_rows": 860,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2002.csv.gz",
+      "rows": 943,
+      "accepted_oid_rows": 943,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2004.csv.gz",
+      "rows": 865,
+      "accepted_oid_rows": 865,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2007.csv.gz",
+      "rows": 912,
+      "accepted_oid_rows": 912,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2011.csv.gz",
+      "rows": 935,
+      "accepted_oid_rows": 935,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2012.csv.gz",
+      "rows": 916,
+      "accepted_oid_rows": 916,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2016.csv.gz",
+      "rows": 907,
+      "accepted_oid_rows": 907,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2019.csv.gz",
+      "rows": 918,
+      "accepted_oid_rows": 918,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2022.csv.gz",
+      "rows": 830,
+      "accepted_oid_rows": 830,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2023.csv.gz",
+      "rows": 784,
+      "accepted_oid_rows": 784,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2026.csv.gz",
+      "rows": 778,
+      "accepted_oid_rows": 778,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2028.csv.gz",
+      "rows": 914,
+      "accepted_oid_rows": 914,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2031.csv.gz",
+      "rows": 919,
+      "accepted_oid_rows": 919,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2035.csv.gz",
+      "rows": 866,
+      "accepted_oid_rows": 866,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2036.csv.gz",
+      "rows": 862,
+      "accepted_oid_rows": 862,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2041.csv.gz",
+      "rows": 765,
+      "accepted_oid_rows": 765,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2045.csv.gz",
+      "rows": 884,
+      "accepted_oid_rows": 884,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2050.csv.gz",
+      "rows": 829,
+      "accepted_oid_rows": 829,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2054.csv.gz",
+      "rows": 915,
+      "accepted_oid_rows": 915,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2055.csv.gz",
+      "rows": 800,
+      "accepted_oid_rows": 800,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2056.csv.gz",
+      "rows": 790,
+      "accepted_oid_rows": 790,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2057.csv.gz",
+      "rows": 778,
+      "accepted_oid_rows": 778,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2060.csv.gz",
+      "rows": 779,
+      "accepted_oid_rows": 779,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2063.csv.gz",
+      "rows": 823,
+      "accepted_oid_rows": 823,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_2064.csv.gz",
+      "rows": 892,
+      "accepted_oid_rows": 892,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30003.csv.gz",
+      "rows": 387,
+      "accepted_oid_rows": 387,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30006.csv.gz",
+      "rows": 402,
+      "accepted_oid_rows": 402,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30009.csv.gz",
+      "rows": 526,
+      "accepted_oid_rows": 526,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30011.csv.gz",
+      "rows": 358,
+      "accepted_oid_rows": 358,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30012.csv.gz",
+      "rows": 53,
+      "accepted_oid_rows": 53,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30013.csv.gz",
+      "rows": 255,
+      "accepted_oid_rows": 255,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30017.csv.gz",
+      "rows": 241,
+      "accepted_oid_rows": 241,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30019.csv.gz",
+      "rows": 307,
+      "accepted_oid_rows": 307,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30020.csv.gz",
+      "rows": 113,
+      "accepted_oid_rows": 113,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30021.csv.gz",
+      "rows": 271,
+      "accepted_oid_rows": 271,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30022.csv.gz",
+      "rows": 130,
+      "accepted_oid_rows": 130,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30023.csv.gz",
+      "rows": 218,
+      "accepted_oid_rows": 218,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30025.csv.gz",
+      "rows": 561,
+      "accepted_oid_rows": 561,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30030.csv.gz",
+      "rows": 155,
+      "accepted_oid_rows": 155,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30033.csv.gz",
+      "rows": 237,
+      "accepted_oid_rows": 237,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30037.csv.gz",
+      "rows": 469,
+      "accepted_oid_rows": 469,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30042.csv.gz",
+      "rows": 577,
+      "accepted_oid_rows": 577,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30044.csv.gz",
+      "rows": 525,
+      "accepted_oid_rows": 525,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30045.csv.gz",
+      "rows": 169,
+      "accepted_oid_rows": 169,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\bulk_30046.csv.gz",
+      "rows": 630,
+      "accepted_oid_rows": 630,
+      "status": "READ"
+    },
+    {
+      "path": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1\\work\\acquisition\\responses\\diagnostic_moderate.csv.gz",
+      "rows": 30,
+      "accepted_oid_rows": 30,
+      "status": "READ"
+    }
+  ],
+  "counts": {
+    "measurement_rows": 63807,
+    "valid_measurements": 60021
+  },
+  "class_counts": {
+    "AGN": {
+      "objects": 64,
+      "objects_20epoch_candidate": 62,
+      "objects_5epoch_candidate": 63,
+      "measurement_rows": 20872,
+      "valid_measurements": 19951
+    },
+    "STAR_FORMING_GALAXY": {
+      "objects": 62,
+      "objects_20epoch_candidate": 62,
+      "objects_5epoch_candidate": 62,
+      "measurement_rows": 23077,
+      "valid_measurements": 21875
+    },
+    "VARIABLE": {
+      "objects": 59,
+      "objects_20epoch_candidate": 54,
+      "objects_5epoch_candidate": 57,
+      "measurement_rows": 19858,
+      "valid_measurements": 18195
+    }
+  },
+  "conflicting_measurement_keys": 0,
+  "excluded_label_or_identity_records": [],
+  "quality_policy": "finite published mag<=50, positive finite magerr, finite actual MJD, CATFLAGS bit32768 unset; raw invalid rows retained",
+  "zero_point_added": false,
+  "training_performed": false,
+  "output_objects": "dataset_v1\\work\\existing\\public_final\\objects.csv",
+  "output_measurements": "dataset_v1\\work\\existing\\public_final\\measurements.csv.gz"
+}

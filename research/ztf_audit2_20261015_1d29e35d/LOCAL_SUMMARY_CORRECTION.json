@@ -1,0 +1,16 @@
+{
+  "reason": "Pre-delivery total-range invariant caught two screenshot transcription errors",
+  "corrections": [
+    {
+      "header_index": 1,
+      "before": 3102528,
+      "after": 3110528
+    },
+    {
+      "header_index": 18,
+      "before": 3104000,
+      "after": 3110400
+    }
+  ],
+  "verification": "Recomputed full-row/page-rounded ranges from verified NAXIS2/NAXIS1/header length; corrected sum equals server-measured 24871424. No server changes."
+}

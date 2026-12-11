@@ -1,0 +1,33 @@
+{
+  "row_order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "units": "mag^2",
+  "resampling_unit": "same star complete 21-image vector, fixed folds, common var2",
+  "draws": 1000,
+  "reference_fixed_zero": true,
+  "failed_or_unestimated_elements": "NaN",
+  "C_z": "Numerically passed calibration cells only",
+  "C_z_estimated_diagnostic": "All count-eligible numerical estimates; not certified target covariance",
+  "sigma_total": null
+}

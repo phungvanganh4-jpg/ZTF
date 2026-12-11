@@ -1,0 +1,52 @@
+SCI-20261015-v1 S0 / 有界S1 交接报告
+生成时间：2026-10-15T15:06:42.626796+08:00
+本地目录：D:\Arron_DOC\Desktop\Coding\大创模型\research\sci_s0_s1_20261015_8cdb39a8
+服务器目录：REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319
+
+STATE：S0 PARTIAL；S1 PARTIAL。授权范围内可完成的准备、检查和有界审计已收尾；真实数据就绪与研究尚未完成。
+S0契约/修复代码/合成检查已交付，真实环境与模型集成验收尚未通过。S1完成固定20路径尝试，剩余证据缺口和单文件限额阻塞如实保留。不是训练许可。
+
+1. 接续与版本
+上一任务两轮报告合并已完成，未打断或并行启动清洗。完整读管理指令、SCI01/02/03/04/06及验收清单；01初次输出截断的163—242行已补读。05_READ_AUDIT和嵌套原ZIP未冒充全文审阅。PM及SCI两份校验清单共19条全部通过；原SCI字节未改。旧QUEUE/baseline只作历史参考。
+当前明确使用Codex内置浏览器IAB。旧终端掉线后曾跳转NADC登录；用户随后明确提供凭据授权代登录，现已恢复。凭据没有进入本地/服务器脚本、报告、包或日志。本地新写只在本轮唯一目录；服务器新写只在上列唯一目录。
+
+2. S0产物与实现
+scientific_policy_manifest、evidence_requests、data_contract_v2、feature_registry_v1、split_policy_v2、persistent_fit_ledger齐全。
+第9节八项修复代码/测试对照见SCI_SECTION9_IMPLEMENTATION_MAP.txt：对象唯一行与leakage group分离、固定ID折分输入/哈希核验、正向特征批准、classes_概率列、正确动作/排序分母、开发与holdout分离、跨进程持久计数、保存加载检查。
+baseline_v2默认及--run均保持阻塞；future_fit_adapter只提供未执行的未来二分类单折接线，不是已验证生产训练器。Dummy/LR/HGB模型工厂与24次计划登记，未运行全比较/迁移/三分类。
+科学白名单为空，RAW/NUMERIC/SCIENCE三层分开；MAG99保留原值但科学视图屏蔽，不默认加zero_mag，不按FLAGS大小筛选，不把CLASS_STAR当真值。
+真实开发ID→fold名单尚无；tests_synthetic名单全部是合成标识。holdout_policy_frozen=true，而实际holdout名单/封存=null（UNKNOWN）。未读真实最终测试特征/标签。
+
+3. 测试与环境
+22项清单：9 PASS，4 PARTIAL，9 NOT_RUN，0 FAIL；详见tests_synthetic/RESULTS.json逐项固定输入哈希、代码哈希、预期/实际/未完成内容。
+已跑：原值/mask、对象/标签冲突、冻结折分、防泄漏、训练折参考预处理、动作/AP分母、持久锁和重启/失败预算、固定概率替身保存加载、默认阻塞。实际科学fit=0；实际合成fit=0；24个START仅为台账模拟事件。
+NOT_RUN主要为S2/S3/S4关联/标签/窗口/特征引擎与真实模型/Windows硬内存路径。静态/合成检查不等于真实训练成功。
+现项目Python3.13.13，numpy/sklearn/scipy/astropy均不可用；没有安装。已有旧bundled环境的历史记录不冒充本次完整环境复测。真实模型训练、分类指标和效果均N/A。
+
+4. S1实际证据与限额
+固定20个已定位路径；17份完整小文本/JSON读取，共306333B。3份只stat未读：DATA_CONTRACT.json 688961B，text_evidence_04.json 932871B，text_evidence_07.json 148429B，均超过131072B单文件限额。不拆段绕限额，不读前缀，不重哈希大包。
+实际科学表行0；新FITS头0（复用2份旧缓存头JSON）；图像/VIGNET0；全库递归枚举0。20路径stat前/后/收尾一致，不能解释为未全文哈希文件的逐字节证明。
+当前小PACKAGE_MANIFEST全文哈希与历史值一致，DRY_RUN与其登记契约SHA一致：293df0ba79debcd2fa184aa27357b7cd8dee75024295423e74b4274e116040c7。但契约原件全文未读/未重新哈希，结论仅REFERENCE_CONSISTENT。
+复制脚本与CCD1/2/6/16历史state source_root指向egs47，不能确认根目录CCD副本谱系。用户补充egs47内有CCD1—16和AGN-curve细节，保留为位置线索。
+两个缓存头缺所查CTYPE/RADESYS/DATE-OBS/MJD-OBS/FILTER等字段；WORLD单位deg不证明坐标架/epoch。真实天区和足迹UNKNOWN，16CCD不是16天区。
+workspace1/3的auto_group分别21/19区间，只含start_jd/end_jd/num_g/num_r；真实曝光成员、权重、时间尺度、目标副本链接、机会分母UNKNOWN。
+旧校准门只称PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING，不等于SCI相对标定或P批准。绝对零点未知并非唯一阻塞原因，当前相对标定/协方差/窗口证据也未过门。
+来源指南仍明确候选/图像请求非确认。公开SDSS/Gaia版本文档核对另存catalog_document_evidence.json；部分SDSS datamodel访问失败，未猜枚举。无逐对象目录查询、无标签写入。
+
+5. 数量必须分开
+22表、1639079条测量、16个CCD标识来自既有清单，并在当前服务器缓存清单重算确认。
+确认规范天体数UNKNOWN，可信标签总量UNKNOWN，本轮新增可信标签0；真实field×origin×class×grade交叉表无法建立。footprint_status列UNKNOWN，不伪造0个冲突或16个独立天区。
+
+6. 资源、错误与冻结
+服务器每个受控调用AS≤1GiB；主审计CPU30s/墙钟60s，其他16次调用各CPU10s/墙钟10s。timeout探针返回124；CPU探针被信号9终止，限额继承核对通过。
+主审计实测父+子CPU1.039718s、墙钟1.215434s；父RSS10732KiB，子6372KiB。修复整理CPU0.009737s、墙钟0.023206s、RSS11668KiB。辅助命令和shell的精确资源未逐项计量，不能将上述值当全会话总量。
+累计保守计费CPU220s≤300s、受控墙钟上界220s≤600s（17调用并为探针额外预留30CPU秒），不是实测耗时。磁盘可用470101065203712B，最终新目录407503B≤16MiB。
+首次整理因path/source_file差异退出1，失败文件原样保留；独立修复退出0且无新源读取。主审计退出0。三个退出码0/1/0和产物校验截图齐备。最终manifest20项大小/哈希全部通过。
+完整服务器manifest SHA256：22cc88831bcdaeed5d8fc310c266501a063c185acdd1aa79261edc3a625894c0
+S1_EVIDENCE.json：347379B；SHA256：bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632
+本地同名lineage/astrometry/window/photometry等明确为摘要引用视图，非下载的完整服务器原件；完整源记录、stat和哈希在服务器。
+
+7. 下载/拟合/后续停止
+本轮科学下载尝试/成功/失败/重试=0；服务器报告文件下载=0。浏览器显示与公开文档工具流量未计量。历史实际累计与可信H上界仍UNKNOWN，绝不重置0；科学下载BLOCKED，旧1.259GB包仍在服务器。
+本轮实际fit0，未来SCI首轮累计硬限24保留；旧历史研究fit未重建，不声称全项目从未训练。所有未来真实训练只能本机且需后续授权和证据门通过。
+S2—S6未开始。科学问题见QUESTIONS_FOR_ASTRA_PRO.txt；技术限额/证据/预算/环境事项见NEXT_ACTIONS.txt。此交付后停止，等待用户转交dot/Pro验收。

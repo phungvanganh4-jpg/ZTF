@@ -1,0 +1,94 @@
+ZTF 天体分类项目｜第一步数据勘查任务总报告
+报告日期：2026-10-14（Asia/Shanghai）
+本地项目：D:\Arron_DOC\Desktop\Coding\大创模型
+用途：汇总本会话全部与任务有关的有效结果，供项目对接使用。
+
+任务结果
+已完成 REDACTED_LOCAL_PATH/、CCD2、CCD6 指定层级的文件列表勘查。CCD2 与 CCD6 各核对两页列表，各有 64 个 FITS 文件；其中各 32 个文件名以 .cat.fits 结尾，另各 32 个以其他 .fits 结尾。
+已取得目录、文件名、扩展名、可见大小等真实元数据。本报告保留 19 条代表性目录／文件记录，未展开全部文件名。
+科学数据表列名、样例行、单位、时间字段、对象 ID、标签来源及合并窗口尚未取得，均记为未知。是否已有可直接用于分类的特征表尚未验证。
+本轮没有读取 FITS 正文，没有下载星图，没有执行清洗或训练。
+
+访问与范围
+实际访问工具：computer use（mcp__cua_repl.js），通过用户已登录的 Codex 内置浏览器查看文件管理页面。
+标签标题：VEGA文件管理。
+页面标题：VEGA节点文件管理。
+访问地址：REDACTED_PRIVATE_PORTAL_URL
+结束时页面目录：REDACTED_LOCAL_PATH/。
+已查看范围：该主目录，以及 CCD2、CCD6 各自直接下属文件的全部可见分页；未递归搜索其他目录。
+用户提供的数据背景：服务器科研数据主要是星表，没有文本数据表。本次网页证据确认两个 CCD 列表中的文件均为 FITS；根目录另有辅助文件，其存在不等于存在文本形式的科研数据表。
+
+目录汇总
+目录 | 已核对分页 | 文件数 | .cat.fits 数 | 其他 .fits 数 | 可见单文件大小范围
+REDACTED_LOCAL_PATH/CCD2 | 2 页，50 + 14 条 | 64 | 32 | 32 | 169–521 MB
+REDACTED_LOCAL_PATH/CCD6 | 2 页，50 + 14 条 | 64 | 32 | 32 | 170–524 MB
+合计：128 个 FITS 文件，64 个 .cat.fits，64 个其他 .fits。
+以上类别按文件名扩展名统计。未读取 HDU，不能据扩展名确认内部表结构或将其他 .fits 全部认定为图像。
+
+实际目录／文件清单（19 条）
+大小均保留网页显示值；MB/KB 换算口径与精确字节数未知。目录大小空白不等于零字节。
+序号 | 完整路径 | 类型／内容核验状态 | 可见大小
+1 | REDACTED_LOCAL_PATH/CCD2 | 目录 | 空白，未知
+2 | REDACTED_LOCAL_PATH/CCD6 | 目录 | 空白，未知
+3 | REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits | .cat.fits，星表候选，内容未读 | 276 MB
+4 | REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_0_ztf_coadd_WEIGHTED.fits | .fits，内容未读 | 171 MB
+5 | REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits | .cat.fits，星表候选，内容未读 | 337 MB
+6 | REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_1_ztf_coadd_WEIGHTED.fits | .fits，内容未读 | 175 MB
+7 | REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits | .cat.fits，星表候选，内容未读 | 521 MB
+8 | REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_0_ztf_coadd_WEIGHTED.fits | .fits，内容未读 | 170 MB
+9 | REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits | .cat.fits，星表候选，内容未读 | 265 MB
+10 | REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_0_ztf_coadd_WEIGHTED.fits | .fits，内容未读 | 171 MB
+11 | REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits | .cat.fits，星表候选，内容未读 | 305 MB
+12 | REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_1_ztf_coadd_WEIGHTED.fits | .fits，内容未读 | 175 MB
+13 | REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits | .cat.fits，星表候选，内容未读 | 524 MB
+14 | REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_0_ztf_coadd_WEIGHTED.fits | .fits，内容未读 | 170 MB
+15 | REDACTED_LOCAL_PATH/egs47_all_ccd | 根目录可见的目录，未进入，内容未知 | 空白，未知
+16 | REDACTED_LOCAL_PATH/egs47_all_results | 根目录可见的目录，未进入，内容未知 | 空白，未知
+17 | REDACTED_LOCAL_PATH/collect_egs47_review.py | 辅助脚本，未读正文、未执行 | 6.00 KB
+18 | REDACTED_LOCAL_PATH/ztf_dow.py | 辅助脚本，只读预览过可见片段、未执行 | 2.00 KB
+19 | REDACTED_LOCAL_PATH/failed.txt | 辅助文本文件，未读正文、用途未知 | 480 KB
+
+数据样例与现有产物
+1. 科学数据表样例：0 个。没有已核实的列名、样例行或单位。
+2. 已成功预览的小文件：1 个，即清单第 18 条的可见片段，内容为 URL 检查逻辑。它不是科研数据表，不提供星表字段或标签证据，不作为后续优先研究对象。
+3. 两个 CCD 内的 FITS 均大于 1 MB，按本轮“超过 1 MB 只记元数据、不完整打开 FITS 或大表找几行内容”的范围，仅登记文件信息。
+4. 已查看主目录列表未见明确的特征 CSV、README 或数据说明；两个 CCD 列表未见小型文本数据表。
+5. 未确认对象光变表、标签目录、标签文件或可直接用于训练的特征表。未检查其他目录，不据此判断全服务器不存在这些产物。
+6. 现有 .cat.fits 是否包含可用测量特征：未知。需要读取列定义及内容后才能判断，不能将“未验证特征表”写成“没有特征”。
+
+科学字段与语义核验
+核验项目 | 当前结果 | 已有证据及解释
+数据列名、样例行 | 未知 | FITS 内容未读取
+物理单位、特征计算口径 | 未知 | 未取得列单位或数据说明
+时间字段、时间单位、时标 | 未知 | 网页修改日期属于文件元数据，不能当作观测时间
+波段字段、滤光片定义及编码 | 未知 | 文件名存在 _g_、_r_ 字符，但尚无字段或头部证据
+对象 ID、唯一性、跨表对应关系 | 未知 | 不把文件名中的 var_0、var_1 当作已核实对象 ID
+标签列、标签来源及真值依据 | 未知 | 未取得标签数据或说明
+单曝光还是合并窗口 | 未知 | 文件名包含 coadd、WEIGHTED，但不足以确认曝光关系
+合并方法、时间窗口及窗口长度 | 未知 | 未取得头部或处理说明
+FITS HDU 类型、星表行数 | 未知 | 未读取 FITS 结构
+是否已有可用特征表 | 未知 | 尚未核验列定义、单位、对象关联与标签来源
+
+下一步需要取得的数据证据（尚未执行）
+首批对象为以下两份星表候选：
+A. REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits
+   整文件可见大小：276 MB。
+B. REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits
+   整文件可见大小：265 MB。
+两文件的显示大小合计约 541 MB。该数值是整文件大小之和，不是本轮下载量，也不是局部预览的传输预算。
+需要的最小证据：HDU 类型、表列名及单位、行数、少量样例，以及时间、波段、对象 ID、单曝光／合并信息是否存在。只有在头部或内容中得到明确证据后才确定其科学含义。
+头部与少量样例的局部读取方式、所需精确字节数尚未核实，因此局部读取的预计大小为未知。
+后续若需核对文件名含 _r_ 的对应星表，清单第 7、13 条整文件显示分别为 521 MB、524 MB。本轮均未读取。
+以上为数据核验的待办，不代表已安排下载、清洗或训练。
+
+已执行操作与后续约束
+本轮仅进行了网页只读浏览、少量辅助文本片段预览和本地报告保存；没有修改、删除、移动、覆盖服务器文件，没有改权限或配置，没有新建服务器目录、上传脚本或安装软件。
+未点击数据下载或导出控件，未下载星图，未取得已确认落盘的服务器数据文件。页面加载及文本预览的精确网络流量未计量。
+后续服务器数据累计下载上限为 50,000,000,000 字节；此前累计下载量未知，后续需核实并按实际字节记录。
+后续清洗只能在服务器新建的独立文件夹内进行；所有模型训练在本机。
+Sol6.1 的小规模辅助标注只提供证据建议，不能直接充当真值。
+科学规划沿用已有 Chat Pro 结果，本轮不重新规划、不搭建训练框架。清洗和训练等本轮结果审查后另行安排。
+
+交接说明
+交接使用本总报告即可。此前三份阶段性报告原样保留，当前结论以本总报告为准。
+本报告只整合任务结果、数据证据、未知项和后续读取需求，不包含工具故障或排查过程。

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "cases": [
+    "raw immutable",
+    "99 excluded from measurement view",
+    "PSF failure stays local",
+    "negative flux retained",
+    "negative angle retained",
+    "bitwise flag decode",
+    "unknown flags preserved",
+    "CLASS_STAR never truth",
+    "identity and training disabled"
+  ]
+}

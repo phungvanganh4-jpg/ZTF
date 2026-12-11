@@ -1,0 +1,2937 @@
+{
+  "cache": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json",
+  "sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632",
+  "cache_bytes_reused": 347379,
+  "original_source_bytes_reread": 0,
+  "records": [
+    {
+      "record_id": 2,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DRY_RUN.json",
+      "line": 97,
+      "raw_line": "  \"output_root\": \"REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF\","
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 2,
+      "raw_line": "0,REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,98817,5136,236,2,r,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 3,
+      "raw_line": "1,REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,71196,5144,244,3,g,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 4,
+      "raw_line": "2,REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,55776,5144,244,5,g,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 5,
+      "raw_line": "3,REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,84603,5136,236,6,r,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 6,
+      "raw_line": "4,REDACTED_LOCAL_PATH/CCD7/ccd7_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits,56515,5144,244,7,g,0,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 7,
+      "raw_line": "5,REDACTED_LOCAL_PATH/CCD8/ccd8_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,71476,5136,236,8,r,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 8,
+      "raw_line": "6,REDACTED_LOCAL_PATH/CCD9/ccd9_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,63477,5144,244,9,g,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 9,
+      "raw_line": "7,REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits,105772,5136,236,10,r,0,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 10,
+      "raw_line": "8,REDACTED_LOCAL_PATH/CCD11/ccd11_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,50502,5144,244,11,g,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 11,
+      "raw_line": "9,REDACTED_LOCAL_PATH/CCD12/ccd12_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,96144,5136,236,12,r,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 12,
+      "raw_line": "10,REDACTED_LOCAL_PATH/CCD13/ccd13_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits,54733,5144,244,13,g,0,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 13,
+      "raw_line": "11,REDACTED_LOCAL_PATH/CCD14/ccd14_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,73285,5136,236,14,r,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 14,
+      "raw_line": "12,REDACTED_LOCAL_PATH/CCD15/ccd15_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,69230,5144,244,15,g,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 15,
+      "raw_line": "13,REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits,95696,5136,236,16,r,0,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 16,
+      "raw_line": "14,REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,66201,5144,244,2,g,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 17,
+      "raw_line": "15,REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,53880,5144,244,6,g,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 18,
+      "raw_line": "16,REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,92541,5136,236,1,r,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 19,
+      "raw_line": "17,REDACTED_LOCAL_PATH/CCD3/ccd3_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,88520,5136,236,3,r,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 20,
+      "raw_line": "18,REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits,56320,5144,244,4,g,0,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 21,
+      "raw_line": "19,REDACTED_LOCAL_PATH/CCD5/ccd5_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits,77590,5136,236,5,r,15,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 22,
+      "raw_line": "20,REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits,104250,5136,236,7,r,0,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 3,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SELECTED_INPUTS.csv",
+      "line": 23,
+      "raw_line": "21,REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits,52555,5144,244,8,g,7,FILENAME_ONLY,UNKNOWN"
+    },
+    {
+      "record_id": 4,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/CLEANING_RULES.json",
+      "line": 3,
+      "raw_line": "  \"candidate_policy\": \"flag only; preserve candidate 99 and zero in derived; do not interpret as normal physical magnitude\","
+    },
+    {
+      "record_id": 4,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/CLEANING_RULES.json",
+      "line": 22,
+      "raw_line": "    \"2\": \"magnitude_or_error_99_candidate\","
+    },
+    {
+      "record_id": 4,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/CLEANING_RULES.json",
+      "line": 24,
+      "raw_line": "    \"4\": \"PSF_flux_zero_candidate\","
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 19,
+      "raw_line": "        \"text_evidence_04.json: egs47_all_results/CCD01,02,06,16/state.json: source_root\""
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 21,
+      "raw_line": "      \"inference\": \"Copied-source script and actual state files refer to REDACTED_LOCAL_PATH/egs47, whereas audited originals are REDACTED_LOCAL_PATH/CCD*. No authenticated copy mapping to these root files.\","
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 31,
+      "raw_line": "      \"downstream\": \"Do not merge historical snapshots into a single verified run; old candidates remain development evidence only.\""
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 40,
+      "raw_line": "      \"inference\": \"8 newly checked group files contain 18-21 rows, so 16 is not a universal window count. start_jd/end_jd and counts are available; root-copy mapping, timescale, actual members and weights remain UNKNOWN.\","
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 75,
+      "raw_line": "        \"previous SEMANTICS: associated .head RADESYS/CTYPE/EQUINOX\""
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 96,
+      "raw_line": "      \"inference\": \"605 historical candidate measurement rows are explicitly unconfirmed and not cross-CCD deduplicated. Guide disclaims complete cross-checks/classification/image confirmation. No reliable AGN/SF/Var truth mapping inspected; SF undefined and mutual exclusivity not established.\","
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 114,
+      "raw_line": "      \"inference\": \"Read-only source contains historical paths outside REDACTED_LOCAL_PATH/ They were not opened or followed.\","
+    },
+    {
+      "record_id": 5,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/SEMANTICS.json",
+      "line": 120,
+      "raw_line": "  \"server_evidence_base\": \"REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY\","
+    },
+    {
+      "record_id": 8,
+      "source_path": "REDACTED_LOCAL_PATH/egs47/copy_coadd_data.sh",
+      "line": 4,
+      "raw_line": "BASE_DIR=\"REDACTED_LOCAL_PATH/egs47/AGN-curve\""
+    },
+    {
+      "record_id": 8,
+      "source_path": "REDACTED_LOCAL_PATH/egs47/copy_coadd_data.sh",
+      "line": 5,
+      "raw_line": "DEST_ROOT=\"REDACTED_LOCAL_PATH/egs47\""
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 6,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 251,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 311,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 318,
+      "raw_line": "          \"relative_path\": \"calibration_gate_coverage.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 381,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/strict_1789561882179078480_012572\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 388,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 393,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 398,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 403,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 433,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 438,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 443,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 468,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 473,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 478,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 483,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 491,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/provisional_1789561893242604339_aa212f\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 498,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 503,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 508,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 513,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 543,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 548,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 553,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 578,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 583,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 588,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 593,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 598,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_12488.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 603,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_1257.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 608,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_13009.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 613,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_13092.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 618,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_13458.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 623,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_14703.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 628,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_15112.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 633,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_15623.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 638,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_1590.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 643,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_16676.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 648,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_17619.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 653,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_18897.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 658,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_2751.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 663,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_2899.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 668,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_5517.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 673,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_6390.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 678,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_6796.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 683,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_7075.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 688,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_8212.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 693,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_899.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 698,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_10917.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 703,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_12441.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 708,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_13891.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 713,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_1436.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 718,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_1980.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 723,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_2007.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 728,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_21112.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 733,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_22021.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 738,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_22195.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 743,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_22849.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 748,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_24925.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 753,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_25438.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 758,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_25711.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 763,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_2595.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 768,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_28147.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 773,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_3057.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 778,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_31258.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 783,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_4500.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 788,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_4805.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 793,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_9969.png\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 802,
+      "raw_line": "  \"source_root\": \"REDACTED_LOCAL_PATH/egs47\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1235,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1240,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1245,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1250,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1255,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1260,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1265,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1270,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_16_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1275,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_17_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1280,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_18_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1285,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1290,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1295,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1300,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1305,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1310,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1315,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1320,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1325,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1330,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1335,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_g_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1340,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1345,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1350,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1355,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1360,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1365,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1370,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1375,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_16_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1380,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_17_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1385,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_18_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1390,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1395,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1400,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1405,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1410,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1415,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1420,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1425,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1430,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1435,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1440,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD1/ccd1_r_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1445,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/auto_group.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1451,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/g_data.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1457,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/r_data.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1463,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/this_ccdid.csv\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1480,
+      "raw_line": "  \"calibration_gate\": \"PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1482,
+      "raw_line": "    \"slim\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/slim_1789561634373338348_fc822f\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1483,
+      "raw_line": "    \"ingest\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/ingest_1789561797542557968_08be79\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1484,
+      "raw_line": "    \"calibration\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/calibration_1789561829110667252_aa7bee\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1485,
+      "raw_line": "    \"strict\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/strict_1789561882179078480_012572\","
+    },
+    {
+      "record_id": 9,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD01/state.json",
+      "line": 1486,
+      "raw_line": "    \"provisional\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD01/attempts/provisional_1789561893242604339_aa212f\""
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 6,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/slim_1789560088984545916_f2ecd7\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 201,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 261,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/calibration_1789560256857792844_958c7d\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 268,
+      "raw_line": "          \"relative_path\": \"calibration_gate_coverage.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 331,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/strict_1789560300379654574_e6d3ad\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 338,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 343,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 348,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 353,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 383,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 388,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 393,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 418,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 423,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 428,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 433,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 441,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/provisional_1789560310339747441_fedda3\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 448,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 453,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 458,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 463,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 493,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 498,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 503,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 528,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 533,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 538,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 543,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 548,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_10860.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 553,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_11097.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 558,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_11174.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 563,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_12210.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 568,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_12278.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 573,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_12497.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 578,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_13057.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 583,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_13058.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 588,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_13482.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 593,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_14654.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 598,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_14721.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 603,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_16274.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 608,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_4856.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 613,
+      "raw_line": "          \"relative_path\": \"top_candidates/g_source_7714.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 618,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_11981.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 623,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_13362.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 628,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_13514.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 633,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_13536.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 638,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_13809.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 643,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_18227.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 648,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_18645.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 653,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_18752.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 658,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_18965.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 663,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_19355.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 668,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_22527.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 673,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_22643.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 678,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_22677.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 683,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_24277.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 688,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_25090.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 693,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_25505.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 698,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_26086.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 703,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_27728.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 708,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_6473.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 713,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_8147.png\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 722,
+      "raw_line": "  \"source_root\": \"REDACTED_LOCAL_PATH/egs47\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1055,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1060,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1065,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1070,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1075,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1080,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1085,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1090,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1095,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1100,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1105,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1110,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1115,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1120,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1125,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1130,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_g_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1135,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1140,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1145,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1150,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1155,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1160,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1165,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1170,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1175,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1180,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1185,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1190,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1195,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1200,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1205,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1210,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD2/ccd2_r_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1215,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-2/auto_group.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1221,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-2/g_data.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1227,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-2/r_data.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1233,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-2/this_ccdid.csv\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1250,
+      "raw_line": "  \"calibration_gate\": \"PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1252,
+      "raw_line": "    \"slim\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/slim_1789560088984545916_f2ecd7\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1253,
+      "raw_line": "    \"ingest\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/ingest_1789560233957322389_9e2cc0\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1254,
+      "raw_line": "    \"calibration\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/calibration_1789560256857792844_958c7d\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1255,
+      "raw_line": "    \"strict\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/strict_1789560300379654574_e6d3ad\","
+    },
+    {
+      "record_id": 10,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD02/state.json",
+      "line": 1256,
+      "raw_line": "    \"provisional\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD02/attempts/provisional_1789560310339747441_fedda3\""
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 6,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/slim_1789562817919983734_b9580d\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 201,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 261,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/calibration_1789562983819252672_14608c\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 268,
+      "raw_line": "          \"relative_path\": \"calibration_gate_coverage.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 331,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/strict_1789563016637160965_ffa15f\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 338,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 343,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 348,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 353,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 383,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 388,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 393,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 418,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 423,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 428,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 433,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 441,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/provisional_1789563027211862523_43bd5d\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 448,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 453,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 458,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 463,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 493,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 498,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 503,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 528,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 533,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 538,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 543,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 548,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_10179.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 553,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_10843.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 558,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_10849.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 563,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_10889.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 568,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_14017.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 573,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_14191.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 578,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_1679.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 583,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_16965.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 588,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_17615.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 593,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_18392.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 598,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_19022.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 603,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_20380.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 608,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_25092.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 613,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_309.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 618,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_3132.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 623,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_4210.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 628,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_8142.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 633,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_8402.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 638,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_9004.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 643,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_9852.png\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 652,
+      "raw_line": "  \"source_root\": \"REDACTED_LOCAL_PATH/egs47\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 985,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 990,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 995,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1000,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1005,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1010,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1015,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1020,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1025,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1030,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1035,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1040,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1045,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1050,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1055,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1060,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_g_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1065,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1070,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1075,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1080,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1085,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1090,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1095,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1100,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1105,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1110,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1115,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1120,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1125,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1130,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1135,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1140,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD6/ccd6_r_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1145,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-6/auto_group.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1151,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-6/g_data.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1157,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-6/r_data.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1163,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-6/this_ccdid.csv\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1180,
+      "raw_line": "  \"calibration_gate\": \"PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1182,
+      "raw_line": "    \"slim\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/slim_1789562817919983734_b9580d\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1183,
+      "raw_line": "    \"ingest\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/ingest_1789562957241272093_98dfc7\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1184,
+      "raw_line": "    \"calibration\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/calibration_1789562983819252672_14608c\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1185,
+      "raw_line": "    \"strict\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/strict_1789563016637160965_ffa15f\","
+    },
+    {
+      "record_id": 11,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD06/state.json",
+      "line": 1186,
+      "raw_line": "    \"provisional\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD06/attempts/provisional_1789563027211862523_43bd5d\""
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 6,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/slim_1789565630291301473_2a0f5b\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 251,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 311,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/calibration_1789565812112701722_073ea2\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 318,
+      "raw_line": "          \"relative_path\": \"calibration_gate_coverage.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 381,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/strict_1789565853212303066_7f5acd\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 388,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 393,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 398,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 403,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 433,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 438,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 443,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 468,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 473,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 478,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 483,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 491,
+      "raw_line": "      \"path\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/provisional_1789565861988752401_f096eb\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 498,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 503,
+      "raw_line": "          \"relative_path\": \"blend_suspect_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 508,
+      "raw_line": "          \"relative_path\": \"candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 513,
+      "raw_line": "          \"relative_path\": \"candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 543,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 548,
+      "raw_line": "          \"relative_path\": \"high_confidence_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 553,
+      "raw_line": "          \"relative_path\": \"joint_candidates.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 578,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 583,
+      "raw_line": "          \"relative_path\": \"systematics_clean_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 588,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_g.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 593,
+      "raw_line": "          \"relative_path\": \"systematics_flagged_candidates_r.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 598,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_11902.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 603,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_13259.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 608,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_1403.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 613,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_1473.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 618,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_15262.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 623,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_19263.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 628,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_21187.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 633,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_25901.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 638,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_4473.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 643,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_4511.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 648,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_4729.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 653,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_7192.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 658,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_9193.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 663,
+      "raw_line": "          \"relative_path\": \"top_candidates/r_source_9392.png\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 672,
+      "raw_line": "  \"source_root\": \"REDACTED_LOCAL_PATH/egs47\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1105,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1110,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1115,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1120,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1125,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1130,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1135,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1140,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_16_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1145,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_17_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1150,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_18_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1155,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1160,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1165,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1170,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1175,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1180,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1185,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1190,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1195,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1200,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1205,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_g_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1210,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1215,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_10_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1220,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_11_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1225,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_12_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1230,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_13_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1235,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_14_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1240,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1245,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_16_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1250,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_17_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1255,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_18_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1260,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_19_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1265,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_1_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1270,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_20_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1275,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_2_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1280,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_3_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1285,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_4_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1290,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_5_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1295,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_6_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1300,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1305,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_8_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1310,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/CCD16/ccd16_r_coadd_var_9_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1315,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-16/auto_group.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1321,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-16/g_data.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1327,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-16/r_data.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1333,
+      "raw_line": "        \"path\": \"REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-16/this_ccdid.csv\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1350,
+      "raw_line": "  \"calibration_gate\": \"PARTIAL_EXPLORATORY_GATE_AVAILABLE_WITH_CELL_MASKING\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1352,
+      "raw_line": "    \"slim\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/slim_1789565630291301473_2a0f5b\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1353,
+      "raw_line": "    \"ingest\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/ingest_1789565786411668324_35ed22\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1354,
+      "raw_line": "    \"calibration\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/calibration_1789565812112701722_073ea2\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1355,
+      "raw_line": "    \"strict\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/strict_1789565853212303066_7f5acd\","
+    },
+    {
+      "record_id": 12,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_results/CCD16/state.json",
+      "line": 1356,
+      "raw_line": "    \"provisional\": \"REDACTED_LOCAL_PATH/egs47_all_results/CCD16/attempts/provisional_1789565861988752401_f096eb\""
+    },
+    {
+      "record_id": 13,
+      "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-1/auto_group.csv",
+      "line": 1,
+      "raw_line": "start_jd,end_jd,num_g,num_r"
+    },
+    {
+      "record_id": 14,
+      "source_path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/workspace_ccdid-3/auto_group.csv",
+      "line": 1,
+      "raw_line": "start_jd,end_jd,num_g,num_r"
+    },
+    {
+      "record_id": 15,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_00.json",
+      "line": 327,
+      "raw_line": "  \"path\": \"REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 16,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/header_01.json",
+      "line": 327,
+      "raw_line": "  \"path\": \"REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 24,
+      "raw_line": "将 ZIP 上传至服务器，例如 `REDACTED_LOCAL_PATH/`，解压后进入 `egs47_all_ccd`。包目录和输出目录都建议放在原 `egs47` 数据目录之外。"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 27,
+      "raw_line": "cd REDACTED_LOCAL_PATH/"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 35,
+      "raw_line": "默认读取：`REDACTED_LOCAL_PATH/egs47`"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 37,
+      "raw_line": "默认写入：`REDACTED_LOCAL_PATH/egs47_all_results`"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 97,
+      "raw_line": ".venv/bin/python run_batch.py --root REDACTED_LOCAL_PATH/egs47 --out REDACTED_LOCAL_PATH/egs47_all_results --ccds all"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 144,
+      "raw_line": "    candidates_all.csv            两种模式、两波段的候选明细"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 145,
+      "raw_line": "    joint_candidates_all.csv      同一 CCD 内的 g/r 配对"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 151,
+      "raw_line": "`candidates_all.csv` 的关键字段："
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 155,
+      "raw_line": "| `candidate_uid` | 含 CCD、波段的局部源全限定编号 |"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 159,
+      "raw_line": "| `directory_level_candidate` | 是否进入该模式下的目录级候选 |"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 160,
+      "raw_line": "| `systematics_clean_directory_candidate` | 通过系统误差相关性筛查 |"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 161,
+      "raw_line": "| `review_clean_directory_candidate` | 同时排除了混叠嫌疑 |"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 164,
+      "raw_line": "严格和探索性模式可能重复包含同一个源，g/r 也可能对应同一个天体。**不能将汇总表行数直接当成独立天体数。** 原脚本的 `systematics_clean_candidates_*.csv` 实际还排除了混叠；为了避免名称歧义，本包汇总保留上述两个布尔字段。名义 BH 值不代表全 16 CCD 的统一 FDR 保证。"
+    },
+    {
+      "record_id": 17,
+      "source_path": "REDACTED_LOCAL_PATH/egs47_all_ccd/README_服务器运行说明.md",
+      "line": 203,
+      "raw_line": "原 AGN-curve 用分组表行号生成 `var_i`。本包保持其半开区间 `start_jd <= obsjd < end_jd`，在每个波段、历元、象限内，以去重的 `filefracday` 对应观测时刻的中位数构造时间。不同 CCD 使用各自分组，不要求组号代表相同时间。距象限分界太近的源标记为时间归属不明确，不参与后续有效点计算。"
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 3,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD2/ccd2_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 7,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD3/ccd3_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 11,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD5/ccd5_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 15,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD6/ccd6_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 19,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD7/ccd7_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 23,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD8/ccd8_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 27,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD9/ccd9_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 31,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD10/ccd10_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 35,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD11/ccd11_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 39,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD12/ccd12_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 43,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD13/ccd13_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 47,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD14/ccd14_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 51,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD15/ccd15_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 55,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD16/ccd16_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 59,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD2/ccd2_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 63,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD6/ccd6_g_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 67,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD1/ccd1_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 71,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD3/ccd3_r_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 75,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD4/ccd4_g_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 79,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD5/ccd5_r_coadd_var_15_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 83,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD7/ccd7_r_coadd_var_0_ztf_coadd_WEIGHTED.cat.fits\","
+    },
+    {
+      "record_id": 19,
+      "source_path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/SOURCE_STAT_FINAL.json",
+      "line": 87,
+      "raw_line": "    \"path\": \"REDACTED_LOCAL_PATH/CCD8/ccd8_g_coadd_var_7_ztf_coadd_WEIGHTED.cat.fits\","
+    }
+  ],
+  "note": "Reuse of already-read generated cache; not a new original-source read or new science approval."
+}

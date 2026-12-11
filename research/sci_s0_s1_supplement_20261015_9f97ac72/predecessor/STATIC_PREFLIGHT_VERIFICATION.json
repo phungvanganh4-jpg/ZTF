@@ -1,0 +1,66 @@
+{
+  "static_checks": [
+    {
+      "file": "sci_core.py",
+      "sha256": "2a430d59269816673448382f25f4d1b839082804b9aaf117d9a1ad1bc3622a6a",
+      "syntax_ok": true
+    },
+    {
+      "file": "baseline_v2.py",
+      "sha256": "0f6db388a5479dbdad86a1a24c70b37241a0c4157886f3740e4f3edd66966300",
+      "syntax_ok": true
+    },
+    {
+      "file": "future_fit_adapter.py",
+      "sha256": "a9dd9465c8f5b52c65f7f168e1e3e04b8659fe00dfbd5a1785d67462ade3be93",
+      "syntax_ok": true
+    },
+    {
+      "file": "prepare_s0.py",
+      "sha256": "cf2c73e62b665b9b5ee31f552aec23711de5bbc2623e242f800c0c8b63c65a82",
+      "syntax_ok": true
+    },
+    {
+      "file": "test_s0.py",
+      "sha256": "e2e2560aa1a3c1c3efdb0f5c3615b62d86512517a63bf201d171c71e9d96df0e",
+      "syntax_ok": true
+    },
+    {
+      "file": "s1_readonly.py",
+      "sha256": "c5b45f2a8daa8002f66847fd87a1531658ea53b8e620af805fe13ce295c4e2a0",
+      "syntax_ok": true
+    }
+  ],
+  "default_preflight_exit": 0,
+  "preflight": {
+    "development_permission": "BLOCKED",
+    "independent_test_permission": "BLOCKED",
+    "deployment_permission": "BLOCKED",
+    "blocked": [
+      "canonical_identity_verified",
+      "label_adapters_and_provenance_verified",
+      "class_support_verified",
+      "physical_features_approved",
+      "relative_photometry_and_window_members_verified",
+      "actual_development_assignments_frozen",
+      "local_payload_accepted",
+      "local_environment_and_limits_verified"
+    ],
+    "actual_holdout_sealed": false,
+    "science_fit_this_task": "NOT_AUTHORIZED",
+    "status": "BLOCKED",
+    "requested_run": false,
+    "actual_fit_count_this_task": 0,
+    "dependencies": {
+      "numpy": false,
+      "scipy": false,
+      "sklearn": false
+    },
+    "windows_hard_memory_path": "NOT_RUN",
+    "real_model_serialization": "NOT_RUN",
+    "training_orchestrator": "DISABLED_FOR_AUTHORIZED_S0_S1",
+    "final_test_opened": false
+  },
+  "real_fit_path": "NOT_RUN",
+  "windows_memory_path": "NOT_RUN"
+}

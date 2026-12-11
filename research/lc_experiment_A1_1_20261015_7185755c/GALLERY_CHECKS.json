@@ -1,0 +1,15 @@
+{
+  "Python_syntax": "PASS",
+  "JavaScript_syntax": "PASS (node --check, not browser execution)",
+  "offline_source_external_reference_scan": "PASS",
+  "network_runtime_check": "NOT_RUN",
+  "file_protocol_browser_open": "BLOCKED_BY_IAB_POLICY",
+  "real_image_record": "NOT_RUN_NO_REAL_ASSETS",
+  "navigation_zoom": "NOT_RUN",
+  "human_observation_save_refresh": "NOT_RUN",
+  "JSON_CSV_export_reimport": "NOT_RUN",
+  "AI_prefilled_human_observations": false,
+  "qualification_state_structure": "PASS: 20 fixed sources, 2 count FAIL, 18 evidence UNCERTIFIED; full numerical counts null",
+  "actual_cutouts": 0,
+  "current_access": "IAB_LIVE; earlier login block superseded"
+}

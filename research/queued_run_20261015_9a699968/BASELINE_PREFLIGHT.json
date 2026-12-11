@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED",
+  "actual_fit_count": 0,
+  "final_test_opened": false,
+  "blocks": [
+    "features_accepted_local",
+    "trusted_labels_verified",
+    "canonical_identity_verified",
+    "class_definitions_verified",
+    "split_frozen",
+    "final_holdout_sealed",
+    "scientific_features_approved",
+    "package_missing:numpy",
+    "package_missing:sklearn",
+    "package_missing:scipy",
+    "package_missing:joblib"
+  ],
+  "evidence": "Actual local .venv baseline.py default preflight output. Model fit branch not run."
+}

@@ -1,0 +1,25 @@
+{
+  "status": "DELIVERED",
+  "archive": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\dataset_v1_results_20261017.zip",
+  "archive_bytes": 26878552,
+  "file_count": 79,
+  "root_objects": 4980,
+  "root_class_counts": {
+    "AGN": 1661,
+    "STAR_FORMING_GALAXY": 1713,
+    "VARIABLE": 1606
+  },
+  "actual_local_epoch_objects": 185,
+  "actual_local_epoch_rows": 63807,
+  "local_lightcurve_20epoch_objects_by_class": {
+    "AGN": 62,
+    "STAR_FORMING_GALAXY": 62,
+    "VARIABLE": 54
+  },
+  "known_logged_response_body_bytes": 26631817,
+  "unlogged_interrupted_response_bytes_upper": 33554432,
+  "training_performed": false,
+  "new_hashes_computed": false,
+  "finalizer_wall_seconds": 1.916491899988614,
+  "utc": "2026-10-17T03:35:55.832666+00:00"
+}

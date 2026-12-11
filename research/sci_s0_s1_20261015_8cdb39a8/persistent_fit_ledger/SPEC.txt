@@ -1,0 +1,7 @@
+Persistent stage ledger: fits.jsonl is the single canonical log for the future SCI first baseline stage.
+Missing, malformed, stale unfinished START or locked ledger => BLOCKED; never auto-initialize/reset.
+OS exclusive lock held through reservation, fit and END. START is fsynced before any call; failed started fit consumes one of24.
+Crash START consumes a reservation and its full reserved wall; requires review before continuation.
+Record stage/model/object count/input+code hash/scope/time/CPU/wall/peak memory/failure.
+S0 synthetic tests use separate clearly named simulation event logs and NEVER invoke estimator.fit; actual synthetic fits=0.
+Future training must retain this exact ledger path and stage identity across sessions. Real executor/hard Windows memory path not validated.

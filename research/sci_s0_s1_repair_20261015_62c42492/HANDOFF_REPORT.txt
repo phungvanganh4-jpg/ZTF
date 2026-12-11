@@ -1,0 +1,32 @@
+ZTF S0/S1 定向补证与无fit工程修复交接
+生成时间：2026-10-15T16:21:25.278824+08:00
+本地唯一新目录：D:\Arron_DOC\Desktop\Coding\大创模型\research\sci_s0_s1_repair_20261015_62c42492
+总体状态：PARTIAL。三项本地工程修复已完成并做无fit验证；服务器合同补证BLOCKED_LOGIN_REQUIRED，未执行。不得将本次交付称为训练就绪或S0全部完成。
+
+一、执行边界
+完整读当前排队指令、验收意见、前轮HANDOFF/NEXT_ACTIONS/资源/读取账和相关实现。旧本地与服务器产物只读；新代码/报告/模拟账仅写本目录。内置浏览器IAB旧终端退出，点击页面原生重新连接后到NADC登录页。按本次“登录失效请用户接管”要求已请求接管并继续本地工作。没有新的服务器shell命令、上传、新目录、源读取或科学下载。
+
+二、本地修复结果
+清单：从原始嵌套ZIP恢复缺少的658B内层SHA256SUMS，SHA=edbb22ad549c3b17558b19f89539a4c5989ee2c879ecfda9efa04393827a8f5a。打包器仅按根相对路径排除自身输出；保留全部内层清单。最终包CRC、每层manifest与checksum核对见包外ZIP_VERIFICATION.json和包内HIERARCHY_VERIFICATION.json。
+P保护：核心P必须为有限有效值且通过固定SHA、对象与值绑定的资格证据检查；None/NaN/Inf/字符串/布尔值等不能进入插补。允许的辅助None按明确批准的缺失策略进入原折内预处理。科学白名单仍为空；SCI三个P名称、公式、门槛和类定义均未改。真实资格引擎仍未实现/验收。
+阶段预算：独立持久阶段期限从第一次受控工作开始，固定3600秒期限，覆盖验证、构造、预处理、预测、保存、异常；重启继承期限，操作间空闲亦保守计费。原24次累计fit事务账继续单独计数。跨进程锁和模拟时钟验证通过；真实Windows限制/强制终止路径仍NOT_RUN。完整未来驱动必须在payload加载前进入同一守卫，本轮不是完整S6驱动。
+
+三、检查
+no_fit_tests：40 PASS、0 FAIL、0 PARTIAL、3 NOT_RUN。每条含固定输入/引用、输入hash、预期、实际、代码hash。
+实际估计器fit=0；真实fit账新增START=0，旧INIT逐字节沿用；24 START仅在SIMULATION_NO_FIT模拟账。默认baseline仍BLOCKED，--run仍BLOCKED并退出2。未安装依赖。
+静态检查通过不等于真实科学流水线已验收。三项NOT_RUN：Windows硬限制/终止、真实模型构造预处理预测保存集成、真实P资格引擎与数据验证。
+
+四、合同补证与证据请求
+唯一获准合同688961B仍未重新stat/全文读/hash，比较结果NOT_RUN，内容差异UNKNOWN。保留旧REFERENCE_CONSISTENT状态，不升级。科学原始文件未重新核验。
+服务器本次新增读取0B；累计仍306333B，不提前写995294B。精确请求表由已读历史引用视图生成，列支持、缺字段、已观察路径和持有人问题；合同产生的新键/来源提取待登录恢复，未知路径不猜测。
+另两份超限text_evidence_04/07仍未读；原22表不重洗。旧22表1639079条测量、16个CCD标识仅为历史清单数量，不等于对象数或16天区。可信规范对象数/可靠标签总数UNKNOWN，新增可靠标签0，分类效果N/A。
+
+五、累计账与冻结
+服务器CPU220/300秒、受控墙钟220/600秒沿用；本轮服务器受控命令0次，剩余CPU80秒、墙钟380秒。旧产物407503B为上次最终观测，本次未复验；新服务器写入0。
+科学下载H仍UNKNOWN，历史累计不重置0；本次下载0，科学下载BLOCKED。真实最终测试未开启；真实名单与封存状态仍UNKNOWN，政策封存不冒充数据已经封存。
+没有开启S2—S6、全量清洗、训练或新Pro规划。科学问题仅保留Gaia专类质量规则；静态形态替代仅是后续证据确证不可得后的条件问题。
+
+六、材料位置
+修复对照REPAIR_BEFORE_AFTER.txt；差异ENGINEERING_DIFF.patch；无fit记录no_fit_tests/RESULTS.json；合同状态SERVER_CONTRACT_REFERENCE_VIEW.json；精确请求PRECISE_EVIDENCE_REQUESTS.csv/json；累计RESOURCE/DOWNLOAD/FIT_LEDGER_STATUS；下一项最小依赖NEXT_ACTIONS.txt。
+predecessor/是原S0/S1交付工作目录的历史副本，保留原代码/测试/清单，供审阅对照；其中状态和时间不代表本轮重新执行。source_package是未修改的科学依据。当前结论以本目录根报告为准。
+交接即停止；服务器补证仍需登录接管，不能把checkpoint标成全部完成。

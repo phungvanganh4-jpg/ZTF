@@ -1,0 +1,15 @@
+{
+  "status": "SERVER_ONLY_MANIFEST_REFERENCE",
+  "authoritative_manifest": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/PACKAGE_MANIFEST.json",
+  "authoritative_manifest_sha256": "c6625ffe89faa97a54469a74901b171bde0cc2955bc0dfe3d06abc2f446651ea",
+  "payload_files": 265,
+  "local_scope": "Reference and archive identity, not the full per-file manifest. Full manifest is inside server ZIP and server directory. No science package was downloaded.",
+  "files": [
+    {
+      "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/UNLABELED_THIN_PACKAGE.zip",
+      "bytes": 1258994761,
+      "sha256": "05206572cda206da621cd713bf7c32c886bec9325821b5186b8a4ff7626797ea",
+      "purpose": "48-column raw measurements plus derived finite view, column validity/reason masks, provenance and quality evidence; UNLABELED"
+    }
+  ]
+}

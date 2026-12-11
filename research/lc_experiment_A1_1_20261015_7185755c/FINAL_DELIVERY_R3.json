@@ -1,0 +1,14 @@
+{
+  "zip": "D:\\Arron_DOC\\Desktop\\Coding\\大创模型\\research\\lc_experiment_A1_1_20261015_7185755c\\ZTF_A1.1_交接包_R3含AI目视检查_20261016.zip",
+  "bytes": 1261013,
+  "sha256": "9007570b9403c60fe8dd9f4e16c42c159870fe7ade6f7dfee1e0b8092e45e130",
+  "entries": 117,
+  "sources_reviewed": 20,
+  "independent_original_frames_reviewed": 41,
+  "subagents": 2,
+  "parent_spotcheck_sources": 7,
+  "crc_and_manifest": "PASS",
+  "science_status": "UNCHANGED",
+  "new_download_bytes": 0,
+  "H": "UNKNOWN"
+}

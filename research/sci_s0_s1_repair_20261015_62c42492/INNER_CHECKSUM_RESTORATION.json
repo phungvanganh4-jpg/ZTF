@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "source_archive": "source_package\\原始SCI任务包_20261015.zip",
+  "source_member": "ZTF_next_stage_decisions_20261015/SHA256SUMS.txt",
+  "restored_path": "source_package\\ZTF_next_stage_decisions_20261015\\SHA256SUMS.txt",
+  "bytes": 658,
+  "sha256": "edbb22ad549c3b17558b19f89539a4c5989ee2c879ecfda9efa04393827a8f5a",
+  "old_server_and_local_files_modified": false
+}

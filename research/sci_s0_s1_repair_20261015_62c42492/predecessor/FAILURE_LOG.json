@@ -1,0 +1,74 @@
+{
+  "events": [
+    {
+      "id": "F01",
+      "kind": "LOGIN_EXPIRED",
+      "detail": "Old shell showed exited process; reconnect redirected to NADC login",
+      "resolved": true,
+      "resolution": "User explicitly authorized supplied credentials login in current IAB; no credentials retained in deliverables"
+    },
+    {
+      "id": "F02",
+      "kind": "FINALIZER_SCHEMA_MISMATCH",
+      "detail": "Server CSV has path; local reference has source_file. First finalizer failed KeyError source_file, exit1",
+      "resolved": true,
+      "resolution": "New finalize_s1_repair.py; new footprint_status_v2.csv; exit0; no new source read, no overwrite/delete",
+      "old_failed_file_retained": true
+    },
+    {
+      "id": "F03",
+      "kind": "PUBLIC_DATAMODEL_ACCESS",
+      "detail": "DR16Q_v4 data model:400 Timeout; MPA-JHU three official datamodel links:Internal Error",
+      "resolved": false,
+      "effect": "No invented numerical enum/quality adapter"
+    },
+    {
+      "id": "F04",
+      "kind": "SOURCE_SINGLE_FILE_LIMIT",
+      "files": [
+        {
+          "id": 0,
+          "path": "REDACTED_LOCAL_PATH/ztf_queued_20261015_nJDvJzDF/DATA_CONTRACT.json",
+          "stat_size": 688961,
+          "bytes_read": 0,
+          "range": null,
+          "status": "OVER_SINGLE_FILE_LIMIT_NOT_READ",
+          "stat_before_after_final_equal": true,
+          "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/0",
+          "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+        },
+        {
+          "id": 6,
+          "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/text_evidence_04.json",
+          "stat_size": 932871,
+          "bytes_read": 0,
+          "range": null,
+          "status": "OVER_SINGLE_FILE_LIMIT_NOT_READ",
+          "stat_before_after_final_equal": true,
+          "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/6",
+          "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+        },
+        {
+          "id": 7,
+          "path": "REDACTED_LOCAL_PATH/ztf_audit2_20261015_8LbZF3XY/text_evidence_07.json",
+          "stat_size": 148429,
+          "bytes_read": 0,
+          "range": null,
+          "status": "OVER_SINGLE_FILE_LIMIT_NOT_READ",
+          "stat_before_after_final_equal": true,
+          "full_source_sha256_authority": "REDACTED_LOCAL_PATH/ztf_sci_s0s1_20261015_5uk6a319/S1_EVIDENCE.json#/evidence/7",
+          "evidence_container_sha256": "bb7e6dd69162bf0b29633b23915b5886a6d27a28ab9d34038cf641181b330632"
+        }
+      ],
+      "resolved": false,
+      "effect": "No prefix read; no splitting/hash workaround; exact sizes reported"
+    },
+    {
+      "id": "F05",
+      "kind": "LOCAL_HASH_TRANSCRIPTION",
+      "detail": "Local handoff builder rejected a 65-character transcribed photometry hash before packaging. Rechecked server digest in eight-character groups and corrected the transcription.",
+      "resolved": true,
+      "new_original_source_reads": 0
+    }
+  ]
+}

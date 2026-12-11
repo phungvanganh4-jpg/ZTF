@@ -1,0 +1,27 @@
+[
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/swarp.xml",
+    "mode": "text",
+    "basis": "METHOD exact project listing; actual runtime XML for explicit input/output lineage"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/scamp.xml",
+    "mode": "text",
+    "basis": "METHOD exact project listing; actual runtime XML for explicit input/output lineage"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/catalog/sex_warp.py",
+    "mode": "text",
+    "basis": "cached coadd_main_cli.py explicit imports"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/coadd/swarp_warp.py",
+    "mode": "text",
+    "basis": "cached coadd_main_cli.py explicit imports"
+  },
+  {
+    "path": "REDACTED_LOCAL_PATH/egs47/AGN-curve/src/AGN_curve/preprocessing/weighting.py",
+    "mode": "text",
+    "basis": "cached coadd_main_cli.py explicit imports"
+  }
+]
