@@ -1,0 +1,5 @@
+experiment,train_objects,validation_objects,old_test_objects,new_sky_test_objects,validation_macro_f1_pct,old_test_macro_f1_pct,new_sky_test_macro_f1_pct
+v1_published_statistics,3984,498,498,,92.13,92.40,
+v2_published_statistics,50848,5698,498,782,85.39,87.61,62.23
+v2_paired_p1p2,4546,563,497,489,60.41,58.47,22.17
+v2_paired_published_statistics,4546,563,497,489,91.70,90.73,47.76
